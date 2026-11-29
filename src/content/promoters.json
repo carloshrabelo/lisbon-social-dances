@@ -1,4 +1,17 @@
 {
+  "academialumiar": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/academialumiar/"
+    },
+    "venues": [
+      "Academia do Lumiar"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-12-14"
+  },
   "almacalena.lisboa": {
     "role": "promoter",
     "socials": {
@@ -135,6 +148,19 @@
       "Zouk"
     ],
     "lastSeen": "2026-12-04"
+  },
+  "community_big_band": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/community_big_band/"
+    },
+    "venues": [
+      "Academia do Lumiar"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-12-14"
   },
   "copoalto": {
     "role": "venue",
@@ -843,10 +869,13 @@
       "instagram": "https://www.instagram.com/oldnewspt/"
     },
     "venues": [
-      "Quiosque Alto do Santo"
+      "Quiosque Alto do Santo",
+      "Mercado Saloio Sintra"
     ],
-    "genres": [],
-    "lastSeen": "2026-09-25"
+    "genres": [
+      "Blues"
+    ],
+    "lastSeen": "2026-11-29"
   },
   "oliva_lisboa": {
     "role": "venue",

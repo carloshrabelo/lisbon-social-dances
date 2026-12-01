@@ -57,7 +57,7 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-12-04"
   },
   "baiao.vintage": {
     "role": "promoter",
@@ -70,7 +70,7 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-02"
+    "lastSeen": "2026-12-16"
   },
   "ballare_dance_studios": {
     "role": "promoter",
@@ -452,12 +452,26 @@
       "instagram": "https://www.instagram.com/e.g.setubal/"
     },
     "venues": [
-      "Sociedade Musical Recreativa União Setubalense"
+      "Sociedade Musical Recreativa União Setubalense",
+      "Av. Luísa Todi 233"
     ],
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-10-17"
+    "lastSeen": "2026-12-05"
+  },
+  "esoacobaiao": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/esoacobaiao/"
+    },
+    "venues": [
+      "Lisboa"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-03"
   },
   "espacobaiao": {
     "role": "promoter",
@@ -472,7 +486,8 @@
       "Titanic Sur Mer",
       "Bartô",
       "Feira da Luz",
-      "Jardim de Paço de Arcos"
+      "Jardim de Paço de Arcos",
+      "A Voz do Operário"
     ],
     "genres": [
       "Forró"
@@ -850,6 +865,20 @@
     ],
     "lastSeen": "2026-08-29"
   },
+  "obaiaovai": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/obaiaovai/"
+    },
+    "venues": [
+      "A Voz do Operário",
+      "Lisboa"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-06"
+  },
   "obidosdance": {
     "role": "promoter",
     "socials": {
@@ -1197,6 +1226,19 @@
       "Salsa Cubana"
     ],
     "lastSeen": "2026-11-29"
+  },
+  "uniaosetubalense": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/uniaosetubalense/"
+    },
+    "venues": [
+      "Av. Luísa Todi 233"
+    ],
+    "genres": [
+      "Samba"
+    ],
+    "lastSeen": "2026-12-05"
   },
   "vacubalisboa": {
     "role": "promoter",

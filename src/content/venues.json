@@ -14,6 +14,11 @@
     "lat": 38.745197,
     "lng": -9.198144
   },
+  "A Voz do Operário, R. da Voz do Operário 13, 1100-621 Lisboa, Portugal": {
+    "name": "A Voz do Operário",
+    "lat": 38.715546,
+    "lng": -9.129319
+  },
   "Academia do Lumiar, Largo Júlio Castilho 3, 1600-483 Lisboa": {
     "name": "Academia do Lumiar",
     "lat": 38.775464,
@@ -174,6 +179,11 @@
     "lat": 38.72954,
     "lng": -9.163831
   },
+  "Dance Factory Studios, R. Soares dos Reis 11A, 1070-270 Lisboa, Portugal": {
+    "name": "Dance Factory Studios",
+    "lat": 38.72954,
+    "lng": -9.163831
+  },
   "Dance Factory Studios, Rua Soares dos Reis 11A, 1070-270 Lisboa": {
     "name": "Dance Factory Studios",
     "lat": 38.72954,
@@ -254,6 +264,11 @@
     "lat": 38.705663,
     "lng": -9.143559
   },
+  "Jazzy Dance Studios - Entrecampos, EDIFÍCIO CENTRO COMERCIAL GEMINI, R. Sousa Lopes 12B Lj36, 1600-207 Lisboa, Portugal": {
+    "name": "Jazzy Dance Studios - Entrecampos",
+    "lat": 38.744014,
+    "lng": -9.153622
+  },
   "Jazzy Dance Studios, Av. Brasília 254, 1200-109 Lisboa, Portugal": {
     "name": "Jazzy Dance Studios",
     "lat": 38.705976,
@@ -278,6 +293,11 @@
     "name": "Largo S. Pedro 49 4300-473 PORTO ·",
     "lat": 41.147478,
     "lng": -8.573649
+  },
+  "Lisboa": {
+    "name": "Lisboa",
+    "lat": 38.707751,
+    "lng": -9.136592
   },
   "Lisboa em Tango - Espaço Argentino de Tango, Rua de Santa Apolónia 59, 1100-468 Lisboa": {
     "name": "Lisboa em Tango - Espaço Argentino de Tango",

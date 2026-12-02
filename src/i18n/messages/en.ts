@@ -33,6 +33,8 @@ export const en: Messages = {
     loadError: 'Could not load the events.',
     loadMoreError: 'Could not load more events.',
     retry: 'Try again',
+    offlineSaved: (when: string) => `No internet: showing the events saved on ${when}.`,
+    offlineEmpty: 'No internet and no events saved on this device.',
     emptyFromDate: 'No events from this date on.',
     emptyForGenres: (genres) => `No ${genres} events from this date on.`,
     pausedNone: (genres, day) => `No ${genres} events until ${day}.`,

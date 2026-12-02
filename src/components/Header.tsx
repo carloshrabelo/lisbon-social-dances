@@ -29,10 +29,10 @@ export default function Header() {
                 continua AA). O espaço entre os dois entra no nome lido ("Lisbon Dance with Pas de Deux"). */}
             <span className="flex flex-col items-end text-right">
               {/* O "with Pas de Deux" passa 1ch (do texto de baixo, 16px ≈ 0,58rem) do fim do nome: o
-                  recuo fica no nome (pr), sem margem negativa. A linha de 6px + pb-1 sobe o texto de baixo
-                  colado ao nome, com a mesma altura total do bloco. */}
+                  recuo fica no nome (pr), sem margem negativa. A linha de 16px (leading-4) + pb-1 deixa um
+                  respiro entre os dois textos, sem passar da altura do header. */}
               <span className="pr-[0.58rem] text-xl leading-5 md:text-2xl md:leading-6">{APP_NAME}</span>{' '}
-              <span className="pb-1 text-base leading-1.5 font-medium">{APP_PARTNER}</span>
+              <span className="pb-1 text-base leading-4 font-medium">{APP_PARTNER}</span>
             </span>
           </Link>
           {page && (

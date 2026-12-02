@@ -45,16 +45,31 @@ const useInstallStore = create<InstallState>()(
   }),
 )
 
+/**
+ * App instalado: pede ao navegador para não apagar os dados do aparelho (eventos salvos, preferências
+ * e o cache do PWA) quando faltar espaço ou o app ficar sem uso (no iOS, depois de 7 dias). O navegador
+ * decide sozinho, sem pergunta à pessoa; no navegador comum não se pede.
+ */
+function requestPersistentStorage() {
+  void navigator.storage?.persist?.().catch(() => false)
+}
+if (isStandalone()) requestPersistentStorage()
+
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault() // sem o mini-infobar automático; o app mostra o próprio aviso (InstallBanner) e o botão em Info
   useInstallStore.setState({ prompt: event as BeforeInstallPromptEvent })
 })
 
-window.addEventListener('appinstalled', () => useInstallStore.setState({ prompt: null, installed: true }))
+window.addEventListener('appinstalled', () => {
+  useInstallStore.setState({ prompt: null, installed: true })
+  requestPersistentStorage()
+})
 
 // Abriu como app instalado (ex.: o usuário instalou pelo menu do navegador e abriu pela tela inicial).
 window.matchMedia('(display-mode: standalone)').addEventListener('change', (media) => {
-  if (media.matches) useInstallStore.setState({ prompt: null, installed: true })
+  if (!media.matches) return
+  useInstallStore.setState({ prompt: null, installed: true })
+  requestPersistentStorage()
 })
 
 /** Abre o convite de instalação; o convite só pode ser usado uma vez. */

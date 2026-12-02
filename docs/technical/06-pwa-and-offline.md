@@ -9,6 +9,7 @@ flowchart TB
   subgraph SW["Service worker (Workbox, vite-plugin-pwa)"]
     PRE["Precache<br/>JS, CSS, HTML, fontes, ícones<br/>(**/*.{js,css,html,svg,png,ico,woff2})"]
     NAV["navigateFallback<br/>index.html"]
+    OSM["Runtime cache osm-tiles<br/>tiles do mapa já vistos<br/>(CacheFirst, 300 tiles, 7 dias)"]
   end
   subgraph LS["localStorage"]
     Q["lisbon-social-dance:queries<br/>eventos e geocodificação (24 h)"]
@@ -21,6 +22,15 @@ flowchart TB
   - `/events-cache.json` (570 KB), que só é usado quando a API falha;
   - os arquivos do SWR, que estão em outro domínio.
 - **Offline:** o app abre pelo service worker, e os eventos saem do `localStorage` (até 24 h).
+- **Aviso de offline:** a agenda e o mapa mostram "Sem internet: mostrando os eventos salvos em …", com a hora
+  da última atualização da janela (`dataUpdatedAt`), ou "sem eventos salvos" (`src/components/OfflineBanner.tsx`,
+  conexão por `src/lib/useOnline.ts`).
+- **Mapa offline:** só os tiles que a pessoa já viu, com limite de quantidade e idade; nada é baixado antes,
+  como pede a política de uso do OpenStreetMap. O `TileLayer` usa `crossOrigin` para a resposta ser CORS
+  (uma resposta opaca ocuparia ~7 MB da cota cada).
+- **Armazenamento persistente:** no app instalado, `navigator.storage.persist()` pede ao navegador para não
+  apagar os dados por falta de espaço ou por falta de uso (no iOS, 7 dias). O navegador decide sem perguntar
+  (`src/pwa/installPrompt.ts`).
 
 ## Atualização
 

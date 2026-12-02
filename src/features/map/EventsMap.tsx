@@ -65,7 +65,7 @@ export default function EventsMap({
 
   return (
     <MapContainer center={LISBON} zoom={11} zoomControl={false} className={`h-full w-full ${theme === 'dark' ? 'map-dark' : ''}`}>
-      <TileLayer url={TILES_URL} attribution={ATTRIBUTION} maxZoom={19} />
+      <TileLayer url={TILES_URL} attribution={ATTRIBUTION} maxZoom={19} crossOrigin />
       {/* Por padrão embaixo: em cima fica o resumo do dia. */}
       <ZoomControl position={zoomPosition} />
       <FitControl position={zoomPosition} label={t.map.fit} places={places} userCoords={userCoords} inset={inset} />

@@ -17,6 +17,7 @@ import { GenreFilterButton } from '../features/genres/GenreFilterButton'
 import { useGenreFilter } from '../features/genres/useGenreFilter'
 import { useGeocodedEvents } from '../features/location/useGeocodedEvents'
 import { MD_QUERY, useMediaQuery } from '../hooks/useMediaQuery'
+import { OfflineBanner } from '../components/OfflineBanner'
 import { useI18n } from '../i18n/useI18n'
 import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
 import { track } from '../analytics/track'
@@ -167,6 +168,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
             />
           }
         />
+        <OfflineBanner startDate={startDate} className="mt-2" />
         {filtersOpen && (
           <BottomSheet
             id={filtersId}

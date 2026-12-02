@@ -1,11 +1,12 @@
 import { CalendarDotsIcon, CloudSlashIcon, HeartIcon, ShieldCheckIcon } from '@phosphor-icons/react'
-import { type ReactNode, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import InstallButton from '../components/InstallButton'
 import LanguageToggle from '../components/LanguageToggle'
 import ThemeToggle from '../components/ThemeToggle'
 import { Card } from '../components/ui/Card'
 import { formatDateTime } from '../features/events/format'
 import { useI18n } from '../i18n/useI18n'
+import { useOnline } from '../lib/useOnline'
 import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
 import { track } from '../analytics/track'
 
@@ -118,18 +119,4 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
       {children}
     </a>
   )
-}
-
-function useOnline() {
-  const [online, setOnline] = useState(navigator.onLine)
-  useEffect(() => {
-    const update = () => setOnline(navigator.onLine)
-    window.addEventListener('online', update)
-    window.addEventListener('offline', update)
-    return () => {
-      window.removeEventListener('online', update)
-      window.removeEventListener('offline', update)
-    }
-  }, [])
-  return online
 }

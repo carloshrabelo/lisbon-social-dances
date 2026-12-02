@@ -37,6 +37,8 @@ export const pt = {
     loadError: 'Não foi possível carregar os eventos.',
     loadMoreError: 'Não foi possível carregar mais eventos.',
     retry: 'Tentar de novo',
+    offlineSaved: (when: string) => `Sem internet: mostrando os eventos salvos em ${when}.`,
+    offlineEmpty: 'Sem internet e sem eventos salvos no aparelho.',
     emptyFromDate: 'Nenhum evento encontrado a partir desta data.',
     emptyForGenres: (genres: string) => `Nenhum evento de ${genres} a partir desta data.`,
     pausedNone: (genres: string, day: string) => `Nenhum evento de ${genres} até ${day}.`,

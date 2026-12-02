@@ -105,6 +105,20 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
+        // Tiles do mapa (OpenStreetMap): os que a pessoa já viu ficam no aparelho, para o mapa abrir
+        // sem internet. Só o que foi visto (nada baixado antes, como pede a política do OSM), com limite
+        // de quantidade e de idade. CORS (crossOrigin no TileLayer): resposta opaca ocuparia ~7 MB de cota cada.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/tile\.openstreetmap\.org\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'osm-tiles',
+              expiration: { maxEntries: 300, maxAgeSeconds: 7 * 24 * 60 * 60, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
       devOptions: {
         enabled: pwaInDev,

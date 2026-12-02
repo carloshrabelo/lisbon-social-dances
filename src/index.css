@@ -323,3 +323,17 @@
     transform: translateX(-24px);
   }
 }
+
+/* Troca de rota pelos links de navegação (`viewTransition` do React Router): crossfade curto da página.
+   Sem suporte no navegador, a troca é imediata, como antes. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

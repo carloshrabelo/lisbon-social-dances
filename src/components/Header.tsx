@@ -20,6 +20,7 @@ export default function Header() {
         <h1 className="flex min-w-0 flex-1 items-center gap-2 font-bold">
           <Link
             {...track('nav.link', '/')}
+            viewTransition
             to="/"
             className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >

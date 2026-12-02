@@ -7,7 +7,7 @@ import { defineConfig } from '@vite-pwa/assets-generator/config'
  * O public/favicon.ico não é gerado aqui: ele tem 3 tamanhos (16, 32 e 48px), e este
  * gerador só cria um tamanho por arquivo.
  */
-const background = '#10193b' // azul-marinho da logo, atrás do ícone maskable e do iOS
+const background = '#130a45' // roxo-escuro da borda da logo, atrás do ícone maskable e do iOS
 
 export default defineConfig({
   headLinkOptions: { preset: '2023' },

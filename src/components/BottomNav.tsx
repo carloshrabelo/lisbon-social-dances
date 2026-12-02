@@ -17,6 +17,7 @@ export default function BottomNav() {
           <li key={to} className={`flex-1 ${mobileOnly ? 'md:hidden' : ''}`}>
             <NavLink
               {...track('nav.link', to)}
+              viewTransition
               to={to}
               end={to === '/'}
               className={({ isActive }) =>

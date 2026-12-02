@@ -13,10 +13,10 @@ export default function NotFound() {
       <h2 className="text-2xl font-bold">{t.routes.notFound}</h2>
       <p className="max-w-sm text-fg-muted">{t.errors.notFoundHint}</p>
       <div className="flex flex-wrap justify-center gap-3">
-        <Link to="/" className={buttonClassName('primary')}>
+        <Link viewTransition to="/" className={buttonClassName('primary')}>
           {t.errors.backHome}
         </Link>
-        <Link to="/community" className={buttonClassName('secondary')}>
+        <Link viewTransition to="/community" className={buttonClassName('secondary')}>
           {t.nav.community}
         </Link>
       </div>

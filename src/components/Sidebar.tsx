@@ -22,6 +22,7 @@ export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; 
       <div className="flex h-36 shrink-0 items-center px-2">
         <Link
           {...track('nav.link', '/')}
+          viewTransition
           to="/"
           aria-label={APP_FULL_NAME}
           title={APP_FULL_NAME}
@@ -42,6 +43,7 @@ export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; 
               <li key={to}>
                 <NavLink
                   {...track('nav.link', to)}
+                  viewTransition
                   to={to}
                   end={to === '/'}
                   className={({ isActive }) =>

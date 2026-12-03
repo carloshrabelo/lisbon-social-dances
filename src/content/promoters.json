@@ -281,7 +281,7 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-11-17"
+    "lastSeen": "2026-12-15"
   },
   "dance.sync.pt": {
     "role": "other",
@@ -347,7 +347,7 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-11-15"
+    "lastSeen": "2026-12-06"
   },
   "dcasty": {
     "role": "teacher",
@@ -927,13 +927,28 @@
     "venues": [
       "Oliva | Restaurante Português e Galego",
       "Asha's Place Lisbon",
-      "Copo Alto"
+      "Copo Alto",
+      "Armazém Cultural Lisboa"
     ],
     "genres": [
       "Salsa",
-      "Salsa Cubana"
+      "Salsa Cubana",
+      "Latinas"
     ],
-    "lastSeen": "2026-10-23"
+    "lastSeen": "2026-12-12"
+  },
+  "onlycuban": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/onlycuban/"
+    },
+    "venues": [
+      "Armazém Cultural Lisboa"
+    ],
+    "genres": [
+      "Latinas"
+    ],
+    "lastSeen": "2026-12-12"
   },
   "orobertoval": {
     "role": "other",
@@ -1075,7 +1090,7 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-12-15"
   },
   "schiaffo.pt": {
     "role": "other",

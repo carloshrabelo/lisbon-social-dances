@@ -104,6 +104,11 @@
     "lat": 38.740232,
     "lng": -9.109154
   },
+  "Biblioteca Municipal de Palmela": {
+    "name": "Biblioteca Municipal de Palmela",
+    "lat": 38.571153,
+    "lng": -8.903257
+  },
   "Bombeiros Voluntarios Vila Nova Da Barquinha": {
     "name": "Bombeiros Voluntarios Vila Nova Da Barquinha",
     "lat": 39.460669,
@@ -185,6 +190,11 @@
     "lng": -9.163831
   },
   "Dance Factory Studios, Rua Soares dos Reis 11A, 1070-270 Lisboa": {
+    "name": "Dance Factory Studios",
+    "lat": 38.72954,
+    "lng": -9.163831
+  },
+  "Dance Factory Studios, Rua Soares dos Reis, 11A, Lisboa": {
     "name": "Dance Factory Studios",
     "lat": 38.72954,
     "lng": -9.163831
@@ -273,6 +283,11 @@
     "name": "Jazzy Dance Studios",
     "lat": 38.705976,
     "lng": -9.152525
+  },
+  "Junta de Freguesia de Carnide": {
+    "name": "Junta de Freguesia de Carnide",
+    "lat": 38.759594,
+    "lng": -9.185708
   },
   "Junta F. Lumiar": {
     "name": "Junta F. Lumiar",
@@ -498,6 +513,11 @@
     "name": "The Dog House",
     "lat": 38.727451,
     "lng": -9.109635
+  },
+  "Time Out Market Lisboa": {
+    "name": "Time Out Market Lisboa",
+    "lat": 38.707093,
+    "lng": -9.145897
   },
   "Time Out Market Lisboa, Av. 24 de Julho 49, 1200-479 Lisboa, Portugal": {
     "name": "Time Out Market Lisboa",

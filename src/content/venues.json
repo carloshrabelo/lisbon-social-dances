@@ -394,6 +394,11 @@
     "lat": 41.112833,
     "lng": -8.590896
   },
+  "R. António Saúde 18D, 1500-049 Lisboa, Portugal": {
+    "name": "R. António Saúde 18D",
+    "lat": 38.746606,
+    "lng": -9.189113
+  },
   "R. da Voz do Operário 13, R. da Voz do Operário 13, 1100-620 Lisboa, Portugal": {
     "name": "R. da Voz do Operário 13",
     "lat": 38.715546,
@@ -458,6 +463,11 @@
     "name": "Salão Nobre do Hospital Júlio de Matos",
     "lat": 38.75854,
     "lng": -9.146882
+  },
+  "Sintra": {
+    "name": "Sintra",
+    "lat": 38.835545,
+    "lng": -9.352237
   },
   "Smile & Move, Rua Túlipas 52, 2775-668 Carcavelos": {
     "name": "Smile & Move",

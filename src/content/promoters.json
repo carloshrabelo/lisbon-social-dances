@@ -103,6 +103,20 @@
     ],
     "lastSeen": "2026-10-25"
   },
+  "barrio_latino_lisboa": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/barrio_latino_lisboa/"
+    },
+    "venues": [
+      "Barrio Latino"
+    ],
+    "genres": [
+      "Kizomba",
+      "Latinas"
+    ],
+    "lastSeen": "2026-12-12"
+  },
   "breakpoint.ericeira": {
     "role": "promoter",
     "socials": {
@@ -120,7 +134,7 @@
       "Semba",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-12-05"
   },
   "bus.paragem.cultural": {
     "role": "promoter",
@@ -376,6 +390,20 @@
     ],
     "lastSeen": "2026-08-29"
   },
+  "dj_lucas_exclusive": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/dj_lucas_exclusive/"
+    },
+    "venues": [
+      "Barrio Latino"
+    ],
+    "genres": [
+      "Kizomba",
+      "Latinas"
+    ],
+    "lastSeen": "2026-12-12"
+  },
   "djay.marto": {
     "role": "dj",
     "socials": {
@@ -630,7 +658,7 @@
       "Semba",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-12-05"
   },
   "freedomdance.events": {
     "role": "other",
@@ -773,6 +801,20 @@
       "Urban Kiz"
     ],
     "lastSeen": "2026-10-16"
+  },
+  "luisnunes_ln": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/luisnunes_ln/"
+    },
+    "venues": [
+      "Barrio Latino"
+    ],
+    "genres": [
+      "Kizomba",
+      "Latinas"
+    ],
+    "lastSeen": "2026-12-12"
   },
   "lydiacreativeworld": {
     "role": "other",

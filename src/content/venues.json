@@ -264,10 +264,20 @@
     "lat": 38.705645,
     "lng": -9.143128
   },
+  "Hotel Sintra Jardim, Tv. dos Avelares 12, 2710-506 Sintra, Portugal": {
+    "name": "Hotel Sintra Jardim",
+    "lat": 38.786888,
+    "lng": -9.36347
+  },
   "Iate Ben, Rua de Gaza 108, 2775-357 Carcavelos, Portugal": {
     "name": "Iate Ben",
     "lat": 38.68323,
     "lng": -9.342526
+  },
+  "Jardim do Caracol da Penha, R. Marques da Silva, 1170-222 Lisboa, Portugal": {
+    "name": "Jardim do Caracol da Penha",
+    "lat": 38.73076,
+    "lng": -9.1318
   },
   "Jardim Roque Gameiro, Cais do Sodre, 1200-450 Lisboa, Portugal": {
     "name": "Jardim Roque Gameiro",
@@ -405,6 +415,11 @@
     "lng": -8.590896
   },
   "R. António Saúde 18D, 1500-049 Lisboa, Portugal": {
+    "name": "R. António Saúde 18D",
+    "lat": 38.746606,
+    "lng": -9.189113
+  },
+  "R. António Saúde 18D, R. António Saúde 18D, 1500-049 Lisboa, Portugal": {
     "name": "R. António Saúde 18D",
     "lat": 38.746606,
     "lng": -9.189113

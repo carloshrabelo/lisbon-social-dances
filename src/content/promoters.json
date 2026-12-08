@@ -12,6 +12,20 @@
     ],
     "lastSeen": "2026-12-14"
   },
+  "ahistoryofswing": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/ahistoryofswing/"
+    },
+    "venues": [
+      "Academia do Lumiar",
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-12-19"
+  },
   "almacalena.lisboa": {
     "role": "promoter",
     "socials": {
@@ -1163,6 +1177,19 @@
     ],
     "lastSeen": "2026-12-19"
   },
+  "sintraforro": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/sintraforro/"
+    },
+    "venues": [
+      "Hotel Sintra Jardim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-12"
+  },
   "sofiaylosdinos": {
     "role": "teacher",
     "socials": {
@@ -1283,7 +1310,7 @@
       "Semba",
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-11-29"
+    "lastSeen": "2026-12-13"
   },
   "uniaosetubalense": {
     "role": "other",

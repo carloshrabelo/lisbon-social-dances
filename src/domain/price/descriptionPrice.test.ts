@@ -37,13 +37,18 @@ describe('priceFromDescription', () => {
     ['(1 class: 15€ | 2 classes: 20€)', '15€ | 20€'],
     ['Aula<br>💵 12€ | 10€ para alunos<br>Entrada grátis', '12€ | 10€'],
     ['<p>Preços</p><p>€8 | €10</p>', '8€ | 10€'],
+    ['🎟️ 3 options: 45€/70€/95€', '45€ | 70€ | 95€'],
+    ['🎟️ 3 opções: 45€ / 70€ / 95€', '45€ | 70€ | 95€'],
   ])('tabela de valores: %s', (text, price) => {
     expect(priceFromDescription(text)).toBe(price)
   })
 
-  it.each(['Aula 10€ | Festa', 'Rua X | Lisboa', '10€ ou 12€ | 5€ e 7€'])('não é tabela de valores: %s', (text) => {
-    expect(priceFromDescription(text)).toBeUndefined()
-  })
+  it.each(['Aula 10€ | Festa', 'Rua X | Lisboa', '10€ ou 12€ | 5€ e 7€', '17/07 · 10€', 'Aula 10€ / Festa', 'www.site.pt/precos 10€'])(
+    'não é tabela de valores: %s',
+    (text) => {
+      expect(priceFromDescription(text)).toBeUndefined()
+    },
+  )
 
   it.each([
     ['€10 gets you the class and a beer/ soft dri', '10€ com bebida'],

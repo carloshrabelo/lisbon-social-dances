@@ -1,5 +1,5 @@
 // Preço lido da descrição, quando o título não traz preço (`Tag • Nome` sem o terceiro trecho).
-// Tabela de valores numa linha ("12€ | 10€"), valor com bebida ("10€ com bebida") ou entrada gratuita. Para revisar: /lab/no-price.
+// Tabela de valores numa linha ("12€ | 10€", "45€/70€/95€"), valor com bebida ("10€ com bebida") ou entrada gratuita. Para revisar: /review/no-price.
 
 /** Preço exibido para entrada gratuita (o tradutor de src/domain/price/translatePrice.ts faz o en-US: "Free"). */
 const FREE_PRICE = 'Gratuito'
@@ -41,16 +41,19 @@ function normalize(text: string): string {
 const EURO = /(\d+(?:[.,]\d{1,2})?)\s*€|€\s*(\d+(?:[.,]\d{1,2})?)/g
 
 /**
- * Tabela de preços numa linha só, com os valores separados por "|":
- * "💵 12€ | 10€ para alunos" → "12€ | 10€"; "(1 class: 15€ | 2 classes: 20€)" → "15€ | 20€".
- * Cada trecho entre "|" precisa de exatamente um valor.
+ * Tabela de preços numa linha só, com os valores separados por "|" ou "/":
+ * "💵 12€ | 10€ para alunos" → "12€ | 10€"; "(1 class: 15€ | 2 classes: 20€)" → "15€ | 20€";
+ * "🎟️ 3 options: 45€/70€/95€" → "45€ | 70€ | 95€". Cada trecho entre separadores precisa de
+ * exatamente um valor (datas como "17/07" e links ficam de fora).
  */
 function priceTable(line: string): string | undefined {
-  const parts = line.split('|')
-  if (parts.length < 2) return undefined
-  const amounts = parts.map((part) => [...part.matchAll(EURO)].map((match) => `${match[1] ?? match[2]}€`))
-  if (amounts.some((found) => found.length !== 1)) return undefined
-  return amounts.map(([amount]) => amount).join(' | ')
+  for (const separator of ['|', '/']) {
+    const parts = line.split(separator)
+    if (parts.length < 2) continue
+    const amounts = parts.map((part) => [...part.matchAll(EURO)].map((match) => `${match[1] ?? match[2]}€`))
+    if (amounts.every((found) => found.length === 1)) return amounts.map(([amount]) => amount).join(' | ')
+  }
+  return undefined
 }
 
 /** Preço exibido quando o valor inclui bebida. */

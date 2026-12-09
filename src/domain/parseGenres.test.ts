@@ -35,6 +35,8 @@ describe('parseGenres', () => {
       ['Afro-Latino', ['Latinas', 'Afro']],
       ['Urban Kiz', ['Urban Kiz']],
       ['UrbanKiz', ['Urban Kiz']],
+      ['Kiz4all', ['Kizomba', 'Semba']],
+      ['Kiz 4 All', ['Kizomba', 'Semba']],
       ["Latinas & Africanas & Rock n' Roll", ['Latinas', 'Afro']],
       ['SBKZ', ['Zouk', 'Salsa', 'Bachata', 'Kizomba']],
       ['SBK', ['Salsa', 'Bachata', 'Kizomba']],

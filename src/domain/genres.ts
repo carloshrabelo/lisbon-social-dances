@@ -38,6 +38,8 @@ export const ALIAS: Record<string, string> = {
   AFRICANAS: 'AFRO',
   AFRICANA: 'AFRO',
   URBANKIZ: 'URBAN KIZ',
+  KIZ4ALL: 'KIZOMBA SEMBA', // festa de Kizomba e Semba
+  'KIZ 4 ALL': 'KIZOMBA SEMBA',
   'CUBAN SALSA': 'SALSA CUBANA',
   AFRO: 'AFRO',
   'PISTA LATINAS': 'LATINAS',

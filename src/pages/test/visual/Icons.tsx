@@ -25,9 +25,9 @@ const WEIGHTS: { value: IconWeight; label: string }[] = [
  */
 export default function Icons() {
   useDocumentHead({
-    title: 'Ícones (teste)',
+    title: 'Ícones (lab)',
     description: 'Sugestões de ícones',
-    canonical: `${siteUrl()}lab/icones`,
+    canonical: `${siteUrl()}lab/icons`,
     noindex: true,
   })
   const [choice, setChoice] = useState<Record<GroupId, number>>(
@@ -60,7 +60,7 @@ export default function Icons() {
             <Card className="space-y-1">
               <h2 className="text-lg font-semibold">Ícones (Phosphor)</h2>
               <p className="text-sm text-fg-muted">
-                Opções parecidas para cada ícone do app. A primeira de cada grupo é o equivalente da escolha anterior (Lucide).
+                Opções parecidas para cada ícone do app. A primeira de cada grupo é o equivalente do ícone usado antes.
               </p>
             </Card>
             {SECTIONS.map((section) => (

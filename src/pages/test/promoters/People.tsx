@@ -46,9 +46,9 @@ function initials(handle: string, name?: string): string {
  */
 export default function People() {
   useDocumentHead({
-    title: 'Envolvidos (teste)',
+    title: 'Envolvidos (lab)',
     description: 'Promotores, professores e DJs',
-    canonical: `${siteUrl()}lab/envolvidos`,
+    canonical: `${siteUrl()}lab/people`,
     noindex: true,
   })
   const [search, setSearch] = useState('')

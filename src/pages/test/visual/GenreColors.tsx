@@ -251,9 +251,9 @@ const REASONS: { title: string; text: string }[] = [
  */
 export default function GenreColors() {
   useDocumentHead({
-    title: 'Cores dos estilos (teste)',
+    title: 'Cores dos estilos (lab)',
     description: 'Paletas de cor para os estilos de dança',
-    canonical: `${siteUrl()}test/genre-colors`,
+    canonical: `${siteUrl()}lab/genre-colors`,
     noindex: true,
   })
   return (

@@ -32,15 +32,15 @@ const isGenre = (value: string): value is Genre => (GENRES as readonly string[])
 
 /**
  * Página de teste (/lab/promoter-directory, pública mas sem link no app): o conteúdo de
- * src/content/promoters.json, atualizado todo dia pela Action "Update promoters"
+ * src/content/promoters.json, atualizado todo dia pela Action "Update data"
  * (scripts/promoters-update.mjs): papel (promotor, DJ, professor, local, outro), redes sociais, locais
  * e estilos de cada perfil, e os perfis que parecem o mesmo escrito de outro jeito.
  */
 export default function PromoterDirectory() {
   useDocumentHead({
-    title: 'Diretório de promotores (teste)',
+    title: 'Diretório de promotores (lab)',
     description: 'Promotores com redes, locais e estilos',
-    canonical: `${siteUrl()}lab/diretorio-promotores`,
+    canonical: `${siteUrl()}lab/promoter-directory`,
     noindex: true,
   })
   const [search, setSearch] = useState('')
@@ -80,8 +80,8 @@ export default function PromoterDirectory() {
         <h2 className="text-lg font-semibold">Diretório de promotores</h2>
         <p className="text-sm text-fg-muted">
           <code className="rounded bg-surface-muted px-1">src/content/promoters.json</code>, atualizado todo dia pela Action{' '}
-          <em>Update promoters</em> (ou <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code>). Nome e redes podem
-          ser editados à mão (<code className="rounded bg-surface-muted px-1">name</code>,{' '}
+          <em>Update data</em> (ou <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code>). Nome e redes podem ser
+          editados à mão (<code className="rounded bg-surface-muted px-1">name</code>,{' '}
           <code className="rounded bg-surface-muted px-1">role</code>, redes, <code className="rounded bg-surface-muted px-1">aliases</code>
           ): o script não apaga nem sobrescreve.
         </p>

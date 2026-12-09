@@ -43,9 +43,9 @@ function top(values: string[], n: number): string[] {
  */
 export default function Promoters() {
   useDocumentHead({
-    title: 'Promotores (teste)',
+    title: 'Promotores (lab)',
     description: 'Responsáveis pelos eventos',
-    canonical: `${siteUrl()}lab/promotores`,
+    canonical: `${siteUrl()}lab/promoters`,
     noindex: true,
   })
   const { query, ...range } = useEventsInRange()

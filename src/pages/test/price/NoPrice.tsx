@@ -1,15 +1,11 @@
-import { XIcon } from '@phosphor-icons/react'
-import { useEffect, useId, useMemo, useState } from 'react'
-import { Link } from 'react-router'
-import { IconButton } from '../../../components/ui/Button'
+import { useMemo, useState } from 'react'
 import { Card } from '../../../components/ui/Card'
 import { lisbonDate } from '../../../lib/dates'
 import type { DanceEvent } from '../../../domain/event'
-import { EventDetails } from '../../../features/events/EventDetails'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
-import { eventPath } from '../../../features/events/useSelectedEvent'
 import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
 import { RangeFields } from '../../../features/range/RangeFields'
+import { EventDetailsAside, InfoLine } from '../EventDetailsAside'
 import { BackToTest } from '../shared'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 
@@ -29,7 +25,7 @@ function descriptionText(html: string | undefined): string {
  * valor. Ajuda a decidir o que corrigir no calendário ou no parser (src/domain/parseSummary.ts).
  */
 export default function NoPrice() {
-  useDocumentHead({ title: 'Sem preço (teste)', description: 'Eventos sem preço', canonical: `${siteUrl()}lab/sem-preco`, noindex: true })
+  useDocumentHead({ title: 'Sem preço (lab)', description: 'Eventos sem preço', canonical: `${siteUrl()}lab/no-price`, noindex: true })
   const { query, ...range } = useEventsInRange()
   const [onlyWithHint, setOnlyWithHint] = useState(false)
 
@@ -119,65 +115,12 @@ export default function NoPrice() {
           </Card>
         )}
       </section>
-      <DetailsAside row={selected} onClose={() => setSelectedId(null)} />
+      <EventDetailsAside
+        event={selected?.event}
+        summary={selected?.summary ?? ''}
+        extra={selected?.hint && <InfoLine label="Valor na descrição">{selected.hint}</InfoLine>}
+        onClose={() => setSelectedId(null)}
+      />
     </div>
-  )
-}
-
-/**
- * Detalhes do evento escolhido na tabela: coluna lateral fixa a partir de `lg` (com um aviso quando
- * nada está escolhido) e painel por cima da tela abaixo disso.
- */
-function DetailsAside({ row, onClose }: { row?: Row; onClose: () => void }) {
-  const headingId = useId()
-
-  useEffect(() => {
-    if (!row) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [row, onClose])
-
-  if (!row) {
-    return (
-      <aside className="sticky top-4 hidden w-[26rem] shrink-0 lg:block">
-        <Card className="text-center text-sm text-fg-muted">Escolha um evento na tabela para ver os detalhes.</Card>
-      </aside>
-    )
-  }
-
-  const { event, summary, hint } = row
-  return (
-    <aside
-      aria-labelledby={headingId}
-      className="fixed inset-0 z-30 overflow-y-auto bg-bg p-4 lg:sticky lg:top-4 lg:z-auto lg:max-h-[calc(100dvh-2rem)] lg:w-[26rem] lg:shrink-0 lg:rounded-xl lg:p-0"
-    >
-      <Card className="space-y-4">
-        <div className="flex items-start gap-2">
-          <div className="min-w-0 flex-1 space-y-1 text-sm">
-            <p className="text-fg-muted">Título no calendário</p>
-            <p className="font-medium break-words">{summary}</p>
-            {hint && (
-              <p>
-                <span className="text-fg-muted">Valor na descrição: </span>
-                {hint}
-              </p>
-            )}
-            <p>
-              <Link to={eventPath(event.slug)} className="font-medium text-brand hover:underline">
-                Abrir no app
-              </Link>
-              {' · '}
-              <a href={event.calendarUrl} target="_blank" rel="noreferrer" className="font-medium text-brand hover:underline">
-                Google Agenda
-              </a>
-            </p>
-          </div>
-          <IconButton label="Fechar detalhes" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={onClose} />
-        </div>
-        <hr className="border-border" />
-        <EventDetails key={event.id} event={event} headingId={headingId} />
-      </Card>
-    </aside>
   )
 }

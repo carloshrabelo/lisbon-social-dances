@@ -1,0 +1,206 @@
+import { useMemo, useState } from 'react'
+import { Card } from '../../../components/ui/Card'
+import { Segmented } from '../../../components/ui/Segmented'
+import type { DanceEvent } from '../../../domain/event'
+import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
+import { useGeocodedEvents } from '../../../features/location/useGeocodedEvents'
+import { RangeFields } from '../../../features/range/RangeFields'
+import { useEventsInRange } from '../../../features/range/useEventsInRange'
+import { lisbonDate } from '../../../lib/dates'
+import { htmlToText } from '../../../lib/text'
+import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
+import { EventDetailsAside, InfoLine } from '../EventDetailsAside'
+import { BackToTest } from '../shared'
+
+type Kind = 'missing' | 'unknown'
+type Row = { event: DanceEvent; kind: Kind; summary: string; hint?: string }
+
+// Trecho da descrição que parece dizer onde é ("Local: …", "Morada …", "Rua …", "Av. …").
+const PLACE_IN_TEXT =
+  /[^.\n]{0,20}\b(?:local|morada|endere[çc]o|onde|location|address|venue|rua|r\.|av\.|avenida|largo|pra[çc]a|travessa|cal[çc]ada)\b[^\n]{0,60}/i
+
+const KIND_LABEL: Record<Kind, string> = {
+  missing: 'Sem local',
+  unknown: 'Sem coordenadas',
+}
+
+const mapsSearch = (text: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(text)}`
+const osmPin = (lat: number, lng: number) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`
+
+/**
+ * Página de teste (/lab/no-venue, pública mas sem link no app): eventos do período sem local no
+ * calendário (o Google exige `location` no JSON-LD de `Event`, e o evento fica fora do mapa) e eventos
+ * com um local que não está no src/content/venues.json (o pino depende da busca no navegador, que pode
+ * errar ou não achar). Ajuda a decidir o que corrigir no calendário ou no venues.json.
+ */
+export default function NoVenue() {
+  useDocumentHead({
+    title: 'Eventos sem local (lab)',
+    description: 'Eventos sem local',
+    canonical: `${siteUrl()}lab/no-venue`,
+    noindex: true,
+  })
+  const { query, ...range } = useEventsInRange()
+  const [filter, setFilter] = useState<Kind | 'all'>('missing')
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+
+  const rows = useMemo<Row[]>(
+    () =>
+      (query.data ?? []).flatMap((event): Row[] => {
+        const kind: Kind | undefined = !event.venue ? 'missing' : event.venue.lat === undefined ? 'unknown' : undefined
+        if (!kind) return []
+        const summary = [event.rawTag, event.title].filter(Boolean).join(' • ')
+        const hint =
+          kind === 'missing'
+            ? htmlToText(event.description ?? '')
+                .match(PLACE_IN_TEXT)?.[0]
+                .trim()
+            : undefined
+        return [{ event, kind, summary, ...(hint ? { hint } : {}) }]
+      }),
+    [query.data],
+  )
+
+  // Locais fora do venues.json: o que a busca do navegador (Photon) acha para cada um, como no app.
+  const unknownEvents = useMemo(() => rows.filter((row) => row.kind === 'unknown').map((row) => row.event), [rows])
+  const geocoded = useGeocodedEvents(unknownEvents)
+  const coordsById = useMemo(
+    () => new Map(geocoded.events.map((event) => [event.id, event.venue?.lat !== undefined ? event.venue : undefined])),
+    [geocoded.events],
+  )
+
+  const counts = { missing: rows.filter((row) => row.kind === 'missing').length, unknown: unknownEvents.length }
+  const unknownPlaces = new Set(unknownEvents.map((event) => event.venue?.location)).size
+  const visible = filter === 'all' ? rows : rows.filter((row) => row.kind === filter)
+  const selected = rows.find((row) => row.event.id === selectedId)
+
+  function placeCell(row: Row) {
+    if (row.kind === 'missing') return row.hint ? <span className="text-fg-muted">{row.hint}</span> : '—'
+    const venue = coordsById.get(row.event.id)
+    const location = row.event.venue?.location ?? ''
+    return (
+      <>
+        <span className="block">{location}</span>
+        <span className="block text-xs text-fg-muted">
+          {venue?.lat !== undefined && venue.lng !== undefined ? (
+            <a href={osmPin(venue.lat, venue.lng)} target="_blank" rel="noreferrer" className="text-brand hover:underline">
+              Busca automática: ver o pino
+            </a>
+          ) : geocoded.pending > 0 ? (
+            'Buscando…'
+          ) : (
+            'Busca automática: não achou'
+          )}
+          {' · '}
+          <a href={mapsSearch(location)} target="_blank" rel="noreferrer" className="text-brand hover:underline">
+            Google Maps
+          </a>
+        </span>
+      </>
+    )
+  }
+
+  return (
+    <div className="flex items-start gap-6">
+      <section className="min-w-0 flex-1 space-y-4">
+        <BackToTest />
+        <Card className="space-y-3">
+          <h2 className="text-lg font-semibold">Eventos sem local</h2>
+          <p className="text-sm text-fg-muted">
+            <strong>Sem local:</strong> o calendário não tem o campo “local”. O evento fica fora do mapa e sem JSON-LD válido (o Google
+            exige o local); a correção é no calendário. <strong>Sem coordenadas:</strong> tem local, mas fora do venues.json, sem
+            coordenadas salvas; o app busca no navegador e pode errar. A correção é em{' '}
+            <code className="rounded bg-surface-muted px-1">src/content/venues.json</code> (ou{' '}
+            <code className="rounded bg-surface-muted px-1">pnpm venues:check --fix</code>).
+          </p>
+          <RangeFields {...range} />
+          <p className="text-sm text-fg-muted">
+            {query.isPending
+              ? 'Carregando eventos…'
+              : query.isError
+                ? `Erro: ${query.error.message}`
+                : `${query.data.length} eventos · ${counts.missing} sem local · ${counts.unknown} sem coordenadas (${unknownPlaces} locais)`}
+          </p>
+          <Segmented
+            label="Mostrar"
+            className="flex w-full max-w-lg"
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: 'missing', label: KIND_LABEL.missing },
+              { value: 'unknown', label: KIND_LABEL.unknown },
+              { value: 'all', label: 'Todos' },
+            ]}
+          />
+        </Card>
+
+        {visible.length > 0 ? (
+          <Card className="overflow-x-auto p-0">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-border text-fg-muted">
+                <tr>
+                  <th scope="col" className="px-4 py-2 font-medium">
+                    Quando
+                  </th>
+                  <th scope="col" className="px-4 py-2 font-medium">
+                    Título no calendário
+                  </th>
+                  <th scope="col" className="px-4 py-2 font-medium">
+                    {filter === 'missing' ? 'Local na descrição' : 'Local'}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {visible.map((row) => {
+                  const { event, kind, summary } = row
+                  const isSelected = event.id === selectedId
+                  return (
+                    <tr
+                      key={event.id}
+                      className={`relative border-b border-border align-top last:border-0 ${isSelected ? 'bg-brand/10' : 'hover:bg-surface-muted'}`}
+                    >
+                      <td className="px-4 py-2 whitespace-nowrap tabular-nums">
+                        {formatDayHeading(lisbonDate(event.start), 'pt-BR')}
+                        <span className="block text-fg-muted">{formatTimeRange(event, 'pt-BR')}</span>
+                      </td>
+                      <td className="px-4 py-2 break-words">
+                        {/* A linha inteira abre os detalhes (o botão se estica sobre ela); os links da
+                            coluna de local ficam por cima (relative z-[1]). */}
+                        <button
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedId(isSelected ? null : event.id)}
+                          className="cursor-pointer text-left font-medium outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand"
+                        >
+                          {summary}
+                        </button>
+                        {filter === 'all' && <span className="block text-xs text-fg-muted">{KIND_LABEL[kind]}</span>}
+                      </td>
+                      <td className="relative z-[1] px-4 py-2 break-words">{placeCell(row)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </Card>
+        ) : (
+          !query.isPending && <Card className="text-center text-sm text-fg-muted">Nenhum evento nesta lista no período. 🎉</Card>
+        )}
+      </section>
+      <EventDetailsAside
+        event={selected?.event}
+        summary={selected?.summary ?? ''}
+        extra={
+          selected && (
+            <>
+              <InfoLine label="Situação">{KIND_LABEL[selected.kind]}</InfoLine>
+              {selected.event.venue && <InfoLine label="Local no calendário">{selected.event.venue.location}</InfoLine>}
+              {selected.hint && <InfoLine label="Local na descrição">{selected.hint}</InfoLine>}
+            </>
+          )
+        }
+        onClose={() => setSelectedId(null)}
+      />
+    </div>
+  )
+}

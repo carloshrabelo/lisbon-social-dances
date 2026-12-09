@@ -41,9 +41,9 @@ type PriceRow = { price: string; count: number; pt: string; en: string; untransl
  */
 export default function Prices() {
   useDocumentHead({
-    title: 'Preços (teste)',
+    title: 'Preços (lab)',
     description: 'Lista de preços dos eventos',
-    canonical: `${siteUrl()}lab/precos`,
+    canonical: `${siteUrl()}lab/prices`,
     noindex: true,
   })
   const { query, ...range } = useEventsInRange()

@@ -1,6 +1,7 @@
 import {
   AddressBookIcon,
   CaretRightIcon,
+  MapPinAreaIcon,
   MegaphoneIcon,
   PaletteIcon,
   ProhibitInsetIcon,
@@ -19,7 +20,7 @@ type Tool = { to: string; title: string; description: string; icon: Icon }
 type Section = { title: string; description: string; tools: Tool[] }
 
 /** Ferramentas da área de teste, por seção. Página nova: criar em src/pages/test/, registrar a rota
- *  em src/router.tsx (dentro de "teste") e acrescentar aqui. */
+ *  em src/router.tsx (dentro de "lab") e acrescentar aqui. */
 const SECTIONS: Section[] = [
   {
     title: 'Visual',
@@ -52,7 +53,8 @@ const SECTIONS: Section[] = [
       {
         to: '/lab/price-formats',
         title: 'Formato de preços',
-        description: 'Jeitos de exibir preços com mais de um valor ("5€ ou 10€"), lado a lado e num card de evento.',
+        description:
+          'Como o app mostra os preços (chips com rótulo) no card de evento, as variações de chips com exemplos ou com os preços reais, e os formatos em texto de antes.',
         icon: TicketIcon,
       },
       {
@@ -60,6 +62,19 @@ const SECTIONS: Section[] = [
         title: 'Eventos sem preço',
         description: 'Eventos sem preço no título, com o trecho da descrição que cita valor, quando houver.',
         icon: ProhibitInsetIcon,
+      },
+    ],
+  },
+  {
+    title: 'Locais',
+    description: 'Onde é cada evento: o local do calendário e as coordenadas de src/content/venues.json.',
+    tools: [
+      {
+        to: '/lab/no-venue',
+        title: 'Eventos sem local',
+        description:
+          'Eventos sem local no calendário (fora do mapa e sem JSON-LD válido) e locais sem coordenadas no venues.json, com o que a busca automática achou.',
+        icon: MapPinAreaIcon,
       },
     ],
   },
@@ -77,7 +92,7 @@ const SECTIONS: Section[] = [
   },
   {
     title: 'Diretório de promotores',
-    description: 'src/content/promoters.json, atualizado todo dia pela Action "Update promoters" (pnpm promoters:update).',
+    description: 'src/content/promoters.json, atualizado todo dia pela Action "Update data" (pnpm promoters:update).',
     tools: [
       {
         to: '/lab/promoter-directory',
@@ -106,13 +121,14 @@ const SECTIONS: Section[] = [
  * revisar dados e configurações. Sem i18n: não é para o público.
  */
 export default function TestIndex() {
-  useDocumentHead({ title: 'Teste', description: 'Ferramentas internas', canonical: `${siteUrl()}lab/`, noindex: true })
+  useDocumentHead({ title: 'Lab', description: 'Ferramentas internas', canonical: `${siteUrl()}lab/`, noindex: true })
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <p className="text-sm text-fg-muted">
-        Área interna: aberta para quem tem o link, mas sem link no app (o item “Teste” do menu só aparece com{' '}
+        Área interna: aberta para quem tem o link e fora dos buscadores. O item “Lab” do menu só aparece com{' '}
         <code className="rounded bg-surface-muted px-1">VITE_TEST_PAGES=true</code> no{' '}
-        <code className="rounded bg-surface-muted px-1">.env.local</code>) e fora dos buscadores.
+        <code className="rounded bg-surface-muted px-1">.env.local</code> ou para quem já está numa página do /lab. Os endereços antigos
+        (/test, /teste) redirecionam para cá.
       </p>
       {SECTIONS.map((section) => (
         <section key={section.title} className="space-y-2">

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 import { type Locale, useLocaleState } from './locale'
 import { type Messages, MESSAGES } from './messages'
 
@@ -12,9 +12,16 @@ export type I18n = {
 
 const orLists = new Map<Locale, Intl.ListFormat>()
 
+/**
+ * Idioma fixo para um trecho da página, no lugar do idioma do app (ex.: /lab/price-formats mostra o card
+ * de evento no idioma escolhido na própria página). Sem provider, vale o idioma do app.
+ */
+export const LocaleOverride = createContext<Locale | null>(null)
+
 /** Idioma ativo, textos e formatação de listas. Re-renderiza quando o idioma muda. */
 export function useI18n(): I18n {
-  const { locale } = useLocaleState()
+  const { locale: appLocale } = useLocaleState()
+  const locale = useContext(LocaleOverride) ?? appLocale
   return useMemo(() => {
     let list = orLists.get(locale)
     if (!list) {

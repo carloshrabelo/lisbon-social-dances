@@ -1,7 +1,7 @@
 // Formatos comparados em /lab/price-formats (ver PriceFormat.tsx).
 
 export const PRICE_FORMATS = [
-  { id: 'text', label: 'Texto (atual)', hint: 'Como está hoje: "5€ ou 10€".' },
+  { id: 'text', label: 'Texto', hint: 'Como era antes dos chips: "5€ ou 10€".' },
   { id: 'dot', label: 'Separador ·', hint: 'Valores separados por ponto: "5€ · 10€".' },
   { id: 'slash', label: 'Barra /', hint: 'Como em tabela de preços: "5€ / 10€".' },
   { id: 'range', label: 'Faixa', hint: 'Do menor ao maior: "5–10€".' },

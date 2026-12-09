@@ -11,9 +11,11 @@ import {
   UserIcon,
   WineIcon,
 } from '@phosphor-icons/react'
+import { useContext } from 'react'
 import { formatEuro } from '../../lib/money'
 import { labeledPrice, type PriceLabel, type PriceOption } from '../../domain/price/labeledPrice'
 import type { Locale } from '../../i18n/locale'
+import { PriceDisplayOverride } from './priceDisplayOverride'
 import { translatePrice } from '../../domain/price/translatePrice'
 import { MESSAGES } from '../../i18n/messages'
 import { useI18n } from '../../i18n/useI18n'
@@ -201,6 +203,12 @@ export function PriceChips({ price, variant, locale }: { price: string; variant:
       {trailing}
     </span>
   )
+}
+
+/** Preço do card: chips `auto`, ou o formato do PriceDisplayOverride quando houver. */
+export function CardPrice({ price, locale }: { price: string; locale: Locale }) {
+  const override = useContext(PriceDisplayOverride)
+  return override ? override(price, locale) : <PriceChips price={price} variant="auto" locale={locale} />
 }
 
 /**

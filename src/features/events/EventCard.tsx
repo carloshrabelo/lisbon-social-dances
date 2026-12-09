@@ -12,7 +12,7 @@ import { eventFocus, useEventFocus } from './eventFocusStore'
 import { EventStatusBadge } from './EventStatusBadge'
 import { eventTiming } from './timing'
 import { useNow } from '../../hooks/useNow'
-import { NoPriceChips, PriceChips } from '../price/PriceChips'
+import { CardPrice, NoPriceChips } from '../price/PriceChips'
 import { formatTimeRange } from './format'
 import { useI18n } from '../../i18n/useI18n'
 import { slugify } from '../../domain/slug'
@@ -135,11 +135,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           <span className="flex min-w-0 items-center gap-2">
             <TicketIcon className="size-5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t.event.price}: </span>
-            {event.price ? (
-              <PriceChips price={event.price} variant="auto" locale={locale} />
-            ) : (
-              <NoPriceChips hasDescription={!!event.description} />
-            )}
+            {event.price ? <CardPrice price={event.price} locale={locale} /> : <NoPriceChips hasDescription={!!event.description} />}
           </span>
         </p>
       </div>

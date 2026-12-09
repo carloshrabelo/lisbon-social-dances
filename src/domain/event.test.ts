@@ -17,9 +17,15 @@ describe('toDanceEvent com o mock', () => {
     expect([...new Set(result)].sort()).toMatchSnapshot()
   })
 
-  it('todo location do mock tem coordenadas', () => {
-    const withoutCoords = events.filter((e) => e.venue && e.venue.lat === undefined).map((e) => e.venue?.name)
+  it('todo location do calendário no mock tem coordenadas', () => {
+    const withoutCoords = events.filter((e) => e.venue && !e.venue.fromDescription && e.venue.lat === undefined).map((e) => e.venue?.name)
     expect(withoutCoords).toEqual([])
+  })
+
+  it('local da descrição no mock: só o 📍 do TIPDI', () => {
+    expect(events.filter((e) => e.venue?.fromDescription).map((e) => [e.title, e.venue?.location])).toEqual([
+      ['Festival TIPDI Duo', 'Lisboa Ginásio Clube'],
+    ])
   })
 
   it('início antes do fim', () => {
@@ -139,6 +145,18 @@ describe('toDanceEvent', () => {
   it('local desconhecido fica sem coordenadas', () => {
     const event = toDanceEvent({ ...base, location: 'Lugar Novo, Rua X, Lisboa' })
     expect(event.venue).toEqual({ location: 'Lugar Novo, Rua X, Lisboa', name: 'Lugar Novo', address: 'Rua X, Lisboa' })
+  })
+
+  it('sem location, usa a linha do 📍 da descrição e marca a origem', () => {
+    const { location: _, ...withoutLocation } = base
+    const event = toDanceEvent({ ...withoutLocation, description: 'Festival\n📍Lugar Novo\nVisite: x' })
+    expect(event.venue).toEqual({ location: 'Lugar Novo', name: 'Lugar Novo', address: '', fromDescription: true })
+  })
+
+  it('o local do calendário vem antes do 📍 e não é marcado', () => {
+    const event = toDanceEvent({ ...base, location: 'Lugar Novo, Rua X, Lisboa', description: '📍Outro Lugar' })
+    expect(event.venue?.location).toBe('Lugar Novo, Rua X, Lisboa')
+    expect(event.venue?.fromDescription).toBeUndefined()
   })
 
   it('sem location, sem venue', () => {

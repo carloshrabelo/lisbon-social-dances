@@ -21,4 +21,6 @@ export type GCalEvent = {
   updated?: string
   /** Calendário de origem: preenchido pelo app depois da busca (não vem da API). Sem ele, o principal. */
   source?: CalendarSource
+  /** O `location` veio da descrição, posto pelo adaptador do calendário (ex.: "Where:" do tango). */
+  locationFromDescription?: true
 }

@@ -133,7 +133,7 @@ export function fromTangoLx(event: GCalEvent): GCalEvent {
   return {
     ...event,
     summary: withTag('Tango', event.summary ?? '', entrance && PRICE_LIKE.test(entrance) ? entrance : undefined),
-    ...(!event.location && where ? { location: cleanWhere(where) } : {}),
+    ...(!event.location && where ? { location: cleanWhere(where), locationFromDescription: true as const } : {}),
     // Dia inteiro com hora na descrição → evento com hora de verdade.
     ...(date && range
       ? {

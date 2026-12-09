@@ -8,6 +8,7 @@ import { priceFromDescription } from './price/descriptionPrice'
 import { type EventStatus, parseSummary } from './parseSummary'
 import { eventSlug } from './slug'
 import { htmlToText } from '../lib/text'
+import { locationFromDescription } from './venueFromDescription'
 
 export type Venue = {
   /** Texto original do `location` no calendário (chave do venues.json e da geocodificação). */
@@ -17,6 +18,8 @@ export type Venue = {
   address: string
   lat?: number
   lng?: number
+  /** Local lido da descrição (📍 ou "Where:" do tango), não do campo local do calendário. */
+  fromDescription?: true
 }
 
 export type DanceEvent = {
@@ -53,6 +56,10 @@ export function toDanceEvent(event: GCalEvent): DanceEvent {
   const description = event.description?.trim() || undefined
   // Sem preço no título, procura na descrição ("12€ | 10€", "Entrada grátis", "Free entry"…).
   const price = titlePrice ?? priceFromDescription(description)
+  // Sem local no calendário, procura a linha do 📍 na descrição.
+  const pinLocation = event.location ? undefined : locationFromDescription(description, VENUES, title)
+  const location = event.location ?? pinLocation
+  const fromDescription = !!pinLocation || !!event.locationFromDescription
   // A tag do título é a fonte principal; gêneros citados no título ou na descrição completam
   // (ex.: tag "Bachata & Kizomba" com "70% Bachata / 30% Salsa" na descrição → inclui Salsa).
   // Inclusive os que a tag já implica: "Latinas" com Salsa e Bachata na descrição mostra os três.
@@ -74,7 +81,7 @@ export function toDanceEvent(event: GCalEvent): DanceEvent {
     start: toDate(event.start),
     end: toDate(event.end),
     allDay: !event.start.dateTime,
-    ...(event.location ? { venue: toVenue(event.location) } : {}),
+    ...(location ? { venue: toVenue(location, fromDescription) } : {}),
     ...(description ? { description } : {}),
     links: extractLinks(description),
     calendarUrl: event.htmlLink,
@@ -89,7 +96,7 @@ function toDate(value: GCalDateTime): Date {
   throw new Error('Evento sem data de início/fim.')
 }
 
-function toVenue(location: string): Venue {
+function toVenue(location: string, fromDescription: boolean): Venue {
   const [first, ...rest] = location.split(',').map((part) => part.trim())
   const known = VENUES[location]
   return {
@@ -97,6 +104,7 @@ function toVenue(location: string): Venue {
     name: known?.name ?? first,
     address: rest.join(', '),
     ...(known ? { lat: known.lat, lng: known.lng } : {}),
+    ...(fromDescription ? { fromDescription: true as const } : {}),
   }
 }
 

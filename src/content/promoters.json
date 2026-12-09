@@ -55,6 +55,19 @@
     ],
     "lastSeen": "2026-09-18"
   },
+  "ateterca": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/ateterca/"
+    },
+    "venues": [
+      "Grupo Dramático e Escolar \"Os Combatentes\""
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-12-12"
+  },
   "bachata_community_lisbon": {
     "role": "promoter",
     "socials": {
@@ -184,7 +197,8 @@
       "instagram": "https://www.instagram.com/community_big_band/"
     },
     "venues": [
-      "Academia do Lumiar"
+      "Academia do Lumiar",
+      "Grupo Dramático e Escolar \"Os Combatentes\""
     ],
     "genres": [
       "Swing"
@@ -693,6 +707,19 @@
     ],
     "lastSeen": "2026-12-11"
   },
+  "gdecombatentes": {
+    "role": "venue",
+    "socials": {
+      "instagram": "https://www.instagram.com/gdecombatentes/"
+    },
+    "venues": [
+      "Grupo Dramático e Escolar \"Os Combatentes\""
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-12-12"
+  },
   "girodancas": {
     "role": "promoter",
     "socials": {
@@ -816,6 +843,19 @@
     ],
     "lastSeen": "2026-10-16"
   },
+  "little_big_apple_lisboa": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/little_big_apple_lisboa/"
+    },
+    "venues": [
+      "Grupo Dramático e Escolar \"Os Combatentes\""
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-12-12"
+  },
   "luisnunes_ln": {
     "role": "other",
     "socials": {
@@ -855,6 +895,19 @@
       "Forró"
     ],
     "lastSeen": "2026-08-29"
+  },
+  "marinalves": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/marinalves/"
+    },
+    "venues": [
+      "Grupo Dramático e Escolar \"Os Combatentes\""
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-12-12"
   },
   "miragelounge.odivelas": {
     "role": "promoter",

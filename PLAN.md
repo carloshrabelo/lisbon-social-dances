@@ -295,7 +295,7 @@ Cada passo é um commit independente que mantém o app funcionando.
 - [x] Remover `creator`, `organizer` e `etag` do `events.json` (dados pessoais e campos desnecessários).
 - [x] Mover as imagens para `docs/prototypes/`.
 - [x] Criar `src/data/venues.json`: `{ "<texto do location>": { name, lat, lng } }` para os 16 locais únicos (geocodificados com Nominatim/OpenStreetMap).
-- [ ] Criar a chave da API no Google Cloud (restrita por referrer), salvar em `.env.local` como `VITE_GOOGLE_API_KEY` e como *secret* no repositório do GitHub.
+- [x] Criar a chave da API no Google Cloud (restrita por referrer), salvar em `.env.local` como `VITE_GOOGLE_API_KEY` e como *secret* no repositório do GitHub. (Feito em 24/11: chaves de produção, desenvolvimento e scripts; ver `TODO.md` §5.)
 
 **Pronto quando:** nenhum e-mail no repositório, todo `location` do mock tem coordenadas e a chave funciona em `localhost`.
 
@@ -311,7 +311,7 @@ Cada passo é um commit independente que mantém o app funcionando.
 
 **Pronto quando:** a página inicial lista os títulos crus vindos da API em dev e no GitHub Pages.
 
-> Feito com o mock: 37 eventos em 5 janelas, o feed para depois de 2 janelas vazias. Falta validar com a API real quando a chave existir. No GitHub Pages, o mock fica ativo até a variável `VITE_USE_MOCK` do repositório ser `false`.
+> Feito com o mock: 37 eventos em 5 janelas, o feed para depois de 2 janelas vazias. Validado com a API real em 24/11 (`VITE_USE_MOCK` = `false` no repositório; eventos reais no ar).
 
 ### Passo 1 — Domínio e parser
 - [x] `genres.ts`: `GENRES`, `ALIAS` e `genreToPalette`, como na seção "Parser de gêneros".
@@ -333,8 +333,8 @@ Cada passo é um commit independente que mantém o app funcionando.
 - [x] Trocar `--color-brand` (índigo) pelo teal do protótipo; definir tokens de superfície e texto, e os tokens das 11 cores de `genreToPalette` (fundo + texto, claro e escuro).
 - [x] Tema escuro: seguir o sistema (`prefers-color-scheme`) + seletor manual (Claro / Escuro / Sistema) salvo em `localStorage`. Tailwind v4: `@custom-variant dark` baseado em `data-theme`.
 - [x] Atualizar `theme_color` e `background_color` do PWA em `vite.config.ts`.
-- [x] Nome do PWA: "Lisbon Social Dance" (`short_name`: "Lisbon Dance").
-- [ ] Ícones do PWA com a identidade do app.
+- [x] Nome do PWA: "Lisbon Dance with Pas de Deux" (`short_name`: "Lisbon Dance"; antes "Lisbon Social Dance", trocado em 26/11).
+- [x] Ícones do PWA com a identidade do app (logo nova em 27/11, atualizada em 02/12: `pwa-assets.config.ts`).
 
 > Feito: tokens semânticos em `src/index.css` (`bg-surface`, `text-fg-muted`, `bg-genre-*`…), contraste AA conferido em todos os pares de texto. Tema por `data-theme` no `<html>`, aplicado antes do primeiro paint por um script no `index.html`. Componentes base em `src/components/ui/` (`Chip`, `ToggleChip`, `Card`, `Button`, `IconButton`). Seletor de tema provisoriamente em Ajustes.
 
@@ -342,7 +342,7 @@ Cada passo é um commit independente que mantém o app funcionando.
 - [x] Rotas: `/` (Dança), `/escolas`, `/info`. Remover `Settings` (o seletor de tema vai para Info ou para o header).
 - [x] `BottomNav` com Dança / Escolas / Info até 1279px.
 - [x] A partir de `xl` (1280px): sidebar com atalhos de dia, filtros e navegação; área central; coluna do mapa.
-- [ ] ~~A partir de `2xl`/1920px: navegação em árvore com os gêneros na sidebar.~~ Removido: duplicava os filtros.
+- ~~A partir de `2xl`/1920px: navegação em árvore com os gêneros na sidebar.~~ Removido: duplicava os filtros.
 
 **Pronto quando:** nos 4 tamanhos, a posição dos elementos corresponde ao protótipo (o que fica onde), usando os "Padrões visuais". Medidas exatas do protótipo não importam.
 

@@ -1,7 +1,7 @@
 # TODO
 
 Tarefas manuais (chaves, configurações, verificações em aparelhos), projetos em andamento e ajustes de código.
-Revisado em 24/11/2026: o que foi conferido no site publicado e no repositório está marcado como feito, com a
+Revisado em 09/12/2026: o que foi conferido no site publicado e no repositório está marcado como feito, com a
 evidência entre parênteses.
 
 - **Prioridade**: a ordem sugerida para os próximos passos.
@@ -11,14 +11,14 @@ evidência entre parênteses.
 
 ## Prioridade
 
-1. **Domínio próprio** (seção 1): no ar desde 24/11; falta o e-mail, o `.pt` (em validação) e publicar a chave nova do Google (seção 5).
-2. **Barra de status do iPhone** (seção 8): com o header branco, o relógio e a bateria podem sumir no app instalado.
+1. **Barra de status do iPhone** (seção 8): com o header branco, o relógio e a bateria podem sumir no app instalado.
    Conferir num aparelho; a correção é de uma linha.
-3. **Formulário "Sugerir evento"** (seção 2): só precisa do e-mail do domínio (seção 1) ou de um e-mail pessoal até lá.
-4. **Analytics** (seção 3): no ar desde 24/11 (visita de teste chegou ao GoatCounter); acompanhar o painel.
-5. **Performance**: preconnect, logo WebP, rótulos e eventos no HTML aplicados em 24/11 (TBT caiu pela metade). Falta o
-   LCP (4,0 s), que pede renderizar a agenda no build e hidratar: [`LIGHTHOUSE.md`](LIGHTHOUSE.md).
-6. **JSON-LD dos eventos** (seção 10): 9 eventos sem local, que o Google exige; `image` e `organizer` ausentes.
+2. **JSON-LD dos eventos** (seção 10): 9 eventos sem local, que o Google exige; `image` e `organizer` ausentes.
+3. **Domínio próprio** (seção 1): no ar desde 24/11; falta o e-mail, o `.pt` e o Search Console.
+4. **Formulário "Sugerir evento"** (seção 2): só precisa do e-mail do domínio (seção 1) ou de um e-mail pessoal até lá.
+5. **Performance**: preconnect, logo WebP, rótulos, eventos no HTML e SWR aplicados. O LCP no celular varia entre
+   1,4 e 4,5 s; resolver pede renderizar a agenda no build e hidratar: [`LIGHTHOUSE.md`](LIGHTHOUSE.md).
+6. **Analytics** (seção 3): no ar desde 24/11; acompanhar o painel.
 
 ## A. Projetos
 
@@ -47,7 +47,7 @@ antigo, `carloshrabelo.dev/ai/`, era de teste e não tinha usuários: ficou sem 
 
 - [x] **Enforce HTTPS** e certificado: `http://` redireciona para `https://` (conferido em 24/11).
 - [x] A chave do Google aceita `https://lisbondance.com/` (conferido em 24/11: eventos reais carregam no site).
-- [ ] Chave do Google: publicar a chave nova no GitHub e conferir a restrição de domínio (seção 5).
+- [x] Chave do Google: chave nova no GitHub, restrita ao domínio (seção 5).
 - [ ] **AAAA** (IPv6, opcional): `2606:50c0:8000::153`, `8001::153`, `8002::153`, `8003::153` no domínio raiz.
 - [x] **Renovação automática** e privacidade do WHOIS na Dynadot (24/11).
 - [ ] Lembrete no calendário ~1 mês antes do vencimento de cada domínio.
@@ -208,10 +208,11 @@ Usa a **Instagram Graph API oficial (Business Discovery)**. O endpoint interno `
   - **Desenvolvimento** (`.env.local`, termina em `…qUiA`): para `pnpm dev` e os scripts locais. Restringir a
     `http://localhost:*/*` (em 24/11 ainda aceitava qualquer referer); os scripts locais mandam o referer do site,
     então incluir também `https://lisbondance.com/*` se forem rodados com ela.
-- [ ] **Scripts** (secret `VITE_GOOGLE_API_KEY_SCRIPTS`): chave própria para o cache dos eventos no Actions
-  (`daily.yml` e deploy). *Application restrictions*: None; *API restrictions*: só Google Calendar API; cota diária
-  baixa. Sem o secret, os workflows usam a de produção. Para conferir: o log dos scripts diz qual chave usou
-  (`venues: chave da API dos scripts`).
+- [x] **Scripts** (secret `VITE_GOOGLE_API_KEY_SCRIPTS`): chave própria para o cache dos eventos no Actions
+  (`daily.yml`, `swr.yml` e deploy); Update data e Update SWR rodando com ela desde 26/11. O log dos scripts diz
+  qual chave usou (`venues: chave da API dos scripts`).
+  - [ ] Conferir no Google Cloud: *Application restrictions* None, *API restrictions* só Google Calendar API, cota
+    diária baixa.
 - [ ] A antiga (`…AXxs`, criada em 17/11 numa conta não identificada, sem restrição) saiu do site; apagar se a conta
   for encontrada (utilizável por quem a copiou; sem custo, só cota).
 - [ ] Nunca commitar o `.env.local` (já está no `.gitignore`). Se a chave vazar, gerar outra e apagar a antiga.
@@ -222,7 +223,7 @@ Usa a **Instagram Graph API oficial (Business Discovery)**. O endpoint interno `
 - [x] Secret `VITE_GOOGLE_API_KEY` e variable `VITE_USE_MOCK` = `false` (eventos reais no ar).
 - [x] Action **Update data** (`daily.yml`, 05:00 UTC): cache dos eventos → venues → promoters → um commit → deploy. Substitui as Actions Update venues e Update promoters e o cron do deploy.
 - [x] Action **Update SWR** (`swr.yml`, a cada 2 h): primeira execução em 26/11 (10:00 UTC), branch `data` com `swr/0–2.json` (37, 18 e 14 eventos).
-- [ ] Rodar de novo a **Update data** (*Run workflow*): em 26/11 ela falhava no `venues:check` por falta de chave nos passos de venues e promoters (corrigido: as chaves agora valem para o job inteiro). Conferir também `https://lisbondance.com/events-cache.json`.
+- [x] Rodar de novo a **Update data**: depois da correção das chaves (26/11), roda todo dia e publica o `/events-cache.json`. Os commits "Update venues and promoters from calendar events" chegam no `main`.
 - [x] *Custom domain* `lisbondance.com` e **Enforce HTTPS** (seção 1).
 
 ### 7. SEO e compartilhamento
@@ -243,7 +244,9 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
 - [ ] **Adicionar ao calendário**: Google Agenda no Android e no desktop; `.ics` no iPhone (Safari) e no Outlook/Apple Calendar do Mac.
 - [ ] **Aviso de mudanças**: adicionar um evento ao calendário e, com um evento que mude de horário/local, conferir o aviso no topo da lista.
 - [ ] **Compartilhar**: menu do sistema no celular; cópia do link no desktop.
-- [ ] **PWA offline**: abrir sem internet e conferir que uma versão nova aparece sozinha depois de um deploy.
+- [ ] **PWA offline**: abrir sem internet e conferir que uma versão nova aparece sozinha depois de um deploy. Desde
+  02/12: aviso "Sem internet: mostrando os eventos salvos em …" na agenda e no mapa, tiles do mapa já vistos em
+  cache e `navigator.storage.persist()` no app instalado.
 - [ ] **Abrir no mapa**: rota no app de navegação do celular (Google Maps / Apple Maps).
 - [ ] **Distância**: permitir a localização e conferir os valores.
 - [ ] **Acessibilidade**: além do `pnpm a11y` (automático), passar a tela com leitor de tela (VoiceOver, TalkBack) e só com teclado. Conferir o estado intermediário dos conjuntos no filtro ("misto") com leitor de tela.
@@ -255,6 +258,7 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
 - [ ] Confirmar com o pasdedeux.pt / [@ateterca](https://www.instagram.com/ateterca/) que está tudo bem usar e exibir os eventos do calendário.
 - [ ] Revisar os locais com pino errado no mapa e corrigir as coordenadas em `src/content/venues.json` (ex.: a busca automática pôs "U Dance School" no Porto; corrigido à mão em 24/11).
 - [ ] Revisar tags novas que caem em **Outros** e, se fizer sentido, criar estilo ou alias em `src/domain/genres.ts`.
+  Kiz4all: Kizomba + Semba (09/12).
   Em 24/11, dos 220 eventos publicados só 1 caiu em Outros: tag **`Balboa`** ("Beer & Balboa"). Proposta: alias
   `BALBOA → Swing` (é uma dança da família do swing).
 - [ ] **Escolas** (aba oculta): definir de onde viriam os dados antes de reativá-la.
@@ -284,6 +288,7 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
   (ex.: "Milonga Tango na Rua", sem local no calendário). Opções: não gerar o JSON-LD `Event` desses eventos, ou
   usar a cidade como `Place`. Recomendados ausentes em todos: `image` (dá para usar o `og-image.jpg`) e `organizer`
   (do diretório de promotores, `src/content/promoters.json`).
+  Lista dos eventos sem local (e dos locais sem coordenadas) em `/lab/no-venue`.
 - [ ] Formulário "Sugerir evento" no Playwright quando existir (seção 2).
 - [ ] Rodar `pnpm analyze` antes de adicionar dependências ao chunk inicial (`index` ≈ 132 KB gz).
 - [ ] Persister do TanStack Query em IndexedDB quando o cache de eventos passar de ~1 MB (o mapa agora busca datas avulsas).
@@ -299,6 +304,11 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
 - [ ] Avaliar o modo framework do React Router com `prerender` no lugar de `scripts/prerender.ts` (ver `Stack.MD`), se o prerender próprio começar a exigir manutenção.
 
 ## Feito recentemente
+
+- **26/11–02/12:** nome "Lisbon Dance with Pas de Deux"; famílias American e Salão, Blues e Balboa, paleta final
+  (`/lab/genre-colors`) e cor de Outros; logo nova (app, PWA, favicon, og-image); `/test` → `/lab` com
+  redirecionamento; SWR a cada 2 h no branch `data`; chave própria dos scripts; docs técnicos em `docs/technical/`
+  (nomes em inglês); View Transitions na troca de página; modo offline (aviso, tiles, armazenamento persistente).
 
 - Refatoração (`src/api`, `src/content`, `src/lib`, `src/domain/price`, `src/features/{price,review,range}`, scripts em TypeScript) e push do `main`; README com a estrutura atualizada.
 - Zustand no lugar dos stores próprios, mantendo o formato salvo no `localStorage`; análise do bundle (`pnpm analyze`).

@@ -9,11 +9,10 @@ import { mainRole } from '../../../domain/promoterDirectory'
 import { type EventPromoters, extractPromoters, type Role, ROLES } from '../../../domain/promoters'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
 import { eventPath } from '../../../features/events/useSelectedEvent'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
 import type { RoleFilter } from './roleLabels'
 import { RoleSelect, RoleTag } from './roles'
 import { RangeFields } from '../../../features/range/RangeFields'
-import { BackToTest } from '../shared'
+import { BackToLab } from '../components/BackToLab'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 
 type View = 'promoters' | 'events'
@@ -37,17 +36,11 @@ function top(values: string[], n: number): string[] {
 }
 
 /**
- * Página de teste (/lab/promoters, pública mas sem link no app): responsáveis por cada evento,
+ * Pessoas (/lab/promoters): responsáveis por cada evento,
  * lidos da descrição (perfis do Instagram e "Organização: …", ver src/domain/promoters.ts).
  * Duas visões: por promotor (quantos eventos, estilos, locais) e por evento.
  */
 export default function Promoters() {
-  useDocumentHead({
-    title: 'Promotores (lab)',
-    description: 'Responsáveis pelos eventos',
-    canonical: `${siteUrl()}lab/promoters`,
-    noindex: true,
-  })
   const { query, ...range } = useEventsInRange()
   const [view, setView] = useState<View>('promoters')
   const [search, setSearch] = useState('')
@@ -109,7 +102,7 @@ export default function Promoters() {
 
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToTest />
+      <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Promotores</h2>
         <RangeFields {...range} />

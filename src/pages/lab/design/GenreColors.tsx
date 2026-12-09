@@ -1,8 +1,7 @@
 import { WarningIcon } from '@phosphor-icons/react'
 import type { CSSProperties } from 'react'
 import { Card } from '../../../components/ui/Card'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
-import { BackToTest } from '../shared'
+import { BackToLab } from '../components/BackToLab'
 import { autoFg, contrast, distance, hsl } from './colorMath'
 import { ALL_GENRES, FAMILIES, GOOGLE, type Palette, PALETTES, type Swatch } from './genrePalettes'
 
@@ -245,20 +244,14 @@ const REASONS: { title: string; text: string }[] = [
 ]
 
 /**
- * Página de teste (/lab/genre-colors, pública mas sem link no app): seis paletas de cor para os
+ * Design (/lab/genre-colors): seis paletas de cor para os
  * estilos, com prévia dos filtros e dos cards nos dois temas, o motivo de cada cor e o que não
  * funciona no app. Só para escolher: o app continua com src/domain/genres.ts.
  */
 export default function GenreColors() {
-  useDocumentHead({
-    title: 'Cores dos estilos (lab)',
-    description: 'Paletas de cor para os estilos de dança',
-    canonical: `${siteUrl()}lab/genre-colors`,
-    noindex: true,
-  })
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      <BackToTest />
+      <BackToLab />
       <header className="space-y-3">
         <h1 className="text-2xl font-bold">Cores dos estilos</h1>
         <p>

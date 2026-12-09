@@ -1,11 +1,11 @@
 import { XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId } from 'react'
 import { Link } from 'react-router'
-import { IconButton } from '../../components/ui/Button'
-import { Card } from '../../components/ui/Card'
-import type { DanceEvent } from '../../domain/event'
-import { EventDetails } from '../../features/events/EventDetails'
-import { eventPath } from '../../features/events/useSelectedEvent'
+import { IconButton } from '../../../components/ui/Button'
+import { Card } from '../../../components/ui/Card'
+import type { DanceEvent } from '../../../domain/event'
+import { EventDetails } from '../../../features/events/EventDetails'
+import { eventPath } from '../../../features/events/useSelectedEvent'
 
 /** Linha "rótulo: valor" no topo do painel (ex.: "Valor na descrição: 5€"). */
 export function InfoLine({ label, children }: { label: string; children: ReactNode }) {

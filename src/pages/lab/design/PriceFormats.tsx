@@ -9,8 +9,7 @@ import { PriceDisplayOverride } from '../../../features/price/priceDisplayOverri
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import type { Locale } from '../../../i18n/locale'
 import { LocaleOverride } from '../../../i18n/useI18n'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
-import { BackToTest } from '../shared'
+import { BackToLab } from '../components/BackToLab'
 import { PRICE_CHIP_VARIANTS } from './chipVariants'
 import { PRICE_FORMATS, type PriceFormatId } from './formatOptions'
 import { PriceFormat } from './PriceFormat'
@@ -122,17 +121,11 @@ function sampleEvent(sample: CardSample, index: number): DanceEvent {
 }
 
 /**
- * Página de teste (/lab/price-formats, pública mas sem link no app): como o app mostra os preços (chips
+ * Design (/lab/price-formats): como o app mostra os preços (chips
  * com rótulo, `PriceChips` na variação `auto`) num card de evento de verdade, as variações de chips lado a
  * lado (com exemplos ou com os preços reais do calendário) e, como histórico, os formatos em texto de antes.
  */
 export default function PriceFormats() {
-  useDocumentHead({
-    title: 'Formato de preços (lab)',
-    description: 'Como o app exibe os preços',
-    canonical: `${siteUrl()}lab/price-formats`,
-    noindex: true,
-  })
   const [locale, setLocale] = useState<Locale>('pt-BR')
   const [source, setSource] = useState<'samples' | 'real'>('samples')
   const events = useMemo(() => CARD_SAMPLES.map(sampleEvent), [])
@@ -142,7 +135,7 @@ export default function PriceFormats() {
 
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToTest />
+      <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Formato de preços</h2>
         <p className="text-sm text-fg-muted">

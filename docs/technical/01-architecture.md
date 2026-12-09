@@ -60,8 +60,8 @@ flowchart LR
   ROOT --> COMM["/community"]
   ROOT --> ABOUT["/about"]
   ROOT --> SCHOOLS["/schools"]
-  ROOT --> REVIEW["/review (sem link)"]
-  ROOT --> TEST["/lab/* (sem link, noindex)"]
+  ROOT --> REVIEW["/review — revisão, parte do lab (sem link, noindex)"]
+  ROOT --> LAB["/lab/* — ferramentas (sem link, noindex)"]
   ROOT -.-> LEGACY["/evento, /mapa, /info… → redirecionam"]
 ```
 

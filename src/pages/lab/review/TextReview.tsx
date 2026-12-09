@@ -1,19 +1,18 @@
 import { CheckIcon, CopyIcon } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
-import { Button } from '../components/ui/Button'
-import { Card } from '../components/ui/Card'
-import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../domain/calendarSources'
-import { IGNORED_WORDS } from '../domain/spelling'
-import { RangeFields } from '../features/range/RangeFields'
-import { useEventsInRange } from '../features/range/useEventsInRange'
-import { ReviewCard } from '../features/review/ReviewCard'
-import { CheckField, ReviewCardSkeleton, SpellingProgress } from '../features/review/ReviewParts'
-import { DuplicateCard } from '../features/review/DuplicateCard'
-import { buildReport, type FieldIssue, findDuplicates, findIssues, groupEvents, VENUE_WORDS } from '../features/review/review'
-import { useSpellcheck } from '../features/review/useSpellcheck'
-import { useIgnoredWords } from '../features/review/ignoredWords'
-import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
-import { copyText } from '../lib/clipboard'
+import { Button } from '../../../components/ui/Button'
+import { Card } from '../../../components/ui/Card'
+import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
+import { IGNORED_WORDS } from '../../../domain/spelling'
+import { RangeFields } from '../../../features/range/RangeFields'
+import { useEventsInRange } from '../../../features/range/useEventsInRange'
+import { ReviewCard } from '../../../features/review/ReviewCard'
+import { CheckField, ReviewCardSkeleton, SpellingProgress } from '../../../features/review/ReviewParts'
+import { DuplicateCard } from '../../../features/review/DuplicateCard'
+import { buildReport, type FieldIssue, findDuplicates, findIssues, groupEvents, VENUE_WORDS } from '../../../features/review/review'
+import { useSpellcheck } from '../../../features/review/useSpellcheck'
+import { useIgnoredWords } from '../../../features/review/ignoredWords'
+import { copyText } from '../../../lib/clipboard'
 
 /**
  * O que verificar: ortografia (LanguageTool, mais lento), perfis escritos errado e eventos repetidos. Ao
@@ -25,13 +24,12 @@ const DEFAULT_CHECKS: Checks = { spelling: false, aliases: true, duplicates: tru
 const DEFAULT_SOURCES: CalendarSource[] = ['pasdedeux']
 
 /**
- * Revisão do texto dos eventos (/review): erros de ortografia (LanguageTool) e perfis do Instagram
+ * Aba "Texto" da revisão (/review): erros de ortografia (LanguageTool) e perfis do Instagram
  * escritos errado (aliases de promoters.json), com o texto corrigido para copiar e o link de cada
- * evento no Google Agenda. Pública, mas sem link no app nem no sitemap. As regras ficam em
+ * evento no Google Agenda. Fica na raiz, mas faz parte do laboratório. As regras ficam em
  * features/review/review.ts.
  */
-export default function Review() {
-  useDocumentHead({ title: 'Revisão', description: 'Erros de texto nos eventos', canonical: `${siteUrl()}review/`, noindex: true })
+export default function TextReview() {
   const { query, ...range } = useEventsInRange(90)
   // Palavras ignoradas: salvas no aparelho de quem revisa.
   const ignored = useIgnoredWords((state) => state.words)
@@ -97,7 +95,7 @@ export default function Review() {
           .join(' · ')
 
   return (
-    <section className="mx-auto max-w-5xl space-y-4">
+    <section className="max-w-5xl space-y-4">
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Revisão do texto dos eventos</h2>
         <p className="text-sm text-fg-muted">

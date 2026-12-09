@@ -5,9 +5,8 @@ import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { PriceChips } from '../../../features/price/PriceChips'
 import { normalizePrice, translatePrice } from '../../../domain/price/translatePrice'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
 import { RangeFields } from '../../../features/range/RangeFields'
-import { BackToTest } from '../shared'
+import { BackToLab } from '../components/BackToLab'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { copyText } from '../../../lib/clipboard'
 
@@ -35,17 +34,11 @@ const NO_PRICE_TERMS: { pt: string; en: string; icon?: boolean; note: string }[]
 type PriceRow = { price: string; count: number; pt: string; en: string; untranslated: boolean }
 
 /**
- * Página de teste (/lab/prices, pública mas sem link no app): todos os preços distintos dos
+ * Dados (/lab/prices): todos os preços distintos dos
  * eventos do período e a tradução de cada um (src/domain/price/translatePrice.ts), para revisar e completar o
  * dicionário. Sem i18n: é ferramenta interna.
  */
 export default function Prices() {
-  useDocumentHead({
-    title: 'Preços (lab)',
-    description: 'Lista de preços dos eventos',
-    canonical: `${siteUrl()}lab/prices`,
-    noindex: true,
-  })
   const { query, ...range } = useEventsInRange()
   const [copied, setCopied] = useState<string | null>(null)
 
@@ -80,7 +73,7 @@ export default function Prices() {
 
   return (
     <section className="mx-auto max-w-5xl space-y-4">
-      <BackToTest />
+      <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Preços dos eventos</h2>
         <RangeFields {...range} />
@@ -165,8 +158,8 @@ function NoPriceTerms({ total, withPrice }: { total?: number; withPrice: number 
         <h2 className="text-lg font-semibold">Sem preço identificado</h2>
         <p className="text-sm text-fg-muted">
           {total === undefined ? 'Carregando…' : `${total - withPrice} eventos do período sem preço no título nem na descrição`} (lista em{' '}
-          <Link to="/lab/no-price" className="font-medium text-brand hover:underline">
-            /lab/no-price
+          <Link to="/review/no-price" className="font-medium text-brand hover:underline">
+            /review/no-price
           </Link>
           ). O app mostra o primeiro (o grupo); as outras sugestões ficam para comparar:
         </p>

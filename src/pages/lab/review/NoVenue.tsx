@@ -8,19 +8,25 @@ import { RangeFields } from '../../../features/range/RangeFields'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { lisbonDate } from '../../../lib/dates'
 import { htmlToText } from '../../../lib/text'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
-import { EventDetailsAside, InfoLine } from '../EventDetailsAside'
-import { BackToTest } from '../shared'
+import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
 
-type Kind = 'missing' | 'unknown'
+type Kind = 'missing' | 'description' | 'unknown'
 type Row = { event: DanceEvent; kind: Kind; summary: string; hint?: string }
 
+// Linha com o alfinete ("📍Lisboa Ginásio Clube"): a dica mais segura, procurada primeiro.
+const PIN_IN_TEXT = /📍\s*[^\n]{1,60}/u
 // Trecho da descrição que parece dizer onde é ("Local: …", "Morada …", "Rua …", "Av. …").
 const PLACE_IN_TEXT =
   /[^.\n]{0,20}\b(?:local|morada|endere[çc]o|onde|location|address|venue|rua|r\.|av\.|avenida|largo|pra[çc]a|travessa|cal[çc]ada)\b[^\n]{0,60}/i
 
+/** Onde a descrição diz que é: a linha do 📍, ou o trecho com "Local", "Morada", "Rua"…. */
+function placeHint(text: string): string | undefined {
+  return (text.match(PIN_IN_TEXT) ?? text.match(PLACE_IN_TEXT))?.[0].trim()
+}
+
 const KIND_LABEL: Record<Kind, string> = {
   missing: 'Sem local',
+  description: 'Local da descrição',
   unknown: 'Sem coordenadas',
 }
 
@@ -28,18 +34,12 @@ const mapsSearch = (text: string) => `https://www.google.com/maps/search/?api=1&
 const osmPin = (lat: number, lng: number) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`
 
 /**
- * Página de teste (/lab/no-venue, pública mas sem link no app): eventos do período sem local no
+ * Aba "Sem local" da revisão (/review/no-venue): eventos do período sem local no
  * calendário (o Google exige `location` no JSON-LD de `Event`, e o evento fica fora do mapa) e eventos
  * com um local que não está no src/content/venues.json (o pino depende da busca no navegador, que pode
  * errar ou não achar). Ajuda a decidir o que corrigir no calendário ou no venues.json.
  */
 export default function NoVenue() {
-  useDocumentHead({
-    title: 'Eventos sem local (lab)',
-    description: 'Eventos sem local',
-    canonical: `${siteUrl()}lab/no-venue`,
-    noindex: true,
-  })
   const { query, ...range } = useEventsInRange()
   const [filter, setFilter] = useState<Kind | 'all'>('missing')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -47,36 +47,47 @@ export default function NoVenue() {
   const rows = useMemo<Row[]>(
     () =>
       (query.data ?? []).flatMap((event): Row[] => {
-        const kind: Kind | undefined = !event.venue ? 'missing' : event.venue.lat === undefined ? 'unknown' : undefined
+        const kind: Kind | undefined = !event.venue
+          ? 'missing'
+          : event.venue.fromDescription
+            ? 'description'
+            : event.venue.lat === undefined
+              ? 'unknown'
+              : undefined
         if (!kind) return []
         const summary = [event.rawTag, event.title].filter(Boolean).join(' • ')
-        const hint =
-          kind === 'missing'
-            ? htmlToText(event.description ?? '')
-                .match(PLACE_IN_TEXT)?.[0]
-                .trim()
-            : undefined
+        const hint = kind === 'missing' ? placeHint(htmlToText(event.description ?? '')) : undefined
         return [{ event, kind, summary, ...(hint ? { hint } : {}) }]
       }),
     [query.data],
   )
 
-  // Locais fora do venues.json: o que a busca do navegador (Photon) acha para cada um, como no app.
+  // Locais fora do venues.json (do calendário ou da descrição): o que a busca do navegador (Photon)
+  // acha para cada um, como no app.
   const unknownEvents = useMemo(() => rows.filter((row) => row.kind === 'unknown').map((row) => row.event), [rows])
-  const geocoded = useGeocodedEvents(unknownEvents)
+  const toGeocode = useMemo(
+    () => rows.filter((row) => row.kind !== 'missing' && row.event.venue?.lat === undefined).map((row) => row.event),
+    [rows],
+  )
+  const geocoded = useGeocodedEvents(toGeocode)
   const coordsById = useMemo(
     () => new Map(geocoded.events.map((event) => [event.id, event.venue?.lat !== undefined ? event.venue : undefined])),
     [geocoded.events],
   )
 
-  const counts = { missing: rows.filter((row) => row.kind === 'missing').length, unknown: unknownEvents.length }
+  const counts = {
+    missing: rows.filter((row) => row.kind === 'missing').length,
+    description: rows.filter((row) => row.kind === 'description').length,
+    unknown: unknownEvents.length,
+  }
   const unknownPlaces = new Set(unknownEvents.map((event) => event.venue?.location)).size
   const visible = filter === 'all' ? rows : rows.filter((row) => row.kind === filter)
   const selected = rows.find((row) => row.event.id === selectedId)
 
   function placeCell(row: Row) {
     if (row.kind === 'missing') return row.hint ? <span className="text-fg-muted">{row.hint}</span> : '—'
-    const venue = coordsById.get(row.event.id)
+    const saved = row.event.venue?.lat !== undefined ? row.event.venue : undefined
+    const venue = saved ?? coordsById.get(row.event.id)
     const location = row.event.venue?.location ?? ''
     return (
       <>
@@ -84,7 +95,7 @@ export default function NoVenue() {
         <span className="block text-xs text-fg-muted">
           {venue?.lat !== undefined && venue.lng !== undefined ? (
             <a href={osmPin(venue.lat, venue.lng)} target="_blank" rel="noreferrer" className="text-brand hover:underline">
-              Busca automática: ver o pino
+              {saved ? 'No venues.json: ver o pino' : 'Busca automática: ver o pino'}
             </a>
           ) : geocoded.pending > 0 ? (
             'Buscando…'
@@ -103,14 +114,14 @@ export default function NoVenue() {
   return (
     <div className="flex items-start gap-6">
       <section className="min-w-0 flex-1 space-y-4">
-        <BackToTest />
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">Eventos sem local</h2>
           <p className="text-sm text-fg-muted">
             <strong>Sem local:</strong> o calendário não tem o campo “local”. O evento fica fora do mapa e sem JSON-LD válido (o Google
-            exige o local); a correção é no calendário. <strong>Sem coordenadas:</strong> tem local, mas fora do venues.json, sem
-            coordenadas salvas; o app busca no navegador e pode errar. A correção é em{' '}
-            <code className="rounded bg-surface-muted px-1">src/content/venues.json</code> (ou{' '}
+            exige o local); a correção é no calendário. <strong>Local da descrição:</strong> o calendário não tem o campo “local”, e o app
+            usa a linha do 📍 da descrição (ou o “Where:” do tango); confira se é mesmo o local e preencha o campo no calendário.{' '}
+            <strong>Sem coordenadas:</strong> tem local, mas fora do venues.json, sem coordenadas salvas; o app busca no navegador e pode
+            errar. A correção é em <code className="rounded bg-surface-muted px-1">src/content/venues.json</code> (ou{' '}
             <code className="rounded bg-surface-muted px-1">pnpm venues:check --fix</code>).
           </p>
           <RangeFields {...range} />
@@ -119,15 +130,16 @@ export default function NoVenue() {
               ? 'Carregando eventos…'
               : query.isError
                 ? `Erro: ${query.error.message}`
-                : `${query.data.length} eventos · ${counts.missing} sem local · ${counts.unknown} sem coordenadas (${unknownPlaces} locais)`}
+                : `${query.data.length} eventos · ${counts.missing} sem local · ${counts.description} com local da descrição · ${counts.unknown} sem coordenadas (${unknownPlaces} locais)`}
           </p>
           <Segmented
             label="Mostrar"
-            className="flex w-full max-w-lg"
+            className="flex w-full max-w-2xl"
             value={filter}
             onChange={setFilter}
             options={[
               { value: 'missing', label: KIND_LABEL.missing },
+              { value: 'description', label: KIND_LABEL.description },
               { value: 'unknown', label: KIND_LABEL.unknown },
               { value: 'all', label: 'Todos' },
             ]}
@@ -146,7 +158,7 @@ export default function NoVenue() {
                     Título no calendário
                   </th>
                   <th scope="col" className="px-4 py-2 font-medium">
-                    {filter === 'missing' ? 'Local na descrição' : 'Local'}
+                    {filter === 'missing' ? 'Local na descrição' : filter === 'description' ? 'Local usado (da descrição)' : 'Local'}
                   </th>
                 </tr>
               </thead>
@@ -194,7 +206,11 @@ export default function NoVenue() {
           selected && (
             <>
               <InfoLine label="Situação">{KIND_LABEL[selected.kind]}</InfoLine>
-              {selected.event.venue && <InfoLine label="Local no calendário">{selected.event.venue.location}</InfoLine>}
+              {selected.event.venue && (
+                <InfoLine label={selected.event.venue.fromDescription ? 'Local da descrição' : 'Local no calendário'}>
+                  {selected.event.venue.location}
+                </InfoLine>
+              )}
               {selected.hint && <InfoLine label="Local na descrição">{selected.hint}</InfoLine>}
             </>
           )

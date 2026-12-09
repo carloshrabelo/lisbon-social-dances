@@ -159,6 +159,7 @@ src/
   analytics/   rastreamento de cliques (data-track) e GoatCounter
   components/  layout (header, sidebar, bottom nav) e componentes base (Chip, Card, Button…)
   pages/       Dança (/ e /event/<slug>/), Mapa (/map, celular), Comunidade (/community), Sobre (/about), Escolas (/schools, oculta)
+    lab/       laboratório (/lab, sem link): registry.ts gera rotas e índice; review/ (servida em /review), people/, data/, design/
 scripts/       events-cache.ts, events-swr.ts, prerender.ts, venues-check.ts, promoters-update.ts (lib/: início comum e cache)
 e2e/           testes de ponta a ponta e acessibilidade (Playwright)
 docs/          prints, logo, protótipos e a documentação técnica (docs/technical/)

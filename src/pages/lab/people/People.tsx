@@ -6,8 +6,7 @@ import promoters from '../../../content/promoters.json'
 import { type Genre, GENRES } from '../../../domain/genres'
 import type { PromoterDirectory, PromoterEntry } from '../../../domain/promoterDirectory'
 import { type Role, ROLES } from '../../../domain/promoters'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
-import { BackToTest } from '../shared'
+import { BackToLab } from '../components/BackToLab'
 
 const DIRECTORY = Object.entries(promoters as unknown as PromoterDirectory)
 
@@ -40,17 +39,11 @@ function initials(handle: string, name?: string): string {
 }
 
 /**
- * Página de teste (/lab/people, pública mas sem link no app): todo mundo de
+ * Pessoas (/lab/people): todo mundo de
  * src/content/promoters.json separado por papel (promotores, professores, DJs, locais, outros), com a
  * foto (campo `photo`, à mão) ou as iniciais, e o @ com link para o Instagram.
  */
 export default function People() {
-  useDocumentHead({
-    title: 'Envolvidos (lab)',
-    description: 'Promotores, professores e DJs',
-    canonical: `${siteUrl()}lab/people`,
-    noindex: true,
-  })
   const [search, setSearch] = useState('')
   const term = search.trim().toLowerCase()
 
@@ -67,7 +60,7 @@ export default function People() {
 
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToTest />
+      <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Envolvidos</h2>
         <p className="text-sm text-fg-muted">

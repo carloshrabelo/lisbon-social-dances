@@ -3,10 +3,8 @@ import { Card } from '../../../components/ui/Card'
 import { lisbonDate } from '../../../lib/dates'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
 import { RangeFields } from '../../../features/range/RangeFields'
-import { EventDetailsAside, InfoLine } from '../EventDetailsAside'
-import { BackToTest } from '../shared'
+import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 
 type Row = { event: DanceEvent; summary: string; hint?: string }
@@ -20,12 +18,11 @@ function descriptionText(html: string | undefined): string {
 }
 
 /**
- * Página de teste (/lab/no-price, pública mas sem link no app): eventos do período sem preço no
+ * Aba "Sem preço" da revisão (/review/no-price): eventos do período sem preço no
  * título, com o título como está no calendário e, quando houver, o trecho da descrição que cita
  * valor. Ajuda a decidir o que corrigir no calendário ou no parser (src/domain/parseSummary.ts).
  */
 export default function NoPrice() {
-  useDocumentHead({ title: 'Sem preço (lab)', description: 'Eventos sem preço', canonical: `${siteUrl()}lab/no-price`, noindex: true })
   const { query, ...range } = useEventsInRange()
   const [onlyWithHint, setOnlyWithHint] = useState(false)
 
@@ -49,7 +46,6 @@ export default function NoPrice() {
   return (
     <div className="flex items-start gap-6">
       <section className="min-w-0 flex-1 space-y-4">
-        <BackToTest />
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">Eventos sem preço</h2>
           <RangeFields {...range} />

@@ -6,10 +6,9 @@ import promoters from '../../../content/promoters.json'
 import { type Genre, GENRES } from '../../../domain/genres'
 import { type PromoterDirectory as Directory, similarHandles, SOCIAL_KINDS, type SocialKind } from '../../../domain/promoterDirectory'
 import { type Role, ROLES } from '../../../domain/promoters'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
 import { ROLE_LABEL, type RoleFilter } from './roleLabels'
 import { RoleSelect, RoleTag } from './roles'
-import { BackToTest } from '../shared'
+import { BackToLab } from '../components/BackToLab'
 
 const DIRECTORY = promoters as unknown as Directory
 
@@ -31,18 +30,12 @@ const TD = 'px-4 py-2 align-top'
 const isGenre = (value: string): value is Genre => (GENRES as readonly string[]).includes(value)
 
 /**
- * Página de teste (/lab/promoter-directory, pública mas sem link no app): o conteúdo de
+ * Pessoas (/lab/promoter-directory): o conteúdo de
  * src/content/promoters.json, atualizado todo dia pela Action "Update data"
  * (scripts/promoters-update.mjs): papel (promotor, DJ, professor, local, outro), redes sociais, locais
  * e estilos de cada perfil, e os perfis que parecem o mesmo escrito de outro jeito.
  */
 export default function PromoterDirectory() {
-  useDocumentHead({
-    title: 'Diretório de promotores (lab)',
-    description: 'Promotores com redes, locais e estilos',
-    canonical: `${siteUrl()}lab/promoter-directory`,
-    noindex: true,
-  })
   const [search, setSearch] = useState('')
   const [genre, setGenre] = useState('')
   const [sort, setSort] = useState<Sort>('lastSeen')
@@ -75,7 +68,7 @@ export default function PromoterDirectory() {
 
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToTest />
+      <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Diretório de promotores</h2>
         <p className="text-sm text-fg-muted">

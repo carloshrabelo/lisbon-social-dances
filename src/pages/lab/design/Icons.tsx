@@ -4,8 +4,7 @@ import { createContext, createElement, type ReactNode, use, useState } from 'rea
 import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { Segmented } from '../../../components/ui/Segmented'
-import { siteUrl, useDocumentHead } from '../../../seo/useDocumentHead'
-import { BackToTest } from '../shared'
+import { BackToLab } from '../components/BackToLab'
 import { currentIndex, type Group, type GroupId, GROUPS, type IconComponent, SECTIONS } from './iconGroups'
 import { copyText } from '../../../lib/clipboard'
 
@@ -19,17 +18,11 @@ const WEIGHTS: { value: IconWeight; label: string }[] = [
 ]
 
 /**
- * Página de teste (/lab/icons, pública mas sem link no app): opções do Phosphor para cada ícone
+ * Design (/lab/icons): opções do Phosphor para cada ícone
  * do app (menu, agenda e mapa, card e detalhes) e, à direita, uma amostra das telas com os ícones
  * escolhidos, fixa na tela para comparar enquanto escolhe.
  */
 export default function Icons() {
-  useDocumentHead({
-    title: 'Ícones (lab)',
-    description: 'Sugestões de ícones',
-    canonical: `${siteUrl()}lab/icons`,
-    noindex: true,
-  })
   const [choice, setChoice] = useState<Record<GroupId, number>>(
     () => Object.fromEntries(GROUPS.map((group) => [group.id, currentIndex(group.options)])) as Record<GroupId, number>,
   )
@@ -53,7 +46,7 @@ export default function Icons() {
   return (
     <WeightContext value={weight}>
       <section className="mx-auto max-w-6xl space-y-4">
-        <BackToTest />
+        <BackToLab />
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_400px]">
           {/* Opções à esquerda; a amostra fica à direita, fixa na tela (em cima, no celular). */}
           <div className="order-2 space-y-4 lg:order-1">

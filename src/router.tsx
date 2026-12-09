@@ -4,6 +4,7 @@ import { eventsLoader } from './api/eventsLoader'
 import AppLayout from './layouts/AppLayout'
 import ErrorPage from './pages/ErrorPage'
 import { LegacyRedirect } from './components/LegacyRedirect'
+import { labRoutes } from './pages/lab/routes'
 
 export const router = createBrowserRouter(
   [
@@ -46,70 +47,7 @@ export const router = createBrowserRouter(
           handle: { title: (t) => t.nav.info } satisfies RouteHandle,
           lazy: { Component: async () => (await import('./pages/Info')).default },
         },
-        {
-          // Revisão do texto dos eventos (ortografia e perfis escritos errado): pública, mas sem link
-          // no app nem no sitemap, e com noindex.
-          path: 'review',
-          handle: { title: () => 'Revisão' } satisfies RouteHandle,
-          lazy: { Component: async () => (await import('./pages/Review')).default },
-        },
-        // Laboratório (/lab e ferramentas): público para quem tem o link e com noindex. O item "Lab" do
-        // menu só aparece com VITE_TEST_PAGES=true ou para quem já está numa página /lab/* (useNavItems).
-        {
-          path: 'lab',
-          children: [
-            {
-              index: true,
-              handle: { title: () => 'Lab' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/TestIndex')).default },
-            },
-            {
-              path: 'prices',
-              handle: { title: () => 'Preços (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/price/Prices')).default },
-            },
-            {
-              path: 'price-formats',
-              handle: { title: () => 'Formato de preços (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/price/PriceFormats')).default },
-            },
-            {
-              path: 'no-price',
-              handle: { title: () => 'Sem preço (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/price/NoPrice')).default },
-            },
-            {
-              path: 'no-venue',
-              handle: { title: () => 'Sem local (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/venues/NoVenue')).default },
-            },
-            {
-              path: 'promoters',
-              handle: { title: () => 'Promotores (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/promoters/Promoters')).default },
-            },
-            {
-              path: 'icons',
-              handle: { title: () => 'Ícones (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/visual/Icons')).default },
-            },
-            {
-              path: 'genre-colors',
-              handle: { title: () => 'Cores dos estilos (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/visual/GenreColors')).default },
-            },
-            {
-              path: 'people',
-              handle: { title: () => 'Envolvidos (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/promoters/People')).default },
-            },
-            {
-              path: 'promoter-directory',
-              handle: { title: () => 'Diretório de promotores (lab)' } satisfies RouteHandle,
-              lazy: { Component: async () => (await import('./pages/test/promoters/PromoterDirectory')).default },
-            },
-          ],
-        },
+        ...labRoutes,
         // Rotas antigas, em português: redirecionam para as novas (ver LegacyRedirect).
         { path: 'evento/:slug', element: <LegacyRedirect to="/event/:slug/" /> },
         { path: 'mapa', element: <LegacyRedirect to="/map" /> },

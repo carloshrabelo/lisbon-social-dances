@@ -7,7 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_GOATCOUNTER_CODE?: string
   /** Só no mock: atraso artificial da resposta, em ms. */
   readonly VITE_MOCK_DELAY_MS?: string
-  /** "true" liga as páginas de teste (/lab/prices). Só para uso local: não configure no deploy. */
+  /** "true" mostra o item "Lab" no menu (/lab). Só para uso local: não configure no deploy. */
   readonly VITE_TEST_PAGES?: 'true' | 'false'
   readonly VITE_SWR_URL?: string
 }

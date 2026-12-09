@@ -1,6 +1,7 @@
 import { ChatsTeardropIcon, CompassIcon, FlaskIcon, SmileyIcon, SneakerMoveIcon, type Icon } from '@phosphor-icons/react'
 import { useLocation } from 'react-router'
 import type { Messages } from '../i18n/messages'
+import { LAB_PATH_PREFIXES } from '../pages/lab/registry'
 
 export type NavItem = {
   to: string
@@ -28,6 +29,6 @@ const LAB_ITEM: NavItem = { to: '/lab', label: () => 'Lab', icon: FlaskIcon }
  */
 export function useNavItems(): NavItem[] {
   const { pathname } = useLocation()
-  const inLab = pathname === '/lab' || pathname.startsWith('/lab/')
+  const inLab = LAB_PATH_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
   return import.meta.env.VITE_TEST_PAGES === 'true' || inLab ? [...NAV_ITEMS, LAB_ITEM] : NAV_ITEMS
 }

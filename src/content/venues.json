@@ -114,6 +114,11 @@
     "lat": 39.460669,
     "lng": -8.435203
   },
+  "Boutique da Cultura | Um Teatro em cada Bairro, Av. do Colégio Militar, 1500-187 Lisboa, Portugal": {
+    "name": "Boutique da Cultura | Um Teatro em cada Bairro",
+    "lat": 38.757879,
+    "lng": -9.185464
+  },
   "BreakPoint Ericeira, Urbanização Moinhos do Mar Rua 6 Lote C, 2655-319 Ericeira, Portugal": {
     "name": "BreakPoint Ericeira",
     "lat": 38.955242,
@@ -568,6 +573,11 @@
     "name": "Titanic Sur Mer",
     "lat": 38.705325,
     "lng": -9.147028
+  },
+  "Tokyo Lisboa, Cais do Gás 1, 1200-109 Lisboa, Portugal": {
+    "name": "Tokyo Lisboa",
+    "lat": 38.705264,
+    "lng": -9.144609
   },
   "Top Floor Club, R. do Bojador 29, 1990-254 Lisboa, Portugal": {
     "name": "Top Floor Club",

@@ -174,7 +174,7 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-11-25"
+    "lastSeen": "2027-03-03"
   },
   "carlarendall": {
     "role": "teacher",
@@ -190,6 +190,22 @@
       "Zouk"
     ],
     "lastSeen": "2026-12-04"
+  },
+  "casrlasfc_pt": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/casrlasfc_pt/"
+    },
+    "venues": [
+      "R. Padre Reis Lima"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-12-19"
   },
   "community_big_band": {
     "role": "promoter",
@@ -311,7 +327,7 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-11-20"
+    "lastSeen": "2026-12-11"
   },
   "dance.com.gabriel": {
     "role": "promoter",
@@ -798,7 +814,7 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-11-25"
+    "lastSeen": "2027-03-03"
   },
   "larosariowurlitzer": {
     "role": "dj",
@@ -935,6 +951,19 @@
     ],
     "lastSeen": "2026-11-21"
   },
+  "mude.cafetaria": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/mude.cafetaria/"
+    },
+    "venues": [
+      "]Mude[ Cafeteria"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-12-18"
+  },
   "mude.cafeteria": {
     "role": "venue",
     "socials": {
@@ -947,7 +976,7 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-18"
   },
   "musadabica": {
     "role": "promoter",
@@ -1298,6 +1327,19 @@
     ],
     "lastSeen": "2026-12-12"
   },
+  "theinvisibletuba": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/theinvisibletuba/"
+    },
+    "venues": [
+      "Tokyo Lisboa"
+    ],
+    "genres": [
+      "Balboa"
+    ],
+    "lastSeen": "2026-12-11"
+  },
   "timeoutmarketlisboa": {
     "role": "other",
     "socials": {
@@ -1392,7 +1434,7 @@
       "Salsa",
       "Bachata"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-18"
   },
   "wajirosdelisboa": {
     "role": "promoter",

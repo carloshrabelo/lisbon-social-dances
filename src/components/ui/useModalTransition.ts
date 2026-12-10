@@ -31,8 +31,20 @@ export function useModalTransition(dialogRef: RefObject<HTMLDialogElement | null
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => setVisible(true))
     })
+    // O navegador pode fechar o <dialog> sozinho, sem passar por requestClose: no Chrome do Android, o
+    // gesto/botão "voltar" fecha o modal direto, sem o evento `cancel`, quando não houve toque desde que
+    // ele abriu (proteção contra páginas que prendem o "voltar"). Sem avisar o dono, o React achava que
+    // a folha seguia aberta: a página ficava sem rolar e o próximo toque em "Filtros" só "fechava" a
+    // folha invisível, sem ela subir.
+    const onBrowserClose = () => {
+      if (closing.current) return
+      closing.current = true
+      onCloseRef.current()
+    }
+    dialog.addEventListener('close', onBrowserClose)
     return () => {
       cancelAnimationFrame(frame)
+      dialog.removeEventListener('close', onBrowserClose)
       root.style.overflow = previous
     }
   }, [dialogRef])

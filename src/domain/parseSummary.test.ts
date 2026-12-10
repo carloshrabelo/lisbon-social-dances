@@ -49,6 +49,19 @@ describe('parseSummary', () => {
     expect(parseSummary('Fusão • The Fusion Social • 5€')).toMatchObject({ genres: [], rawTag: 'Fusão' })
   })
 
+  it.each([
+    ['Noite Latina • 10€', '10€'],
+    ['Festa de Salsa • 5€ ou 10€', '5€ ou 10€'],
+    ['Baile • Gratuito', 'Gratuito'],
+    ['Baile • Pago (5€?)', 'Pago (5€?)'],
+  ])('"Nome • Preço", sem tag: %s', (summary, price) => {
+    expect(parseSummary(summary)).toEqual({ genres: [], rawTag: '', title: summary.split(' • ')[0], price })
+  })
+
+  it('tag + nome que começa com palavra de preço continua tag + nome', () => {
+    expect(parseSummary('Kizomba • Free Kizomba Night')).toMatchObject({ rawTag: 'Kizomba', title: 'Free Kizomba Night' })
+  })
+
   it('sem separador, tudo é título', () => {
     expect(parseSummary('Baile de verão')).toEqual({ genres: [], rawTag: '', title: 'Baile de verão' })
   })

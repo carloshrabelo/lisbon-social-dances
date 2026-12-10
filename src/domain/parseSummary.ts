@@ -19,6 +19,10 @@ const SEPARATOR = /\s+•\s+/
 // é parte do nome ("Forró • No Mercado • Turmalina Parahyba Forró Festa").
 const PRICE_LIKE = /€|\beur(os?)?\b|(?<!\p{L})(pago|paid|free|gr[aá]tis|gratuit[oa]|contribui[cç][aã]o|doa[cç][aã]o|donation)(?!\p{L})/iu
 
+// Trecho que é só preço: começa com um valor em euros ou é uma palavra de preço sozinha (com parênteses).
+const PRICE_ONLY =
+  /^(?:€\s*\d|\d+(?:[.,]\d+)?\s*€|(?:pago|paid|free|gr[aá]tis|gratuit[oa]|contribui[cç][aã]o(?: volunt[aá]ria)?|doa[cç][aã]o|donation)(?:\s*\([^)]*\))?$)/iu
+
 // Prefixo de situação, com variações e erros de digitação vistos no calendário
 // ("Cancelado", "Cancelada", "CANCELADO", "Cancrlado", "Cancelled", "Postponed", "Adiado").
 const STATUS_PREFIX = /^\s*[([]\s*(canc\w*|postponed|adiad[oa])\s*[)\]]\s*/i
@@ -46,6 +50,13 @@ export function parseSummary(summary: string | undefined): ParsedSummary {
 
   if (parts.length < 2) {
     return { ...withStatus, genres: [], rawTag: '', title: parts[0] ?? 'Sem título' }
+  }
+
+  // "Nome • Preço", sem tag (evento de vários estilos, que ficam na descrição): só com um preço
+  // inequívoco no fim ("10€", "5€ ou 10€", "Gratuito", "Pago (5€?)"), para "Kizomba • Free Kizomba
+  // Night" continuar sendo tag + nome.
+  if (parts.length === 2 && PRICE_ONLY.test(parts[1])) {
+    return { ...withStatus, genres: [], rawTag: '', title: parts[0], price: parts[1] }
   }
 
   const [rawTag, ...rest] = parts

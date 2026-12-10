@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react'
 
 type CardProps = HTMLAttributes<HTMLElement> & {
-  as?: 'article' | 'section' | 'div'
+  as?: 'article' | 'section' | 'div' | 'form'
   /** Painel flutuante (filtros, popup do mapa): cantos maiores e sombra mais forte. */
   variant?: 'card' | 'panel'
 }

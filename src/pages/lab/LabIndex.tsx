@@ -1,5 +1,6 @@
 import {
   AddressBookIcon,
+  CalendarPlusIcon,
   CaretRightIcon,
   ListChecksIcon,
   MegaphoneIcon,
@@ -16,6 +17,7 @@ import { LAB_SECTIONS, LAB_TOOLS, type LabToolPath } from './registry'
 
 /** Ícone do card de cada ferramenta (fora do registry para não pôr os ícones no bundle das rotas). */
 const ICONS: Record<LabToolPath, Icon> = {
+  '/lab/new-event': CalendarPlusIcon,
   '/review': ListChecksIcon,
   '/lab/promoters': MegaphoneIcon,
   '/lab/promoter-directory': AddressBookIcon,

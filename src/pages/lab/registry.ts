@@ -18,9 +18,10 @@ export type LabPage = {
   load: Load
 }
 
-export type LabSectionId = 'review' | 'people' | 'data' | 'design'
+export type LabSectionId = 'create' | 'review' | 'people' | 'data' | 'design'
 
 export const LAB_SECTIONS: { id: LabSectionId; title: string; description: string }[] = [
+  { id: 'create', title: 'Criação', description: 'Eventos novos no formato que o app entende, antes de irem para o calendário.' },
   { id: 'review', title: 'Revisão', description: 'O que corrigir no calendário: texto, preço e local dos eventos.' },
   { id: 'people', title: 'Pessoas', description: 'Quem organiza, ensina e toca: lido dos eventos e de src/content/promoters.json.' },
   { id: 'data', title: 'Dados', description: 'Textos que vêm do calendário e são traduzidos no app (src/i18n/).' },
@@ -36,6 +37,18 @@ export type LabTool = LabPage & {
 }
 
 export const LAB_TOOLS = [
+  {
+    path: '/lab/new-event',
+    section: 'create',
+    title: 'Novo evento',
+    description: 'Criar um evento com prévia do card',
+    load: () => import('./create/NewEvent'),
+    card: {
+      title: 'Novo evento',
+      description:
+        'Formulário com a prévia do card ao lado, preço com os formatos que o app entende, "Copiar tudo" e o Google Agenda já preenchido para criar o evento.',
+    },
+  },
   {
     path: '/review',
     section: 'review',

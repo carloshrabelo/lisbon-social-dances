@@ -349,6 +349,11 @@
     "lat": 38.738237,
     "lng": -9.122744
   },
+  "Má Lingua, Rua da Senhora do Monte 1C, 1170-358 Lisboa, Portugal": {
+    "name": "Má Lingua",
+    "lat": 38.719323,
+    "lng": -9.13005
+  },
   "Mafondana Café - Espaço Gemini, R. Sousa Lopes 12B Loja 33, 1600-207 Lisboa": {
     "name": "Mafondana Café - Espaço Gemini",
     "lat": 38.744014,
@@ -443,6 +448,11 @@
     "name": "R. dos Fanqueiros 286",
     "lat": 38.711899,
     "lng": -9.136452
+  },
+  "R. Flores do Lima 8, 1700-196 Lisboa, Portugal": {
+    "name": "R. Flores do Lima 8",
+    "lat": 38.748133,
+    "lng": -9.145282
   },
   "R. Padre Reis Lima, 1400-399 Lisboa, Portugal": {
     "name": "R. Padre Reis Lima",

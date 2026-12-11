@@ -71,7 +71,8 @@
   "bachata_community_lisbon": {
     "role": "promoter",
     "socials": {
-      "instagram": "https://www.instagram.com/bachata_community_lisbon/"
+      "instagram": "https://www.instagram.com/bachata_community_lisbon/",
+      "website": "https://book.stripe.com"
     },
     "venues": [
       "Casa Amarela",
@@ -159,9 +160,10 @@
       "Salsa",
       "Salsa Cubana",
       "Semba",
-      "Urban Kiz"
+      "Urban Kiz",
+      "Zouk"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-26"
   },
   "bus.paragem.cultural": {
     "role": "promoter",
@@ -174,7 +176,7 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2027-03-03"
+    "lastSeen": "2027-03-10"
   },
   "carlarendall": {
     "role": "teacher",
@@ -319,15 +321,18 @@
       "instagram": "https://www.instagram.com/dancasdomundo.eu/"
     },
     "venues": [
-      "Casa do Concelho de Tomar"
+      "Casa do Concelho de Tomar",
+      "R. Flores do Lima 8"
     ],
     "genres": [
       "Bachata",
       "Forró",
       "Kizomba",
-      "Salsa"
+      "Salsa",
+      "Merengue",
+      "Semba"
     ],
-    "lastSeen": "2026-12-11"
+    "lastSeen": "2026-12-20"
   },
   "dance.com.gabriel": {
     "role": "promoter",
@@ -700,9 +705,10 @@
       "Salsa",
       "Salsa Cubana",
       "Semba",
-      "Urban Kiz"
+      "Urban Kiz",
+      "Zouk"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-26"
   },
   "freedomdance.events": {
     "role": "other",
@@ -719,9 +725,10 @@
       "Latinas",
       "Kizomba",
       "Semba",
-      "Urban Kiz"
+      "Urban Kiz",
+      "Zouk"
     ],
-    "lastSeen": "2026-12-11"
+    "lastSeen": "2026-12-26"
   },
   "gdecombatentes": {
     "role": "venue",
@@ -814,7 +821,7 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2027-03-03"
+    "lastSeen": "2027-03-10"
   },
   "larosariowurlitzer": {
     "role": "dj",
@@ -898,6 +905,17 @@
       "Tango"
     ],
     "lastSeen": "2026-11-30"
+  },
+  "ma_lingua": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/ma_lingua/"
+    },
+    "venues": [
+      "Má Lingua"
+    ],
+    "genres": [],
+    "lastSeen": "2026-12-29"
   },
   "ma.tuta": {
     "role": "other",
@@ -1366,6 +1384,17 @@
       "Forró"
     ],
     "lastSeen": "2026-11-08"
+  },
+  "tributodjangolisboa": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/tributodjangolisboa/"
+    },
+    "venues": [
+      "Má Lingua"
+    ],
+    "genres": [],
+    "lastSeen": "2026-12-29"
   },
   "tropicavana_bar": {
     "role": "promoter",

@@ -47,12 +47,12 @@ describe('descrição com chips', () => {
 
   it('sem tag no título, marca os conjuntos e siglas (o app não os lê na descrição); repetidos não', () => {
     const root = editor('Latinas e Kizomba, Kizomba de novo')
-    decorateChips(root, false)
+    decorateChips(root, { titleHasTag: false, hasLocation: false })
     const [latinas, kizomba, again] = root.querySelectorAll<HTMLElement>('[data-style-chip]')
     expect(latinas.hasAttribute('data-warn')).toBe(true)
     expect(kizomba.hasAttribute('data-warn')).toBe(false)
     expect(again.hasAttribute('data-warn')).toBe(false)
-    decorateChips(root, true)
+    decorateChips(root, { titleHasTag: true, hasLocation: false })
     expect(latinas.hasAttribute('data-warn')).toBe(false)
   })
 

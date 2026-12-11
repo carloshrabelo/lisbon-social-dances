@@ -1,9 +1,13 @@
 import { genreColorClasses, OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
-import { isPending, readableInText, styleMatches } from './descriptionStyles'
+import { extractPromoters } from '../../../domain/promoters'
+import { ROLE_LABEL } from '../people/roleLabels'
+import { readableInText } from './descriptionStyles'
+import { descriptionTokens, type Token, type TokenKind } from './descriptionTokens'
 import { sameTag, tagGenres } from './styleTags'
 
-// A descrição como "div editável" (DescriptionEditor): texto com os estilos citados em chips. O DOM é
-// a fonte durante a edição; o rascunho guarda só o texto (o chip vira a palavra como foi escrita).
+// A descrição como "div editável" (DescriptionEditor): texto com o que o app identifica em chips
+// (estilos, preço, @perfis, local; ver descriptionTokens). O DOM é a fonte durante a edição; o rascunho
+// guarda só o texto (o chip vira o trecho como foi escrito).
 
 /** Espaço de largura zero depois de um chip no fim de uma linha: sem ele o cursor não para depois do chip. */
 const ANCHOR = '​'
@@ -11,20 +15,38 @@ const ANCHOR = '​'
 export const CHIP_ATTR = 'data-style-chip'
 
 // data-warn: o app não o lê na descrição (conjunto ou sigla sem tag no título), com ⚠.
+// data-muted: o app não usa este (2º preço, local com o campo Local preenchido), apagado.
 const CHIP_CLASS =
-  'data-[warn]:after:ml-1 data-[warn]:after:content-["⚠"] mx-px inline-flex cursor-grab touch-none items-center rounded-lg px-1.5 align-baseline text-[0.85em] leading-6 font-bold whitespace-nowrap select-none shadow-[inset_0_-2px_0_rgb(0_0_0/0.22)]'
+  'data-[muted]:opacity-50 data-[warn]:after:ml-1 data-[warn]:after:content-["⚠"] mx-px inline-flex cursor-grab touch-none items-center rounded-lg px-1.5 align-baseline text-[0.85em] leading-6 font-bold whitespace-nowrap select-none shadow-[inset_0_-2px_0_rgb(0_0_0/0.22)]'
 
-/** Chip de um estilo: `text` como está no texto ("salsa"), `tag` a grafia da sugestão ("Salsa"). */
-function createChip(text: string, tag: string): HTMLSpanElement {
+/** Cor e rótulo de cada tipo de chip (o estilo usa a cor do estilo e não tem rótulo). */
+const KIND: Record<Exclude<TokenKind, 'style'>, { className: string; label: string }> = {
+  price: { className: 'bg-surface-muted text-fg ring-1 ring-border', label: 'Preço' },
+  profile: { className: 'bg-brand/15 text-brand', label: 'Perfil' },
+  venue: { className: 'bg-surface-muted text-fg ring-1 ring-border', label: 'Local' },
+}
+
+/** Chip de um trecho identificado: `text` como está no texto ("salsa"), `tag` a grafia da sugestão ("Salsa") ou o @. */
+function createChip({ text, tag, kind }: Pick<Token, 'text' | 'tag' | 'kind'>): HTMLSpanElement {
   const chip = document.createElement('span')
-  const [genre] = tagGenres(tag)
   chip.setAttribute(CHIP_ATTR, '')
   chip.dataset.text = text
   chip.dataset.tag = tag
+  chip.dataset.kind = kind
   chip.contentEditable = 'false'
-  chip.title = `${tag}: arraste para mover`
-  chip.className = `${CHIP_CLASS} ${genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES}`
-  chip.textContent = text
+  chip.title = 'Arraste para mover'
+  if (kind === 'style') {
+    const [genre] = tagGenres(tag)
+    chip.className = `${CHIP_CLASS} ${genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES}`
+    chip.textContent = text
+  } else {
+    chip.className = `${CHIP_CLASS} ${KIND[kind].className}`
+    const label = document.createElement('span')
+    label.dataset.label = ''
+    label.className = 'mr-1 text-[0.7em] font-semibold tracking-wide uppercase opacity-70'
+    label.textContent = KIND[kind].label
+    chip.append(label, text)
+  }
   return chip
 }
 
@@ -52,13 +74,13 @@ function anchorChips(root: HTMLElement) {
   }
 }
 
-/** Monta o conteúdo a partir do texto, com todos os estilos em chips. */
+/** Monta o conteúdo a partir do texto, com tudo o que o app identifica em chips. */
 export function renderDescription(root: HTMLElement, text: string) {
   root.replaceChildren()
   let last = 0
-  for (const match of styleMatches(text)) {
-    root.append(text.slice(last, match.start), createChip(match.text, match.tag))
-    last = match.end
+  for (const token of descriptionTokens(text)) {
+    root.append(text.slice(last, token.start), createChip(token))
+    last = token.end
   }
   root.append(text.slice(last))
   anchorChips(root)
@@ -81,12 +103,12 @@ export function chipifyDescription(root: HTMLElement, caret: Caret | null): Care
 
   for (const node of texts) {
     const caretHere = result?.node === node ? result.offset : null
-    const matches = styleMatches(node.data).filter((match) => !isPending(node.data, match, caretHere))
+    const matches = descriptionTokens(node.data, caretHere)
     // Da direita para a esquerda: dividir o nó não muda as posições das ocorrências anteriores.
     for (const match of matches.toReversed()) {
       const middle = node.splitText(match.start)
       const after = middle.splitText(match.end - match.start)
-      middle.replaceWith(createChip(match.text, match.tag))
+      middle.replaceWith(createChip(match))
       if (result?.node === node && result.offset >= match.end) result = { node: after, offset: result.offset - match.end }
     }
   }
@@ -131,7 +153,7 @@ function padChip(chip: HTMLElement) {
 
 /** Põe um chip novo no ponto (ou no fim do texto) e devolve o chip. */
 export function insertChip(root: HTMLElement, tag: string, range: Range | null): HTMLSpanElement {
-  const chip = createChip(tag, tag)
+  const chip = createChip({ text: tag, tag, kind: 'style' })
   if (range && root.contains(range.startContainer)) range.insertNode(chip)
   else {
     const last = serializeDescription(root)
@@ -145,24 +167,45 @@ export function insertChip(root: HTMLElement, tag: string, range: Range | null):
 }
 
 /**
- * Marca, quando o título fica sem tag (vários estilos), os chips que o app não lê na descrição
- * (conjuntos e siglas: Latinas, SBK). A descrição pode repetir estilos: repetidos não são marcados.
+ * Marca os chips conforme o que o app faz com eles: estilo que ele não lê na descrição quando o título
+ * fica sem tag (⚠); o papel de cada @ (promotor, DJ, professor, local; extractPromoters, com o texto
+ * todo); e apaga o que o app não usa (os preços depois do primeiro; o local, com o campo Local preenchido).
  */
-export function decorateChips(root: HTMLElement, titleHasTag: boolean) {
+export function decorateChips(root: HTMLElement, { titleHasTag, hasLocation }: { titleHasTag: boolean; hasLocation: boolean }) {
+  const roles = new Map(extractPromoters(serializeDescription(root)).mentions.map((mention) => [mention.handle, mention.role]))
+  let pricesSeen = 0
   for (const chip of root.querySelectorAll<HTMLElement>(`[${CHIP_ATTR}]`)) {
     const tag = chip.dataset.tag ?? ''
-    const warn = !titleHasTag && !readableInText(tag)
-    chip.toggleAttribute('data-warn', warn)
-    chip.title = warn
-      ? `${tag}: com vários estilos o título fica sem tag, e o app não lê "${tag}" na descrição. Use os estilos (ex.: Salsa, Bachata).`
-      : `${tag}: arraste para mover`
+    const text = chip.dataset.text ?? ''
+    const label = chip.querySelector<HTMLElement>('[data-label]')
+    if (chip.dataset.kind === 'style') {
+      const warn = !titleHasTag && !readableInText(tag)
+      chip.toggleAttribute('data-warn', warn)
+      chip.title = warn
+        ? `${tag}: com vários estilos o título fica sem tag, e o app não lê "${tag}" na descrição. Use os estilos (ex.: Salsa, Bachata).`
+        : `Estilo ${tag}: arraste para mover`
+    } else if (chip.dataset.kind === 'profile') {
+      const role = roles.get(tag) ?? 'other'
+      const name = role === 'other' ? 'Perfil' : ROLE_LABEL[role]
+      if (label) label.textContent = name
+      chip.title = `${text}: ${name.toLowerCase()} (o papel sai do texto em volta: "Mais info:", "DJ", "aula"…)`
+    } else if (chip.dataset.kind === 'price') {
+      pricesSeen += 1
+      chip.toggleAttribute('data-muted', pricesSeen > 1)
+      chip.title = pricesSeen > 1 ? `${text}: o app usa só o primeiro preço da descrição` : `Preço lido pelo app: ${text}`
+    } else if (chip.dataset.kind === 'venue') {
+      chip.toggleAttribute('data-muted', hasLocation)
+      chip.title = hasLocation
+        ? `${text}: o campo Local está preenchido, e o app usa ele`
+        : `Local lido pelo app (o campo Local está vazio): ${text}`
+    }
   }
 }
 
 /** Tira todos os chips do estilo (e o espaço que sobraria). */
 export function removeChips(root: HTMLElement, tag: string) {
   for (const chip of root.querySelectorAll<HTMLElement>(`[${CHIP_ATTR}]`)) {
-    if (!sameTag(chip.dataset.tag ?? '', tag)) continue
+    if (chip.dataset.kind !== 'style' || !sameTag(chip.dataset.tag ?? '', tag)) continue
     const prev = chip.previousSibling
     const next = chip.nextSibling
     chip.remove()

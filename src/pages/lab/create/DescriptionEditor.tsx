@@ -21,6 +21,8 @@ export type DescriptionEditorHandle = {
   removeTag: (tag: string) => void
   /** Linha nova no fim (ex.: "Preço: …"). */
   appendLine: (line: string) => void
+  /** Troca o texto todo (exemplos de descrição). */
+  replaceText: (text: string) => void
 }
 
 type Props = {
@@ -29,9 +31,13 @@ type Props = {
   /** Texto inicial: o editor não é controlado (para recomeçar, troque a `key`). */
   initialValue: string
   onChange: (text: string) => void
+  /** Depois de colar, com o texto todo (para preencher os outros campos). */
+  onPaste?: (text: string) => void
   describedBy?: string
   /** O título tem tag: sem ela, os conjuntos e siglas na descrição ganham o aviso ⚠ (o app não os lê lá). */
   titleHasTag: boolean
+  /** O campo Local está preenchido: o local da linha do 📍 fica apagado (o app usa o campo). */
+  hasLocation: boolean
   ref?: Ref<DescriptionEditorHandle>
 }
 
@@ -48,7 +54,7 @@ const DRAG_THRESHOLD = 4
  * e o chip segue o ponteiro, flutuando. Pelo teclado, o chip se apaga com Backspace como uma letra e
  * se move recortando e colando a palavra (ela volta a ser chip).
  */
-export function DescriptionEditor({ id, initialValue, onChange, describedBy, titleHasTag, ref }: Props) {
+export function DescriptionEditor({ id, initialValue, onChange, describedBy, titleHasTag, hasLocation, onPaste, ref }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const drag = useRef<Drag | null>(null)
   const [floating, setFloating] = useState<Floating | null>(null)
@@ -62,8 +68,8 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
   }, [])
 
   useEffect(() => {
-    if (rootRef.current) decorateChips(rootRef.current, titleHasTag)
-  }, [titleHasTag])
+    if (rootRef.current) decorateChips(rootRef.current, { titleHasTag, hasLocation })
+  }, [titleHasTag, hasLocation])
 
   // Último ponto do cursor na descrição: o estilo escolhido no campo "Estilos" entra ali (senão, no fim).
   const lastCaret = useRef<Range | null>(null)
@@ -79,10 +85,11 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
   const emit = () => {
     const root = rootRef.current
     if (!root) return
-    decorateChips(root, titleHasTag)
+    decorateChips(root, { titleHasTag, hasLocation })
     const text = serializeDescription(root)
     setEmpty(!text)
     onChange(text)
+    return text
   }
 
   const chipify = (keepTyping: boolean) => {
@@ -110,6 +117,12 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
     removeTag: (tag) => {
       if (!rootRef.current) return
       removeChips(rootRef.current, tag)
+      emit()
+    },
+    replaceText: (text) => {
+      if (!rootRef.current) return
+      renderDescription(rootRef.current, text)
+      lastCaret.current = null
       emit()
     },
     appendLine: (line) => {
@@ -174,8 +187,11 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
         suppressContentEditableWarning
         spellCheck
         onInput={(event) => {
-          if (!(event.nativeEvent as InputEvent).isComposing) chipify(true)
-          emit()
+          const input = event.nativeEvent as InputEvent
+          // Texto colado está pronto: vira chip inteiro, mesmo a linha onde o cursor fica.
+          if (!input.isComposing) chipify(input.inputType !== 'insertFromPaste')
+          const text = emit()
+          if (input.inputType === 'insertFromPaste' && text) onPaste?.(text)
         }}
         onCompositionEnd={() => {
           chipify(true)

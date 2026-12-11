@@ -1,4 +1,5 @@
-import { descriptionTags, readableInText, styleMatches } from './descriptionStyles'
+import { readableInText, styleMatches } from './descriptionStyles'
+import { descriptionTags } from './descriptionTokens'
 import { sameTag, titleTag } from './styleTags'
 import { CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
 import type { GCalEvent } from '../../../domain/gcal'

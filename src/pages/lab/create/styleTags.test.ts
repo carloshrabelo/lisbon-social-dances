@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseGenres } from '../../../domain/parseGenres'
-import { descriptionTags, isPending, styleMatches } from './descriptionStyles'
+import { isPending, styleMatches } from './descriptionStyles'
+import { descriptionTags } from './descriptionTokens'
 import { effectiveTags, includedIn, matchingGroups, TAG_GROUPS, TAG_SUGGESTIONS, titleTag } from './styleTags'
 
 describe('grupos', () => {

@@ -1,4 +1,4 @@
-import { ArrowSquareOutIcon, CopyIcon, MapPinIcon, TrashIcon } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, ArrowSquareOutIcon, CopyIcon, MagicWandIcon, MapPinIcon, TrashIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
@@ -11,6 +11,8 @@ import { agendaToday } from '../../../lib/dates'
 import { readJson, writeJson, writeText } from '../../../lib/storage'
 import { BackToLab } from '../components/BackToLab'
 import { DescriptionEditor, type DescriptionEditorHandle } from './DescriptionEditor'
+import { type DescriptionFields, FIELD_LABEL, fieldsFromDescription, fillFromDescription } from './descriptionFields'
+import { DESCRIPTION_SAMPLES } from './descriptionSamples'
 import {
   checkPrice,
   descriptionPriceLine,
@@ -37,6 +39,9 @@ const KNOWN_VENUES = Object.keys(venues)
 const isDraft = (value: unknown): value is EventDraft =>
   typeof value === 'object' && value !== null && Object.keys(emptyDraft('')).every((key) => key in value)
 
+const LINK_BUTTON =
+  'inline-flex cursor-pointer items-center gap-1 rounded font-semibold text-brand hover:underline disabled:cursor-default disabled:opacity-40 disabled:hover:no-underline focus-visible:outline-2 focus-visible:outline-brand'
+
 const INPUT = 'h-11 w-full rounded-lg border border-border bg-surface px-3'
 
 /**
@@ -47,6 +52,8 @@ const INPUT = 'h-11 w-full rounded-lg border border-border bg-surface px-3'
 export default function NewEvent() {
   const [draft, setDraft] = useState<EventDraft>(() => readJson(STORAGE_KEY, emptyDraft(agendaToday()), isDraft))
   const [copied, setCopied] = useState(false)
+  // Último preenchimento pela descrição: os campos trocados e os valores de antes (para desfazer).
+  const [filled, setFilled] = useState<{ keys: (keyof DescriptionFields)[]; before: DescriptionFields & { allDay: boolean } } | null>(null)
   // A descrição não é controlada: "Limpar" troca a key para ela recomeçar vazia.
   const [editorKey, setEditorKey] = useState(0)
   const editorRef = useRef<DescriptionEditorHandle>(null)
@@ -102,10 +109,37 @@ export default function NewEvent() {
     else setPrice(shownPrice.price)
   }
 
+  // Descrição colada (ou exemplo): nome, data, horário e local saem dela (descriptionFields). Ao colar, só
+  // os campos vazios ou no valor padrão; o botão "Preencher pela descrição" troca todos os encontrados.
+  const fillFrom = (text: string, overwrite: boolean) => {
+    const result = fillFromDescription(draft, fieldsFromDescription(text, agendaToday()), emptyDraft(agendaToday()), overwrite)
+    if (!result.filled.length) {
+      setFilled(null)
+      return
+    }
+    const before = Object.fromEntries(result.filled.map((key) => [key, draft[key]]))
+    setFilled({ keys: result.filled, before: { ...before, allDay: draft.allDay } })
+    const changes = Object.fromEntries(result.filled.map((key) => [key, result.draft[key]]))
+    setDraft((current) => ({ ...current, ...changes, allDay: result.draft.allDay }))
+  }
+  const undoFill = () => {
+    if (!filled) return
+    const { before } = filled
+    setDraft((current) => ({ ...current, ...before }))
+    setFilled(null)
+  }
+
+  // Exemplo de descrição (samples/*.md): troca o texto e preenche os campos como ao colar.
+  const applySample = (text: string) => {
+    editorRef.current?.replaceText(text)
+    fillFrom(text, false)
+  }
+
   const clear = () => {
     writeText(STORAGE_KEY, null)
     setDraft(emptyDraft(agendaToday()))
     setEditorKey((key) => key + 1)
+    setFilled(null)
   }
 
   return (
@@ -124,7 +158,8 @@ export default function NewEvent() {
             <h2 className="text-lg font-semibold">Novo evento</h2>
             <p className="text-sm text-fg-muted">
               O título vai para o calendário como <code className="rounded bg-surface-muted px-1">Tag • Nome • Preço</code>, o formato que o
-              app lê. Estilos e preço que não cabem no título vão para a descrição.
+              app lê. Estilos e preço que não cabem no título vão para a descrição. Colou a descrição de outro lugar? Nome, data, horário,
+              local, estilos e preço saem dela.
             </p>
           </div>
 
@@ -238,17 +273,58 @@ export default function NewEvent() {
 
           <Field
             label="Descrição"
-            hint="Os estilos viram chips ao digitar (pode repetir) e os que não cabem no título entram aqui; arraste um chip para movê-lo. Links, @ dos organizadores, professores, DJs."
+            hint="O que o app identifica vira chip ao digitar: estilos (pode repetir), @perfis com o papel (promotor, DJ, professor), o local na linha do 📍 e o preço. Os estilos que não cabem no título entram aqui; arraste um chip para movê-lo."
           >
             {(id) => (
-              <DescriptionEditor
-                key={editorKey}
-                ref={editorRef}
-                id={id}
-                titleHasTag={!!tag}
-                initialValue={draft.description}
-                onChange={(description) => set('description', description)}
-              />
+              <>
+                <div className="flex flex-wrap items-center gap-1.5 pb-1 text-xs">
+                  <span className="text-fg-muted">Exemplos:</span>
+                  {DESCRIPTION_SAMPLES.map((sample) => (
+                    <button
+                      key={sample.name}
+                      type="button"
+                      title={sample.text}
+                      onClick={() => applySample(sample.text)}
+                      className="cursor-pointer rounded-lg border border-dashed border-border px-2 py-1 font-semibold text-fg-muted hover:border-fg-muted/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
+                    >
+                      {sample.name}
+                    </button>
+                  ))}
+                </div>
+                <DescriptionEditor
+                  key={editorKey}
+                  ref={editorRef}
+                  id={id}
+                  titleHasTag={!!tag}
+                  hasLocation={!!draft.location.trim()}
+                  initialValue={draft.description}
+                  onChange={(description) => set('description', description)}
+                  onPaste={(text) => fillFrom(text, false)}
+                />
+                <div className="flex flex-wrap items-center gap-2 pt-1.5 text-xs" aria-live="polite">
+                  {filled ? (
+                    <>
+                      <span className="text-fg-muted">
+                        Preenchido pela descrição: <b className="text-fg">{filled.keys.map((key) => FIELD_LABEL[key]).join(', ')}</b>.
+                      </span>
+                      <button type="button" onClick={undoFill} className={LINK_BUTTON}>
+                        <ArrowCounterClockwiseIcon className="size-3.5" aria-hidden="true" />
+                        Desfazer
+                      </button>
+                    </>
+                  ) : null}
+                  <button
+                    type="button"
+                    disabled={!draft.description.trim()}
+                    onClick={() => fillFrom(draft.description, true)}
+                    className={LINK_BUTTON}
+                    title="Lê nome, data, início, fim e local da descrição e troca os campos (estilos e preço já vêm dela)"
+                  >
+                    <MagicWandIcon className="size-3.5" aria-hidden="true" />
+                    Preencher os campos pela descrição
+                  </button>
+                </div>
+              </>
             )}
           </Field>
 

@@ -54,9 +54,6 @@ export function styleMatches(text: string): StyleMatch[] {
   return matches
 }
 
-/** Estilos citados na descrição, na ordem do texto. */
-export const descriptionTags = (text: string): string[] => styleMatches(text).map((match) => match.tag)
-
 /**
  * Ainda sendo digitado (não vira chip agora): o cursor está dentro ou no fim do estilo ("Salsa|": pode
  * virar "Salsas") ou o que vem depois dele até o cursor pode continuar num estilo mais longo

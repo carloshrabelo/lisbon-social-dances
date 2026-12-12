@@ -163,6 +163,18 @@ export const LAB_TOOLS = [
         'Como o app mostra os preços (chips com rótulo) no card de evento, as variações de chips com exemplos ou com os preços reais, e os formatos em texto de antes.',
     },
   },
+  {
+    path: '/lab/card-transition',
+    section: 'design',
+    title: 'Card se abre',
+    description: 'Protótipo de transição do card para os detalhes',
+    load: () => import('./design/CardTransition'),
+    card: {
+      title: 'Card se abrindo nos detalhes',
+      description:
+        'Protótipo: o card cresce até virar a tela de detalhes e o título desliza até o header (View Transitions API), comparado com o drawer atual.',
+    },
+  },
 ] as const satisfies readonly LabTool[]
 
 export type LabToolPath = (typeof LAB_TOOLS)[number]['path']

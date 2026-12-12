@@ -45,6 +45,7 @@ try {
     '/src/api/eventsCache.ts',
   )
   const { initialEventsScript } = await app.load<{ initialEventsScript: (data: unknown) => string }>('/src/api/initialEvents.ts')
+  const { slugDate } = await app.load<{ slugDate: (slug: string) => IsoDate | undefined }>('/src/domain/slug.ts')
 
   const template = readFileSync(join(outDir, 'index.html'), 'utf8')
   writeFileSync(join(outDir, '404.html'), template)
@@ -66,24 +67,41 @@ try {
     mkdirSync(join(outDir, path), { recursive: true })
     writeFileSync(join(outDir, path, 'index.html'), html)
   }
+  // Janela de eventos embutida no HTML (src/api/initialEvents.ts): a agenda e os detalhes aparecem sem
+  // esperar o SWR nem a API, que atualizam em seguida. Uma por dia de início (várias páginas repetem).
+  const cache = USE_MOCK ? undefined : readCache()
+  const agendaStart = agendaToday()
+  const windowScripts = new Map<IsoDate, string>()
+  const windowScript = (start: IsoDate) => {
+    if (!cache) return ''
+    let script = windowScripts.get(start)
+    if (script === undefined) {
+      const end = addDays(start, WINDOW_DAYS)
+      const items = itemsInWindow(cache.items, lisbonMidnight(start), lisbonMidnight(end))
+      script = initialEventsScript({ generatedAt: cache.generatedAt, page: { start, end, items } })
+      windowScripts.set(start, script)
+    }
+    return script
+  }
+  const withWindow = (html: string, start: IsoDate) => {
+    const script = windowScript(start)
+    return script ? html.replace('</head>', `${script}\n</head>`) : html
+  }
+
   for (const event of events) {
-    writePage(`event/${event.slug}`, renderEventPage(template, event, siteUrl))
+    // O mesmo início do feed que o eventsLoader escolhe para o link direto: a agenda de hoje, ou o dia
+    // do evento quando ele cai fora da primeira janela.
+    const day = slugDate(event.slug) ?? agendaStart
+    const start = day >= agendaStart && day < addDays(agendaStart, WINDOW_DAYS) ? agendaStart : day
+    writePage(`event/${event.slug}`, withWindow(renderEventPage(template, event, siteUrl), start))
     writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}event/${event.slug}/`))
   }
   for (const [from, to] of Object.entries(LEGACY_ROUTES)) writePage(from, renderRedirectPage(`${siteUrl}${to}`))
 
   const upcoming = events.filter((event) => event.end.getTime() > Date.now())
-  let home = renderHomePage(template, upcoming, siteUrl)
-  // Primeira janela da agenda no HTML (src/api/initialEvents.ts): os cards aparecem sem esperar a API.
-  const cache = USE_MOCK ? undefined : readCache()
-  if (cache) {
-    const start = agendaToday()
-    const end = addDays(start, WINDOW_DAYS)
-    const items = itemsInWindow(cache.items, lisbonMidnight(start), lisbonMidnight(end))
-    home = home.replace('</head>', `${initialEventsScript({ generatedAt: cache.generatedAt, page: { start, end, items } })}\n</head>`)
-    console.log(`prerender: ${items.length} eventos da primeira janela (${start} a ${end}) no index.html.`)
-  }
-  writeFileSync(join(outDir, 'index.html'), home)
+  // Primeira janela da agenda no index.html: os cards aparecem sem esperar a API.
+  writeFileSync(join(outDir, 'index.html'), withWindow(renderHomePage(template, upcoming, siteUrl), agendaStart))
+  if (cache) console.log(`prerender: janelas de eventos embutidas no HTML (${windowScripts.size} dias de início).`)
   writeFileSync(join(outDir, 'sitemap.xml'), renderSitemap(siteUrl, PUBLIC_ROUTES, upcoming, today))
 
   console.log(`prerender: ${events.length} páginas de evento, ${upcoming.length} no sitemap.`)

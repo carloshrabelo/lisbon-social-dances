@@ -73,3 +73,26 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
     expect(await screen.findByRole('heading', { level: 2, name: 'Evento não encontrado nas datas carregadas.' })).toBeTruthy()
   })
 })
+
+describe('skeleton then reveal', () => {
+  it('com o evento já no cache, aparece direto, sem skeleton e sem fade', async () => {
+    setViewport(1440)
+    const { container } = renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} />, {
+      queryClient,
+    })
+    await screen.findByRole('heading', { level: 2, name: event.title })
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull()
+    expect(container.innerHTML).not.toContain('animate-fade-in')
+  })
+
+  it('sem dados: mostra o skeleton e o conteúdo entra com fade no lugar dele', async () => {
+    setViewport(1440)
+    const { container } = renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} />, {
+      queryClient: testQueryClient(),
+    })
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
+    await screen.findByRole('heading', { level: 2, name: event.title })
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull()
+    expect(container.querySelectorAll('[class*="animate-fade-in"]').length).toBe(2)
+  })
+})

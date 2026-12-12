@@ -94,7 +94,7 @@ function EventFeedContent({ startDate, genres, onOpenEvent }: FeedProps) {
       {/* Uma grade só: o cabeçalho do dia ocupa a linha inteira e os cards seguem em 2 colunas
           a partir de `xl`. `data-day` é usado pela navegação por dia (useDayNavigation). */}
       {days.length > 0 && (
-        <div className={`${GRID} motion-safe:*:animate-fade-in`}>
+        <div className={GRID}>
           {days.map(({ day, events }, index) => (
             <Fragment key={day}>
               <h2

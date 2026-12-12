@@ -62,7 +62,8 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           Sem line-clamp na lista: o overflow:hidden dele faria o título inteiro desviar do espaço. No mapa
           (`clampTitle`), 2 linhas com reticências. */}
       <header>
-        <h3 className="text-lg font-semibold">
+        {/* data-vt: pedaços pareados com os detalhes, para transições (protótipo em /lab/card-transition). */}
+        <h3 data-vt="title" className="text-lg font-semibold">
           <button
             type="button"
             {...track('event.open', event.slug)}
@@ -121,7 +122,9 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           // Nome do local quebra em mais linhas quando é longo (sem reticências); o ícone fica na primeira.
           <p className="flex items-start gap-2 text-[15px] text-fg-muted sm:text-sm">
             <MapPinIcon className="mt-px size-5 shrink-0" aria-hidden="true" />
-            <span className="min-w-0 break-words">{event.venue.name}</span>
+            <span data-vt="venue" className="min-w-0 break-words">
+              {event.venue.name}
+            </span>
           </p>
         )}
         {/* Horário e preço na mesma linha, o preço à direita; preço longo quebra para a linha de baixo
@@ -130,9 +133,9 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           <span className="flex items-center gap-2 tabular-nums">
             <ClockIcon className="size-5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t.event.time}: </span>
-            {formatTimeRange(event, locale)}
+            <span data-vt="time">{formatTimeRange(event, locale)}</span>
           </span>
-          <span className="flex min-w-0 items-center gap-2">
+          <span data-vt="price" className="flex min-w-0 items-center gap-2">
             <TicketIcon className="size-5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t.event.price}: </span>
             {event.price ? <CardPrice price={event.price} locale={locale} /> : <NoPriceChips hasDescription={!!event.description} />}
@@ -142,7 +145,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
 
       {/* mt-auto: as tags ficam sempre embaixo, mesmo num card esticado (grid da lista e do mapa). */}
       <div className="mt-auto flex items-center gap-2">
-        <div className="flex min-w-0 flex-1 flex-wrap gap-2">
+        <div data-vt="genres" className="flex min-w-0 flex-1 flex-wrap gap-2">
           {event.status ? <EventStatusBadge status={event.status} /> : timing !== 'upcoming' && <EventStatusBadge status={timing} />}
           {event.genres.length > 0
             ? visibleGenres(event.genres).map((genre) => <Chip key={genre} genre={genre} />)

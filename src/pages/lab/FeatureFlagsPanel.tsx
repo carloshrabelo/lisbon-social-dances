@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { Card } from '../../components/ui/Card'
+import { Switch } from '../../components/ui/Switch'
 import { FEATURE_FLAGS, type FeatureFlag, isFeatureEnabled, setFeatureEnabled } from '../../lib/featureFlags'
 
 /** Switches das feature flags (src/lib/featureFlags.ts) no topo do /lab. Valem só neste aparelho. */
@@ -28,11 +29,6 @@ function FlagSwitch({ flag }: { flag: FeatureFlag }) {
   const labelId = useId()
   const descriptionId = useId()
 
-  const toggle = () => {
-    setFeatureEnabled(flag, !enabled)
-    setEnabled(!enabled)
-  }
-
   return (
     <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
       <div className="min-w-0 flex-1">
@@ -43,22 +39,15 @@ function FlagSwitch({ flag }: { flag: FeatureFlag }) {
           {FEATURE_FLAGS[flag]}
         </p>
       </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={enabled}
-        aria-labelledby={labelId}
-        aria-describedby={descriptionId}
-        onClick={toggle}
-        className={`relative h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-          enabled ? 'border-brand bg-brand' : 'border-border bg-surface-muted'
-        }`}
-      >
-        <span
-          aria-hidden="true"
-          className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform ${enabled ? 'translate-x-5' : ''}`}
-        />
-      </button>
+      <Switch
+        checked={enabled}
+        onChange={(checked) => {
+          setFeatureEnabled(flag, checked)
+          setEnabled(checked)
+        }}
+        labelledBy={labelId}
+        describedBy={descriptionId}
+      />
     </li>
   )
 }

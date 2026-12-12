@@ -38,7 +38,18 @@ import { FEATURE_FLAG_SURFACE, isFeatureEnabled } from '../../lib/featureFlags'
  * Conteúdo dos detalhes: usado no painel da coluna do mapa (`xl+`) e no drawer (abaixo de `xl`), que
  * mostram o título no header fixo deles (`showTitle={false}`); com o título, em /review/no-price.
  */
-export function EventDetails({ event, headingId, showTitle = true }: { event: DanceEvent; headingId?: string; showTitle?: boolean }) {
+export function EventDetails({
+  event,
+  headingId,
+  showTitle = true,
+  reveal = false,
+}: {
+  event: DanceEvent
+  headingId?: string
+  showTitle?: boolean
+  /** Entra com fade: só quando substitui o skeleton (ver useOpenedEvent em SelectedEventView). */
+  reveal?: boolean
+}) {
   const { t, locale } = useI18n()
   const tracked = useIsTracked(event.id)
   const instagramPost = t.event.instagramPost
@@ -53,14 +64,15 @@ export function EventDetails({ event, headingId, showTitle = true }: { event: Da
 
   return (
     // Reveal: entra com fade no lugar do skeleton (EventDetailsSkeleton tem o mesmo layout).
-    <div className="flex flex-1 flex-col gap-4 motion-safe:animate-fade-in">
+    <div className={`flex flex-1 flex-col gap-4 ${reveal ? 'motion-safe:animate-fade-in' : ''}`}>
       <div className="space-y-2">
         {showTitle && (
           <h2 id={headingId} tabIndex={-1} className="text-2xl font-semibold outline-none">
             {event.title}
           </h2>
         )}
-        <div className="flex flex-wrap gap-2">
+        {/* data-vt: pedaços pareados com o EventCard, para transições (protótipo em /lab/card-transition). */}
+        <div data-vt="genres" className="flex flex-wrap gap-2">
           {event.status && <EventStatusBadge status={event.status} />}
           {event.genres.length > 0
             ? visibleGenres(event.genres).map((genre) => <Chip key={genre} genre={genre} />)
@@ -71,19 +83,23 @@ export function EventDetails({ event, headingId, showTitle = true }: { event: Da
       <dl className="space-y-2 text-sm">
         <Row icon={<ClockIcon className="size-5" aria-hidden="true" />} label={t.event.when}>
           <span className="block">{formatDayHeading(lisbonDate(event.start), locale)}</span>
-          <span className="block text-fg-muted tabular-nums">{formatTimeRange(event, locale)}</span>
+          <span data-vt="time" className="block w-fit text-fg-muted tabular-nums">
+            {formatTimeRange(event, locale)}
+          </span>
         </Row>
         {event.venue && (
           <Row icon={<MapPinIcon className="size-5" aria-hidden="true" />} label={t.event.where}>
             <span className="flex items-baseline justify-between gap-2">
-              <span className="min-w-0 break-words">{event.venue.name}</span>
+              <span data-vt="venue" className="min-w-0 break-words">
+                {event.venue.name}
+              </span>
               <EventDistance venue={event.venue} />
             </span>
             {event.venue.address && <span className="block break-words text-fg-muted">{event.venue.address}</span>}
           </Row>
         )}
         {/* Chips do preço têm 28px: o ícone centraliza nessa primeira linha (e não na de texto, 20px). */}
-        <Row icon={<TicketIcon className="size-5" aria-hidden="true" />} label={t.event.price} line="h-7">
+        <Row icon={<TicketIcon className="size-5" aria-hidden="true" />} label={t.event.price} line="h-7" part="price">
           {event.price ? (
             <PriceChips price={event.price} variant="auto" locale={locale} />
           ) : (
@@ -260,14 +276,29 @@ function Description({ html }: { html: string }) {
  * altura dessa primeira linha: h-5 para texto `text-sm` (20px), h-7 para chips (28px). Com o conteúdo
  * em várias linhas, o ícone continua na primeira.
  */
-function Row({ icon, label, line = 'h-5', children }: { icon: ReactNode; label: string; line?: 'h-5' | 'h-7'; children: ReactNode }) {
+function Row({
+  icon,
+  label,
+  line = 'h-5',
+  part,
+  children,
+}: {
+  icon: ReactNode
+  label: string
+  line?: 'h-5' | 'h-7'
+  /** data-vt do conteúdo (ver o comentário dos chips). */
+  part?: string
+  children: ReactNode
+}) {
   return (
     <div className="flex gap-2">
       <dt className={`flex shrink-0 items-center text-fg-muted ${line}`}>
         {icon}
         <span className="sr-only">{label}</span>
       </dt>
-      <dd className="min-w-0 flex-1">{children}</dd>
+      <dd data-vt={part} className="min-w-0 flex-1">
+        {children}
+      </dd>
     </div>
   )
 }

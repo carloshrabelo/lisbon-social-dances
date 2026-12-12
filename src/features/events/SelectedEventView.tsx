@@ -1,5 +1,5 @@
 import { CaretLeftIcon, CalendarXIcon, XIcon } from '@phosphor-icons/react'
-import { type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef } from 'react'
+import { type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { IconButton } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Skeleton } from '../../components/ui/Skeleton'
@@ -16,7 +16,18 @@ type ViewProps = { startDate: IsoDate; slug: string; onClose: () => void }
 /** Evento aberto: undefined enquanto carrega, null se não existe nas datas carregadas. */
 type MaybeEvent = DanceEvent | null | undefined
 
-function DetailsBody({ event }: { event: MaybeEvent }) {
+/**
+ * Evento aberto e se ele deve entrar com fade: só quando o skeleton apareceu antes (skeleton then
+ * reveal). Com os dados já no HTML, no aparelho ou no cache, aparece direto, sem animação.
+ */
+function useOpenedEvent(startDate: IsoDate, slug: string): { event: MaybeEvent; reveal: boolean } {
+  const event = useEventBySlug(startDate, slug)
+  const [reveal, setReveal] = useState(event === undefined)
+  if (event === undefined && !reveal) setReveal(true)
+  return { event, reveal }
+}
+
+function DetailsBody({ event, reveal }: { event: MaybeEvent; reveal: boolean }) {
   const { t } = useI18n()
   if (event === undefined) return <EventDetailsSkeleton />
   if (event === null) {
@@ -28,14 +39,14 @@ function DetailsBody({ event }: { event: MaybeEvent }) {
     )
   }
   // O título fica no header fixo (drawer ou painel), não no corpo.
-  return <EventDetails event={event} showTitle={false} />
+  return <EventDetails event={event} showTitle={false} reveal={reveal} />
 }
 
 /**
  * Título do evento no header fixo dos detalhes (é o h2 da página: recebe o foco ao abrir). Carregando:
  * barra de skeleton; evento inexistente: "não encontrado".
  */
-function HeaderTitle({ event, id, className }: { event: MaybeEvent; id: string; className: string }) {
+function HeaderTitle({ event, reveal, id, className }: { event: MaybeEvent; reveal: boolean; id: string; className: string }) {
   const { t } = useI18n()
   return (
     <h2 id={id} tabIndex={-1} className={`min-w-0 flex-1 font-semibold break-words outline-none ${className}`}>
@@ -47,7 +58,7 @@ function HeaderTitle({ event, id, className }: { event: MaybeEvent; id: string; 
       ) : event === null ? (
         t.event.notFound
       ) : (
-        <span className="motion-safe:animate-fade-in">{event.title}</span>
+        <span className={reveal ? 'motion-safe:animate-fade-in' : undefined}>{event.title}</span>
       )}
     </h2>
   )
@@ -76,7 +87,7 @@ function useStickyHeaderHeight(header: RefObject<HTMLElement | null>, offset = 0
 export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-1' }: ViewProps & { className?: string }) {
   const headingId = useId()
   const { t } = useI18n()
-  const event = useEventBySlug(startDate, slug)
+  const { event, reveal } = useOpenedEvent(startDate, slug)
   const headerRef = useRef<HTMLDivElement>(null)
   useStickyHeaderHeight(headerRef, -16)
 
@@ -99,7 +110,7 @@ export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-
     >
       {/* -top-4 e -mt-4/pt-4: gruda na borda do card, cobrindo o padding (por onde o texto apareceria). */}
       <div ref={headerRef} className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-2 bg-surface px-4 pt-4 pb-2">
-        <HeaderTitle event={event} id={headingId} className="pt-1.5 text-xl" />
+        <HeaderTitle event={event} reveal={reveal} id={headingId} className="pt-1.5 text-xl" />
         <IconButton
           {...track('event.close')}
           label={t.event.closeDetails}
@@ -107,7 +118,7 @@ export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-
           onClick={onClose}
         />
       </div>
-      <DetailsBody event={event} />
+      <DetailsBody event={event} reveal={reveal} />
     </Card>
   )
 }
@@ -115,7 +126,7 @@ export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-
 /** Abaixo de `xl`: os detalhes abrem como uma página num drawer que entra pela direita. */
 export function EventDetailsDrawer({ startDate, slug, onClose }: ViewProps) {
   const headingId = useId()
-  const event = useEventBySlug(startDate, slug)
+  const { event, reveal } = useOpenedEvent(startDate, slug)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   useStickyHeaderHeight(headerRef)
@@ -140,10 +151,10 @@ export function EventDetailsDrawer({ startDate, slug, onClose }: ViewProps) {
       }`}
     >
       <DrawerHeader ref={headerRef} onClose={requestClose}>
-        <HeaderTitle event={event} id={headingId} className="line-clamp-2 text-lg leading-snug" />
+        <HeaderTitle event={event} reveal={reveal} id={headingId} className="line-clamp-2 text-lg leading-snug" />
       </DrawerHeader>
       <div className="mx-auto flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] max-w-3xl flex-col px-4 pt-4">
-        <DetailsBody event={event} />
+        <DetailsBody event={event} reveal={reveal} />
       </div>
     </dialog>
   )

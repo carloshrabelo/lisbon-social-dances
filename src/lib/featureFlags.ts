@@ -1,25 +1,24 @@
 import { readText, writeText } from './storage'
 
 // Feature flags no localStorage (chave `ff:<nome>`, valor "1"): recursos extras só para quem mantém o
-// calendário, escondidos do público. Lidas uma vez ao abrir o app (initFeatureFlags, em main.tsx).
-//
-// - Em dev (`pnpm dev`), todas ligam sozinhas na primeira vez; desligar à mão ("0") é respeitado.
-// - Em qualquer ambiente, `?editor` na URL liga e `?editor=0` desliga (fica salvo no aparelho).
+// calendário, escondidos do público. Começam desligadas em qualquer ambiente; liga e desliga pelo
+// switch de cada uma no /lab (FeatureFlagsPanel). Lidas a cada render de quem usa (isFeatureEnabled).
 
-const FLAGS = ['editor'] as const
-export type FeatureFlag = (typeof FLAGS)[number]
+/** As flags e o que cada uma mostra (texto do switch no /lab, sem i18n). */
+export const FEATURE_FLAGS = {
+  editor:
+    'Mostra nos detalhes do evento um botão que abre o evento no Google Agenda, para corrigir ou ajustar alguma informação direto no calendário.',
+} as const
+export type FeatureFlag = keyof typeof FEATURE_FLAGS
 
 const storageKey = (flag: FeatureFlag) => `ff:${flag}`
 
-/** Aplica o padrão de dev e o que vier na URL. Chamar antes do primeiro render. */
-export function initFeatureFlags(search = window.location.search, isDev = import.meta.env.DEV) {
-  const params = new URLSearchParams(search)
-  for (const flag of FLAGS) {
-    const key = storageKey(flag)
-    if (params.has(flag)) writeText(key, params.get(flag) === '0' ? '0' : '1')
-    else if (isDev && readText(key) === null) writeText(key, '1')
-  }
-}
+/** Fundo amarelo pontilhado e borda tracejada: marca na tela o que vem de flag. */
+export const FEATURE_FLAG_SURFACE =
+  'rounded-2xl border-2 border-dashed border-amber-400 bg-amber-400/10 bg-[radial-gradient(circle,var(--color-amber-400)_1px,transparent_1.5px)] bg-size-[10px_10px]'
 
 /** A flag está ligada neste aparelho? */
 export const isFeatureEnabled = (flag: FeatureFlag) => readText(storageKey(flag)) === '1'
+
+/** Liga ou desliga neste aparelho (desligar apaga a chave). */
+export const setFeatureEnabled = (flag: FeatureFlag, enabled: boolean) => writeText(storageKey(flag), enabled ? '1' : null)

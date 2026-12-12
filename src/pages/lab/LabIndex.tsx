@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { Card } from '../../components/ui/Card'
+import { FeatureFlagsPanel } from './FeatureFlagsPanel'
 import { LAB_SECTIONS, LAB_TOOLS, type LabToolPath } from './registry'
 
 /** Ícone do card de cada ferramenta (fora do registry para não pôr os ícones no bundle das rotas). */
@@ -41,6 +42,7 @@ export default function LabIndex() {
         <code className="rounded bg-surface-muted px-1">.env.local</code> ou para quem já está numa página do /lab. Os endereços antigos
         (/test, /teste) redirecionam para cá. A revisão fica em /review, fora do /lab, mas faz parte dele.
       </p>
+      <FeatureFlagsPanel />
       {LAB_SECTIONS.map((section) => (
         <section key={section.id} className="space-y-2">
           <h2 className="text-lg font-semibold">{section.title}</h2>

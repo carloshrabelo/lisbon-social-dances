@@ -32,7 +32,7 @@ import { eventUrl } from '../../seo/useDocumentHead'
 import { untrackEvent, useIsTracked, trackEvent } from '../tracking/trackedEvents'
 import { downloadIcs, googleCalendarUrl } from './calendarLinks'
 import { track } from '../../analytics/track'
-import { isFeatureEnabled } from '../../lib/featureFlags'
+import { FEATURE_FLAG_SURFACE, isFeatureEnabled } from '../../lib/featureFlags'
 
 /**
  * Conteúdo dos detalhes: usado no painel da coluna do mapa (`xl+`) e no drawer (abaixo de `xl`), que
@@ -118,10 +118,7 @@ export function EventDetails({ event, headingId, showTitle = true }: { event: Da
       {/* Só com a flag ff:editor (dev ou ?editor): abre o evento original no Google Agenda para editar.
           Amarelo pontilhado e borda tracejada: avisa que é recurso de flag, não do app público. */}
       {isFeatureEnabled('editor') && event.calendarUrl && (
-        <section
-          aria-label={t.event.editInCalendar}
-          className="rounded-2xl border-2 border-dashed border-amber-400 bg-amber-400/10 bg-[radial-gradient(circle,var(--color-amber-400)_1px,transparent_1.5px)] bg-size-[10px_10px] p-3"
-        >
+        <section aria-label={t.event.editInCalendar} className={`${FEATURE_FLAG_SURFACE} p-3`}>
           <a
             href={event.calendarUrl}
             target="_blank"

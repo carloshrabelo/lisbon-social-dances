@@ -183,8 +183,9 @@ Recursos extras, escondidos do público, ficam atrás de flags no `localStorage`
 | --- | --- |
 | `editor` | Nos detalhes do evento, abaixo de "Abrir no mapa": botão **Editar no calendário**, que abre o evento original no Google Agenda. |
 
-- **Em dev** (`pnpm dev`): as flags ligam sozinhas na primeira vez. Se você desligar à mão, continua desligada.
-- **Em qualquer ambiente** (inclusive produção, no celular): `?editor` na URL liga e `?editor=0` desliga. Fica salvo no aparelho.
+Todas começam desligadas, em dev e em produção. Para ligar ou desligar neste aparelho:
+
+- **No /lab**: um switch por flag, no topo da página.
 - **Pelo console do navegador** (vale na próxima abertura dos detalhes):
 
 ```js
@@ -192,13 +193,10 @@ Recursos extras, escondidos do público, ficam atrás de flags no `localStorage`
 localStorage.setItem('ff:editor', '1')
 
 // Desliga
-localStorage.setItem('ff:editor', '0')
-
-// Alterna e recarrega
-localStorage.setItem('ff:editor', localStorage.getItem('ff:editor') === '1' ? '0' : '1'); location.reload()
+localStorage.removeItem('ff:editor')
 ```
 
-Nova flag: adicione o nome em `FLAGS` (`src/lib/featureFlags.ts`) e use `isFeatureEnabled('<nome>')` no componente.
+Nova flag: adicione o nome e a descrição em `FEATURE_FLAGS` (`src/lib/featureFlags.ts`), que já cria o switch no /lab, e use `isFeatureEnabled('<nome>')` no componente (com `FEATURE_FLAG_SURFACE` para o visual amarelo).
 
 ## Como os estilos são reconhecidos
 

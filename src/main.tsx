@@ -16,6 +16,10 @@ import './pwa/installPrompt'
 import { router } from './router'
 import { onTrackedClick } from './analytics/track'
 import { connectTrackedClicks, initAnalytics, trackVisit } from './analytics/analytics'
+import { initFeatureFlags } from './lib/featureFlags'
+
+// Flags no localStorage (ff:editor...): ligadas em dev, ou com ?editor na URL (ver src/lib/featureFlags.ts).
+initFeatureFlags()
 
 // Em dev, ?track na URL mostra no console os cliques rastreados (data-track), para conferir os nomes
 // antes de ligar uma ferramenta de analytics (ver src/analytics/track.ts).

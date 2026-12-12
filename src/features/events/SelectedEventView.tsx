@@ -91,7 +91,8 @@ export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-
       variant="card"
       as="section"
       aria-labelledby={headingId}
-      className={`min-h-0 overflow-x-hidden overflow-y-auto pb-0 ${className}`}
+      // flex-col: o corpo (flex-1) ocupa a altura toda e empurra "Adicionar à agenda" para o rodapé.
+      className={`flex min-h-0 flex-col overflow-x-hidden overflow-y-auto pb-0 ${className}`}
       onKeyDown={(keyEvent) => {
         if (keyEvent.key === 'Escape') onClose()
       }}

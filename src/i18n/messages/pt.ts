@@ -58,6 +58,7 @@ export const pt = {
     distance: 'Distância',
     description: 'Descrição',
     openInMaps: 'Abrir no mapa',
+    editInCalendar: 'Editar no calendário',
     instagramPost: 'Ver no Instagram',
     share: 'Compartilhar',
     copied: 'Copiado',

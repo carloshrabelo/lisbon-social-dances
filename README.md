@@ -175,6 +175,31 @@ Os elementos clicáveis relevantes têm `data-track="<área>.<ação>"` e, quand
 - Para conferir em dev: abra o app com `?track` na URL; cada clique rastreado aparece no console como `[track] { id, value, path }`.
 - Áreas: `nav`, `dates`, `filters`, `event`, `map`, `location`, `community`, `settings`, `pwa`, `about`.
 
+## Feature flags (recursos de quem mantém o calendário)
+
+Recursos extras, escondidos do público, ficam atrás de flags no `localStorage` (chave `ff:<nome>`, valor `"1"`), definidas em `src/lib/featureFlags.ts`. Na tela, o que vem de flag aparece com fundo amarelo pontilhado e borda tracejada.
+
+| Flag | O que mostra |
+| --- | --- |
+| `editor` | Nos detalhes do evento, abaixo de "Abrir no mapa": botão **Editar no calendário**, que abre o evento original no Google Agenda. |
+
+- **Em dev** (`pnpm dev`): as flags ligam sozinhas na primeira vez. Se você desligar à mão, continua desligada.
+- **Em qualquer ambiente** (inclusive produção, no celular): `?editor` na URL liga e `?editor=0` desliga. Fica salvo no aparelho.
+- **Pelo console do navegador** (vale na próxima abertura dos detalhes):
+
+```js
+// Liga
+localStorage.setItem('ff:editor', '1')
+
+// Desliga
+localStorage.setItem('ff:editor', '0')
+
+// Alterna e recarrega
+localStorage.setItem('ff:editor', localStorage.getItem('ff:editor') === '1' ? '0' : '1'); location.reload()
+```
+
+Nova flag: adicione o nome em `FLAGS` (`src/lib/featureFlags.ts`) e use `isFeatureEnabled('<nome>')` no componente.
+
 ## Como os estilos são reconhecidos
 
 O título dos eventos segue o padrão `Tag • Nome • Preço` (ex.: `SBK • Festa na Aerlis • 7€`).

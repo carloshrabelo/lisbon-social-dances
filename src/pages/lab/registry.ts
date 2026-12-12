@@ -164,15 +164,15 @@ export const LAB_TOOLS = [
     },
   },
   {
-    path: '/lab/card-transition',
+    path: '/lab/skeleton-resize',
     section: 'design',
-    title: 'Card se abre',
-    description: 'Protótipo de transição do card para os detalhes',
-    load: () => import('./design/CardTransition'),
+    title: 'Skeleton que se ajusta',
+    description: 'Protótipo: o skeleton cresce ou diminui até o tamanho do card',
+    load: () => import('./design/SkeletonResize'),
     card: {
-      title: 'Card se abrindo nos detalhes',
+      title: 'Skeleton que se ajusta ao conteúdo',
       description:
-        'Protótipo: o card cresce até virar a tela de detalhes e o título desliza até o header (View Transitions API), comparado com o drawer atual.',
+        'Protótipo: o mesmo contêiner do skeleton anima até a altura do card que chega (medindo a altura ou com View Transition), comparado com a troca direta.',
     },
   },
 ] as const satisfies readonly LabTool[]

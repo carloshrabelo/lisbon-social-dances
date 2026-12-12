@@ -17,6 +17,34 @@
   --animate-month-previous: month-previous 200ms ease-out;
   /* Dias e cards do feed entram aos poucos (ao carregar as próximas semanas). */
   --animate-fade-in: fade-in 250ms ease-out;
+  /* Mola (passa do ponto, volta e assenta), amostrada com linear(): os cards que chegam crescem com ela (GrowIn). */
+  --ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1
+  );
 }
 
 @theme inline {

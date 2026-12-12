@@ -71,8 +71,7 @@ export function EventDetails({
             {event.title}
           </h2>
         )}
-        {/* data-vt: pedaços pareados com o EventCard, para transições (protótipo em /lab/card-transition). */}
-        <div data-vt="genres" className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {event.status && <EventStatusBadge status={event.status} />}
           {event.genres.length > 0
             ? visibleGenres(event.genres).map((genre) => <Chip key={genre} genre={genre} />)
@@ -83,23 +82,19 @@ export function EventDetails({
       <dl className="space-y-2 text-sm">
         <Row icon={<ClockIcon className="size-5" aria-hidden="true" />} label={t.event.when}>
           <span className="block">{formatDayHeading(lisbonDate(event.start), locale)}</span>
-          <span data-vt="time" className="block w-fit text-fg-muted tabular-nums">
-            {formatTimeRange(event, locale)}
-          </span>
+          <span className="block text-fg-muted tabular-nums">{formatTimeRange(event, locale)}</span>
         </Row>
         {event.venue && (
           <Row icon={<MapPinIcon className="size-5" aria-hidden="true" />} label={t.event.where}>
             <span className="flex items-baseline justify-between gap-2">
-              <span data-vt="venue" className="min-w-0 break-words">
-                {event.venue.name}
-              </span>
+              <span className="min-w-0 break-words">{event.venue.name}</span>
               <EventDistance venue={event.venue} />
             </span>
             {event.venue.address && <span className="block break-words text-fg-muted">{event.venue.address}</span>}
           </Row>
         )}
         {/* Chips do preço têm 28px: o ícone centraliza nessa primeira linha (e não na de texto, 20px). */}
-        <Row icon={<TicketIcon className="size-5" aria-hidden="true" />} label={t.event.price} line="h-7" part="price">
+        <Row icon={<TicketIcon className="size-5" aria-hidden="true" />} label={t.event.price} line="h-7">
           {event.price ? (
             <PriceChips price={event.price} variant="auto" locale={locale} />
           ) : (
@@ -276,29 +271,14 @@ function Description({ html }: { html: string }) {
  * altura dessa primeira linha: h-5 para texto `text-sm` (20px), h-7 para chips (28px). Com o conteúdo
  * em várias linhas, o ícone continua na primeira.
  */
-function Row({
-  icon,
-  label,
-  line = 'h-5',
-  part,
-  children,
-}: {
-  icon: ReactNode
-  label: string
-  line?: 'h-5' | 'h-7'
-  /** data-vt do conteúdo (ver o comentário dos chips). */
-  part?: string
-  children: ReactNode
-}) {
+function Row({ icon, label, line = 'h-5', children }: { icon: ReactNode; label: string; line?: 'h-5' | 'h-7'; children: ReactNode }) {
   return (
     <div className="flex gap-2">
       <dt className={`flex shrink-0 items-center text-fg-muted ${line}`}>
         {icon}
         <span className="sr-only">{label}</span>
       </dt>
-      <dd data-vt={part} className="min-w-0 flex-1">
-        {children}
-      </dd>
+      <dd className="min-w-0 flex-1">{children}</dd>
     </div>
   )
 }

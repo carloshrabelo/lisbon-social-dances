@@ -1,15 +1,17 @@
 import { CalendarXIcon, MagnifyingGlassIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { QueryErrorResetBoundary, useSuspenseInfiniteQuery } from '@tanstack/react-query'
-import { Fragment, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ErrorBoundary } from '../../components/ErrorBoundary'
 import { Button } from '../../components/ui/Button'
 import { Skeleton } from '../../components/ui/Skeleton'
 import { addDays, agendaToday, type IsoDate } from '../../lib/dates'
 import type { Locale } from '../../i18n/locale'
 import type { Messages } from '../../i18n/messages'
-import { eventsInfiniteQueryOptions, flattenEvents } from '../../api/queries'
+import { type DanceEventsPage, eventsInfiniteQueryOptions, flattenEvents } from '../../api/queries'
+import type { DanceEvent } from '../../domain/event'
 import { type GenreFilterValue, matchesGenres } from '../../domain/genreFilter'
 import { EventCard, EventCardSkeleton } from './EventCard'
+import { GrowIn } from './GrowIn'
 import { lastSearchedDay, shouldPauseFilteredSearch } from './filteredSearch'
 import { formatDayHeading, formatDayInSentence } from './format'
 import { useI18n } from '../../i18n/useI18n'
@@ -18,6 +20,21 @@ import { groupByDay } from './groupByDay'
 
 // 2 colunas só a partir de `2xl`: entre 1280 e 1535px, com a sidebar e o mapa, cada card teria ~260px.
 const GRID = 'grid grid-cols-1 gap-3 2xl:grid-cols-2 2xl:gap-4'
+
+/**
+ * Skeletons que acabaram de estar na tela: altura de um card e quantos se viam. Os cards que chegam no
+ * lugar deles crescem dessa altura até a sua (GrowIn); `serial` muda a cada skeleton mostrado.
+ */
+type SkeletonShown = { height: number; count: number; serial: number }
+
+/** Mede os skeletons de card visíveis dentro de `grid`. */
+function useMeasureSkeletons(onShown: (grid: HTMLElement) => void) {
+  const grid = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (grid.current) onShown(grid.current)
+  }, [onShown])
+  return grid
+}
 
 /** Feed de eventos agrupado por dia, com skeleton, erro isolado e scroll infinito. */
 type FeedProps = {
@@ -28,12 +45,18 @@ type FeedProps = {
 }
 
 export function EventFeed(props: FeedProps) {
+  const [skeleton, setSkeleton] = useState<SkeletonShown | null>(null)
+  const onSkeletonShown = useCallback((grid: HTMLElement) => {
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-card-skeleton]')].filter((card) => card.getClientRects().length > 0)
+    if (cards.length === 0) return
+    setSkeleton((previous) => ({ height: cards[0].offsetHeight, count: cards.length, serial: (previous?.serial ?? 0) + 1 }))
+  }, [])
   return (
     <QueryErrorResetBoundary>
       {({ reset }) => (
         <ErrorBoundary onReset={reset} fallback={({ reset }) => <FeedError onRetry={reset} />}>
-          <Suspense fallback={<EventFeedSkeleton />}>
-            <EventFeedContent {...props} />
+          <Suspense fallback={<EventFeedSkeleton onShown={onSkeletonShown} />}>
+            <EventFeedContent {...props} skeleton={skeleton} onSkeletonShown={onSkeletonShown} />
           </Suspense>
         </ErrorBoundary>
       )}
@@ -41,7 +64,32 @@ export function EventFeed(props: FeedProps) {
   )
 }
 
-function EventFeedContent({ startDate, genres, onOpenEvent }: FeedProps) {
+const NO_GROWTH: ReadonlyMap<string, number> = new Map()
+
+/**
+ * De que altura cada card que chegou começa (GrowIn): os primeiros, no lugar dos skeletons, da altura
+ * deles; os seguintes, se foram acrescentados no fim da lista (próxima janela), do zero. Os de uma
+ * primeira janela além dos skeletons aparecem direto: crescer empurraria o dia que a navegação procura.
+ */
+function growthFrom(arrived: readonly DanceEvent[], skeleton: SkeletonShown, appended: boolean): ReadonlyMap<string, number> {
+  const from = new Map<string, number>()
+  arrived.forEach((event, index) => {
+    if (index < skeleton.count) from.set(event.id, skeleton.height)
+    else if (appended) from.set(event.id, 0)
+  })
+  return from
+}
+
+/** `first`: início da primeira janela (a data do feed), para saber se mudou a data ou só chegou a próxima. */
+type Growth = { serial: number; first: IsoDate | undefined; pages: number; from: ReadonlyMap<string, number> }
+
+function EventFeedContent({
+  startDate,
+  genres,
+  onOpenEvent,
+  skeleton,
+  onSkeletonShown,
+}: FeedProps & { skeleton: SkeletonShown | null; onSkeletonShown: (grid: HTMLElement) => void }) {
   const { t, locale, orList } = useI18n()
   const today = agendaToday()
   const genreNames = orList(genres.map((genre) => genreLabel(genre, t)))
@@ -54,6 +102,41 @@ function EventFeedContent({ startDate, genres, onOpenEvent }: FeedProps) {
     const events = flattenEvents(data.pages).filter((event) => matchesGenres(event.genres, genres))
     return groupByDay(events, startDate, rangeEnd)
   }, [data.pages, startDate, genres])
+
+  // Skeleton then grow: só os cards que chegam depois de um skeleton crescem a partir dele. Com os dados
+  // no HTML, no aparelho ou no cache, nenhum skeleton apareceu e os cards são desenhados direto.
+  // Os eventos novos de `pages`, na ordem da tela (um evento que cruza a virada da janela vem nas duas e
+  // já estava na tela).
+  const inOrder = (pages: readonly DanceEventsPage[], before: readonly DanceEventsPage[] = []) => {
+    const ids = (list: readonly DanceEventsPage[]) => new Set(list.flatMap((page) => page.events.map((event) => event.id)))
+    const arrived = ids(pages)
+    const shown = ids(before)
+    return days.flatMap((day) => day.events).filter((event) => arrived.has(event.id) && !shown.has(event.id))
+  }
+  const [growth, setGrowth] = useState<Growth>(() => ({
+    serial: skeleton?.serial ?? 0,
+    first: data.pages[0]?.start,
+    pages: data.pages.length,
+    from: skeleton ? growthFrom(inOrder(data.pages), skeleton, false) : NO_GROWTH,
+  }))
+  const firstChanged = data.pages[0]?.start !== growth.first
+  if (firstChanged || data.pages.length !== growth.pages) {
+    // Chegou janela nova (outra data ou a próxima): cresce se um skeleton apareceu desde a última.
+    const afterSkeleton = skeleton !== null && skeleton.serial !== growth.serial
+    const before = firstChanged ? [] : data.pages.slice(0, growth.pages)
+    setGrowth({
+      serial: skeleton?.serial ?? 0,
+      first: data.pages[0]?.start,
+      pages: data.pages.length,
+      from: afterSkeleton ? growthFrom(inOrder(data.pages.slice(before.length), before), skeleton, !firstChanged) : NO_GROWTH,
+    })
+  }
+  // Passada a chegada, nada cresce de novo (um card que volta com o filtro aparece direto).
+  useEffect(() => {
+    if (growth.from.size === 0) return
+    const timer = setTimeout(() => setGrowth((current) => ({ ...current, from: NO_GROWTH })), 1000)
+    return () => clearTimeout(timer)
+  }, [growth.from])
 
   // Com filtro ativo, a busca automática para depois de 3 janelas seguidas sem resultado.
   // "Buscar mais" libera mais 3 a partir dali; trocar o filtro recomeça a contagem.
@@ -105,21 +188,16 @@ function EventFeedContent({ startDate, genres, onOpenEvent }: FeedProps) {
                 {dayLabel(day, today, t, locale)}
               </h2>
               {events.map((event) => (
-                <EventCard key={`${day}-${event.id}`} event={event} onOpen={onOpenEvent} />
+                <GrowIn key={`${day}-${event.id}`} from={growth.from.get(event.id)}>
+                  <EventCard event={event} onOpen={onOpenEvent} />
+                </GrowIn>
               ))}
             </Fragment>
           ))}
         </div>
       )}
 
-      {isFetchingNextPage && (
-        <div className={GRID}>
-          <span className="sr-only">{t.feed.loadingMore}</span>
-          <DayHeadingSkeleton className="mt-3" />
-          <EventCardSkeleton />
-          <EventCardSkeleton className="hidden 2xl:flex" />
-        </div>
-      )}
+      {isFetchingNextPage && <NextPageSkeleton onShown={onSkeletonShown} />}
 
       <div ref={sentinelRef} />
 
@@ -179,13 +257,28 @@ function DayHeadingSkeleton({ className = '' }: { className?: string }) {
   )
 }
 
-/** Primeiro carregamento: título do dia e 4 cards no mobile, 6 em 2 colunas a partir de `xl`. */
-function EventFeedSkeleton() {
+/** Próxima janela carregando, no fim da lista: título do dia e 1 card (2 em 2 colunas). */
+function NextPageSkeleton({ onShown }: { onShown: (grid: HTMLElement) => void }) {
   const { t } = useI18n()
+  const grid = useMeasureSkeletons(onShown)
+  return (
+    <div ref={grid} className={GRID}>
+      <span className="sr-only">{t.feed.loadingMore}</span>
+      <DayHeadingSkeleton className="mt-3" />
+      <EventCardSkeleton />
+      <EventCardSkeleton className="hidden 2xl:flex" />
+    </div>
+  )
+}
+
+/** Primeiro carregamento: título do dia e 4 cards no mobile, 6 em 2 colunas a partir de `xl`. */
+function EventFeedSkeleton({ onShown }: { onShown: (grid: HTMLElement) => void }) {
+  const { t } = useI18n()
+  const grid = useMeasureSkeletons(onShown)
   return (
     <div aria-busy="true" className="space-y-2">
       <span className="sr-only">{t.feed.loading}</span>
-      <div className={GRID}>
+      <div ref={grid} className={GRID}>
         <DayHeadingSkeleton />
         {Array.from({ length: 6 }, (_, i) => (
           <EventCardSkeleton key={i} className={i >= 4 ? 'hidden 2xl:flex' : ''} />

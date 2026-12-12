@@ -28,7 +28,7 @@ const ICONS: Record<LabToolPath, Icon> = {
   '/lab/icons': ShapesIcon,
   '/lab/genre-colors': PaletteIcon,
   '/lab/price-formats': TicketIcon,
-  '/lab/card-transition': ArrowsOutIcon,
+  '/lab/skeleton-resize': ArrowsOutIcon,
 }
 
 /**

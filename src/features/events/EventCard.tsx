@@ -62,8 +62,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           Sem line-clamp na lista: o overflow:hidden dele faria o título inteiro desviar do espaço. No mapa
           (`clampTitle`), 2 linhas com reticências. */}
       <header>
-        {/* data-vt: pedaços pareados com os detalhes, para transições (protótipo em /lab/card-transition). */}
-        <h3 data-vt="title" className="text-lg font-semibold">
+        <h3 className="text-lg font-semibold">
           <button
             type="button"
             {...track('event.open', event.slug)}
@@ -122,9 +121,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           // Nome do local quebra em mais linhas quando é longo (sem reticências); o ícone fica na primeira.
           <p className="flex items-start gap-2 text-[15px] text-fg-muted sm:text-sm">
             <MapPinIcon className="mt-px size-5 shrink-0" aria-hidden="true" />
-            <span data-vt="venue" className="min-w-0 break-words">
-              {event.venue.name}
-            </span>
+            <span className="min-w-0 break-words">{event.venue.name}</span>
           </p>
         )}
         {/* Horário e preço na mesma linha, o preço à direita; preço longo quebra para a linha de baixo
@@ -133,9 +130,9 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           <span className="flex items-center gap-2 tabular-nums">
             <ClockIcon className="size-5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t.event.time}: </span>
-            <span data-vt="time">{formatTimeRange(event, locale)}</span>
+            {formatTimeRange(event, locale)}
           </span>
-          <span data-vt="price" className="flex min-w-0 items-center gap-2">
+          <span className="flex min-w-0 items-center gap-2">
             <TicketIcon className="size-5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t.event.price}: </span>
             {event.price ? <CardPrice price={event.price} locale={locale} /> : <NoPriceChips hasDescription={!!event.description} />}
@@ -145,7 +142,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
 
       {/* mt-auto: as tags ficam sempre embaixo, mesmo num card esticado (grid da lista e do mapa). */}
       <div className="mt-auto flex items-center gap-2">
-        <div data-vt="genres" className="flex min-w-0 flex-1 flex-wrap gap-2">
+        <div className="flex min-w-0 flex-1 flex-wrap gap-2">
           {event.status ? <EventStatusBadge status={event.status} /> : timing !== 'upcoming' && <EventStatusBadge status={timing} />}
           {event.genres.length > 0
             ? visibleGenres(event.genres).map((genre) => <Chip key={genre} genre={genre} />)
@@ -157,14 +154,33 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
   )
 })
 
-/** Mesmas dimensões do EventCard. */
+/**
+ * Mesmas seções e dimensões do EventCard: título com o ícone do calendário no canto, local, horário com o
+ * preço à direita (os ícones de local, horário e preço são os de verdade, só o texto pulsa) (a pílula do preço tem h-7, por isso a linha é mais alta) e as tags embaixo.
+ */
 export function EventCardSkeleton({ className = '' }: { className?: string }) {
   return (
-    <Card className={`flex flex-col gap-3 ${className}`}>
-      <Skeleton className="h-7 w-3/4" />
+    <Card data-card-skeleton className={`flex flex-col gap-3 ${className}`}>
+      <div className="flex h-7 items-center justify-between gap-4">
+        <Skeleton className="h-6 w-3/4" />
+        <Skeleton rounded="rounded-md" className="size-5 shrink-0" />
+      </div>
       <div className="space-y-1.5">
-        <Skeleton className="h-5 w-1/2" />
-        <Skeleton className="h-5 w-1/3" />
+        {/* A linha do local tem a altura da do card: a linha do texto (15px no celular, 14px a partir de sm) ou o ícone com mt-px. */}
+        <div className="flex min-h-lh items-center gap-2 text-[15px] text-fg-muted sm:text-sm">
+          <MapPinIcon className="mt-px size-5 shrink-0" aria-hidden="true" />
+          <Skeleton className="h-4 w-1/2" />
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-1 items-center gap-2 text-fg-muted">
+            <ClockIcon className="size-5 shrink-0" aria-hidden="true" />
+            <Skeleton className="h-4 w-24" />
+          </div>
+          <div className="flex items-center gap-2 text-fg-muted">
+            <TicketIcon className="size-5 shrink-0" aria-hidden="true" />
+            <Skeleton rounded="rounded-xl" className="h-7 w-16" />
+          </div>
+        </div>
       </div>
       <div className="flex gap-2">
         <Skeleton rounded="rounded-xl" className="h-7 w-16" />

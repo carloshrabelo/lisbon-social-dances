@@ -47,7 +47,7 @@ function HeaderTitle({ event, id, className }: { event: MaybeEvent; id: string; 
       ) : event === null ? (
         t.event.notFound
       ) : (
-        event.title
+        <span className="motion-safe:animate-fade-in">{event.title}</span>
       )}
     </h2>
   )

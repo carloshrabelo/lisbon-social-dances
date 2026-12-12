@@ -183,6 +183,10 @@ Recursos extras, escondidos do público, ficam atrás de flags no `localStorage`
 | --- | --- |
 | `editor` | Nos detalhes do evento, abaixo de "Abrir no mapa": botão **Editar no calendário**, que abre o evento original no Google Agenda. |
 
+| Switch no /lab | `ff:editor` nos detalhes |
+|---|---|
+| ![Card "Feature flags" no /lab com o switch da ff:editor ligado](docs/screenshots/mobile-lab-flags.png) | ![Detalhes do evento com a seção amarela pontilhada e o botão Editar no calendário, abaixo de Abrir no mapa](docs/screenshots/mobile-details-editor.png) |
+
 Todas começam desligadas, em dev e em produção. Para ligar ou desligar neste aparelho:
 
 - **No /lab**: um switch por flag, no topo da página.

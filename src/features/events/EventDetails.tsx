@@ -52,7 +52,8 @@ export function EventDetails({ event, headingId, showTitle = true }: { event: Da
   const directions = venue ? navigationLink(venue) : undefined
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
+    // Reveal: entra com fade no lugar do skeleton (EventDetailsSkeleton tem o mesmo layout).
+    <div className="flex flex-1 flex-col gap-4 motion-safe:animate-fade-in">
       <div className="space-y-2">
         {showTitle && (
           <h2 id={headingId} tabIndex={-1} className="text-2xl font-semibold outline-none">
@@ -123,7 +124,7 @@ export function EventDetails({ event, headingId, showTitle = true }: { event: Da
             href={event.calendarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClassName('secondary', 'h-9 px-3 text-xs')}
+            className={buttonClassName('secondary', 'h-9 w-full px-3 text-xs')}
           >
             <PencilSimpleIcon className="size-4" aria-hidden="true" />
             {t.event.editInCalendar}
@@ -271,20 +272,63 @@ function Row({ icon, label, line = 'h-5', children }: { icon: ReactNode; label: 
   )
 }
 
-/** Enquanto os eventos carregam (ex.: link direto para /event/<slug>/). */
+/**
+ * Enquanto os eventos carregam (ex.: link direto para /event/<slug>/). Skeleton then reveal: mesmo
+ * layout e alturas dos detalhes (chips, Quando/Onde/Preço, divisor com "Abrir no mapa", descrição e a
+ * barra de "Adicionar à agenda" no rodapé), então o conteúdo entra com fade no lugar sem nada pular.
+ */
 export function EventDetailsSkeleton() {
   const { t } = useI18n()
   return (
-    <div aria-busy="true" className="space-y-4">
+    <div aria-busy="true" className="flex flex-1 flex-col gap-4">
       <span className="sr-only">{t.event.loading}</span>
-      <Skeleton className="h-8 w-3/4" />
       <div className="flex gap-2">
         <Skeleton rounded="rounded-xl" className="h-7 w-16" />
         <Skeleton rounded="rounded-xl" className="h-7 w-20" />
       </div>
-      <Skeleton className="h-10 w-1/2" />
-      <Skeleton className="h-10 w-2/3" />
-      <Skeleton className="h-11 w-48" rounded="rounded-2xl" />
+
+      <div className="space-y-2">
+        <SkeletonRow lines={['w-32', 'w-24']} />
+        <SkeletonRow lines={['w-3/4', 'w-1/2']} />
+        <div className="flex gap-2">
+          <Skeleton rounded="rounded-full" className="size-5 shrink-0 self-center" />
+          <Skeleton rounded="rounded-xl" className="h-7 w-24" />
+        </div>
+      </div>
+
+      {/* Divisor com "Abrir no mapa" (h-9), com o mesmo -mt-3/py-2 da linha real. */}
+      <div className="-mt-3 flex items-center gap-3 py-2">
+        <hr aria-hidden="true" className="h-0 flex-1 border-0 border-t-2 border-border" />
+        <Skeleton rounded="rounded-2xl" className="h-9 w-36" />
+      </div>
+
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-11/12" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-2/3" />
+      </div>
+
+      <div className="sticky bottom-0 -mx-4 mt-auto border-t-2 border-border bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="flex gap-2">
+          <Skeleton rounded="rounded-2xl" className="h-11 flex-1" />
+          <Skeleton rounded="rounded-2xl" className="size-11" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Linha de Quando/Onde: ícone de 20px e duas linhas de texto `text-sm` (20px cada). */
+function SkeletonRow({ lines }: { lines: [string, string] }) {
+  return (
+    <div className="flex gap-2">
+      <Skeleton rounded="rounded-full" className="size-5 shrink-0" />
+      <div className="min-w-0 flex-1 space-y-1 py-0.5">
+        {lines.map((width) => (
+          <Skeleton key={width} className={`h-4 ${width}`} />
+        ))}
+      </div>
     </div>
   )
 }

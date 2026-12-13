@@ -5,6 +5,7 @@ export const en: Messages = {
   nav: {
     main: 'Main navigation',
     agenda: 'Events',
+    createEvent: 'Create event',
     map: 'Explore',
     community: 'Community',
     schools: 'Schools',

@@ -3,6 +3,7 @@ import { toDanceEvent } from '../../../domain/event'
 import { labeledPrice } from '../../../domain/price/labeledPrice'
 import {
   checkPrice,
+  descriptionPriceSuggestions,
   draftAsText,
   draftPrice,
   draftStyles,
@@ -173,5 +174,16 @@ describe('priceSuggestions', () => {
       expect(checkPrice(price, false), price).toMatchObject({ level: 'ok' })
       expect(labeledPrice(price).options.length, price).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('descriptionPriceSuggestions', () => {
+  it('só formatos que o app lê na descrição; "ou" vira "|" (a tabela de valores)', () => {
+    const prices = descriptionPriceSuggestions('10 8 12').map((suggestion) => suggestion.price)
+    expect(prices).toContain('10€ | 8€ | 12€')
+    expect(prices).toContain('10€ sócios / 8€ não sócios')
+    expect(prices).toContain('Gratuito')
+    expect(prices).not.toContain('10€ ou 8€ ou 12€')
+    expect(prices.every(readsFromDescription)).toBe(true)
   })
 })

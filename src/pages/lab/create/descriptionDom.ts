@@ -3,6 +3,8 @@ import { extractPromoters } from '../../../domain/promoters'
 import { ROLE_LABEL } from '../people/roleLabels'
 import { readableInText } from './descriptionStyles'
 import { descriptionTokens, type Token, type TokenKind } from './descriptionTokens'
+import { directoryRole, socialOf } from './mentions'
+import { socialIcon } from '../../../components/ui/socialIcons'
 import { sameTag, tagGenres } from './styleTags'
 
 // A descrição como "div editável" (DescriptionEditor): texto com o que o app identifica em chips
@@ -17,12 +19,13 @@ export const CHIP_ATTR = 'data-style-chip'
 // data-warn: o app não o lê na descrição (conjunto ou sigla sem tag no título), com ⚠.
 // data-muted: o app não usa este (2º preço, local com o campo Local preenchido), apagado.
 const CHIP_CLASS =
-  'data-[muted]:opacity-50 data-[warn]:after:ml-1 data-[warn]:after:content-["⚠"] mx-px inline-flex cursor-grab touch-none items-center rounded-lg px-1.5 align-baseline text-[0.85em] leading-6 font-bold whitespace-nowrap select-none shadow-[inset_0_-2px_0_rgb(0_0_0/0.22)]'
+  'data-[muted]:opacity-50 data-[warn]:after:ml-1 data-[warn]:after:content-["⚠"] mx-px inline-flex cursor-grab touch-none items-center rounded-lg px-1.5 align-baseline text-[0.85em] leading-6 font-bold max-w-full select-none shadow-[inset_0_-2px_0_rgb(0_0_0/0.22)]'
 
 /** Cor e rótulo de cada tipo de chip (o estilo usa a cor do estilo e não tem rótulo). */
 const KIND: Record<Exclude<TokenKind, 'style'>, { className: string; label: string }> = {
-  price: { className: 'bg-surface-muted text-fg ring-1 ring-border', label: 'Preço' },
-  profile: { className: 'bg-brand/15 text-brand', label: 'Perfil' },
+  price: { className: 'bg-surface-muted text-fg ring-1 ring-border whitespace-nowrap', label: 'Preço' },
+  profile: { className: 'bg-brand/15 text-brand whitespace-nowrap', label: 'Perfil' },
+  // O local é longo (nome, rua, código postal): quebra a linha em vez de alargar o campo.
   venue: { className: 'bg-surface-muted text-fg ring-1 ring-border', label: 'Local' },
 }
 
@@ -37,7 +40,7 @@ function createChip({ text, tag, kind }: Pick<Token, 'text' | 'tag' | 'kind'>): 
   chip.title = 'Arraste para mover'
   if (kind === 'style') {
     const [genre] = tagGenres(tag)
-    chip.className = `${CHIP_CLASS} ${genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES}`
+    chip.className = `${CHIP_CLASS} whitespace-nowrap ${genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES}`
     chip.textContent = text
   } else {
     chip.className = `${CHIP_CLASS} ${KIND[kind].className}`
@@ -45,7 +48,11 @@ function createChip({ text, tag, kind }: Pick<Token, 'text' | 'tag' | 'kind'>): 
     label.dataset.label = ''
     label.className = 'mr-1 text-[0.7em] font-semibold tracking-wide uppercase opacity-70'
     label.textContent = KIND[kind].label
-    chip.append(label, text)
+    chip.append(label)
+    // @ de quem tem Instagram (ou, sem ele, Facebook) no diretório: o ícone da rede antes do @.
+    const social = kind === 'profile' ? socialOf(tag) : undefined
+    if (social) chip.append(socialIcon(social, 'mr-0.5 size-[1.05em] shrink-0'))
+    chip.append(text)
   }
   return chip
 }
@@ -185,10 +192,14 @@ export function decorateChips(root: HTMLElement, { titleHasTag, hasLocation }: {
         ? `${tag}: com vários estilos o título fica sem tag, e o app não lê "${tag}" na descrição. Use os estilos (ex.: Salsa, Bachata).`
         : `Estilo ${tag}: arraste para mover`
     } else if (chip.dataset.kind === 'profile') {
-      const role = roles.get(tag) ?? 'other'
+      // O papel sai do texto em volta; sem pista no texto, o do diretório (promoters.json).
+      const fromText = roles.get(tag)
+      const role = fromText && fromText !== 'other' ? fromText : (directoryRole(tag) ?? 'other')
       const name = role === 'other' ? 'Perfil' : ROLE_LABEL[role]
       if (label) label.textContent = name
-      chip.title = `${text}: ${name.toLowerCase()} (o papel sai do texto em volta: "Mais info:", "DJ", "aula"…)`
+      const social = socialOf(tag)
+      const network = social === 'instagram' ? ', no Instagram' : social === 'facebook' ? ', no Facebook' : ''
+      chip.title = `${text}: ${name.toLowerCase()}${network} (o papel sai do texto em volta: "Mais info:", "DJ", "aula"…)`
     } else if (chip.dataset.kind === 'price') {
       pricesSeen += 1
       chip.toggleAttribute('data-muted', pricesSeen > 1)
@@ -225,19 +236,39 @@ export function removeChips(root: HTMLElement, tag: string) {
  * Troca o chip pelo texto editado (que volta a virar chip no próximo chipifyDescription, se ainda for
  * estilo, @, preço ou local). Texto vazio tira o chip.
  */
-export function replaceChip(root: HTMLElement, chip: HTMLElement, text: string) {
-  if (text) {
-    chip.replaceWith(text)
-  } else detachChip(chip)
+export function replaceChip(root: HTMLElement, chip: HTMLElement, text: string): Range {
+  const end = document.createRange()
+  if (!text) {
+    end.setStartBefore(chip)
+    detachChip(chip)
+    root.normalize()
+    anchorChips(root)
+    return end
+  }
+  const node = document.createTextNode(text)
+  chip.replaceWith(node)
+  // O normalize junta o texto com os vizinhos no primeiro nó da sequência: o fim do texto fica nele,
+  // depois de tudo o que vinha antes.
+  // (Nós vazios saem no normalize: não podem ser o primeiro.)
+  let first: Text = node
+  let offset = text.length
+  for (let previous = node.previousSibling; previous instanceof Text; previous = previous.previousSibling) {
+    if (previous.length === 0) continue
+    first = previous
+    offset += previous.length
+  }
   root.normalize()
   anchorChips(root)
+  end.setStart(first, offset)
+  end.collapse(true)
+  return end
 }
 
 /**
  * Desvincula o local: tira o 📍 da linha do chip (é ele que faz o trecho ser lido como local, aqui e no
- * app) e deixa o texto como estava, sem chip.
+ * app) e deixa o texto como estava, sem chip. Devolve o ponto logo depois do texto (onde fica o cursor).
  */
-export function unlinkVenue(root: HTMLElement, chip: HTMLElement) {
+export function unlinkVenue(root: HTMLElement, chip: HTMLElement): Range {
   for (let node = chip.previousSibling; node; node = node.previousSibling) {
     if (!(node instanceof Text)) continue
     const pin = node.data.lastIndexOf('📍')
@@ -249,7 +280,7 @@ export function unlinkVenue(root: HTMLElement, chip: HTMLElement) {
     }
     if (lineStart >= 0) break
   }
-  replaceChip(root, chip, chip.dataset.text ?? '')
+  return replaceChip(root, chip, chip.dataset.text ?? '')
 }
 
 /** Acrescenta uma linha no fim do texto. */

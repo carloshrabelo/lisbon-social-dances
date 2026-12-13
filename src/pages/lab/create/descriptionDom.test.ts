@@ -71,8 +71,13 @@ describe('descrição com chips', () => {
   it('desvincular o local tira o 📍 da linha e deixa o texto, sem chip', () => {
     const root = editor('Festa\n📍 Clube Recreativo do Exemplo, Rua Exemplo 10, 1100-000 Lisboa\nFim')
     const chip = root.querySelector<HTMLElement>('[data-kind=venue]')!
-    unlinkVenue(root, chip)
+    const end = unlinkVenue(root, chip)
     expect(serializeDescription(root)).toBe('Festa\nClube Recreativo do Exemplo, Rua Exemplo 10, 1100-000 Lisboa\nFim')
+    // O ponto devolvido fica no fim do texto do local, antes da quebra de linha.
+    const before = document.createRange()
+    before.setStart(root, 0)
+    before.setEnd(end.startContainer, end.startOffset)
+    expect(before.toString()).toBe('Festa\nClube Recreativo do Exemplo, Rua Exemplo 10, 1100-000 Lisboa')
     chipifyDescription(root, null)
     expect(root.querySelector('[data-kind=venue]')).toBeNull()
   })

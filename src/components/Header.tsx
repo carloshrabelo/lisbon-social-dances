@@ -1,15 +1,23 @@
-import { Link, useMatches } from 'react-router'
+import { CalendarPlusIcon } from '@phosphor-icons/react'
+import { Link, useLocation, useMatches } from 'react-router'
 import { APP_NAME, APP_PARTNER, type RouteHandle } from '../app'
 import { Logo } from './Logo'
 import { useI18n } from '../i18n/useI18n'
 import { track } from '../analytics/track'
+import { isFeatureEnabled } from '../lib/featureFlags'
+import { buttonClassName } from './ui/buttonStyles'
 
-/** Nome do app, sempre, seguido do nome da página atual (handle.title), quando a rota tem um. */
+/**
+ * Nome do app, sempre, seguido do nome da página atual (handle.title), quando a rota tem um. Com a flag
+ * ff:editor, o link "Criar evento" (/new) à direita, fora da própria página.
+ */
 export default function Header() {
   const matches = useMatches()
   const { t } = useI18n()
   const handle = matches.at(-1)?.handle as RouteHandle | undefined
   const page = handle?.title?.(t)
+  const { pathname } = useLocation()
+  const createLink = isFeatureEnabled('editor') && pathname !== '/new'
 
   return (
     <header className="sticky top-0 z-10 border-b-2 border-border bg-header pt-[env(safe-area-inset-top)] text-header-fg">
@@ -46,6 +54,18 @@ export default function Header() {
             </>
           )}
         </h1>
+        {createLink && (
+          // Abaixo de `sm`, só o ícone (o nome fica no aria-label).
+          <Link
+            {...track('nav.link', '/new')}
+            to="/new"
+            aria-label={t.nav.createEvent}
+            className={buttonClassName('primary', 'h-10 shrink-0 px-3 sm:px-4')}
+          >
+            <CalendarPlusIcon className="size-5" aria-hidden="true" />
+            <span className="hidden sm:inline">{t.nav.createEvent}</span>
+          </Link>
+        )}
       </div>
     </header>
   )

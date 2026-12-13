@@ -9,6 +9,7 @@ export const pt = {
   nav: {
     main: 'Navegação principal',
     agenda: 'Agenda',
+    createEvent: 'Criar evento',
     map: 'Explorar',
     community: 'Comunidade',
     schools: 'Escolas',

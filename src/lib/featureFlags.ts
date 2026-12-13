@@ -7,7 +7,7 @@ import { readText, writeText } from './storage'
 /** As flags e o que cada uma mostra (texto do switch no /lab, sem i18n). */
 export const FEATURE_FLAGS = {
   editor:
-    'Mostra nos detalhes do evento um botão que abre o evento no Google Agenda, para corrigir ou ajustar alguma informação direto no calendário.',
+    'Mostra no header o link "Criar evento" (o formulário em /new) e, nos detalhes do evento, um botão que abre o evento no Google Agenda, para corrigir ou ajustar alguma informação direto no calendário.',
   lab: 'Mostra o Lab no menu, em qualquer página, para chegar às ferramentas internas sem precisar do link.',
 } as const
 export type FeatureFlag = keyof typeof FEATURE_FLAGS

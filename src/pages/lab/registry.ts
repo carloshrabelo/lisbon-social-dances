@@ -9,7 +9,7 @@ import type { ComponentType } from 'react'
 type Load = () => Promise<{ default: ComponentType }>
 
 export type LabPage = {
-  /** Endereço completo: '/lab/icons'; a revisão fica na raiz ('/review'), mas é do laboratório. */
+  /** Endereço completo: '/lab/icons'; a revisão ('/review') e o novo evento ('/new') ficam na raiz, mas são do laboratório. */
   path: string
   /** Título no Header e na aba do navegador (com "(lab)"). */
   title: string
@@ -38,7 +38,7 @@ export type LabTool = LabPage & {
 
 export const LAB_TOOLS = [
   {
-    path: '/lab/new-event',
+    path: '/new',
     section: 'create',
     title: 'Novo evento',
     description: 'Criar um evento com prévia do card',
@@ -187,11 +187,12 @@ export const LAB_INDEX: LabPage = {
   load: () => import('./LabIndex'),
 }
 
-/** Começo dos endereços do laboratório (/lab, /review): o menu mostra o item "Lab" neles. */
+/** Começo dos endereços do laboratório (/lab, /new, /review): o menu mostra o item "Lab" neles. */
 export const LAB_PATH_PREFIXES = [...new Set([LAB_INDEX.path, ...LAB_TOOLS.map((tool) => `/${tool.path.split('/')[1]}`)])]
 
 /** Endereços antigos → novos (de → para; `*` mantém o resto do caminho). */
 export const LAB_REDIRECTS: [from: string, to: string][] = [
+  ['/lab/new-event', '/new'],
   ['/lab/no-price', '/review/no-price'],
   ['/lab/no-venue', '/review/no-venue'],
   ['/lab/review/*', '/review/*'],

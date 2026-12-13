@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mentionQuery, type Person, suggestPeople } from './mentions'
+import { directoryRole, mentionQuery, type Person, socialOf, suggestPeople } from './mentions'
 
 describe('mentionQuery', () => {
   it('o @ no cursor, com o que já foi digitado', () => {
@@ -29,12 +29,27 @@ describe('suggestPeople', () => {
     ])
   })
 
-  it('sem texto, todos (até 6)', () => {
+  it('sem texto, todos, sem limite (a lista rola)', () => {
     expect(suggestPeople('', people)).toHaveLength(5)
-    expect(suggestPeople('').length).toBe(6)
+    expect(suggestPeople('').length).toBeGreaterThan(50)
   })
 
   it('as pessoas reais vêm do promoters.json', () => {
     expect(suggestPeople('ahistory').map((p) => p.handle)).toContain('ahistoryofswing')
+  })
+})
+
+describe('socialOf', () => {
+  it('Instagram antes do Facebook; sem rede ou fora do diretório, nada', () => {
+    expect(socialOf('rolezouk')).toBe('instagram')
+    expect(socialOf('RoleZouk')).toBe('instagram')
+    expect(socialOf('ninguem_no_diretorio')).toBeUndefined()
+  })
+})
+
+describe('directoryRole', () => {
+  it('o papel do diretório, com qualquer caixa; fora dele, nada', () => {
+    expect(directoryRole('RoleZouk')).toBe('promoter')
+    expect(directoryRole('ninguem_no_diretorio')).toBeUndefined()
   })
 })

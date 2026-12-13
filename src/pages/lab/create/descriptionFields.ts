@@ -4,7 +4,7 @@ import { addDays, type IsoDate } from '../../../lib/dates'
 import type { EventDraft } from './eventDraft'
 import { TAG_SUGGESTIONS } from './styleTags'
 
-// Campos do evento lidos de uma descrição colada (/lab/new-event): quase sempre a descrição vem de outro
+// Campos do evento lidos de uma descrição colada (/new): quase sempre a descrição vem de outro
 // lugar (Instagram, Facebook, WhatsApp) com tudo. Daqui saem nome, data, início, fim e local; estilos e
 // preço o formulário já lê da descrição (draftStyles, draftPrice).
 

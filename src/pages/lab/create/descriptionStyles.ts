@@ -1,7 +1,7 @@
 import { genresInText } from '../../../domain/parseGenres'
 import { canonicalTag, TAG_SUGGESTIONS } from './styleTags'
 
-// Estilos na descrição do formulário de criação (/lab/new-event): onde eles estão no texto, para
+// Estilos na descrição do formulário de criação (/new): onde eles estão no texto, para
 // virarem chips. O texto continua o mesmo: o chip é só a forma de mostrar a palavra.
 // - Estilos que o app lê em texto corrido (genresInText: Salsa, Kizomba…): com qualquer caixa ("salsa").
 // - Conjuntos e siglas (Latinas, SBK, WCS…), que o app não procura em texto corrido: só escritos como na

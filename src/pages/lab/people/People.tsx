@@ -5,22 +5,10 @@ import { genreColorClasses } from '../../../components/ui/genreColors'
 import promoters from '../../../content/promoters.json'
 import { type Genre, GENRES } from '../../../domain/genres'
 import type { PromoterDirectory, PromoterEntry } from '../../../domain/promoterDirectory'
-import { type Role, ROLES } from '../../../domain/promoters'
 import { BackToLab } from '../components/BackToLab'
+import { ROLE_GROUP_ORDER, ROLE_GROUP_TITLE } from './roleLabels'
 
 const DIRECTORY = Object.entries(promoters as unknown as PromoterDirectory)
-
-/** Grupos na ordem da página; papéis novos em ROLES entram no fim com o próprio nome. */
-const GROUP_TITLE: Partial<Record<Role, string>> = {
-  promoter: 'Promotores',
-  teacher: 'Professores',
-  dj: 'DJs',
-  venue: 'Locais',
-  other: 'Outros',
-}
-const ORDER: Role[] = [...(['promoter', 'teacher', 'dj', 'venue', 'other'] as Role[]), ...ROLES].filter(
-  (role, index, all) => all.indexOf(role) === index,
-)
 
 const isGenre = (value: string): value is Genre => (GENRES as readonly string[]).includes(value)
 
@@ -50,7 +38,7 @@ export default function People() {
   const visible = DIRECTORY.filter(
     ([handle, entry]) => !term || [handle, entry.name, ...(entry.aliases ?? [])].some((text) => text?.toLowerCase().includes(term)),
   )
-  const groups = ORDER.map((role) => ({
+  const groups = ROLE_GROUP_ORDER.map((role) => ({
     role,
     people: visible
       .filter(([, entry]) => entry.role === role)
@@ -79,7 +67,7 @@ export default function People() {
         <nav aria-label="Grupos" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {groups.map(({ role, people }) => (
             <a key={role} href={`#grupo-${role}`} className="font-medium text-brand hover:underline">
-              {GROUP_TITLE[role] ?? role} ({people.length})
+              {ROLE_GROUP_TITLE[role]} ({people.length})
             </a>
           ))}
         </nav>
@@ -88,7 +76,7 @@ export default function People() {
       {groups.map(({ role, people }) => (
         <section key={role} id={`grupo-${role}`} aria-labelledby={`grupo-${role}-title`} className="scroll-mt-20 space-y-2">
           <h3 id={`grupo-${role}-title`} className="text-lg font-semibold">
-            {GROUP_TITLE[role] ?? role} <span className="text-sm font-normal text-fg-muted">({people.length})</span>
+            {ROLE_GROUP_TITLE[role]} <span className="text-sm font-normal text-fg-muted">({people.length})</span>
           </h3>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {people.map(([handle, entry]) => (

@@ -1,5 +1,6 @@
 import DOMPurify from 'dompurify'
 import { genreColorClasses } from '../../components/ui/genreColors'
+import { type SocialIconKind, socialIcon } from '../../components/ui/socialIcons'
 import { genreSpansInText } from '../../domain/parseGenres'
 
 const HAS_TAGS = /<[a-z][\s\S]*>/i
@@ -23,6 +24,7 @@ export type DescriptionLabels = {
  * - URLs soltas e @perfis viram links; todos abrem em nova aba.
  * - Link cujo texto é a própria URL ganha um rótulo curto (ver `friendlyLinkText`).
  * - Os estilos que o app reconhece no texto viram tags com a cor do gênero (ver `tagGenres`).
+ * - Links do Instagram e do Facebook ganham o ícone da rede antes do texto (menos o "Ver no Instagram").
  */
 export function renderDescription(raw: string, labels: DescriptionLabels): string {
   // Sem suporte a DOMPurify, ele devolveria a entrada sem sanitizar: mostra só o texto.
@@ -49,6 +51,9 @@ export function renderDescription(raw: string, labels: DescriptionLabels): strin
       anchor.textContent = friendlyLinkText(anchor.href, labels)
       anchor.title = anchor.href // URL completa ao passar o mouse
     }
+    // "Ver no Instagram" (publicação) já diz a rede: sem ícone.
+    const network = anchor.textContent === labels.instagramPost ? undefined : socialNetwork(anchor.href)
+    if (network) anchor.prepend(socialIcon(network, 'mr-0.5 inline size-[1.05em] align-[-0.15em]'))
   }
 
   removeRepeatedLinkLines(fragment)
@@ -84,6 +89,19 @@ function removeRepeatedLinkLines(root: DocumentFragment) {
       anchor.remove()
     }
   }
+}
+
+/** Rede social do link (instagram.com, facebook.com, fb.com, fb.me), para o ícone. */
+function socialNetwork(href: string): SocialIconKind | undefined {
+  let host: string
+  try {
+    host = new URL(href).hostname.replace(/^(?:www|m)\./, '')
+  } catch {
+    return undefined
+  }
+  if (host === 'instagram.com' || host.endsWith('.instagram.com')) return 'instagram'
+  if (['facebook.com', 'fb.com', 'fb.me'].includes(host) || host.endsWith('.facebook.com')) return 'facebook'
+  return undefined
 }
 
 /**

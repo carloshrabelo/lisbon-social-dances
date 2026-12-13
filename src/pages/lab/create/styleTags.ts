@@ -1,7 +1,8 @@
+import { createSearch } from '../../../lib/search'
 import { ALIAS, GENRE_EMOJI, GENRE_GROUPS, GENRE_INCLUDES, GENRES, type Genre } from '../../../domain/genres'
 import { parseGenres } from '../../../domain/parseGenres'
 
-// Estilos do formulário de criação (/lab/new-event). Os estilos ficam como chips na descrição; daqui
+// Estilos do formulário de criação (/new). Os estilos ficam como chips na descrição; daqui
 // saem as sugestões do campo "Estilos" (por grupo), a regra de inclusão (com Latinas, Salsa já está
 // incluída) e a tag do título: com um estilo só, ele; com vários que formam uma combinação conhecida
 // (Salsa + Bachata + Kizomba), a sigla dela (SBK); senão, sem tag ("Nome • Preço").
@@ -74,15 +75,19 @@ export const TAG_GROUPS: TagGroup[] = [
   },
 ]
 
-/** Sugestões por grupo para o texto digitado: em cada grupo, as que começam com ele e depois as que o contêm. */
+// Busca dos estilos (src/lib/search): pelo nome, com erro de digitação ("bachta" → Bachata) e começo de
+// palavra ("cub" → Salsa Cubana, Cuban Salsa).
+const ALL_TAGS = [...new Set(TAG_GROUPS.flatMap((group) => group.tags))]
+const searchTags = createSearch(ALL_TAGS, { fields: { tag: (tag) => tag }, primary: (tag) => tag })
+
+/** Sugestões por grupo para o texto digitado: em cada grupo, as que combinam, da mais parecida para a menos. */
 export function matchingGroups(query: string): TagGroup[] {
-  const q = fold(query)
-  return TAG_GROUPS.map((group) => {
-    if (!q) return group
-    const starts = group.tags.filter((tag) => fold(tag).startsWith(q))
-    const contains = group.tags.filter((tag) => !starts.includes(tag) && fold(tag).includes(q))
-    return { ...group, tags: [...starts, ...contains] }
-  }).filter((group) => group.tags.length > 0)
+  if (!query.trim()) return TAG_GROUPS
+  const rank = new Map(searchTags(query).map((tag, index) => [tag, index]))
+  return TAG_GROUPS.map((group) => ({
+    ...group,
+    tags: group.tags.filter((tag) => rank.has(tag)).sort((a, b) => (rank.get(a) ?? 0) - (rank.get(b) ?? 0)),
+  })).filter((group) => group.tags.length > 0)
 }
 
 // --- Inclusão ---

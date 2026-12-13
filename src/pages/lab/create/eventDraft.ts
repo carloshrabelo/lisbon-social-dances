@@ -8,7 +8,7 @@ import { priceFromDescription } from '../../../domain/price/descriptionPrice'
 import { labeledPrice } from '../../../domain/price/labeledPrice'
 import { addDays, type IsoDate, isIsoDate, lisbonMidnight } from '../../../lib/dates'
 
-// Rascunho de evento do formulário de criação (/lab/new-event): o que a pessoa preenche → o evento no
+// Rascunho de evento do formulário de criação (/new): o que a pessoa preenche → o evento no
 // formato do calendário principal ("Tag • Nome • Preço" no título), o link do Google Agenda para criar o
 // evento e o texto para copiar. O preview passa pelo mesmo caminho do app (toDanceEvent), então o card
 // mostra exatamente o que o app vai entender.
@@ -271,4 +271,19 @@ export function priceSuggestions(input: string): PriceSuggestion[] {
   ]
   const seen = new Set<string>()
   return suggestions.filter(({ price }) => !seen.has(price) && seen.add(price))
+}
+
+/**
+ * Formatos que o app lê na descrição (para o chip de preço): os de priceSuggestions que ele já lê lá, e os
+ * de alternativas com "|" no lugar de "ou" ("10€ ou 8€" → "10€ | 8€", a tabela de valores). Os outros
+ * saem: escolhidos, deixariam de ser preço na descrição.
+ */
+export function descriptionPriceSuggestions(input: string): PriceSuggestion[] {
+  const seen = new Set<string>()
+  return priceSuggestions(input).flatMap((suggestion) => {
+    const price = readsFromDescription(suggestion.price) ? suggestion.price : suggestion.price.replace(/ ou /g, ' | ')
+    if (!readsFromDescription(price) || seen.has(price)) return []
+    seen.add(price)
+    return [{ ...suggestion, price }]
+  })
 }

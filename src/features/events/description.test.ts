@@ -50,6 +50,16 @@ describe('renderDescription', () => {
     expect(div.textContent).toContain('Aula de salsa e festa de Kizomba com @bachata_lx')
   })
 
+  it('links do Instagram e do Facebook ganham o ícone da rede; os outros e o "Ver no Instagram", não', () => {
+    const div = document.createElement('div')
+    div.innerHTML = render(
+      '@ahistoryofswing https://www.facebook.com/lisbonswing https://www.eventbrite.com/e/x https://www.instagram.com/p/abc/',
+    )
+    const icons = [...div.querySelectorAll('a')].map((a) => a.querySelector('svg')?.dataset.social ?? '-')
+    expect(icons).toEqual(['instagram', 'facebook', '-', '-'])
+    expect(div.querySelector('a')?.textContent).toBe('@ahistoryofswing')
+  })
+
   it('remove scripts, handlers e javascript:', () => {
     const html = render('<p onclick="x()">oi</p><script>alert(1)</script><a href="javascript:alert(1)">x</a>')
     expect(html).not.toMatch(/script|onclick|javascript:/)

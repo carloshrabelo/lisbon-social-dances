@@ -45,7 +45,7 @@ const LINK_BUTTON =
 const INPUT = 'h-11 w-full rounded-lg border border-border bg-surface px-3'
 
 /**
- * Criar evento (/lab/new-event): formulário com o card do app ao lado, montado pelo mesmo caminho dos
+ * Criar evento (/new): formulário com o card do app ao lado, montado pelo mesmo caminho dos
  * eventos do calendário (toDanceEvent). "Criar no Google Agenda" abre a agenda já preenchida; "Copiar
  * tudo" copia título, data, local, descrição e o link. O rascunho fica salvo no navegador.
  */
@@ -129,10 +129,24 @@ export default function NewEvent() {
     setFilled(null)
   }
 
-  // Exemplo de descrição (samples/*.md): troca o texto e preenche os campos como ao colar.
+  // Exemplo de descrição (samples/*.md): recomeça o formulário (só o calendário escolhido fica) e preenche
+  // tudo o que a descrição traz. Assim, trocar de exemplo troca também o nome, a data, o local e o título.
   const applySample = (text: string) => {
+    const empty = emptyDraft(agendaToday())
+    const start = { ...empty, calendar: draft.calendar }
+    const result = fillFromDescription(start, fieldsFromDescription(text, agendaToday()), empty, true)
+    setDraft({ ...result.draft, description: text })
+    setFilled(
+      result.filled.length
+        ? {
+            keys: result.filled,
+            before: { ...Object.fromEntries(result.filled.map((key) => [key, start[key]])), allDay: start.allDay } as DescriptionFields & {
+              allDay: boolean
+            },
+          }
+        : null,
+    )
     editorRef.current?.replaceText(text)
-    fillFrom(text, false)
   }
 
   const clear = () => {
@@ -145,7 +159,7 @@ export default function NewEvent() {
   return (
     <section className="mx-auto max-w-6xl space-y-4">
       <BackToLab />
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <Card
           as="form"
           className="space-y-4"
@@ -158,10 +172,77 @@ export default function NewEvent() {
             <h2 className="text-lg font-semibold">Novo evento</h2>
             <p className="text-sm text-fg-muted">
               O título vai para o calendário como <code className="rounded bg-surface-muted px-1">Tag • Nome • Preço</code>, o formato que o
-              app lê. Estilos e preço que não cabem no título vão para a descrição. Colou a descrição de outro lugar? Nome, data, horário,
-              local, estilos e preço saem dela.
+              app lê. Estilos e preço que não cabem no título vão para a descrição.
             </p>
           </div>
+
+          {/* Passo 1: a descrição preenche o resto (nome, data, horário, local, estilos e preço). */}
+          <div className="space-y-3">
+            <Step number={1} title="Comece pela descrição">
+              Cole a descrição de onde o evento foi divulgado (Instagram, site, WhatsApp) ou escreva aqui: nome, data, horário, local,
+              estilos e preço saem dela.
+            </Step>
+            <Field
+              label="Descrição"
+              hint="O que o app identifica vira chip ao digitar: estilos (pode repetir), @perfis com o papel (promotor, DJ, professor), o local na linha do 📍 e o preço. Os estilos que não cabem no título entram aqui; arraste um chip para movê-lo."
+            >
+              {(id) => (
+                <>
+                  <div className="flex flex-wrap items-center gap-1.5 pb-1 text-xs">
+                    <span className="text-fg-muted">Exemplos:</span>
+                    {DESCRIPTION_SAMPLES.map((sample) => (
+                      <button
+                        key={sample.name}
+                        type="button"
+                        title={sample.text}
+                        onClick={() => applySample(sample.text)}
+                        className="cursor-pointer rounded-lg border border-dashed border-border px-2 py-1 font-semibold text-fg-muted hover:border-fg-muted/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
+                      >
+                        {sample.name}
+                      </button>
+                    ))}
+                  </div>
+                  <DescriptionEditor
+                    key={editorKey}
+                    ref={editorRef}
+                    id={id}
+                    titleHasTag={!!tag}
+                    hasLocation={!!draft.location.trim()}
+                    initialValue={draft.description}
+                    onChange={(description) => set('description', description)}
+                    onPaste={(text) => fillFrom(text, false)}
+                  />
+                  <div className="flex flex-wrap items-center gap-2 pt-1.5 text-xs" aria-live="polite">
+                    {filled ? (
+                      <>
+                        <span className="text-fg-muted">
+                          Preenchido pela descrição: <b className="text-fg">{filled.keys.map((key) => FIELD_LABEL[key]).join(', ')}</b>.
+                        </span>
+                        <button type="button" onClick={undoFill} className={LINK_BUTTON}>
+                          <ArrowCounterClockwiseIcon className="size-3.5" aria-hidden="true" />
+                          Desfazer
+                        </button>
+                      </>
+                    ) : null}
+                    <button
+                      type="button"
+                      disabled={!draft.description.trim()}
+                      onClick={() => fillFrom(draft.description, true)}
+                      className={LINK_BUTTON}
+                      title="Lê nome, data, início, fim e local da descrição e troca os campos (estilos e preço já vêm dela)"
+                    >
+                      <MagicWandIcon className="size-3.5" aria-hidden="true" />
+                      Preencher os campos pela descrição
+                    </button>
+                  </div>
+                </>
+              )}
+            </Field>
+          </div>
+
+          <Step number={2} title="Confira e complete o que faltar">
+            Os campos abaixo vêm da descrição; preencha os que ficaram vazios e corrija o que o app leu errado.
+          </Step>
 
           <Field label="Nome do evento" error={nameError}>
             {(id) => <input id={id} required value={draft.name} onChange={(e) => set('name', e.target.value)} className={INPUT} />}
@@ -271,63 +352,6 @@ export default function NewEvent() {
             )}
           </Field>
 
-          <Field
-            label="Descrição"
-            hint="O que o app identifica vira chip ao digitar: estilos (pode repetir), @perfis com o papel (promotor, DJ, professor), o local na linha do 📍 e o preço. Os estilos que não cabem no título entram aqui; arraste um chip para movê-lo."
-          >
-            {(id) => (
-              <>
-                <div className="flex flex-wrap items-center gap-1.5 pb-1 text-xs">
-                  <span className="text-fg-muted">Exemplos:</span>
-                  {DESCRIPTION_SAMPLES.map((sample) => (
-                    <button
-                      key={sample.name}
-                      type="button"
-                      title={sample.text}
-                      onClick={() => applySample(sample.text)}
-                      className="cursor-pointer rounded-lg border border-dashed border-border px-2 py-1 font-semibold text-fg-muted hover:border-fg-muted/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
-                    >
-                      {sample.name}
-                    </button>
-                  ))}
-                </div>
-                <DescriptionEditor
-                  key={editorKey}
-                  ref={editorRef}
-                  id={id}
-                  titleHasTag={!!tag}
-                  hasLocation={!!draft.location.trim()}
-                  initialValue={draft.description}
-                  onChange={(description) => set('description', description)}
-                  onPaste={(text) => fillFrom(text, false)}
-                />
-                <div className="flex flex-wrap items-center gap-2 pt-1.5 text-xs" aria-live="polite">
-                  {filled ? (
-                    <>
-                      <span className="text-fg-muted">
-                        Preenchido pela descrição: <b className="text-fg">{filled.keys.map((key) => FIELD_LABEL[key]).join(', ')}</b>.
-                      </span>
-                      <button type="button" onClick={undoFill} className={LINK_BUTTON}>
-                        <ArrowCounterClockwiseIcon className="size-3.5" aria-hidden="true" />
-                        Desfazer
-                      </button>
-                    </>
-                  ) : null}
-                  <button
-                    type="button"
-                    disabled={!draft.description.trim()}
-                    onClick={() => fillFrom(draft.description, true)}
-                    className={LINK_BUTTON}
-                    title="Lê nome, data, início, fim e local da descrição e troca os campos (estilos e preço já vêm dela)"
-                  >
-                    <MagicWandIcon className="size-3.5" aria-hidden="true" />
-                    Preencher os campos pela descrição
-                  </button>
-                </div>
-              </>
-            )}
-          </Field>
-
           <Field label="Calendário" hint="Pré-seleciona o calendário no Google Agenda (só para quem pode editá-lo).">
             {(id) => (
               <select
@@ -346,18 +370,22 @@ export default function NewEvent() {
             )}
           </Field>
 
-          <div className="flex flex-wrap gap-2 border-t border-border pt-4">
-            <Button type="submit" disabled={!canSubmit}>
-              <ArrowSquareOutIcon className="size-5" aria-hidden="true" />
-              Criar no Google Agenda
+          {/* Limpar à esquerda; à direita, Copiar tudo e a ação principal (Criar no Google Agenda) por último. Sem
+              espaço numa linha, o que quebra fica à direita (justify-end). Presa embaixo enquanto o formulário rola:
+              acima da barra de navegação (h-16) até `xl`, no fim da janela depois. Ocupa a largura do card (-mx-4)
+              com o fundo dele, para os campos passarem por baixo. */}
+          <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex flex-wrap justify-end gap-2 rounded-b-2xl border-t border-border bg-surface p-4 xl:bottom-0">
+            <Button variant="ghost" onClick={clear} className="mr-auto">
+              <TrashIcon className="size-5" aria-hidden="true" />
+              Limpar
             </Button>
             <Button variant="secondary" onClick={() => void copyAll()}>
               <CopyIcon className="size-5" aria-hidden="true" />
               {copied ? 'Copiado!' : 'Copiar tudo'}
             </Button>
-            <Button variant="ghost" onClick={clear}>
-              <TrashIcon className="size-5" aria-hidden="true" />
-              Limpar
+            <Button type="submit" disabled={!canSubmit}>
+              <ArrowSquareOutIcon className="size-5" aria-hidden="true" />
+              Criar no Google Agenda
             </Button>
           </div>
         </Card>
@@ -387,6 +415,24 @@ function titleHint(styles: readonly DraftStyle[], tag: string | undefined): stri
   if (tag && effective.length === 1) return `Um estilo: vai na tag do título ("${tag} • Nome • Preço").`
   if (tag) return `${effective.join(' + ')} formam ${tag}: vai na tag do título ("${tag} • Nome • Preço").`
   return `Vários estilos (${effective.join(', ')}): o título fica sem tag; os que não estão no nome vão para a descrição.`
+}
+
+/** Passo do formulário: número na bolinha roxa, título e uma linha de explicação. */
+function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {
+  return (
+    <div className="flex gap-2.5">
+      <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-brand text-xs font-bold text-brand-fg">
+        {number}
+      </span>
+      <div>
+        <h3 className="text-sm font-semibold">
+          <span className="sr-only">{number}. </span>
+          {title}
+        </h3>
+        <p className="text-xs text-fg-muted">{children}</p>
+      </div>
+    </div>
+  )
 }
 
 function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: (id: string) => ReactNode }) {

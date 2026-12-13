@@ -3,7 +3,7 @@ import { priceFromDescription } from '../../../domain/price/descriptionPrice'
 import { locationFromDescription } from '../../../domain/venueFromDescription'
 import { isPending, styleMatches } from './descriptionStyles'
 
-// Partes da descrição que o app identifica e que viram chips no editor (/lab/new-event), como os estilos:
+// Partes da descrição que o app identifica e que viram chips no editor (/new), como os estilos:
 // - style: estilo de dança (ver descriptionStyles);
 // - price: o preço que o app lê na descrição (descriptionPrice: tabela "12€ | 10€", valor com bebida,
 //   entrada grátis);

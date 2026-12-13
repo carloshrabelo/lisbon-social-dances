@@ -1,7 +1,14 @@
 import { CheckCircleIcon, PencilSimpleIcon, PlusIcon, TicketIcon, WarningIcon, XCircleIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { PriceChips } from '../../../features/price/PriceChips'
-import { checkPrice, type DraftPrice, type PriceCheck, priceSuggestions, readsFromDescription } from './eventDraft'
+import {
+  checkPrice,
+  descriptionPriceSuggestions,
+  type DraftPrice,
+  type PriceCheck,
+  priceSuggestions,
+  readsFromDescription,
+} from './eventDraft'
 
 type Props = {
   /** O preço que o app vai ler (do título, da descrição) ou um valor escrito no nome. */
@@ -153,6 +160,7 @@ export function PriceForm({
   onPick,
   target = 'title',
   className = '',
+  fill = false,
 }: {
   id?: string
   initial: string
@@ -162,6 +170,8 @@ export function PriceForm({
   target?: 'title' | 'description'
   /** Moldura e posição (quem usa decide). */
   className?: string
+  /** Ocupa a altura que sobrar (num contêiner flex de altura limitada): só a lista de formatos rola. */
+  fill?: boolean
 }) {
   const [input, setInput] = useState(initial)
   const typed = input.trim()
@@ -184,11 +194,12 @@ export function PriceForm({
             message:
               'Não cabe no título sem tag: vai para a descrição, mas lá o app só lê tabela de valores ("12€ | 10€"), valor com bebida ou entrada grátis.',
           }
-  const suggestions = priceSuggestions(typed)
+  // Na descrição, só os formatos que o app lê lá (senão o trecho deixa de ser preço e o chip some).
+  const suggestions = inDescription ? descriptionPriceSuggestions(typed) : priceSuggestions(typed)
   const inputId = useId()
 
   return (
-    <div id={id} role="dialog" aria-label="Preço" className={`space-y-3 ${className}`}>
+    <div id={id} role="dialog" aria-label="Preço" className={`${fill ? 'flex min-h-0 flex-1 flex-col gap-3' : 'space-y-3'} ${className}`}>
       <div className="space-y-1">
         <label htmlFor={inputId} className="text-sm font-semibold">
           Valor ou texto do preço
@@ -223,9 +234,9 @@ export function PriceForm({
           </div>
         )}
       </div>
-      <div>
+      <div className={fill ? 'flex min-h-0 flex-1 flex-col' : ''}>
         <p className="mb-1 text-xs font-semibold tracking-wide text-fg-muted uppercase">Formatos que o app entende</p>
-        <ul className="max-h-72 divide-y divide-border overflow-y-auto">
+        <ul className={`divide-y divide-border overflow-y-auto ${fill ? 'min-h-0 flex-1' : 'max-h-72'}`}>
           {suggestions.map((suggestion) => (
             <li key={suggestion.price}>
               <button

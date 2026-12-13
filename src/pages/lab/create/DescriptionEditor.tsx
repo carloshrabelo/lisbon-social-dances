@@ -12,7 +12,7 @@ import {
   useState,
 } from 'react'
 import { buttonClassName } from '../../../components/ui/buttonStyles'
-import { ROLE_LABEL } from '../people/roleLabels'
+import { ROLE_GROUP_ORDER, ROLE_GROUP_TITLE } from '../people/roleLabels'
 import {
   CHIP_ATTR,
   chipifyDescription,
@@ -29,8 +29,9 @@ import {
   unlinkVenue,
 } from './descriptionDom'
 import { mentionQuery, type Person, suggestPeople } from './mentions'
-import { MapPinIcon } from '@phosphor-icons/react'
+import { FacebookLogoIcon, InstagramLogoIcon, MapPinIcon } from '@phosphor-icons/react'
 import venues from '../../../content/venues.json'
+import { createSearch } from '../../../lib/search'
 import { PriceForm } from './PriceTag'
 import { matchingGroups, sameTag, tagGenres } from './styleTags'
 import { genreColorClasses, OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
@@ -80,7 +81,11 @@ const EDITOR_SIZE: Record<string, { width: number; height: number }> = {
   venue: { width: 360, height: 360 },
   text: { width: 288, height: 130 },
 }
-const editorSize = (kind: string) => EDITOR_SIZE[kind] ?? EDITOR_SIZE.text
+/** Tamanho do balão; a largura nunca passa da janela (8px de cada lado). */
+const editorSize = (kind: string) => {
+  const size = EDITOR_SIZE[kind] ?? EDITOR_SIZE.text
+  return { ...size, width: Math.min(size.width, window.innerWidth - 16) }
+}
 
 /** Onde fica o balão do chip: abaixo dele, ou acima se não cabe embaixo; sempre dentro da largura da janela. */
 function placeEditor(chip: HTMLElement, kind: string): Pick<Editing, 'left' | 'top' | 'bottom'> {
@@ -96,11 +101,17 @@ function placeEditor(chip: HTMLElement, kind: string): Pick<Editing, 'left' | 't
 /** Locais com coordenadas (src/content/venues.json): a lista do chip de local, como no campo Local. */
 const KNOWN_VENUES = Object.keys(venues)
 
+/** Busca dos locais (src/lib/search): palavras em qualquer ordem, começo de palavra e erro de digitação. */
+const searchVenues = createSearch(KNOWN_VENUES, { fields: { venue: (venue) => venue }, primary: (venue) => venue })
+
 /** Nome de cada tipo de chip no balão de edição. */
 const KIND_NAME: Record<string, string> = { style: 'estilo', profile: 'pessoa', price: 'preço', venue: 'local' }
 
 /** Sugestões do @ sendo digitado: onde fica a lista (abaixo do cursor) e a opção ativa. */
 type Mention = { query: string; people: Person[]; left: number; top: number; active: number }
+
+/** Largura da lista do @ (w-96). */
+const MENTION_WIDTH = 384
 
 /**
  * A lista do @ conforme o texto logo antes do cursor: aberta (com as pessoas e a posição, abaixo do
@@ -116,7 +127,10 @@ function nextMention(root: HTMLElement | null, dismissed: string | null, current
   if (query === undefined || people.length === 0) return null
   const range = selection.getRangeAt(0)
   const caret = range.getClientRects()[0] ?? range.getBoundingClientRect()
-  return { query, people, left: caret.left, top: caret.bottom + 4, active: current?.query === query ? current.active : 0 }
+  // A lista (w-96, ou a janela menos 16px) não passa da borda direita da janela.
+  const width = Math.min(MENTION_WIDTH, window.innerWidth - 16)
+  const left = Math.max(8, Math.min(caret.left, window.innerWidth - width - 8))
+  return { query, people, left, top: caret.bottom + 4, active: current?.query === query ? current.active : 0 }
 }
 
 /** Distância (px) antes de o toque/clique num chip virar arrasto. */
@@ -221,24 +235,21 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
     const chip = root?.querySelectorAll<HTMLElement>(`[${CHIP_ATTR}]`)[editing?.index ?? -1]
     setEditing(null)
     if (!root || !chip) return
-    keepPlace(root, chip, () => unlinkVenue(root, chip))
+    keepPlace(root, () => unlinkVenue(root, chip))
     emit()
   }
 
   /**
-   * Muda o texto no lugar do chip sem tirar a descrição do lugar: o cursor volta logo depois do trecho
-   * (um Range acompanha as mudanças do DOM) e o foco não rola o campo para o topo.
+   * Muda o texto no lugar do chip sem tirar a descrição do lugar: o cursor vai para o ponto que `change`
+   * devolve (o fim do trecho) e o foco não rola o campo para o topo.
    */
-  const keepPlace = (root: HTMLElement, chip: HTMLElement, change: () => void) => {
+  const keepPlace = (root: HTMLElement, change: () => Range) => {
     const scrollTop = root.scrollTop
-    const after = document.createRange()
-    after.setStartAfter(chip)
-    after.collapse(true)
-    change()
+    const caret = change()
     root.focus({ preventScroll: true })
     const selection = document.getSelection()
     selection?.removeAllRanges()
-    selection?.addRange(after)
+    selection?.addRange(caret)
     root.scrollTop = scrollTop
   }
 
@@ -248,9 +259,17 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
     const chip = root?.querySelectorAll<HTMLElement>(`[${CHIP_ATTR}]`)[editing?.index ?? -1]
     if (!root || !chip) return setEditing(null)
     setEditing(null)
-    keepPlace(root, chip, () => {
-      replaceChip(root, chip, value.trim())
+    const index = editing?.index ?? -1
+    keepPlace(root, () => {
+      const end = replaceChip(root, chip, value.trim())
       chipify(false)
+      // O texto gravado volta a ser chip: o cursor fica logo depois dele.
+      const again = value.trim() && root.querySelectorAll(`[${CHIP_ATTR}]`)[index]
+      if (again) {
+        end.setStartAfter(again)
+        end.collapse(true)
+      }
+      return end
     })
     emit()
   }
@@ -423,7 +442,7 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
           people={mention.people}
           active={mention.active}
           onPick={acceptMention}
-          className="fixed z-50 max-w-72 min-w-56 rounded-xl border-2 border-border bg-surface shadow-md"
+          className="fixed z-50 w-96 max-w-[calc(100vw-16px)] rounded-xl border-2 border-border bg-surface shadow-md"
           style={{ left: mention.left, top: mention.top }}
         />
       )}
@@ -448,6 +467,20 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
 }
 
 /** Lista de pessoas (o @ ao digitar e o balão de editar pessoa): @, nome, papel e estilos. */
+/** Rola só a lista (não a página) para o item ficar à vista, abaixo do título fixo do grupo. */
+function keepInView(item: HTMLElement | null) {
+  const list = item?.closest<HTMLElement>('[role="listbox"]')
+  if (!item || !list) return
+  const header = item.parentElement?.querySelector<HTMLElement>('[data-group-title]')?.offsetHeight ?? 0
+  const top = item.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop
+  if (top - header < list.scrollTop) list.scrollTop = top - header
+  else if (top + item.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + item.offsetHeight - list.clientHeight
+}
+
+/**
+ * Lista de pessoas por grupo (promotores, professores, DJs…), com o título do grupo fixo no alto ao rolar.
+ * `people` já vem agrupado (suggestPeople): os índices de ↑/↓ seguem a ordem da tela.
+ */
 function PeopleList({
   id,
   people,
@@ -463,29 +496,59 @@ function PeopleList({
   className?: string
   style?: CSSProperties
 }) {
+  const groups = ROLE_GROUP_ORDER.flatMap((role) => {
+    const members = people.flatMap((person, index) => (person.role === role ? [{ person, index }] : []))
+    return members.length ? [{ role, members }] : []
+  })
   return (
-    <ul id={id} role="listbox" aria-label="Pessoas" className={`overflow-hidden py-1 ${className}`} style={style}>
-      {people.map((person, index) => (
-        <li
-          key={person.handle}
-          id={`${id}-${index}`}
-          role="option"
-          aria-selected={index === active}
-          // mousedown: escolhe antes de o campo perder o foco (e o cursor).
-          onMouseDown={(event) => {
-            event.preventDefault()
-            onPick(person)
-          }}
-          className="flex cursor-pointer items-baseline gap-2 px-3 py-1.5 text-sm aria-selected:bg-brand/15"
-        >
-          <span className="truncate font-semibold text-brand">@{person.handle}</span>
-          {person.name && <span className="truncate">{person.name}</span>}
-          <span className="ml-auto shrink-0 text-xs text-fg-muted">
-            {[ROLE_LABEL[person.role], ...person.genres.slice(0, 2)].join(' · ')}
-          </span>
-        </li>
+    // Todas as pessoas que combinam, rolando; o item ativo (↑/↓) fica sempre à vista.
+    <div
+      id={id}
+      role="listbox"
+      aria-label="Pessoas"
+      className={`max-h-64 overflow-y-auto overscroll-contain pb-1 ${className}`}
+      style={style}
+    >
+      {groups.map(({ role, members }) => (
+        <div key={role} role="group" aria-labelledby={`${id}-${role}`}>
+          <div
+            id={`${id}-${role}`}
+            data-group-title=""
+            className="sticky top-0 bg-surface px-3 pt-2 pb-1 text-[0.7rem] font-semibold tracking-wide text-fg-muted uppercase"
+          >
+            {ROLE_GROUP_TITLE[role]}
+          </div>
+          {members.map(({ person, index }) => (
+            <div
+              key={person.handle}
+              id={`${id}-${index}`}
+              ref={index === active ? keepInView : undefined}
+              role="option"
+              aria-selected={index === active}
+              // mousedown: escolhe antes de o campo perder o foco (e o cursor).
+              onMouseDown={(event) => {
+                event.preventDefault()
+                onPick(person)
+              }}
+              className="flex cursor-pointer items-baseline gap-2 px-3 py-1.5 text-sm aria-selected:bg-brand/15"
+            >
+              <span className="flex min-w-0 items-center gap-1 self-center font-semibold text-brand">
+                {person.social === 'instagram' ? (
+                  <InstagramLogoIcon weight="bold" className="size-4 shrink-0" aria-label="Instagram" />
+                ) : person.social === 'facebook' ? (
+                  <FacebookLogoIcon weight="bold" className="size-4 shrink-0" aria-label="Facebook" />
+                ) : null}
+                <span className="truncate">@{person.handle}</span>
+              </span>
+              {person.name && <span className="truncate">{person.name}</span>}
+              {person.genres.length > 0 && (
+                <span className="ml-auto shrink-0 text-xs text-fg-muted">{person.genres.slice(0, 2).join(' · ')}</span>
+              )}
+            </div>
+          ))}
+        </div>
       ))}
-    </ul>
+    </div>
   )
 }
 
@@ -550,8 +613,9 @@ function ChipEditor({
         event.stopPropagation()
         onClose()
       }}
-      className="fixed z-50 flex flex-col gap-2 overflow-y-auto rounded-xl border-2 border-border bg-surface p-3 shadow-md"
-      // Nunca maior que o espaço até a borda da janela (o do preço é alto): rola por dentro.
+      // O do preço não rola inteiro: só a lista de formatos (uma rolagem só). Os outros rolam por dentro.
+      className={`fixed z-50 flex flex-col gap-2 rounded-xl border-2 border-border bg-surface p-3 shadow-md ${editing.kind === 'price' ? 'overflow-hidden' : 'overflow-y-auto'}`}
+      // Nunca maior que o espaço até a borda da janela.
       style={{
         left: editing.left,
         top: editing.top,
@@ -584,7 +648,7 @@ function ChipEditor({
         />
       ) : editing.kind === 'price' ? (
         <>
-          <PriceForm initial={editing.value} withTag={withTag} target="description" onPick={onSave} />
+          <PriceForm initial={editing.value} withTag={withTag} target="description" onPick={onSave} fill />
           <div className="flex justify-end">{removeButton}</div>
         </>
       ) : (
@@ -657,7 +721,7 @@ function StyleEditor({ current, onSave, removeButton }: { current: string; onSav
 
 /**
  * Local do chip: como o campo Local (ícone, aviso de local conhecido ou novo) e a lista dos locais
- * conhecidos, que o campo filtra (todos enquanto o texto não muda). ↑/↓ e Enter ou clique escolhem;
+ * conhecidos, que o campo filtra com a busca do app (todos enquanto o texto não muda). ↑/↓ e Enter ou clique escolhem;
  * Enter sem escolha (ou Salvar) grava o texto digitado.
  */
 function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSave: (value: string) => void; removeButton: ReactNode }) {
@@ -666,8 +730,7 @@ function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSav
   const listId = useId()
   const typed = value.trim()
   const known = KNOWN_VENUES.includes(typed)
-  const q = typed.toLowerCase()
-  const options = value === initial ? KNOWN_VENUES : KNOWN_VENUES.filter((venue) => venue.toLowerCase().includes(q))
+  const options = value === initial ? KNOWN_VENUES : searchVenues(typed)
   return (
     <>
       <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">

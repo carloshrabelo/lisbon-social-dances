@@ -1,4 +1,4 @@
-// Exemplos de descrição do formulário de criação (/lab/new-event), um por arquivo em ./samples/*.md
+// Exemplos de descrição do formulário de criação (/new), um por arquivo em ./samples/*.md
 // (na ordem do nome do arquivo). Formato: a 1ª linha "# Nome" é o nome do botão; o resto, o texto que
 // entra na descrição, como está. Exemplo novo: criar o .md (os testes conferem que o app lê estilos e
 // preço nele).

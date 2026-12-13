@@ -1,4 +1,5 @@
 import { htmlToText } from '../lib/text'
+import { ALIAS, GENRES } from './genres'
 
 // Perfis do Instagram citados na descrição de um evento (@perfil ou link instagram.com/perfil), com
 // o papel de cada um deduzido do texto em volta, e frases de organização ("Organização: WCS
@@ -91,11 +92,57 @@ const DJ_FUNCTION = new Set([
   'special',
   'playlist',
 ])
+// Estilos e palavras de programação: não são nome ("DJ Dani Bahamondes Salsa", "DJs: Salsa, Bachata",
+// "Performance", "Tudo", "PM").
+const NOT_A_PERSON = new Set([
+  // Palavras dos estilos e grafias com 3 letras ou mais (sem "de", "&": "Samba de Gafieira & Vários").
+  ...[...GENRES, ...Object.keys(ALIAS)].flatMap((genre) =>
+    genre
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((word) => /^\p{L}{3,}$/u.test(word) && !['dos', 'das', 'des'].includes(word)),
+  ),
+  'latin',
+  'latino',
+  'latina',
+  'performance',
+  'performances',
+  'show',
+  'workshop',
+  'workshops',
+  'aula',
+  'aulas',
+  'class',
+  'classes',
+  'festa',
+  'party',
+  'social',
+  'tudo',
+  'todos',
+  'all',
+  'pm',
+  'am',
+  'tba',
+  'tbc',
+  'styles',
+  'estilos',
+  'baile',
+  'nosso',
+  'nossa',
+  'mestre',
+  'session',
+  'spotify',
+  'rock',
+  'vinyl',
+])
 // "Nuno Melo — Resident DJ": o nome antes do travessão, a função depois.
 const NAME_THEN_FUNCTION =
   /^[^\p{L}\n]*((?:[\p{Lu}][\p{L}'’.]*[ \t]+){0,3}[\p{Lu}][\p{L}'’.]*)[ \t]*[—–-][ \t]*(?:resident|residente|guest|convidad[oa]|special)?[ \t]*DJ\b/iu
 const isNameWord = (word: string) =>
-  /^[\p{Lu}][\p{L}'’.]*$/u.test(word) && !NOT_NAME.has(word.toLowerCase()) && !DJ_FUNCTION.has(word.toLowerCase())
+  /^[\p{Lu}][\p{L}'’.]*$/u.test(word) &&
+  !NOT_NAME.has(word.toLowerCase()) &&
+  !DJ_FUNCTION.has(word.toLowerCase()) &&
+  !NOT_A_PERSON.has(word.toLowerCase())
 const isDj = (word: string) => /^D[Jj]$/.test(word)
 // Linha de lista: "DJs: A, B e C", "Professores: Marta, Xénia, Edu & Brave" (emoji ou marcador antes, tudo bem).
 const LIST_LINE = /^[^\p{L}\n]*(djs?|deejays?|professor(?:es|as?)?|teachers?|instrutor(?:es|as?)?|instructors?)\s*:\s*(.+)$/iu
@@ -126,6 +173,7 @@ export function namedPeople(text: string): NamedSpan[] {
         const words = name.split(/\s+/)
         if (!name || name.includes('@') || /\d/.test(name) || words.length > 4 || !/^\p{Lu}/u.test(name)) continue
         if (DJ_FUNCTION.has(words[0].toLowerCase())) continue
+        if (words.some((word) => NOT_A_PERSON.has(word.toLowerCase()))) continue
         const start = offset + at + item.indexOf(name)
         found.push({ name, role, start, end: start + name.length })
       }
@@ -160,7 +208,16 @@ export function namedPeople(text: string): NamedSpan[] {
     }
     offset += line.length + 1
   }
-  return found
+  // Nome com estilo ou palavra de programação em qualquer caminho ("Cuban Salsa Party", "PM — DJ"), ou de uma
+  // letra só: não é pessoa.
+  return found.filter(
+    ({ name }) =>
+      /\p{L}.*\p{L}/u.test(name) &&
+      !name
+        .toLowerCase()
+        .split(/[\s&]+/)
+        .some((word) => NOT_A_PERSON.has(word.replace(/[()"]/g, ''))),
+  )
 }
 
 /** Papel de uma menção pelo texto da mesma linha antes dela. */

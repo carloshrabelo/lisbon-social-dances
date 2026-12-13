@@ -100,3 +100,18 @@ export async function loadCachedEvents(app: App, from: IsoDate, to: IsoDate): Pr
   }
   return eventsFromCache(cache, from, to)
 }
+
+/**
+ * Eventos em [from, to) direto da Google Calendar API, sem o cache (que só cobre de ontem a 90 dias à
+ * frente): para preencher o histórico (promoters:update --desde). Lança se a API falhar.
+ */
+export async function fetchEvents(app: App, from: IsoDate, to: IsoDate): Promise<ScriptEvent[]> {
+  const { lisbonMidnight } = await app.load<DatesModule>('/src/lib/dates.ts')
+  const { fetchCalendarItems } = await app.load<CalendarModule>('/src/api/googleCalendar.ts')
+  const { CALENDAR_SOURCES } = await app.load<SourcesModule>('/src/domain/calendarSources.ts')
+  const { cacheItem, eventsFromCache } = await app.load<CacheModule>('/src/api/eventsCache.ts')
+  const params = { timeMin: lisbonMidnight(from), timeMax: lisbonMidnight(to) }
+  const perSource = await Promise.all(CALENDAR_SOURCES.map((source) => fetchCalendarItems(source, params)))
+  const cache = { generatedAt: new Date().toISOString(), from, to, items: perSource.flat().map(cacheItem) }
+  return eventsFromCache(cache, from, to)
+}

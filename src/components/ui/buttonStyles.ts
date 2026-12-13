@@ -18,6 +18,8 @@ export const VARIANTS = {
   secondary: `border-2 border-border bg-surface text-accent shadow-[0_4px_0_var(--border)] hover:bg-surface-muted ${PRESS}`,
   ghost: 'text-fg-muted hover:bg-surface-muted hover:text-fg',
   tool: `${TOOL} ${TOOL_IDLE}`,
+  // Ferramenta interna (atrás de feature flag, como o Lab no menu): o botão principal em âmbar, tracejado.
+  internal: `border-2 border-dashed border-amber-600 bg-amber-300 text-amber-950 shadow-[0_4px_0_var(--color-amber-600)] hover:brightness-105 dark:bg-amber-400 ${PRESS}`,
 }
 
 /** Classes do botão com texto, também para links com cara de botão (ex.: Google Agenda). */

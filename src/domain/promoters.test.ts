@@ -140,6 +140,14 @@ describe('namedPeople', () => {
     ])
   })
 
+  it('estilos e palavras de programação não são nome', () => {
+    expect(
+      names(
+        'DJ Dani Bahamondes Salsa\nDJs: Salsa, Bachata, Ana\nDJ Performance\nDJ Tudo\n22 PM DJ\nPM — DJ\nCuban Salsa Party DJ\nNosso DJ\nDJ H',
+      ),
+    ).toEqual(['Dani Bahamondes:dj:DJ Dani Bahamondes', 'Ana:dj:Ana'])
+  })
+
   it('sem nome, com @ ou só a palavra: nada', () => {
     expect(names('🎧 DJ Oksi @ksuh_oh\nDJs convidados\nCom DJ\nDJs: @a @b\nmúsica com dj residente')).toEqual([])
   })

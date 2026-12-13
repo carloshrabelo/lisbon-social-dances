@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { DanceEvent } from './event'
-import { collectPromoters, mergePromoters, type PromoterEntry, similarHandles, socialOf } from './promoterDirectory'
+import directory from '../content/promoters.json'
+import names from '../content/promoter-names.json'
+import { collectPromoters, eventsOf, mergePromoters, profileNames, type PromoterEntry, similarHandles, socialOf } from './promoterDirectory'
 
 const venue = (name: string) => ({ name, location: name, address: '' })
 
@@ -83,6 +85,8 @@ describe('collectPromoters', () => {
       venues: ['Teatro A Barraca', 'Mercado'],
       genres: ['Forró', 'Samba'],
       lastSeen: '2026-12-01',
+      // Mesmo id nos três (o padrão do teste): um evento só.
+      events: [['x', 'Noite']],
     })
     // Link de evento com dois promotores não é atribuído a ninguém.
     expect(found['djay.marto'].socials.facebook).toBeUndefined()
@@ -239,5 +243,88 @@ describe('mergePromoters: citado pelo nome ligado a um perfil', () => {
       venues: ['Udance'],
       lastSeen: '2026-12-27',
     })
+  })
+})
+
+describe('eventsOf', () => {
+  const event = (id: string, description: string) => ({ id, description }) as unknown as DanceEvent
+  const entry = (aliases?: string[]): PromoterEntry => ({
+    role: 'dj',
+    socials: {},
+    venues: [],
+    genres: [],
+    lastSeen: '',
+    ...(aliases ? { aliases } : {}),
+  })
+  const events = [
+    event('a', 'DJ @ric.ornelas'),
+    event('b', '🎶 DJ Ornelas – Pista Salsa'),
+    event('c', 'Mais info: @outro'),
+    event('d', 'Com @RIC.ORNELAS'),
+  ]
+
+  it('pelo @, pelas grafias (inclusive o nome sem @) e sem diferenciar maiúsculas', () => {
+    expect(eventsOf('ric.ornelas', entry(['name:ornelas']), events).map((e) => e.id)).toEqual(['a', 'b', 'd'])
+    expect(eventsOf('ric.ornelas', entry(), events).map((e) => e.id)).toEqual(['a', 'd'])
+  })
+
+  it('quem só tem nome, pelo nome', () => {
+    expect(eventsOf('name:ornelas', { ...entry(), name: 'Ornelas' }, events).map((e) => e.id)).toEqual(['b'])
+  })
+})
+
+describe('mergePromoters: eventos', () => {
+  it('acrescenta os novos, sem repetir o id, e não apaga os que saíram da busca', () => {
+    const base: PromoterEntry = {
+      role: 'dj',
+      socials: {},
+      venues: [],
+      genres: [],
+      lastSeen: '2026-11-01',
+      events: [
+        ['a', 'Antigo'],
+        ['b', 'Festa'],
+      ],
+    }
+    const extra: PromoterEntry = {
+      role: 'dj',
+      socials: {},
+      venues: [],
+      genres: [],
+      lastSeen: '2026-12-01',
+      events: [
+        ['b', 'Festa (novo nome)'],
+        ['c', 'Nova'],
+      ],
+    }
+    expect(mergePromoters({ p: base }, { p: extra }).p.events).toEqual([
+      ['a', 'Antigo'],
+      ['b', 'Festa (novo nome)'],
+      ['c', 'Nova'],
+    ])
+  })
+})
+
+describe('profileNames', () => {
+  it('nome → Instagram de quem tem "name:<nome>" nos aliases', () => {
+    const entry = (over: Partial<PromoterEntry>): PromoterEntry => ({
+      role: 'dj',
+      socials: {},
+      venues: [],
+      genres: [],
+      lastSeen: '',
+      ...over,
+    })
+    expect(
+      profileNames({
+        raydjmusic: entry({ aliases: ['name:ray dj music'], socials: { instagram: 'https://www.instagram.com/raydjmusic/' } }),
+        'ric.ornelas': entry({ aliases: ['name:ornelas', 'ricornelas'] }),
+        outro: entry({}),
+      }),
+    ).toEqual({ ornelas: 'https://www.instagram.com/ric.ornelas/', 'ray dj music': 'https://www.instagram.com/raydjmusic/' })
+  })
+
+  it('src/content/promoter-names.json em dia com o promoters.json (senão: pnpm promoters:update)', () => {
+    expect(names).toEqual(profileNames(directory as unknown as Record<string, PromoterEntry>))
   })
 })

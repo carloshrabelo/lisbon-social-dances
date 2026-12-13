@@ -3,34 +3,56 @@
 // eventos (pnpm events:cache: os mesmos calendários do app, já com os adaptadores: o local do tango
 // vem da descrição, "Where: …", e o das danças tradicionais leva a cidade).
 //
-// Uso: pnpm venues:check [dias] [--fix]   (padrão: 60 dias a partir de hoje)
+// Também guarda os eventos de cada local já conhecido em src/content/venues/<arquivo>.json
+// ({ "events": [[id, nome]] }, um por local, só acrescentando), como os promotores.
+//
+// Uso: pnpm venues:check [dias] [--fix] [--desde AAAA-MM-DD]   (padrão: 60 dias a partir de hoje)
 //   --fix  busca as coordenadas dos locais que faltam (Nominatim e Photon, dados do OpenStreetMap)
 //          e grava em src/content/venues.json. Roda todo dia na Action "Update venues".
+//   --desde  busca também, direto na Google Calendar API, os eventos desde esse dia (histórico dos locais).
 // Saída: 2 quando faltam locais (sem --fix); 0 com --fix, mesmo que alguns não sejam encontrados.
 // Cache com mais de 6 horas é gerado de novo (VITE_GOOGLE_API_KEY do ambiente ou do .env.local).
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { geocodeLocation } from '../src/features/location/geocoding.ts'
 import { root, startApp } from './lib/app.ts'
-import { loadCachedEvents } from './lib/eventsCache.ts'
-import type { DatesModule } from './lib/types.ts'
+import { fetchEvents, loadCachedEvents } from './lib/eventsCache.ts'
+import type { DatesModule, ScriptEvent } from './lib/types.ts'
 
 type Venues = Record<string, { name: string; lat: number; lng: number }>
+type EventRef = [string, string]
+type EventListsModule = {
+  mergeEventLists: (base: readonly EventRef[], extra: readonly EventRef[]) => EventRef[]
+  venueFile: (location: string) => string
+}
 
 const VENUES_FILE = join(root, 'src/content/venues.json')
+const VENUES_FOLDER = join(root, 'src/content/venues')
 const args = process.argv.slice(2)
+const since = args[args.indexOf('--desde') + 1]
+if (args.includes('--desde') && !/^\d{4}-\d{2}-\d{2}$/.test(since ?? '')) throw new Error('--desde AAAA-MM-DD')
 const fix = args.includes('--fix')
 const days = Number(args.find((arg) => /^\d+$/.test(arg))) || 60
 
 const locations = new Map<string, number>() // location → nº de eventos
+// Eventos para as listas por local: o cache inteiro (de ontem em diante) e, com --desde, o histórico.
+let listed: ScriptEvent[] = []
+let lists: EventListsModule | undefined
 const app = await startApp({ name: 'venues', realData: true })
 try {
   const { addDays, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
+  lists = await app.load<EventListsModule>('/src/domain/eventLists.ts')
   const today = todayIso()
-  for (const event of await loadCachedEvents(app, today, addDays(today, days))) {
+  const upcoming = await loadCachedEvents(app, today, addDays(today, days))
+  for (const event of upcoming) {
     const location = event.venue?.location
     if (location) locations.set(location, (locations.get(location) ?? 0) + 1)
   }
+  const from = addDays(today, -1)
+  const recent = await loadCachedEvents(app, from, addDays(today, 90))
+  const history = since && since < from ? await fetchEvents(app, since, from) : []
+  if (history.length > 0) console.log(`Histórico: ${history.length} eventos desde ${since}.`)
+  listed = [...history, ...recent]
 } catch (error) {
   console.error(`venues:check: ${error instanceof Error ? error.message : String(error)}`)
   process.exit(1)
@@ -44,7 +66,34 @@ const missing = [...locations].filter(([location]) => !venues[location]).sort((a
 console.log(`${locations.size} locais nos próximos ${days} dias; ${missing.length} sem coordenadas em src/content/venues.json.`)
 for (const [location, count] of missing) console.log(`  (${count}×) ${location}`)
 
-if (!fix || missing.length === 0) process.exit(missing.length > 0 ? 2 : 0)
+/** Eventos de cada local conhecido (venues.json), um arquivo por local; só reescreve o que mudou. */
+function writeEventLists() {
+  if (!lists) return
+  const { mergeEventLists, venueFile } = lists
+  const byLocation = new Map<string, EventRef[]>()
+  for (const event of listed) {
+    const location = event.venue?.location
+    if (!location || !venues[location]) continue
+    byLocation.set(location, [...(byLocation.get(location) ?? []), [event.id, event.title]])
+  }
+  mkdirSync(VENUES_FOLDER, { recursive: true })
+  let changed = 0
+  for (const [location, found] of byLocation) {
+    const path = join(VENUES_FOLDER, venueFile(location))
+    const stored = existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as { events: EventRef[] }).events : []
+    const content = `${JSON.stringify({ events: mergeEventLists(stored, found) }, null, 2)}\n`
+    if (!existsSync(path) || readFileSync(path, 'utf8') !== content) {
+      writeFileSync(path, content)
+      changed++
+    }
+  }
+  console.log(`Eventos por local: ${byLocation.size} locais com eventos; ${changed} arquivos em src/content/venues/ atualizados.`)
+}
+
+if (!fix || missing.length === 0) {
+  writeEventLists()
+  process.exit(missing.length > 0 && !fix ? 2 : 0)
+}
 
 // --fix: para cada consulta, Nominatim e depois Photon (ver src/features/location/geocoding.ts).
 console.log('\nGeocodificando…')
@@ -67,4 +116,6 @@ for (const [location] of missing) {
 const sorted = Object.fromEntries(Object.entries(venues).sort(([a], [b]) => a.localeCompare(b)))
 writeFileSync(VENUES_FILE, `${JSON.stringify(sorted, null, 2)}\n`)
 console.log(`\n${missing.length - notFound.length} adicionados em src/content/venues.json; ${notFound.length} não encontrados.`)
+// Depois de geocodificar: os locais novos já entram nas listas.
+writeEventLists()
 // Com --fix, não encontrar alguns locais não é erro (a Action diária tenta de novo amanhã).

@@ -102,6 +102,29 @@ async function fetchApiEvents(calendarId: string, { timeMin, timeMax, signal }: 
   return items.filter((e) => e.status !== 'cancelled')
 }
 
+/**
+ * Um evento pelo id do Google, em qualquer data (o diretório guarda só o id e o nome): tenta cada
+ * calendário, na ordem, até achar. undefined se nenhum tem (apagado ou cancelado). No mock, procura nos
+ * eventos de exemplo.
+ */
+export async function fetchEventById(id: string, signal?: AbortSignal): Promise<GCalEvent | undefined> {
+  if (USE_MOCK) return (await loadMockItems()).find((item) => item.id === id)
+  for (const { source, calendarId, adapt } of SOURCES) {
+    const url = new URL(
+      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${encodeURIComponent(id)}`,
+    )
+    url.search = new URLSearchParams({ key: GOOGLE_API_KEY }).toString()
+    const response = await fetch(url, { signal })
+    // 404 (ou 400, id de outro calendário): tenta o próximo.
+    if (response.status === 404 || response.status === 400) continue
+    if (!response.ok) throw new Error(`Falha ao buscar o evento (HTTP ${response.status}).`)
+    const item = (await response.json()) as GCalEvent
+    if (item.status === 'cancelled') return undefined
+    return { ...(adapt ? adapt(item) : item), source }
+  }
+  return undefined
+}
+
 // ---------------------------------------------------------------------------
 // Mock
 

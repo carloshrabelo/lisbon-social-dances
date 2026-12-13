@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { htmlToText, levenshtein } from './text'
+import { charDiff, htmlToText, levenshtein } from './text'
 
 describe('htmlToText', () => {
   it('quebra linha em <br> e fim de parágrafo, tira tags e decodifica entidades', () => {
@@ -27,5 +27,19 @@ describe('levenshtein', () => {
     ['kitten', 'sitting', 3],
   ])('%s → %s = %d', (a, b, d) => {
     expect(levenshtein(a, b)).toBe(d)
+  })
+})
+
+describe('charDiff', () => {
+  const marked = (parts: { text: string; changed: boolean }[]) =>
+    parts.map((part) => (part.changed ? `[${part.text}]` : part.text)).join('')
+
+  it('marca o que cada um tem a mais', () => {
+    const [a, b] = charDiff('mude.cafetaria', 'mude.cafeteria')
+    expect([marked(a), marked(b)]).toEqual(['mude.cafet[a]ria', 'mude.cafet[e]ria'])
+    const [c, d] = charDiff('esoacobaiao', 'espacobaiao')
+    expect([marked(c), marked(d)]).toEqual(['es[o]acobaiao', 'es[p]acobaiao'])
+    const [e, f] = charDiff('only.cubancl', 'onlycuban')
+    expect([marked(e), marked(f)]).toEqual(['only[.]cuban[cl]', 'onlycuban'])
   })
 })

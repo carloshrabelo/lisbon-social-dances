@@ -5,6 +5,9 @@
 export type IsoDate = string
 
 export type ScriptEvent = {
+  /** Id do calendário (Google). */
+  id: string
+  title: string
   slug: string
   start: Date
   end: Date

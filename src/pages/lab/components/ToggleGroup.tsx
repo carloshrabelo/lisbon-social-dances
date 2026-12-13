@@ -10,7 +10,7 @@ const PRESSED = 'bg-brand text-brand-fg'
 /**
  * Grupo que liga e desliga (vários ao mesmo tempo). Visual `chips`: os chips dos filtros do app (ToggleChip).
  * Visual `buttons`: uma caixa com botões e ✓ nos ligados (os calendários da revisão).
- * Sempre fica pelo menos um ligado. Com `allLabel`, um chip no começo liga todos (e aparece ligado quando
+ * Sempre fica pelo menos um ligado (com `alternate`, desligar o último liga os outros). Com `allLabel`, um chip no começo liga todos (e aparece ligado quando
  * todos estão); clicado de novo, volta à escolha de antes dele (ou só à primeira opção).
  */
 export function ToggleGroup<T extends string>({
@@ -20,6 +20,8 @@ export function ToggleGroup<T extends string>({
   onChange,
   allLabel,
   look = 'chips',
+  hideLabel = false,
+  alternate = false,
   className = '',
 }: {
   label: string
@@ -28,6 +30,10 @@ export function ToggleGroup<T extends string>({
   onChange: (selected: T[]) => void
   allLabel?: string
   look?: 'chips' | 'buttons'
+  /** Rótulo só para leitor de tela (as opções já dizem o que é). */
+  hideLabel?: boolean
+  /** Clicar no único ligado liga os outros no lugar dele (com duas opções, elas alternam). */
+  alternate?: boolean
   className?: string
 }) {
   const id = useId()
@@ -39,6 +45,7 @@ export function ToggleGroup<T extends string>({
   const toggle = (value: T) => {
     if (!selected.includes(value)) onChange(values.filter((item) => item === value || selected.includes(item)))
     else if (selected.length > 1) onChange(selected.filter((item) => item !== value))
+    else if (alternate) onChange(values.filter((item) => item !== value))
   }
   const toggleAll = () => {
     if (!allOn) {
@@ -71,7 +78,7 @@ export function ToggleGroup<T extends string>({
         aria-labelledby={id}
         className={`flex flex-wrap items-center gap-1 rounded-2xl border-2 border-b-4 border-border bg-surface p-1 ${className}`}
       >
-        <span id={id} className="px-3 text-xs font-semibold tracking-wide text-fg-muted uppercase">
+        <span id={id} className={hideLabel ? 'sr-only' : 'px-3 text-xs font-semibold tracking-wide text-fg-muted uppercase'}>
           {label}
         </span>
         {allLabel && button('all', allLabel, allOn, toggleAll)}
@@ -82,7 +89,7 @@ export function ToggleGroup<T extends string>({
 
   return (
     <div role="group" aria-labelledby={id} className={`flex flex-wrap items-center gap-2 ${className}`}>
-      <span id={id} className="mr-1 text-xs font-semibold tracking-wide text-fg-muted uppercase">
+      <span id={id} className={hideLabel ? 'sr-only' : 'mr-1 text-xs font-semibold tracking-wide text-fg-muted uppercase'}>
         {label}
       </span>
       {allLabel && <ToggleChip variant="group" label={allLabel} pressed={allOn} colors={PRESSED} onClick={toggleAll} />}

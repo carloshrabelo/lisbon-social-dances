@@ -5,44 +5,82 @@
 // à mão: name, role, redes, aliases) fica. Lista no fim os perfis com grafia parecida (erros de
 // digitação) para juntar com "aliases". Roda todo dia na Action "Update promoters".
 //
-// Uso: pnpm promoters:update [dias à frente] [dias para trás]   (padrão: 90 e 30)
+// Eventos de cada pessoa ([id, nome], todos os já vistos) ficam em src/content/promoters/<arquivo>.json, um
+// por pessoa, e não no promoters.json (que vai na página dos eventos e ficaria pesado).
+//
+// Uso: pnpm promoters:update [dias à frente] [dias para trás] [--desde AAAA-MM-DD]   (padrão: 90 e 1)
+// --desde busca também, direto na Google Calendar API, os eventos desde esse dia (histórico).
 // Lê o cache dos eventos (pnpm events:cache; nunca o mock). Cache com mais de 6 horas é gerado de novo
 // (VITE_GOOGLE_API_KEY do ambiente ou do .env.local).
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, startApp } from './lib/app.ts'
-import { loadCachedEvents } from './lib/eventsCache.ts'
+import { fetchEvents, loadCachedEvents } from './lib/eventsCache.ts'
 import type { DatesModule, ScriptEvent } from './lib/types.ts'
 
-type Entry = { role: string; aliases?: string[] }
+type Entry = { role: string; aliases?: string[]; events?: [string, string][] }
 type Directory = Record<string, Entry>
 type PromoterDirectoryModule = {
   collectPromoters: (events: ScriptEvent[], dayOf: (event: ScriptEvent) => string) => Directory
   mergePromoters: (existing: Directory, found: Directory) => Directory
   similarHandles: (handles: string[]) => [string, string][]
+  promoterFile: (key: string) => string
+  profileNames: (directory: Directory) => Record<string, string>
 }
 
 const FILE = join(root, 'src/content/promoters.json')
-const [daysAfter = 90, daysBefore = 1] = process.argv
-  .slice(2)
-  .filter((arg) => /^\d+$/.test(arg))
-  .map(Number)
+const FOLDER = join(root, 'src/content/promoters')
+const NAMES_FILE = join(root, 'src/content/promoter-names.json')
+const args = process.argv.slice(2)
+const since = args[args.indexOf('--desde') + 1]
+if (args.includes('--desde') && !/^\d{4}-\d{2}-\d{2}$/.test(since ?? '')) throw new Error('--desde AAAA-MM-DD')
+const [daysAfter = 90, daysBefore = 1] = args.filter((arg) => /^\d+$/.test(arg)).map(Number)
 
 const app = await startApp({ name: 'promoters', realData: true })
 try {
   const { addDays, lisbonDate, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
-  const { collectPromoters, mergePromoters, similarHandles } = await app.load<PromoterDirectoryModule>('/src/domain/promoterDirectory.ts')
+  const { collectPromoters, mergePromoters, similarHandles, promoterFile, profileNames } =
+    await app.load<PromoterDirectoryModule>('/src/domain/promoterDirectory.ts')
 
   const today = todayIso()
-  const events = await loadCachedEvents(app, addDays(today, -daysBefore), addDays(today, daysAfter))
+  const from = addDays(today, -daysBefore)
+  const recent = await loadCachedEvents(app, from, addDays(today, daysAfter))
+  // Histórico: da data pedida até onde o cache começa (sem repetir os do cache).
+  const history = since && since < from ? await fetchEvents(app, since, from) : []
+  const events = [...history, ...recent]
+  if (history.length > 0) console.log(`Histórico: ${history.length} eventos desde ${since}.`)
   const found = collectPromoters(events, (event) => lisbonDate(event.start))
 
+  // O arquivo, com os eventos de cada pessoa lidos da pasta (o merge junta, inclusive os dos aliases).
   const existing = JSON.parse(readFileSync(FILE, 'utf8')) as Directory
+  for (const [key, entry] of Object.entries(existing)) {
+    const path = join(FOLDER, promoterFile(key))
+    if (existsSync(path)) entry.events = (JSON.parse(readFileSync(path, 'utf8')) as { events: [string, string][] }).events
+  }
   const merged = mergePromoters(existing, found)
   const aliases = new Set(Object.values(merged).flatMap((entry) => entry.aliases ?? []))
   const added = Object.keys(found).filter((handle) => !existing[handle] && !aliases.has(handle))
 
-  writeFileSync(FILE, `${JSON.stringify(merged, null, 2)}\n`)
+  // promoters.json sem os eventos; os eventos, um arquivo por pessoa (só reescrito se mudou). Arquivo de quem
+  // saiu (grafia errada juntada ao perfil certo) é apagado.
+  mkdirSync(FOLDER, { recursive: true })
+  const files = new Set<string>()
+  const directory = Object.fromEntries(
+    Object.entries(merged).map(([key, { events: personEvents, ...entry }]) => {
+      if (personEvents && personEvents.length > 0) {
+        const name = promoterFile(key)
+        files.add(name)
+        const path = join(FOLDER, name)
+        const content = `${JSON.stringify({ events: personEvents }, null, 2)}\n`
+        if (!existsSync(path) || readFileSync(path, 'utf8') !== content) writeFileSync(path, content)
+      }
+      return [key, entry]
+    }),
+  )
+  for (const name of readdirSync(FOLDER)) if (name.endsWith('.json') && !files.has(name)) rmSync(join(FOLDER, name))
+  writeFileSync(FILE, `${JSON.stringify(directory, null, 2)}\n`)
+  // Nome → Instagram, para a página do evento (sem o diretório inteiro).
+  writeFileSync(NAMES_FILE, `${JSON.stringify(profileNames(directory), null, 2)}\n`)
   console.log(
     `${events.length} eventos (${daysBefore} dias atrás a ${daysAfter} à frente); ${Object.keys(found).length} perfis citados; ` +
       `${added.length} novos; ${Object.keys(merged).length} no arquivo.`,

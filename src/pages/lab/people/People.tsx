@@ -1,16 +1,18 @@
-import { type MouseEvent, useMemo, useRef, useState } from 'react'
+import { CaretRightIcon, CheckIcon, SortAscendingIcon } from '@phosphor-icons/react'
+import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Card } from '../../../components/ui/Card'
 import { Chip } from '../../../components/ui/Chip'
 import { Highlight } from '../../../components/ui/Highlight'
-import { Segmented } from '../../../components/ui/Segmented'
 import promoters from '../../../content/promoters.json'
 import { isNamedKey, type PromoterDirectory, type PromoterEntry, rolesOf, similarHandles } from '../../../domain/promoterDirectory'
 import type { Role } from '../../../domain/promoters'
 import { createSearch, hasMatch } from '../../../lib/search'
 import { BackToLab } from '../components/BackToLab'
 import { ToggleGroup } from '../components/ToggleGroup'
-import { PersonDrawer } from './PersonDrawer'
+import { PersonDrawer, SocialLinks } from './PersonDrawer'
+import { buttonClassName } from '../../../components/ui/buttonStyles'
+import { charDiff, type DiffPart } from '../../../lib/text'
 import { isGenre } from '../../../domain/genres'
 import { Avatar } from './personParts'
 import { ROLE_GROUP_ORDER, ROLE_GROUP_TITLE } from './roleLabels'
@@ -18,7 +20,6 @@ import { RoleTag } from './roles'
 
 const DIRECTORY = Object.entries(promoters as unknown as PromoterDirectory)
 const BY_HANDLE = new Map(DIRECTORY)
-const GENRE_OPTIONS = [...new Set(DIRECTORY.flatMap(([, entry]) => entry.genres))].sort((a, b) => a.localeCompare(b, 'pt'))
 const DUPLICATES = similarHandles(DIRECTORY.map(([handle]) => handle))
 
 type Sort = 'lastSeen' | 'name'
@@ -48,14 +49,13 @@ const hasNetwork = (handle: string, entry: PromoterEntry) => !isNamedKey(handle)
 /**
  * Envolvidos (/lab/people): todo mundo de src/content/promoters.json (atualizado todo dia pela Action
  * "Update data"), separado por papel, com foto (campo `photo`, à mão) ou as iniciais. Busca igual à do @ do
- * editor, filtros por rede e estilo, ordem (recentes ou A–Z) e os possíveis duplicados. Clicar numa pessoa
+ * editor, filtro por link (Com Link / Sem Link), ordem (recentes ou A–Z) e os possíveis duplicados. Clicar numa pessoa
  * abre os detalhes num drawer (redes, grafias, locais, estilos, último evento); a pessoa aberta fica na URL
  * (?p=…), então voltar fecha o drawer.
  */
 export default function People() {
   const [search, setSearch] = useState('')
   const [network, setNetwork] = useState<readonly NetworkKind[]>(['with', 'without'])
-  const [genre, setGenre] = useState('')
   const [sort, setSort] = useState<Sort>('lastSeen')
   const [params, setParams] = useSearchParams()
   const opened = params.get('p')
@@ -66,6 +66,26 @@ export default function People() {
       next.set('p', handle)
       return next
     })
+  const openedEvent = params.get('e') ?? undefined
+  const openEvent = (id: string) =>
+    setParams((current) => {
+      const next = new URLSearchParams(current)
+      next.set('e', id)
+      return next
+    })
+  // Fecha o segundo drawer (o do evento), como o da pessoa: volta no histórico ou tira o ?e=.
+  const closeEvent = () => {
+    if (window.history.state?.idx > 0) window.history.back()
+    else
+      setParams(
+        (current) => {
+          const next = new URLSearchParams(current)
+          next.delete('e')
+          return next
+        },
+        { replace: true },
+      )
+  }
   const close = () => {
     // Abriu pela lista: voltar no histórico (o "voltar" do navegador faz o mesmo). Link direto: tira o ?p=.
     if (window.history.state?.idx > 0) window.history.back()
@@ -74,6 +94,7 @@ export default function People() {
         (current) => {
           const next = new URLSearchParams(current)
           next.delete('p')
+          next.delete('e')
           return next
         },
         { replace: true },
@@ -84,9 +105,7 @@ export default function People() {
   // Busca igual à do @ no editor; com texto, a ordem é a da busca (a mais parecida primeiro).
   const found = useMemo(() => (term ? searchDirectory(term) : DIRECTORY), [term])
   const rank = new Map(found.map(([handle], index) => [handle, index]))
-  const visible = found.filter(
-    ([handle, entry]) => network.includes(hasNetwork(handle, entry) ? 'with' : 'without') && (!genre || entry.genres.includes(genre)),
-  )
+  const visible = found.filter(([handle, entry]) => network.includes(hasNetwork(handle, entry) ? 'with' : 'without'))
   const withoutNetwork = DIRECTORY.filter(([handle, entry]) => !hasNetwork(handle, entry)).length
   const groups = ROLE_GROUP_ORDER.map((role) => ({
     role,
@@ -131,7 +150,6 @@ export default function People() {
           (caminho em <code className="rounded bg-surface-muted px-1">public/</code> ou URL); o script não apaga nem sobrescreve.{' '}
           {DIRECTORY.length} pessoas, {withPhoto} com foto. Clique numa pessoa para ver os detalhes.
         </p>
-        {DUPLICATES.length > 0 && <Duplicates onOpen={open} />}
       </Card>
 
       {/* Busca, filtro e atalhos ficam presos abaixo do header ao rolar. */}
@@ -147,44 +165,21 @@ export default function People() {
           aria-label="Buscar @, nome, estilo ou local"
           className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm"
         />
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-3">
           <ToggleGroup
             label="Redes"
             look="buttons"
-            className="[&_button]:whitespace-nowrap"
+            hideLabel
+            alternate
+            className="min-w-0 flex-1 flex-nowrap! sm:flex-none [&_button]:px-2 [&_button]:whitespace-nowrap sm:[&_button]:px-3"
             options={[
-              { value: 'with', label: `Com rede (${DIRECTORY.length - withoutNetwork})` },
-              { value: 'without', label: `Só o nome (${withoutNetwork})` },
+              { value: 'with', label: `Com Link (${DIRECTORY.length - withoutNetwork})` },
+              { value: 'without', label: `Sem Link (${withoutNetwork})` },
             ]}
             selected={network}
             onChange={setNetwork}
           />
-          <select
-            value={genre}
-            onChange={(e) => setGenre(e.target.value)}
-            aria-label="Estilo"
-            className="h-11 rounded-lg border border-border bg-surface px-3 text-sm"
-          >
-            <option value="">Todos os estilos</option>
-            {GENRE_OPTIONS.map((value) => (
-              <option key={value} value={value}>
-                {value}
-              </option>
-            ))}
-          </select>
-          {/* Com busca, a ordem é a da busca. */}
-          {!term && (
-            <Segmented
-              label="Ordenar por"
-              className="[&_button]:whitespace-nowrap"
-              options={[
-                { value: 'lastSeen', label: 'Recentes' },
-                { value: 'name', label: 'A–Z' },
-              ]}
-              value={sort}
-              onChange={setSort}
-            />
-          )}
+          <SortMenu value={sort} onChange={setSort} disabled={!!term} />
         </div>
         <nav aria-label="Grupos" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {groups.map(({ role, people }) => (
@@ -199,6 +194,8 @@ export default function People() {
           ))}
         </nav>
       </div>
+
+      {DUPLICATES.length > 0 && <Duplicates onOpen={open} />}
 
       {groups.map(({ role, people }) => (
         <section key={role} id={`grupo-${role}`} aria-labelledby={`grupo-${role}-title`} className="scroll-mt-20 space-y-2">
@@ -220,37 +217,106 @@ export default function People() {
       ))}
       {groups.length === 0 && <p className="text-sm text-fg-muted">Ninguém com esses filtros.</p>}
 
-      {opened && openedEntry && <PersonDrawer key={opened} handle={opened} entry={openedEntry} onClose={close} />}
+      {opened && openedEntry && (
+        <PersonDrawer
+          key={opened}
+          handle={opened}
+          entry={openedEntry}
+          onClose={close}
+          openedEvent={openedEvent}
+          onOpenEvent={openEvent}
+          onCloseEvent={closeEvent}
+        />
+      )}
     </section>
   )
 }
 
-/** Perfis quase iguais (erro de digitação no calendário): cada lado abre os detalhes. */
+/**
+ * Perfis quase iguais (erro de digitação no calendário), antes da lista: cada par lado a lado, com as
+ * letras diferentes em destaque e as redes de cada um, para comparar. Fecha e abre (aberto no começo).
+ */
 function Duplicates({ onOpen }: { onOpen: (handle: string) => void }) {
   return (
-    <details className="rounded-xl border-2 border-border p-3 text-sm">
-      <summary className="cursor-pointer font-semibold">Possíveis duplicados ({DUPLICATES.length})</summary>
-      <p className="mt-2 text-fg-muted">
-        Se forem o mesmo perfil, acrescente a grafia errada em <code className="rounded bg-surface-muted px-1">aliases</code> do perfil
-        certo: no próximo <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code> as duas entradas viram uma.
+    <details open className="group rounded-2xl border-2 border-b-4 border-amber-400/70 bg-amber-400/10 p-4">
+      <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+        <CaretRightIcon weight="bold" className="size-4 transition group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
+        Possíveis duplicados <span className="text-sm font-normal text-fg-muted">({DUPLICATES.length})</span>
+      </summary>
+      <p className="mt-2 text-sm text-fg-muted">
+        Grafias quase iguais, provavelmente erro de digitação no calendário. Se forem o mesmo perfil, acrescente a errada em{' '}
+        <code className="rounded bg-surface-muted px-1">aliases</code> do perfil certo: no próximo{' '}
+        <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code> as duas viram uma.
       </p>
-      <ul className="mt-2 space-y-1">
-        {DUPLICATES.map(([a, b]) => (
-          <li key={`${a}|${b}`} className="flex flex-wrap items-center gap-x-2">
-            {[a, b].map((handle, index) => (
-              <span key={handle} className="inline-flex items-center gap-1">
-                {index > 0 && <span className="mr-1 text-fg-muted">×</span>}
-                <button type="button" onClick={() => onOpen(handle)} className="cursor-pointer font-medium text-brand hover:underline">
-                  @{handle}
-                </button>
-                <RoleTag role={BY_HANDLE.get(handle)?.role ?? 'other'} />
-                <span className="text-xs text-fg-muted">{BY_HANDLE.get(handle)?.venues[0] ?? ''}</span>
-              </span>
-            ))}
-          </li>
-        ))}
+      <ul className="mt-3 space-y-3">
+        {DUPLICATES.map(([a, b]) => {
+          const [left, right] = charDiff(a, b)
+          return (
+            <li key={`${a}|${b}`}>
+              {/* Um card por par: os dois perfis lado a lado (um embaixo do outro no celular). */}
+              <Card className="grid gap-4 sm:grid-cols-2 sm:gap-0 sm:divide-x-2 sm:divide-border">
+                <DuplicateSide handle={a} parts={left} onOpen={onOpen} className="sm:pr-4" />
+                <DuplicateSide
+                  handle={b}
+                  parts={right}
+                  onOpen={onOpen}
+                  className="border-t-2 border-border pt-4 sm:border-t-0 sm:pt-0 sm:pl-4"
+                />
+              </Card>
+            </li>
+          )
+        })}
       </ul>
     </details>
+  )
+}
+
+/** Um lado do par: o @ com as letras diferentes marcadas, nome, papel, local, último evento e redes. */
+function DuplicateSide({
+  handle,
+  parts,
+  onOpen,
+  className = '',
+}: {
+  handle: string
+  parts: DiffPart[]
+  onOpen: (handle: string) => void
+  className?: string
+}) {
+  const entry = BY_HANDLE.get(handle)
+  if (!entry) return null
+  return (
+    <div className={`flex min-w-0 flex-col gap-2 ${className}`}>
+      <div className="flex items-start gap-3">
+        <Avatar handle={handle} entry={entry} />
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <p className="font-mono text-base font-semibold break-all">
+            @
+            {parts.map((part, index) =>
+              part.changed ? (
+                <mark key={index} className="rounded-sm bg-amber-300/80 text-inherit underline decoration-2 dark:bg-amber-400/50">
+                  {part.text}
+                </mark>
+              ) : (
+                <span key={index}>{part.text}</span>
+              ),
+            )}
+          </p>
+          {entry.name && <p className="truncate text-sm">{entry.name}</p>}
+          <div className="flex flex-wrap items-center gap-1 text-xs text-fg-muted">
+            {rolesOf(entry).map((role) => (
+              <RoleTag key={role} role={role} />
+            ))}
+            {entry.venues[0] && <span className="truncate">{entry.venues[0]}</span>}
+            {entry.lastSeen && <span className="tabular-nums">· {entry.lastSeen.split('-').reverse().join('/')}</span>}
+          </div>
+        </div>
+      </div>
+      <SocialLinks entry={entry} />
+      <button type="button" onClick={() => onOpen(handle)} className={buttonClassName('ghost', 'mt-auto h-9 w-full text-xs')}>
+        Ver detalhes
+      </button>
+    </div>
   )
 }
 
@@ -303,5 +369,75 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
         </div>
       </Card>
     </button>
+  )
+}
+
+const SORT_LABEL: Record<Sort, string> = { lastSeen: 'Recentes', name: 'A–Z' }
+
+/**
+ * Botão de ordenar (Recentes ou A–Z), na altura do grupo de redes: abre um menu com as duas opções.
+ * Com busca, desligado: a ordem é a da busca.
+ */
+function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value: Sort) => void; disabled: boolean }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const outside = (event: PointerEvent) => {
+      if (!box.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+  const label = disabled ? 'Ordem da busca' : `Ordenar: ${SORT_LABEL[value]}`
+  return (
+    <div ref={box} className="relative rounded-2xl border-2 border-b-4 border-border bg-surface p-1">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={label}
+        title={label}
+        disabled={disabled}
+        onClick={() => setOpen((current) => !current)}
+        className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-fg-muted transition hover:bg-surface-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent"
+      >
+        <SortAscendingIcon weight="bold" className="size-5" aria-hidden="true" />
+        <span className="max-sm:sr-only">{disabled ? 'Busca' : SORT_LABEL[value]}</span>
+      </button>
+      {open && (
+        <div
+          role="menu"
+          aria-label="Ordenar"
+          className="absolute top-full right-0 z-20 mt-2 min-w-40 rounded-xl border-2 border-border bg-surface p-1 shadow-md"
+        >
+          {(Object.keys(SORT_LABEL) as Sort[]).map((option) => (
+            <button
+              key={option}
+              type="button"
+              role="menuitemradio"
+              aria-checked={option === value}
+              onClick={() => {
+                onChange(option)
+                setOpen(false)
+              }}
+              className={`flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-sm font-bold ${
+                option === value ? 'bg-brand/15 text-brand' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'
+              }`}
+            >
+              <CheckIcon weight="bold" className={`size-4 ${option === value ? '' : 'invisible'}`} aria-hidden="true" />
+              {SORT_LABEL[option]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

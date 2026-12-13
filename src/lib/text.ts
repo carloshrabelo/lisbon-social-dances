@@ -47,3 +47,35 @@ export function levenshtein(a: string, b: string): number {
   }
   return previous[b.length]
 }
+
+/** Pedaço de um texto na comparação com outro: `changed` quando não está no outro. */
+export type DiffPart = { text: string; changed: boolean }
+
+/**
+ * Diferença letra a letra entre dois textos (maior subsequência comum): o que cada um tem que o outro
+ * não tem fica `changed`. Ex.: "mude.cafetaria" × "mude.cafeteria" → o "a" de um e o "e" do outro.
+ */
+export function charDiff(a: string, b: string): [DiffPart[], DiffPart[]] {
+  const rows = a.length + 1
+  const cols = b.length + 1
+  const lcs = Array.from({ length: rows }, () => new Array<number>(cols).fill(0))
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])
+  const left: DiffPart[] = []
+  const right: DiffPart[] = []
+  const push = (parts: DiffPart[], char: string, changed: boolean) => {
+    const last = parts.at(-1)
+    if (last && last.changed === changed) last.text += char
+    else parts.push({ text: char, changed })
+  }
+  let i = 0
+  let j = 0
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && a[i] === b[j]) {
+      push(left, a[i++], false)
+      push(right, b[j++], false)
+    } else if (j >= b.length || (i < a.length && lcs[i + 1][j] >= lcs[i][j + 1])) push(left, a[i++], true)
+    else push(right, b[j++], true)
+  }
+  return [left, right]
+}

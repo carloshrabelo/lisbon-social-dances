@@ -1,11 +1,12 @@
 import { levenshtein } from '../lib/text'
+import { type EventListFile, mergeEventLists } from './eventLists'
 import type { DanceEvent } from './event'
 import { visibleGenres } from './genres'
 import { extractPromoters, type Role, ROLES } from './promoters'
 
 // Diretório de perfis (src/content/promoters.json), montado a partir dos eventos por
 // scripts/promoters-update.mjs, como o venues.json. Uma entrada por perfil do Instagram, com o papel
-// (promotor, DJ, professor, local, outro), redes sociais, locais e estilos (sem a lista de eventos).
+// (promotor, DJ, professor, local, outro), redes sociais, locais, estilos e os eventos ([id, nome]).
 // Edição à mão: `name`, `role`, `otherRoles` (outros papéis), redes e `aliases` (grafias erradas do mesmo perfil, que passam a
 // contar como ele) ficam como estão; o script só acrescenta. Estilos corrigidos à mão: `genresFixed`.
 // Quem é citado só pelo nome (DJs, professores, sem @) entra com a chave `name:<nome>` (ver `namedKey`).
@@ -36,6 +37,12 @@ export type PromoterEntry = {
   genresFixed?: true
   /** Último dia (Lisboa) em que apareceu num evento. */
   lastSeen: string
+  /**
+   * Todos os eventos em que apareceu, [id do calendário, nome], na ordem em que foram vistos. O script só
+   * acrescenta: evento que saiu da janela de busca continua. Não fica no promoters.json (que vai na página
+   * dos eventos): fica em src/content/promoters/<arquivo da pessoa> (ver `promoterFile`).
+   */
+  events?: [id: string, title: string][]
 }
 
 export type PromoterDirectory = Record<string, PromoterEntry>
@@ -49,6 +56,16 @@ export const rolesOf = (entry: PromoterEntry): Role[] => [...new Set([entry.role
  */
 export const namedKey = (name: string) => `name:${name.toLowerCase()}`
 export const isNamedKey = (key: string) => key.startsWith('name:')
+
+/** Arquivo da pessoa: o que fica em src/content/promoters/<arquivo>. */
+export type PromoterFileData = EventListFile
+
+/**
+ * Nome do arquivo da pessoa em src/content/promoters/ (os eventos dela, ver PromoterFileData): o @
+ * ("ric.ornelas.json") ou, para quem só tem nome, "name-<nome>.json" ("name:duarte ferreira" →
+ * "name-duarte-ferreira.json").
+ */
+export const promoterFile = (key: string) => `${key.replace(/^name:/, 'name-').replace(/[^\p{L}\p{N}._-]+/gu, '-')}.json`
 
 // Plataformas (ingressos, mapas, formulários, encurtadores, transporte): o link não é o site do promotor.
 const PLATFORM =
@@ -106,6 +123,7 @@ type Found = {
   genres: string[]
   socials: PromoterEntry['socials']
   lastSeen: string
+  events: Map<string, string>
 }
 
 /**
@@ -124,7 +142,9 @@ export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent
         genres: [],
         socials: { instagram: `https://www.instagram.com/${handle}/` },
         lastSeen: '',
+        events: new Map(),
       }
+      entry.events.set(event.id, event.title)
       entry.roles.set(role, (entry.roles.get(role) ?? 0) + 1)
       if (event.venue) entry.venues.push(event.venue.name)
       entry.genres.push(...visibleGenres(event.genres))
@@ -140,7 +160,16 @@ export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent
     }
     for (const { name, role } of named) {
       const key = namedKey(name)
-      const entry: Found = found.get(key) ?? { name, roles: new Map(), venues: [], genres: [], socials: {}, lastSeen: '' }
+      const entry: Found = found.get(key) ?? {
+        name,
+        roles: new Map(),
+        venues: [],
+        genres: [],
+        socials: {},
+        lastSeen: '',
+        events: new Map(),
+      }
+      entry.events.set(event.id, event.title)
       entry.roles.set(role, (entry.roles.get(role) ?? 0) + 1)
       if (event.venue) entry.venues.push(event.venue.name)
       entry.genres.push(...visibleGenres(event.genres))
@@ -159,6 +188,7 @@ export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent
         venues: byFrequency(entry.venues),
         genres: byFrequency(entry.genres),
         lastSeen: entry.lastSeen,
+        events: [...entry.events],
       },
     ]),
   )
@@ -178,6 +208,7 @@ function combine(base: PromoterEntry, extra: PromoterEntry): PromoterEntry {
     genres: base.genresFixed ? base.genres : [...new Set([...base.genres, ...extra.genres])],
     ...(base.genresFixed ? { genresFixed: true as const } : {}),
     lastSeen: extra.lastSeen > base.lastSeen ? extra.lastSeen : base.lastSeen,
+    ...(base.events || extra.events ? { events: mergeEventLists(base.events ?? [], extra.events ?? []) } : {}),
   }
 }
 
@@ -226,4 +257,30 @@ export function similarHandles(handles: string[]): [string, string][] {
     }
   }
   return pairs
+}
+
+/**
+ * Eventos em que a pessoa aparece: citada pelo @ ou por uma grafia dos `aliases` (inclusive o nome sem @,
+ * "name:ornelas"), ou, para quem só tem nome, pelo nome. Na ordem da lista recebida.
+ */
+export function eventsOf(handle: string, entry: PromoterEntry, events: readonly DanceEvent[]): DanceEvent[] {
+  const keys = new Set([handle, ...(entry.aliases ?? [])].map((key) => key.toLowerCase()))
+  return events.filter((event) => {
+    const { mentions, named } = extractPromoters(event.description)
+    return mentions.some((mention) => keys.has(mention.handle)) || named.some((person) => keys.has(namedKey(person.name)))
+  })
+}
+
+/**
+ * Nome → Instagram de quem foi ligado a um perfil ("name:ray dj music" nos `aliases` de @raydjmusic), em
+ * ordem alfabética. Gravado em src/content/promoter-names.json pelo promoters:update: a página do evento usa
+ * só isto (o nome vira link), sem carregar o diretório inteiro.
+ */
+export function profileNames(directory: PromoterDirectory): Record<string, string> {
+  const pairs = Object.entries(directory).flatMap(([handle, entry]) =>
+    (entry.aliases ?? [])
+      .filter(isNamedKey)
+      .map((alias) => [alias.slice(5), entry.socials.instagram ?? `https://www.instagram.com/${handle}/`] as const),
+  )
+  return Object.fromEntries(pairs.sort(([a], [b]) => a.localeCompare(b)))
 }

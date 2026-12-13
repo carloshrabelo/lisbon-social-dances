@@ -1,4 +1,30 @@
 {
+  "_zedobrejo": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/_zedobrejo/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
+  },
+  "absolut.kizomba.events": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/absolut.kizomba.events/"
+    },
+    "venues": [
+      "Bar Havana"
+    ],
+    "genres": [
+      "Kizomba"
+    ],
+    "lastSeen": "2026-04-08"
+  },
   "academialumiar": {
     "role": "promoter",
     "socials": {
@@ -11,6 +37,33 @@
       "Swing"
     ],
     "lastSeen": "2026-12-14"
+  },
+  "aclaudio_nascimento": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/aclaudio_nascimento/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
+  },
+  "agua.kangen.distribuciones": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/agua.kangen.distribuciones/"
+    },
+    "venues": [
+      "R. da Bélgica 86"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-24"
   },
   "ahistoryofswing": {
     "role": "promoter",
@@ -26,6 +79,33 @@
     ],
     "lastSeen": "2026-12-19"
   },
+  "ajoanalemos": {
+    "role": "teacher",
+    "socials": {
+      "instagram": "https://www.instagram.com/ajoanalemos/"
+    },
+    "venues": [
+      "Academia Dramática Familiar 1º de Novembro de 1898 (ADF)",
+      "Grupo Dramático e Escolar \"Os Combatentes\""
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-02-22"
+  },
+  "algodio.ericeira": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/algodio.ericeira/"
+    },
+    "venues": [
+      "Algodio Beach Club"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-05-27"
+  },
   "almacalena.lisboa": {
     "role": "promoter",
     "socials": {
@@ -38,6 +118,58 @@
       "Salsa"
     ],
     "lastSeen": "2026-08-20"
+  },
+  "aluanacarvalho": {
+    "role": "teacher",
+    "socials": {
+      "instagram": "https://www.instagram.com/aluanacarvalho/"
+    },
+    "venues": [
+      "Grupo Dramático e Escolar \"Os Combatentes\""
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-02-22"
+  },
+  "amiracriativa": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/amiracriativa/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
+  },
+  "angy.d03": {
+    "role": "teacher",
+    "socials": {
+      "instagram": "https://www.instagram.com/angy.d03/"
+    },
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-07-25"
+  },
+  "annecarestiato": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/annecarestiato/"
+    },
+    "venues": [
+      "FavelaLx"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-03-29"
   },
   "arrozestudios": {
     "role": "promoter",
@@ -55,18 +187,64 @@
     ],
     "lastSeen": "2026-09-18"
   },
+  "artistik_coach": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/artistik_coach/"
+    },
+    "venues": [
+      "R. da Bélgica 86"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-24"
+  },
+  "ashasplacelisbon": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/ashasplacelisbon/"
+    },
+    "venues": [
+      "Asha's Place Lisbon"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-07-07"
+  },
   "ateterca": {
+    "name": "Até Terça",
     "role": "dj",
+    "aliases": [
+      "name:até terça"
+    ],
     "socials": {
       "instagram": "https://www.instagram.com/ateterca/"
     },
     "venues": [
-      "Grupo Dramático e Escolar \"Os Combatentes\""
+      "Grupo Dramático e Escolar \"Os Combatentes\"",
+      "R. da Praia de Pedrouços 76"
     ],
     "genres": [
       "Swing"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "atila_vimvim": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/atila_vimvim/"
+    },
+    "venues": [
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-01-31"
   },
   "bachata_community_lisbon": {
     "role": "promoter",
@@ -80,13 +258,28 @@
       "Smile & Move",
       "Tropicavana Bar",
       "Dance Factory Studios",
-      "R. António Saúde 18D"
+      "R. António Saúde 18D",
+      "Parque da Paz"
     ],
     "genres": [
       "Bachata",
       "Salsa"
     ],
     "lastSeen": "2026-12-29"
+  },
+  "bachata.lis": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/bachata.lis/"
+    },
+    "venues": [
+      "Casa Amarela",
+      "Dance Factory Studios"
+    ],
+    "genres": [
+      "Bachata"
+    ],
+    "lastSeen": "2026-03-27"
   },
   "baiao.vintage": {
     "role": "promoter",
@@ -145,6 +338,47 @@
     ],
     "lastSeen": "2026-12-12"
   },
+  "bluesjamsurmer": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/bluesjamsurmer/"
+    },
+    "venues": [
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Blues"
+    ],
+    "lastSeen": "2026-05-20"
+  },
+  "bluesswinglisboa": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/bluesswinglisboa/"
+    },
+    "venues": [
+      "Centro Cultural de Cascais | Fundação D. Luís I"
+    ],
+    "genres": [
+      "Blues",
+      "Swing"
+    ],
+    "lastSeen": "2026-05-23"
+  },
+  "bquintela034": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/bquintela034/"
+    },
+    "venues": [
+      "Quiosque Mustarda São Bento",
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-08-18"
+  },
   "breakpoint.ericeira": {
     "role": "promoter",
     "socials": {
@@ -171,12 +405,29 @@
       "instagram": "https://www.instagram.com/bus.paragem.cultural/"
     },
     "venues": [
-      "BUS - Paragem Cultural"
+      "BUS - Paragem Cultural",
+      "Bartô"
     ],
     "genres": [
-      "Salsa"
+      "Salsa",
+      "Bachata",
+      "Bolero",
+      "Merengue"
     ],
     "lastSeen": "2027-03-10"
+  },
+  "camilamasiso": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/camilamasiso/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
   },
   "carlarendall": {
     "role": "teacher",
@@ -184,7 +435,8 @@
       "instagram": "https://www.instagram.com/carlarendall/"
     },
     "venues": [
-      "The Dog House"
+      "The Dog House",
+      "Favela Lx"
     ],
     "genres": [
       "Kizomba",
@@ -192,6 +444,19 @@
       "Zouk"
     ],
     "lastSeen": "2026-12-04"
+  },
+  "casavianacascais": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/casavianacascais/"
+    },
+    "venues": [
+      "Casa Viana Cascais"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-29"
   },
   "casrlasfc_pt": {
     "role": "promoter",
@@ -209,6 +474,19 @@
     ],
     "lastSeen": "2026-12-19"
   },
+  "cineteatroalba": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/cineteatroalba/"
+    },
+    "venues": [
+      "Cine Teatro Alba"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-03-19"
+  },
   "community_big_band": {
     "role": "promoter",
     "socials": {
@@ -216,7 +494,8 @@
     },
     "venues": [
       "Academia do Lumiar",
-      "Grupo Dramático e Escolar \"Os Combatentes\""
+      "Grupo Dramático e Escolar \"Os Combatentes\"",
+      "Biblioteca dos Coruchéus"
     ],
     "genres": [
       "Swing"
@@ -235,6 +514,19 @@
       "Salsa Cubana"
     ],
     "lastSeen": "2026-08-26"
+  },
+  "corucheus.umteatroemcadabairro": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/corucheus.umteatroemcadabairro/"
+    },
+    "venues": [
+      "Biblioteca dos Coruchéus"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-06-27"
   },
   "dale.eventss": {
     "role": "promoter",
@@ -269,6 +561,19 @@
     ],
     "lastSeen": "2026-12-19"
   },
+  "dalemambo": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/dalemambo/"
+    },
+    "venues": [
+      "Casa da Praia"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-07-04"
+  },
   "dalemamboeuropa": {
     "role": "promoter",
     "socials": {
@@ -277,12 +582,19 @@
     "venues": [
       "Oliva | Restaurante Português e Galego",
       "Casa da Praia",
-      "Armazém Cultural Lisboa"
+      "Armazém Cultural Lisboa",
+      "Rua dos Arameiros",
+      "Arroios",
+      "Bar Havana",
+      "Cais das Pombas",
+      "IDB Rooftop by Mīrārī",
+      "Miradouro da Graça"
     ],
     "genres": [
       "Salsa",
       "Bachata",
-      "Salsa Cubana"
+      "Salsa Cubana",
+      "Merengue"
     ],
     "lastSeen": "2026-11-21"
   },
@@ -311,9 +623,25 @@
     ],
     "genres": [
       "Bachata",
-      "Salsa Cubana"
+      "Salsa Cubana",
+      "Salsa",
+      "Afro"
     ],
     "lastSeen": "2026-10-22"
+  },
+  "dancaremsantarem": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/dancaremsantarem/"
+    },
+    "venues": [
+      "Jardim Portas Do Sol",
+      "Rua 1º de Maio"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-08-15"
   },
   "dancasdomundo.eu": {
     "role": "promoter",
@@ -330,7 +658,9 @@
       "Kizomba",
       "Salsa",
       "Merengue",
-      "Semba"
+      "Semba",
+      "Afro",
+      "Latinas"
     ],
     "lastSeen": "2026-12-20"
   },
@@ -340,7 +670,9 @@
       "instagram": "https://www.instagram.com/dance.com.gabriel/"
     },
     "venues": [
-      "Time Out Market Lisboa"
+      "Time Out Market Lisboa",
+      "Giro Danças",
+      "Dança Mais com Camila Delphim"
     ],
     "genres": [
       "Samba"
@@ -353,12 +685,15 @@
       "instagram": "https://www.instagram.com/dance.sync.pt/"
     },
     "venues": [
-      "The Dog House"
+      "The Dog House",
+      "Top Floor Club"
     ],
     "genres": [
       "Kizomba",
       "Urban Kiz",
-      "Zouk"
+      "Zouk",
+      "Bachata",
+      "Salsa"
     ],
     "lastSeen": "2026-12-04"
   },
@@ -377,6 +712,19 @@
     ],
     "lastSeen": "2026-12-04"
   },
+  "dancilhas": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/dancilhas/"
+    },
+    "venues": [
+      "Junta de Freguesia de São Martinho"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-10-16"
+  },
   "dani.bahamondes_": {
     "role": "dj",
     "socials": {
@@ -385,7 +733,11 @@
     "venues": [
       "Armazém Cultural Lisboa",
       "Copo Alto",
-      "Oliva | Restaurante Português e Galego"
+      "Oliva | Restaurante Português e Galego",
+      "Asha's Place Lisbon",
+      "Cais das Pombas",
+      "Grupo Desportivo Adicence",
+      "Rua dos Arameiros"
     ],
     "genres": [
       "Salsa Cubana",
@@ -409,9 +761,25 @@
       "Kizomba",
       "Salsa",
       "Semba",
-      "Zouk"
+      "Zouk",
+      "Tango",
+      "West Coast Swing",
+      "Samba"
     ],
     "lastSeen": "2026-12-06"
+  },
+  "danzaysonlatinos": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/danzaysonlatinos/"
+    },
+    "venues": [
+      "R. de São Lázaro 72"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-04-18"
   },
   "dcasty": {
     "role": "teacher",
@@ -425,6 +793,19 @@
       "Salsa Cubana"
     ],
     "lastSeen": "2026-08-29"
+  },
+  "diluvio_____": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/diluvio_____/"
+    },
+    "venues": [
+      "Teatro A Barraca"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-04-08"
   },
   "diogopto": {
     "role": "dj",
@@ -445,13 +826,75 @@
       "instagram": "https://www.instagram.com/dj_lucas_exclusive/"
     },
     "venues": [
-      "Barrio Latino"
+      "Barrio Latino",
+      "Top Floor Club"
     ],
     "genres": [
       "Kizomba",
-      "Latinas"
+      "Latinas",
+      "Bachata",
+      "Salsa",
+      "Urban Kiz",
+      "Zouk"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "dj_noela_ares": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/dj_noela_ares/"
+    },
+    "venues": [
+      "R. da Bélgica 86"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-24"
+  },
+  "dj_sergio_banderas": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/dj_sergio_banderas/"
+    },
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Urban Kiz",
+      "Zouk"
+    ],
+    "lastSeen": "2026-02-20"
+  },
+  "dj.leandro.kallajian": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/dj.leandro.kallajian/"
+    },
+    "venues": [
+      "Teatro A Barraca"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-04-08"
+  },
+  "dj.peluk": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/dj.peluk/"
+    },
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-07-25"
   },
   "djay.marto": {
     "role": "dj",
@@ -459,14 +902,30 @@
       "instagram": "https://www.instagram.com/djay.marto/"
     },
     "venues": [
-      "The Dog House"
+      "The Dog House",
+      "Top Floor Club"
     ],
     "genres": [
       "Kizomba",
       "Urban Kiz",
-      "Zouk"
+      "Zouk",
+      "Bachata",
+      "Salsa"
     ],
     "lastSeen": "2026-12-04"
+  },
+  "djdourado.forro": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/djdourado.forro/"
+    },
+    "venues": [
+      "Teatro A Barraca"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-04-08"
   },
   "djmacalak": {
     "role": "dj",
@@ -496,6 +955,34 @@
     ],
     "lastSeen": "2026-12-04"
   },
+  "djsampa.vinyl": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/djsampa.vinyl/"
+    },
+    "venues": [
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-01-31"
+  },
+  "djswingueiroo": {
+    "role": "dj",
+    "socials": {
+      "instagram": "https://www.instagram.com/djswingueiroo/"
+    },
+    "venues": [
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-01-31"
+  },
   "dsdance.pt": {
     "role": "promoter",
     "socials": {
@@ -506,7 +993,9 @@
     ],
     "genres": [
       "Kizomba",
-      "Latinas"
+      "Latinas",
+      "Bachata",
+      "Salsa"
     ],
     "lastSeen": "2026-11-30"
   },
@@ -520,7 +1009,9 @@
     ],
     "genres": [
       "Kizomba",
-      "Latinas"
+      "Latinas",
+      "Bachata",
+      "Salsa"
     ],
     "lastSeen": "2026-11-30"
   },
@@ -538,21 +1029,83 @@
     ],
     "lastSeen": "2026-12-05"
   },
-  "esoacobaiao": {
-    "role": "promoter",
+  "eddykizombaevent": {
+    "role": "other",
     "socials": {
-      "instagram": "https://www.instagram.com/esoacobaiao/"
+      "instagram": "https://www.instagram.com/eddykizombaevent/"
     },
     "venues": [
-      "Lisboa"
+      "R. da Bélgica 86"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-24"
+  },
+  "elyjanoville": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/elyjanoville/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
     ],
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-06-04"
+  },
+  "entrelinhas2019": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/entrelinhas2019/"
+    },
+    "venues": [
+      "EntreLinhas"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-06-06"
+  },
+  "ericeiradances": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/ericeiradances/"
+    },
+    "venues": [
+      "Barzinho"
+    ],
+    "genres": [
+      "Afro",
+      "Latinas",
+      "Salsa",
+      "Bachata",
+      "Kizomba",
+      "Swing"
+    ],
+    "lastSeen": "2026-05-22"
+  },
+  "ericeiraforro": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/ericeiraforro/"
+    },
+    "venues": [
+      "Algodio Beach Club"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-07-29"
   },
   "espacobaiao": {
     "role": "promoter",
+    "aliases": [
+      "esoacobaiao",
+      "espacobaio"
+    ],
     "socials": {
       "instagram": "https://www.instagram.com/espacobaiao/"
     },
@@ -565,7 +1118,14 @@
       "Bartô",
       "Feira da Luz",
       "Jardim de Paço de Arcos",
-      "A Voz do Operário"
+      "A Voz do Operário",
+      "Lisboa",
+      "Casa Viana Cascais",
+      "Fábrica de Braço de Prata",
+      "Parque urbano da quinta Santo antonio",
+      "Penha de França",
+      "Praça Marquês de Pombal",
+      "Pensão Amor"
     ],
     "genres": [
       "Forró"
@@ -585,6 +1145,93 @@
     ],
     "lastSeen": "2026-09-05"
   },
+  "exclusive_by_lucas": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/exclusive_by_lucas/"
+    },
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-11"
+  },
+  "fabricabracodeprata": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/fabricabracodeprata/"
+    },
+    "venues": [
+      "Fábrica do Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-22"
+  },
+  "fabricadobra": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/fabricadobra/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
+  },
+  "fantasy.events.23": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/fantasy.events.23/"
+    },
+    "venues": [
+      "Golden Tulip Porto Gaia (Lam Hotels)",
+      "R. da Bélgica 86"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa",
+      "Kizomba",
+      "Semba",
+      "Urban Kiz"
+    ],
+    "lastSeen": "2026-07-24"
+  },
+  "favela": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/favela/"
+    },
+    "venues": [
+      "Favela Lx"
+    ],
+    "genres": [
+      "Zouk"
+    ],
+    "lastSeen": "2026-04-24"
+  },
+  "favelalx": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/favelalx/"
+    },
+    "venues": [
+      "FavelaLx",
+      "Favela Lx"
+    ],
+    "genres": [
+      "Forró",
+      "Zouk"
+    ],
+    "lastSeen": "2026-05-30"
+  },
   "festaalocubanolisboa": {
     "role": "promoter",
     "socials": {
@@ -598,6 +1245,19 @@
     ],
     "lastSeen": "2026-12-26"
   },
+  "festival.dancarao": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/festival.dancarao/"
+    },
+    "venues": [
+      "Praia Fluvial de Ortiga"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-07-10"
+  },
   "festivalsaborlatino": {
     "role": "promoter",
     "socials": {
@@ -610,6 +1270,22 @@
       "Latinas"
     ],
     "lastSeen": "2026-08-29"
+  },
+  "filipaantunes_official": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/filipaantunes_official/"
+    },
+    "venues": [
+      "Arte&Dança - Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Zouk",
+      "Salsa"
+    ],
+    "lastSeen": "2026-02-21"
   },
   "flyclubmontijo": {
     "role": "other",
@@ -650,6 +1326,33 @@
     ],
     "lastSeen": "2026-10-16"
   },
+  "forro.vinyl.zurich": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/forro.vinyl.zurich/"
+    },
+    "venues": [
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-01-31"
+  },
+  "forrodamonike": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/forrodamonike/"
+    },
+    "venues": [
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-07"
+  },
   "forrodocoreto.lisboa": {
     "role": "promoter",
     "socials": {
@@ -657,27 +1360,64 @@
     },
     "venues": [
       "Quiosque Mustarda São Bento",
-      "Dança Mais com Camila Delphim"
+      "Dança Mais com Camila Delphim",
+      "Teatro Dom Luiz Filipe / Teatro da Luz",
+      "Titanic Sur Mer",
+      "B.Leza Club"
     ],
     "genres": [
       "Forró"
     ],
     "lastSeen": "2026-09-10"
   },
-  "forronomiradouro": {
-    "role": "promoter",
+  "forroharmonize": {
+    "role": "other",
     "socials": {
-      "instagram": "https://www.instagram.com/forronomiradouro/"
+      "instagram": "https://www.instagram.com/forroharmonize/"
     },
     "venues": [
-      "A Lanchonete - Benfica",
-      "Miradouro da Graça",
-      "Café Central"
+      "Fábrica do Braço de Prata"
     ],
     "genres": [
       "Forró"
     ],
+    "lastSeen": "2026-05-22"
+  },
+  "forronomiradouro": {
+    "role": "promoter",
+    "aliases": [
+      "forrinomiradouro"
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/forronomiradouro/",
+      "website": "https://lebillet.eu"
+    },
+    "venues": [
+      "A Lanchonete - Benfica",
+      "Miradouro da Graça",
+      "Café Central",
+      "Grupo Dramático e Escolar \"Os Combatentes\"",
+      "B.Leza Club",
+      "FavelaLx"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
     "lastSeen": "2026-11-28"
+  },
+  "forrowithcamila": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/forrowithcamila/"
+    },
+    "venues": [
+      "Espaço Livre"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-03-20"
   },
   "forrozinho_no_sul": {
     "role": "other",
@@ -689,6 +1429,19 @@
       "Forró"
     ],
     "lastSeen": "2026-09-05"
+  },
+  "franciscobouzaserrano": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/franciscobouzaserrano/"
+    },
+    "venues": [
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Blues"
+    ],
+    "lastSeen": "2026-05-20"
   },
   "freedom_dancestudio": {
     "role": "promoter",
@@ -730,10 +1483,13 @@
     ],
     "lastSeen": "2026-12-26"
   },
-  "gdecombatentes": {
+  "gdeoscombatentes": {
     "role": "venue",
+    "aliases": [
+      "gdecombatentes"
+    ],
     "socials": {
-      "instagram": "https://www.instagram.com/gdecombatentes/"
+      "instagram": "https://www.instagram.com/gdeoscombatentes/"
     },
     "venues": [
       "Grupo Dramático e Escolar \"Os Combatentes\""
@@ -742,6 +1498,21 @@
       "Swing"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "giragirassolforro": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/giragirassolforro/",
+      "website": "https://xceed.me"
+    },
+    "venues": [
+      "Teatro Dom Luiz Filipe / Teatro da Luz",
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-04-12"
   },
   "girodancas": {
     "role": "promoter",
@@ -757,6 +1528,48 @@
     ],
     "lastSeen": "2026-11-22"
   },
+  "gsadicense": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/gsadicense/"
+    },
+    "venues": [
+      "Grupo Desportivo Adicence"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-04-04"
+  },
+  "heidysamantha": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/heidysamantha/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
+  },
+  "hugodavidfonseca": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/hugodavidfonseca/"
+    },
+    "venues": [
+      "Cachupa na Casa"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa Cubana",
+      "Semba"
+    ],
+    "lastSeen": "2026-05-23"
+  },
   "isavxla": {
     "role": "other",
     "socials": {
@@ -769,6 +1582,48 @@
       "Salsa"
     ],
     "lastSeen": "2026-08-28"
+  },
+  "j0ana_vi3ira": {
+    "role": "teacher",
+    "socials": {
+      "instagram": "https://www.instagram.com/j0ana_vi3ira/"
+    },
+    "venues": [
+      "Cachupa na Casa"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa Cubana",
+      "Semba"
+    ],
+    "lastSeen": "2026-05-23"
+  },
+  "jcviajeromx": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/jcviajeromx/"
+    },
+    "venues": [
+      "Rua dos Arameiros"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-05-24"
+  },
+  "jhondouglas": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/jhondouglas/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
   },
   "joao.fanha": {
     "role": "other",
@@ -783,6 +1638,19 @@
     ],
     "lastSeen": "2026-09-05"
   },
+  "jonasrumba": {
+    "role": "teacher",
+    "socials": {
+      "instagram": "https://www.instagram.com/jonasrumba/"
+    },
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-07-25"
+  },
   "ksuh_oh": {
     "role": "dj",
     "socials": {
@@ -796,6 +1664,21 @@
     ],
     "lastSeen": "2026-10-23"
   },
+  "kuba.luis": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/kuba.luis/"
+    },
+    "venues": [
+      "Barzinho"
+    ],
+    "genres": [
+      "Afro",
+      "Bachata",
+      "Latinas"
+    ],
+    "lastSeen": "2026-05-22"
+  },
   "la.ferp4rra": {
     "role": "teacher",
     "socials": {
@@ -803,10 +1686,15 @@
     },
     "venues": [
       "Armazém Cultural Lisboa",
-      "Copo Alto"
+      "Copo Alto",
+      "Cais das Pombas",
+      "Grupo Desportivo Adicence",
+      "Rua dos Arameiros",
+      "Asha's Place Lisbon"
     ],
     "genres": [
-      "Salsa Cubana"
+      "Salsa Cubana",
+      "Salsa"
     ],
     "lastSeen": "2026-11-21"
   },
@@ -816,12 +1704,44 @@
       "instagram": "https://www.instagram.com/la.salsa.del.pueblo/"
     },
     "venues": [
+      "BUS - Paragem Cultural",
+      "Bartô",
+      "R. de São Lázaro 72",
+      "R. Maria 73"
+    ],
+    "genres": [
+      "Salsa",
+      "Bachata",
+      "Bolero",
+      "Merengue"
+    ],
+    "lastSeen": "2027-03-10"
+  },
+  "lagarderie.lisboa": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/lagarderie.lisboa/"
+    },
+    "venues": [
+      "La Garderie"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-02-26"
+  },
+  "larosariow": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/larosariow/"
+    },
+    "venues": [
       "BUS - Paragem Cultural"
     ],
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2027-03-10"
+    "lastSeen": "2026-05-09"
   },
   "larosariowurlitzer": {
     "role": "dj",
@@ -845,7 +1765,10 @@
       "BreakPoint Ericeira"
     ],
     "genres": [
-      "Bachata"
+      "Bachata",
+      "Salsa",
+      "Kizomba",
+      "Latinas"
     ],
     "lastSeen": "2026-08-29"
   },
@@ -862,9 +1785,42 @@
       "Kizomba",
       "Salsa",
       "Semba",
-      "Urban Kiz"
+      "Urban Kiz",
+      "Zouk"
     ],
     "lastSeen": "2026-10-16"
+  },
+  "lisabdance": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/lisabdance/"
+    },
+    "venues": [
+      "La Garderie"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-02-26"
+  },
+  "lisbonwestiefestwcs": {
+    "role": "promoter",
+    "aliases": [
+      "lusbonwestiefestwcs"
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/lisbonwestiefestwcs/",
+      "linktree": "https://linktr.ee/lisbonwestiefest",
+      "website": "https://lisbonwestiefest.com"
+    },
+    "venues": [
+      "Hall Entrada Estação comboios do Cais do Sodré",
+      "VIP Executive Santa Iria Hotel"
+    ],
+    "genres": [
+      "West Coast Swing"
+    ],
+    "lastSeen": "2026-07-30"
   },
   "little_big_apple_lisboa": {
     "role": "other",
@@ -872,7 +1828,10 @@
       "instagram": "https://www.instagram.com/little_big_apple_lisboa/"
     },
     "venues": [
-      "Grupo Dramático e Escolar \"Os Combatentes\""
+      "Grupo Dramático e Escolar \"Os Combatentes\"",
+      "Jardim da Estrela",
+      "Little Big Apple",
+      "Praça Martim Moniz"
     ],
     "genres": [
       "Swing"
@@ -906,6 +1865,19 @@
     ],
     "lastSeen": "2026-11-30"
   },
+  "ma________du": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/ma________du/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
+  },
   "ma_lingua": {
     "role": "promoter",
     "socials": {
@@ -930,6 +1902,60 @@
     ],
     "lastSeen": "2026-08-29"
   },
+  "majumasalsa": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/majumasalsa/"
+    },
+    "venues": [
+      "Mata"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-06-18"
+  },
+  "manasaferspace": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/manasaferspace/"
+    },
+    "venues": [
+      "FavelaLx"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-01-30"
+  },
+  "marcio_kazukuta": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/marcio_kazukuta/"
+    },
+    "venues": [
+      "Jardim Roque Gameiro"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-13"
+  },
+  "mariabonitafestival": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/mariabonitafestival/"
+    },
+    "venues": [
+      "Fábrica do Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-22"
+  },
   "marinalves": {
     "role": "other",
     "socials": {
@@ -942,6 +1968,46 @@
       "Swing"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "maxdance96": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/maxdance96/"
+    },
+    "venues": [
+      "Favela Lx"
+    ],
+    "genres": [
+      "Zouk"
+    ],
+    "lastSeen": "2026-03-27"
+  },
+  "mercadosaloiorestaurante": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/mercadosaloiorestaurante/"
+    },
+    "venues": [
+      "Mercado Saloio"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-06-14"
+  },
+  "miradourodebaixo": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/miradourodebaixo/"
+    },
+    "venues": [
+      "R. de São Lázaro 72"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-04-18"
   },
   "miragelounge.odivelas": {
     "role": "promoter",
@@ -969,21 +2035,11 @@
     ],
     "lastSeen": "2026-11-21"
   },
-  "mude.cafetaria": {
-    "role": "promoter",
-    "socials": {
-      "instagram": "https://www.instagram.com/mude.cafetaria/"
-    },
-    "venues": [
-      "]Mude[ Cafeteria"
-    ],
-    "genres": [
-      "Salsa"
-    ],
-    "lastSeen": "2026-12-18"
-  },
   "mude.cafeteria": {
     "role": "venue",
+    "aliases": [
+      "mude.cafetaria"
+    ],
     "socials": {
       "instagram": "https://www.instagram.com/mude.cafeteria/"
     },
@@ -1034,6 +2090,30 @@
     ],
     "lastSeen": "2027-03-07"
   },
+  "name:alexa": {
+    "name": "Alexa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Bone Free"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-09-20"
+  },
+  "name:alexia": {
+    "name": "Alexia",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. Serpa Pinto 19"
+    ],
+    "genres": [
+      "Zouk"
+    ],
+    "lastSeen": "2026-03-25"
+  },
   "name:amaia": {
     "name": "Amaia",
     "role": "dj",
@@ -1046,6 +2126,205 @@
     ],
     "lastSeen": "2027-01-11"
   },
+  "name:amy b": {
+    "name": "Amy B",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "A Voz do Operário"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-04"
+  },
+  "name:anastasia starosseltseva": {
+    "name": "Anastasia Starosseltseva",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa do Concelho de Tomar",
+      "Teatro Dom Luiz Filipe (Teatro da Luz)"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-07-18"
+  },
+  "name:anastassia": {
+    "name": "Anastassia",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. dos Fanqueiros 286"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-03-31"
+  },
+  "name:anastassia starosseltseva": {
+    "name": "Anastassia Starosseltseva",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Sociedade Recreativa Musical de Carcavelos",
+      "Casa do Concelho de Tomar",
+      "Rua de Santa Apolónia 59"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-21"
+  },
+  "name:animado dj emerson": {
+    "name": "ANIMADO Dj Emerson",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-01-31"
+  },
+  "name:antonio carrasco": {
+    "name": "Antonio Carrasco",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Tribe Chiado"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-05-30"
+  },
+  "name:antónio coimbra": {
+    "name": "António Coimbra",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Mercado de Algés"
+    ],
+    "genres": [
+      "Latinas",
+      "Salsa"
+    ],
+    "lastSeen": "2026-06-06"
+  },
+  "name:ariel yanovsky": {
+    "name": "Ariel Yanovsky",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. dos Fanqueiros 286"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-23"
+  },
+  "name:arinto": {
+    "name": "Arinto",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Golegã"
+    ],
+    "genres": [
+      "Forró",
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-09-18"
+  },
+  "name:arkhz": {
+    "name": "Arkhz",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "DS Dance ShowRoom by Daniela Santos"
+    ],
+    "genres": [
+      "Kizomba",
+      "Latinas"
+    ],
+    "lastSeen": "2026-11-30"
+  },
+  "name:ayres": {
+    "name": "Ayres",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Santarém"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-03-21"
+  },
+  "name:bahamondes": {
+    "name": "Bahamondes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Oliva | Restaurante Português e Galego"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-10-23"
+  },
+  "name:banderas": {
+    "name": "Banderas",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club",
+      "Barrio Latino",
+      "Fly Club",
+      "Texas",
+      "Texas | Rua Azedo Gneco 29",
+      "Velho Texas"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Semba",
+      "Latinas",
+      "Afro"
+    ],
+    "lastSeen": "2026-11-21"
+  },
+  "name:bárbara contumélias": {
+    "name": "Bárbara Contumélias",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa de Pedra"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-30"
+  },
+  "name:beau": {
+    "name": "Beau",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Quiosque Mustarda São Bento",
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-28"
+  },
   "name:bruno sousa": {
     "name": "Bruno Sousa",
     "role": "dj",
@@ -1053,7 +2332,11 @@
     "venues": [
       "Rua das Escolas Gerais",
       "Rua de Santa Apolónia 59",
-      "Salão Nobre do Hospital Júlio de Matos"
+      "Salão Nobre do Hospital Júlio de Matos",
+      "Casa dos Bicos/Fundação José Saramago",
+      "Foyer do Teatro das Avenidas",
+      "Mafondana Café - Centro Comercial Gemini(Estação Entrecampos) - Lisboa",
+      "Panteão Nacional - Campo De Santa Clara 1100Lisboa"
     ],
     "genres": [
       "Tango"
@@ -1072,6 +2355,147 @@
     ],
     "lastSeen": "2027-01-28"
   },
+  "name:carlos matias": {
+    "name": "Carlos Matias",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dance Factory Estudios Rua Soares dos Reis 11-A"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-06"
+  },
+  "name:carlos mercado": {
+    "name": "Carlos Mercado",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Av. da Liberdade 157"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-09-18"
+  },
+  "name:catadiscos": {
+    "name": "Catadiscos",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Biblioteca Palácio Galveias",
+      "Sociedade Filarmónica Os Aliados"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-09-26"
+  },
+  "name:catarina canelas": {
+    "name": "Catarina Canelas",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dance Factory Studios",
+      "Panteão Nacional - Campo De Santa Clara 1100 Lisboa",
+      "Panteão Nacional - Campo De Santa Clara 1100Lisboa",
+      "Salão Nobre do Hospital Júlio de Matos",
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-12-04"
+  },
+  "name:chanks": {
+    "name": "Chanks",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa Amarela"
+    ],
+    "genres": [
+      "Bachata"
+    ],
+    "lastSeen": "2026-05-08"
+  },
+  "name:chu selecta": {
+    "name": "Chu Selecta",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Quiosque Mustarda São Bento"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-11"
+  },
+  "name:dabi bahamondes": {
+    "name": "Dabi Bahamondes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Lusitano da Penha de França"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-09-05"
+  },
+  "name:dani": {
+    "name": "Dani",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Arroios",
+      "Casa da Praia"
+    ],
+    "genres": [
+      "Salsa",
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-10-10"
+  },
+  "name:dani bahamondes": {
+    "name": "Dani Bahamondes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Asha's Place Lisbon",
+      "Copo Alto",
+      "Cais das Pombas",
+      "Casa da Praia",
+      "Grupo Desportivo Adicence"
+    ],
+    "genres": [
+      "Salsa",
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-10-10"
+  },
+  "name:dani benson": {
+    "name": "Dani Benson",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa do Concelho de Tomar",
+      "Av. da Liberdade 157",
+      "Lagar S. Vicente",
+      "LAGAR S. VICENTE",
+      "Lisboa em Tango - Espaço Argentino de Tango",
+      "Marvila Nova",
+      "Miradouro da Graça",
+      "Panteão Nacional - Campo De Santa Clara 1100 Lisboa",
+      "Salão Nobre da Junta de freguesia do Lumiar",
+      "Salão Nobre do Hospital Júlio de Matos"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-18"
+  },
   "name:danilo": {
     "name": "DANILO",
     "role": "dj",
@@ -1085,35 +2509,173 @@
     ],
     "lastSeen": "2026-12-19"
   },
+  "name:danny l": {
+    "name": "Danny L",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa da Praia"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-07-26"
+  },
+  "name:david": {
+    "name": "David",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Little Big Apple"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-06-20"
+  },
+  "name:di": {
+    "name": "Di",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Arte&Dança - Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Zouk"
+    ],
+    "lastSeen": "2026-02-21"
+  },
+  "name:di dj love": {
+    "name": "Di Dj Love",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-05-17"
+  },
   "name:di love": {
     "name": "Di Love",
     "role": "dj",
     "socials": {},
     "venues": [
-      "BreakPoint Ericeira"
+      "BreakPoint Ericeira",
+      "Jardim Roque Gameiro",
+      "Top Floor Club",
+      "Bar Hawaii"
     ],
     "genres": [
       "Kizomba",
-      "Latinas"
+      "Latinas",
+      "Bachata",
+      "Salsa",
+      "Semba"
     ],
     "lastSeen": "2026-12-12"
   },
-  "name:dolvi": {
-    "name": "Dolvi",
+  "name:diatonique": {
+    "name": "DIATONIQUE",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Split Sky Club"
+      "Rua do Telhado 261",
+      "Largo dos Aliados 2"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-12-05"
+  },
+  "name:diego d'rango": {
+    "name": "Diego D'Rango",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Euphoria Bistro",
+      "Teatro Dom Luiz Filipe (Teatro da Luz)"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-02-06"
+  },
+  "name:diego doignau": {
+    "name": "Diego Doignau",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. da Voz do Operário 13"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-04"
+  },
+  "name:diego doigneau": {
+    "name": "Diego Doigneau",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. da Voz do Operário 13"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-07"
+  },
+  "name:dilove": {
+    "name": "Dilove",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Praça do Bocage"
     ],
     "genres": [
       "Bachata",
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-09-19"
   },
-  "name:duarte ferreira": {
-    "name": "Duarte Ferreira",
+  "name:diluvio dj": {
+    "name": "Diluvio Dj",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "B.Leza Club"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-22"
+  },
+  "name:diva": {
+    "name": "DiVa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Golegã"
+    ],
+    "genres": [
+      "Forró",
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-09-18"
+  },
+  "name:dlove": {
+    "name": "Dlove",
     "role": "dj",
     "socials": {},
     "venues": [
@@ -1122,33 +2684,496 @@
     "genres": [
       "Bachata",
       "Kizomba",
+      "Salsa",
+      "Zouk",
+      "Semba"
+    ],
+    "lastSeen": "2026-11-22"
+  },
+  "name:dnuno melo": {
+    "name": "DNuno Melo",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-07-05"
+  },
+  "name:dolvi": {
+    "name": "Dolvi",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Split Sky Club",
+      "Bar Hawaii",
+      "Jazzy Dance Studios",
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-12-19"
+  },
+  "name:donnariccia": {
+    "name": "Donnariccia",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Little Big Apple"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-06-20"
+  },
+  "name:dourado": {
+    "name": "Dourado",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dança Mais com Camila Delphim",
+      "Quiosque Mustarda São Bento",
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-28"
+  },
+  "name:duarte": {
+    "name": "Duarte",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
       "Salsa"
     ],
+    "lastSeen": "2026-07-03"
+  },
+  "name:duarte ferreira": {
+    "name": "Duarte Ferreira",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Udance Escola de Dança",
+      "Jazzy Dance Studios",
+      "Largo Santo Antoninho",
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba",
+      "Zouk",
+      "Merengue"
+    ],
     "lastSeen": "2026-12-13"
+  },
+  "name:duo pasion": {
+    "name": "Duo Pasion",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. dos Fanqueiros 286"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-30"
   },
   "name:el turco": {
     "name": "El Turco",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Rua de Santa Apolónia 59"
+      "Rua de Santa Apolónia 59",
+      "Euphoria Bistro",
+      "Miradouro da Graça",
+      "Casa dos Bicos/Fundação José Saramago",
+      "GRUPO EXCURCIONISTA \"OS ECONÓMICOS\"",
+      "Lagar S. Vicente",
+      "Mercado de Santa Clara - Campo de Santa Clara",
+      "Panteão Nacional - Campo De Santa Clara 1100Lisboa",
+      "Pensão Amor",
+      "Salão Nobre do Hospital Júlio de Matos"
     ],
     "genres": [
       "Tango"
     ],
     "lastSeen": "2026-12-28"
   },
+  "name:emanuelson": {
+    "name": "Emanuelson",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "Fly Club",
+      "IDB Rooftop by Mīrārī",
+      "Jardim do Fogueteiro",
+      "O Coreto Esplanada"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Semba",
+      "West Coast Swing",
+      "Tango",
+      "Zouk"
+    ],
+    "lastSeen": "2026-11-15"
+  },
+  "name:emerson": {
+    "name": "Emerson",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "Jardim Roque Gameiro",
+      "Udance Escola de Dança",
+      "Barrio Latino",
+      "Fábrica de Braço de Prata",
+      "IDB Rooftop by Mīrārī",
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Semba",
+      "Zouk",
+      "Merengue",
+      "Tango"
+    ],
+    "lastSeen": "2026-11-14"
+  },
+  "name:emotion": {
+    "name": "Emotion",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jardim Roque Gameiro",
+      "Praça São João Baptista"
+    ],
+    "genres": [
+      "Kizomba"
+    ],
+    "lastSeen": "2026-07-17"
+  },
+  "name:ermelinda \"et\"": {
+    "name": "Ermelinda \"ET\"",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fábrica do Braço de Prata"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-09-11"
+  },
+  "name:ezequiel merlo": {
+    "name": "Ezequiel Merlo",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. da Voz do Operário 13"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-03"
+  },
+  "name:faysal tekoglu": {
+    "name": "Faysal Tekoglu",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Euphoria Bistro"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-05-01"
+  },
+  "name:faysal tekoğlu": {
+    "name": "Faysal Tekoğlu",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Belém Clube"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-04-10"
+  },
+  "name:feijão": {
+    "name": "Feijão",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolónia 59",
+      "Unicorn Stage- Beato Innovation District"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-09"
+  },
+  "name:fernando teixeira": {
+    "name": "Fernando Teixeira",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Goethe-Institut - Campo dos Mártires da Pátria 37"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-08"
+  },
   "name:fertango": {
     "name": "Fertango",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Rua de Santa Apolónia 59"
+      "Rua de Santa Apolónia 59",
+      "Av. da Liberdade 157",
+      "R. dos Fanqueiros 286",
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5"
     ],
     "genres": [
       "Tango"
     ],
     "lastSeen": "2027-01-04"
+  },
+  "name:fi": {
+    "name": "Fi",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Samba",
+      "Semba"
+    ],
+    "lastSeen": "2026-02-15"
+  },
+  "name:gaiteirinho": {
+    "name": "Gaiteirinho",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Moinho de Maré da Mourisca",
+      "Sociedade Filarmónica Os Aliados"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-10-03"
+  },
+  "name:gaston godoy": {
+    "name": "Gaston Godoy",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. da Voz do Operário 13"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-06"
+  },
+  "name:gato milongueiro & silêncio": {
+    "name": "Gato Milongueiro & Silêncio",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Largo das Fontaínhas 19"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-10-24"
+  },
+  "name:gui": {
+    "name": "GUI",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jardim do Fogueteiro",
+      "O Coreto Esplanada"
+    ],
+    "genres": [
+      "Kizomba"
+    ],
+    "lastSeen": "2026-10-18"
+  },
+  "name:guillermo": {
+    "name": "Guillermo",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Goethe-Institut - Campo dos Mártires da Pátria 37"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-06"
+  },
+  "name:guima": {
+    "name": "Guima",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Salsa Cubana",
+      "Semba",
+      "Zouk"
+    ],
+    "lastSeen": "2026-11-29"
+  },
+  "name:hegza": {
+    "name": "Hegza",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club",
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Zouk"
+    ],
+    "lastSeen": "2026-09-27"
+  },
+  "name:helder moura": {
+    "name": "Helder Moura",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Foyer do Teatro das Avenidas"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-03-18"
+  },
+  "name:henrique": {
+    "name": "Henrique",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. Serpa Pinto 19"
+    ],
+    "genres": [
+      "Zouk"
+    ],
+    "lastSeen": "2026-03-25"
+  },
+  "name:henrique matos": {
+    "name": "Henrique Matos",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Time Out Market Lisboa"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-11-06"
+  },
+  "name:horacio godoy": {
+    "name": "Horacio Godoy",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa do Concelho de Tomar"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-03-27"
+  },
+  "name:hugo boss": {
+    "name": "Hugo Boss",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barrio Latino",
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Latinas",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-08-29"
+  },
+  "name:hugo leite": {
+    "name": "Hugo Leite",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "BreakPoint Ericeira",
+      "Top Floor Club",
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Salsa",
+      "Bachata",
+      "Kizomba",
+      "Semba",
+      "West Coast Swing",
+      "Tango"
+    ],
+    "lastSeen": "2026-08-16"
+  },
+  "name:indelével": {
+    "name": "Indelével",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Discoteca ZEN - Night Club",
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Afro",
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-08-15"
   },
   "name:inês cecílio": {
     "name": "Inês Cecílio",
@@ -1162,6 +3187,79 @@
     ],
     "lastSeen": "2026-12-21"
   },
+  "name:iv manos": {
+    "name": "Iv Manos",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Goethe-Institut - Campo dos Mártires da Pátria 37"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-07"
+  },
+  "name:ivan dias": {
+    "name": "Ivan Dias",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-10-08"
+  },
+  "name:james lima": {
+    "name": "James Lima",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Titanic Sur Mer",
+      "Café Central",
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-11-08"
+  },
+  "name:joão fanha": {
+    "name": "João Fanha",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fábrica de Braço de Prata",
+      "BreakPoint Ericeira",
+      "Arroz Estúdios",
+      "Barzinho"
+    ],
+    "genres": [
+      "Salsa",
+      "Salsa Cubana",
+      "Bachata",
+      "Kizomba",
+      "Latinas",
+      "Afro",
+      "Semba"
+    ],
+    "lastSeen": "2026-12-05"
+  },
+  "name:joão gomes": {
+    "name": "João Gomes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Recreios Desportivos da Trafaria - Casino"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-12-05"
+  },
   "name:joaquina": {
     "name": "Joaquina",
     "role": "dj",
@@ -1174,20 +3272,97 @@
     ],
     "lastSeen": "2026-12-26"
   },
+  "name:johanna rodríguez": {
+    "name": "Johanna Rodríguez",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolónia 59"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-23"
+  },
   "name:john richard": {
     "name": "John Richard",
     "role": "dj",
     "socials": {},
     "venues": [
-      "R. Padre Reis Lima"
+      "R. Padre Reis Lima",
+      "Jazzy Dance Studios",
+      "Top Floor Club",
+      "Caselas Dança Desportiva",
+      "Udance Escola de Dança",
+      "B.Leza Club",
+      "Fly Club",
+      "Velho Texas"
     ],
     "genres": [
       "Bachata",
       "Kizomba",
       "Salsa",
-      "Semba"
+      "Semba",
+      "Salsa Cubana",
+      "Latinas",
+      "Tango",
+      "Zouk"
     ],
     "lastSeen": "2026-12-19"
+  },
+  "name:jonh richard": {
+    "name": "Jonh Richard",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-10-11"
+  },
+  "name:jony": {
+    "name": "Jony",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolonia n 59 Lisboa"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-03-15"
+  },
+  "name:josé guilherme": {
+    "name": "José Guilherme",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa do Concelho de Tomar"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-01-01"
+  },
+  "name:josé mendes": {
+    "name": "José Mendes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barzinho"
+    ],
+    "genres": [
+      "Afro",
+      "Latinas",
+      "Bachata",
+      "Kizomba",
+      "Swing"
+    ],
+    "lastSeen": "2026-05-22"
   },
   "name:josé tavares": {
     "name": "José Tavares",
@@ -1197,81 +3372,578 @@
       "Beira Mar Atlético Clube de Almada"
     ],
     "genres": [
-      "Salsa"
+      "Salsa",
+      "Afro",
+      "Bachata"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "name:joshua": {
+    "name": "Joshua",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa da Praia",
+      "Bar Hawaii"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa",
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-11-07"
+  },
+  "name:joshua dj dani": {
+    "name": "Joshua Dj Dani",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa da Praia"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-06-13"
+  },
+  "name:juan capprioti": {
+    "name": "Juan Capprioti",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Teatro Dom Luiz Filipe (Teatro da Luz)"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-04-18"
+  },
+  "name:juan capriotti": {
+    "name": "Juan Capriotti",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa do Concelho de Tomar"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-12-05"
+  },
+  "name:kazukuta": {
+    "name": "Kazukuta",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "BreakPoint Ericeira",
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Kizomba",
+      "Salsa",
+      "Bachata"
+    ],
+    "lastSeen": "2026-05-24"
+  },
+  "name:kikarica": {
+    "name": "KIKARICA",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barracuda"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-08-21"
+  },
+  "name:kristof elst": {
+    "name": "Kristof Elst",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Academia do Lumiar"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-07-31"
+  },
+  "name:kuzmenko": {
+    "name": "Kuzmenko",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-25"
+  },
+  "name:la porteñita": {
+    "name": "La Porteñita",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Euphoria Bistro"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-01-02"
+  },
+  "name:la tigueresa": {
+    "name": "La Tigueresa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Bone Free"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-09-20"
+  },
+  "name:lara": {
+    "name": "Lara",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Quiosque Mustarda São Bento"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-08-13"
+  },
+  "name:lari": {
+    "name": "Lari",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. Serpa Pinto 19"
+    ],
+    "genres": [
+      "Zouk"
+    ],
+    "lastSeen": "2026-03-25"
+  },
+  "name:leandro": {
+    "name": "Leandro",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dança Mais com Camila Delphim",
+      "Goodfellas - Clube do Bairro",
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-09-15"
+  },
+  "name:leandro kallajan": {
+    "name": "Leandro Kallajan",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Armazém Cultural Lisboa",
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-09-26"
+  },
+  "name:leandro kallajian": {
+    "name": "Leandro Kallajian",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "MUSA da Praia"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-08-01"
+  },
+  "name:leónia": {
+    "name": "Leónia",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Largo dos Aliados 2"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-05-30"
   },
   "name:lg": {
     "name": "LG",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Recreios Desportivos da Trafaria"
+      "Recreios Desportivos da Trafaria",
+      "Almada"
     ],
     "genres": [
       "Tradicionais"
     ],
     "lastSeen": "2026-12-19"
   },
+  "name:lidia sosnova": {
+    "name": "Lidia Sosnova",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Panteão Nacional - Campo De Santa Clara 1100Lisboa",
+      "Rua de Santa Apolonia n 59 Lisboa"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-09-02"
+  },
+  "name:limonada": {
+    "name": "Limonada",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Golegã"
+    ],
+    "genres": [
+      "Forró",
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-09-18"
+  },
   "name:lino silva": {
     "name": "Lino Silva",
     "role": "dj",
     "socials": {},
     "venues": [
-      "ADF - Academia Dramática Familiar 1º de Novembro de 1898"
+      "ADF - Academia Dramática Familiar 1º de Novembro de 1898",
+      "R. dos Fanqueiros 286",
+      "Av. da Liberdade 157",
+      "Goethe-Institut",
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5"
     ],
     "genres": [
       "Tango"
     ],
     "lastSeen": "2027-02-26"
   },
+  "name:lito jr": {
+    "name": "Lito Jr",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Discoteca ZEN - Night Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Semba"
+    ],
+    "lastSeen": "2026-03-20"
+  },
+  "name:ln": {
+    "name": "LN",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-09-25"
+  },
+  "name:lobão": {
+    "name": "Lobão",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "FavelaLx"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-30"
+  },
+  "name:love": {
+    "name": "Love",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "BreakPoint Ericeira"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-03-28"
+  },
   "name:lua": {
     "name": "Lua",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Casa do Concelho de Castanheira de Pera"
+      "Casa do Concelho de Castanheira de Pera",
+      "Largo das Fontaínhas 19",
+      "ADF - Academia Dramática Familiar 1º de Novembro de 1898",
+      "Rua de Santa Apolónia 59",
+      "Academia do Lumiar",
+      "Av. da Liberdade 157",
+      "Goethe-Institut",
+      "Palacete do Centro Galego de Lisboa",
+      "R. dos Fanqueiros 286",
+      "Soul & Sip Liberdade",
+      "Teatro Dom Luiz Filipe (Teatro da Luz)"
     ],
     "genres": [
       "Tango"
     ],
     "lastSeen": "2027-01-31"
   },
+  "name:lucas": {
+    "name": "LUCAS",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jardim Roque Gameiro",
+      "Fly Club",
+      "Jazzy Dance Studios",
+      "8 Marvila",
+      "Barrio Latino",
+      "Texas | Rua Azedo Gneco 29"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Semba",
+      "Tango"
+    ],
+    "lastSeen": "2026-12-07"
+  },
   "name:luís monteiro": {
     "name": "Luís Monteiro",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Beira Mar Atlético Clube de Almada"
+      "Beira Mar Atlético Clube de Almada",
+      "Fábrica de Braço de Prata"
     ],
     "genres": [
-      "Salsa"
+      "Salsa",
+      "Salsa Cubana",
+      "Afro",
+      "Bachata"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "name:luís moreira": {
+    "name": "Luís Moreira",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Associação Luiz Pereira Motta"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba",
+      "Zouk"
+    ],
+    "lastSeen": "2026-11-29"
+  },
+  "name:luís nunes": {
+    "name": "Luís Nunes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-10-24"
+  },
+  "name:lydia müller": {
+    "name": "Lydia Müller",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Studio Bacalhau",
+      "SerVivo",
+      "Rua Dona Estefânia 173 Lisboa"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-30"
+  },
+  "name:macalak": {
+    "name": "Macalak",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club",
+      "Udance Escola de Dança",
+      "Barrio Latino",
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Semba",
+      "Zouk"
+    ],
+    "lastSeen": "2026-11-22"
+  },
+  "name:macalatin": {
+    "name": "Macalatin",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fly Club",
+      "Barrio Latino"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-11-21"
+  },
+  "name:marc hussner": {
+    "name": "Marc Hussner",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Av. da Liberdade 157",
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5",
+      "Teatro Dom Luiz Filipe (Teatro da Luz)"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-10-16"
+  },
+  "name:márcio kazukuta": {
+    "name": "Márcio Kazukuta",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "Jardim Roque Gameiro",
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba",
+      "Zouk",
+      "Tango",
+      "West Coast Swing",
+      "Samba"
+    ],
+    "lastSeen": "2026-12-06"
+  },
+  "name:márciokazukuta": {
+    "name": "MÁRCIOKAZUKUTA",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jardim Roque Gameiro"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-27"
+  },
+  "name:marco rossy": {
+    "name": "Marco Rossy",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barrio Latino",
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-11-21"
   },
   "name:maria béu": {
     "name": "Maria Béu",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Rua de Santa Apolónia 59"
+      "Rua de Santa Apolónia 59",
+      "ADF - Academia Dramática Familiar 1º de Novembro de 1898",
+      "Av. da Liberdade 157",
+      "GRUPO EXCURCIONISTA \"OS ECONÓMICOS\"",
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5"
     ],
     "genres": [
       "Tango"
     ],
     "lastSeen": "2026-12-14"
   },
+  "name:maria béu & nelson": {
+    "name": "Maria Béu & Nelson",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa dos Bicos/Fundação José Saramago"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-09-23"
+  },
   "name:maria ermelinda": {
     "name": "Maria Ermelinda",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Salão Nobre do Hospital Júlio de Matos"
+      "Salão Nobre do Hospital Júlio de Matos",
+      "ADF - Academia Dramática Familiar 1º de Novembro de 1898",
+      "Casa dos Bicos/Fundação José Saramago",
+      "Rua de Santa Apolónia 59"
     ],
     "genres": [
       "Tango"
     ],
     "lastSeen": "2026-12-30"
+  },
+  "name:maria ermelinda & feijão": {
+    "name": "Maria Ermelinda & Feijão",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Unicorn Stage- Beato Innovation District"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-01-11"
   },
   "name:marina": {
     "name": "Marina",
@@ -1285,8 +3957,717 @@
     ],
     "lastSeen": "2026-12-11"
   },
+  "name:mark": {
+    "name": "Mark",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-03-01"
+  },
+  "name:markz": {
+    "name": "Markz",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "Udance Escola de Dança",
+      "Barrio Latino",
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Semba",
+      "Zouk",
+      "Latinas"
+    ],
+    "lastSeen": "2026-12-06"
+  },
+  "name:martinho": {
+    "name": "Martinho",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "]Mude[ Cafeteria"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-01-30"
+  },
   "name:marto": {
     "name": "Marto",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Iate Ben",
+      "BreakPoint Ericeira",
+      "Top Floor Club",
+      "Udance Escola de Dança",
+      "Fábrica de Braço de Prata",
+      "Jazzy Dance Studios",
+      "Rua de Gaza 108"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa",
+      "Kizomba",
+      "Zouk",
+      "Latinas",
+      "Semba"
+    ],
+    "lastSeen": "2026-12-12"
+  },
+  "name:mauri": {
+    "name": "Mauri",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barracuda"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-10-25"
+  },
+  "name:messidor": {
+    "name": "Messidor",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Largo dos Aliados 2"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-03-14"
+  },
+  "name:mike": {
+    "name": "Mike",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Discoteca ZEN - Night Club"
+    ],
+    "genres": [
+      "Afro"
+    ],
+    "lastSeen": "2026-03-06"
+  },
+  "name:mirna": {
+    "name": "Mirna",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-03-19"
+  },
+  "name:mizuca": {
+    "name": "Mizuca",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Café Central"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-07-25"
+  },
+  "name:monteyro": {
+    "name": "Monteyro",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-07-05"
+  },
+  "name:moreno": {
+    "name": "Moreno",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dança Mais com Camila Delphim",
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-10-22"
+  },
+  "name:naty": {
+    "name": "Naty",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-02-26"
+  },
+  "name:neiken": {
+    "name": "Neiken",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club",
+      "Discoteca ZEN - Night Club",
+      "IDB Rooftop by Mīrārī",
+      "Texas",
+      "Velho Texas"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Latinas"
+    ],
+    "lastSeen": "2026-11-14"
+  },
+  "name:nelson": {
+    "name": "Nelson",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Panteão Nacional - Campo De Santa Clara 1100Lisboa"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-08-05"
+  },
+  "name:nelson alves": {
+    "name": "Nelson Alves",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Academia Musical do Lumiar",
+      "Academia do Lumiar",
+      "Rua de Santa Apolónia 59",
+      "Miradouro da Graça",
+      "Fábrica do Braço de Prata",
+      "LAGAR S. VICENTE",
+      "Soul & Sip Liberdade",
+      "Teatro Dom Luiz Filipe (Teatro da Luz)"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2027-03-05"
+  },
+  "name:nelson alves \"el turco\"": {
+    "name": "Nelson Alves \"El Turco\"",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Armazém 18",
+      "Euphoria Bistro"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-05-31"
+  },
+  "name:nicola": {
+    "name": "Nicola",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-11-01"
+  },
+  "name:niguiri": {
+    "name": "Niguiri",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "DESARTS-Guesthouse"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-11-14"
+  },
+  "name:nino": {
+    "name": "Nino",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "ADF - Academia Dramática Familiar 1º de Novembro de 1898",
+      "Foyer do Teatro das Avenidas",
+      "Mafondana Café - Centro Comercial Gemini(Estação Entrecampos) - Lisboa",
+      "Salão Nobre da Junta de freguesia do Lumiar"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-10"
+  },
+  "name:nino gomes": {
+    "name": "Nino Gomes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "ADF - Academia Dramática Familiar 1º de Novembro de 1898",
+      "Panteão Nacional - Campo De Santa Clara 1100Lisboa",
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-07-15"
+  },
+  "name:nobru": {
+    "name": "Nobru",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "A Voz do Operário"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-05"
+  },
+  "name:nomad": {
+    "name": "NOMAD",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fly Club"
+    ],
+    "genres": [
+      "Kizomba"
+    ],
+    "lastSeen": "2026-11-07"
+  },
+  "name:nuno dji": {
+    "name": "Nuno DJI",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Discoteca ZEN - Night Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Semba"
+    ],
+    "lastSeen": "2026-03-20"
+  },
+  "name:nuno freitas": {
+    "name": "Nuno Freitas",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Academia do Lumiar"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-12-09"
+  },
+  "name:nuno melo": {
+    "name": "Nuno Melo",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Beira Mar Atlético Clube de Almada",
+      "Jazzy Dance Studios",
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Salsa",
+      "Bachata",
+      "Kizomba",
+      "Semba",
+      "Afro"
+    ],
+    "lastSeen": "2026-12-12"
+  },
+  "name:oceano": {
+    "name": "Oceano",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club",
+      "8 Marvila"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-08-01"
+  },
+  "name:ola fluda": {
+    "name": "Ola Fluda",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "DESARTS-Guesthouse"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-11-14"
+  },
+  "name:olafluda": {
+    "name": "Olafluda",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Escola Superior de Música e Artes do Espetáculo"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-02-25"
+  },
+  "name:ornella simonetto": {
+    "name": "Ornella Simonetto",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. da Voz do Operário 13"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-07"
+  },
+  "name:pac": {
+    "name": "PAC",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Caselas Dança Desportiva"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-02-28"
+  },
+  "name:palhas": {
+    "name": "Palhas",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Texas"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-02-28"
+  },
+  "name:patita": {
+    "name": "Patita",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa do Concelho de Tomar"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-11-14"
+  },
+  "name:paulo bernardo": {
+    "name": "Paulo Bernardo",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. dos Fanqueiros 286",
+      "Largo das Fontaínhas 19",
+      "Teatro da Comuna"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-12-01"
+  },
+  "name:paulo f": {
+    "name": "Paulo F",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Praça do Bocage"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-25"
+  },
+  "name:paulo filipe": {
+    "name": "Paulo Filipe",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Feel setubal"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-03-28"
+  },
+  "name:paulo matos": {
+    "name": "Paulo Matos",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fábrica do Braço de Prata",
+      "ADF - Academia Dramática Familiar 1º de Novembro de 1898",
+      "Academia do Lumiar",
+      "Belém Clube",
+      "Lisboa em Tango - Espaço Argentino de Tango"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-10-09"
+  },
+  "name:pausado": {
+    "name": "PAUSADO",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Angels Bar"
+    ],
+    "genres": [
+      "Afro",
+      "Latinas"
+    ],
+    "lastSeen": "2026-09-06"
+  },
+  "name:pedro": {
+    "name": "Pedro",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "OMA - Oficina de Música de Aveiro",
+      "Fábrica Oitava Colina",
+      "Quiosque Mustarda São Bento"
+    ],
+    "genres": [
+      "Forró",
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-11-22"
+  },
+  "name:pedro delgado": {
+    "name": "Pedro Delgado",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "A Lanchonete - Benfica"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-07-11"
+  },
+  "name:pedro dourado": {
+    "name": "Pedro Dourado",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "A Lanchonete - Benfica",
+      "Armazém Cultural Lisboa",
+      "Café Central",
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-11-28"
+  },
+  "name:pedro fonseca": {
+    "name": "Pedro Fonseca",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barzinho"
+    ],
+    "genres": [
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-03-13"
+  },
+  "name:pedro nicola": {
+    "name": "Pedro Nicola",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Udance Escola de Dança",
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-06-28"
+  },
+  "name:pedro sousa": {
+    "name": "Pedro Sousa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Café Central",
+      "Bartô",
+      "Dança Mais com Camila Delphim",
+      "Quiosque Mustarda São Bento"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-10-10"
+  },
+  "name:pedro souza": {
+    "name": "PEDRO SOUZA",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fábrica Oitava Colina"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-06"
+  },
+  "name:peluk": {
+    "name": "Peluk",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Casa da Praia"
+    ],
+    "genres": [
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-05-23"
+  },
+  "name:peter": {
+    "name": "Peter",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Dança Mais com Camila Delphim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-03-11"
+  },
+  "name:puro suco": {
+    "name": "Puro Suco",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "A Lanchonete - Benfica",
+      "Café Central",
+      "A Voz do Operário",
+      "Bartô",
+      "Dança Mais com Camila Delphim",
+      "Musa de Marvila"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-06"
+  },
+  "name:raba fagosa": {
+    "name": "Raba Fagosa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Musa de Marvila"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-08-29"
+  },
+  "name:raba fogosa": {
+    "name": "Raba Fogosa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "FavelaLx",
+      "Café Central",
+      "Fábrica Oitava Colina",
+      "MUSA da Praia"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-09-05"
+  },
+  "name:rafa chacon": {
+    "name": "Rafa Chacon",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolónia 59"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-09-14"
+  },
+  "name:raoni roots": {
+    "name": "Raoni Roots",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barracuda",
+      "Dança Mais com Camila Delphim",
+      "Fábrica Oitava Colina"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-07-05"
+  },
+  "name:ray": {
+    "name": "Ray",
     "role": "dj",
     "socials": {},
     "venues": [
@@ -1296,33 +4677,91 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-08-08"
   },
-  "name:nelson alves": {
-    "name": "Nelson Alves",
+  "name:ray music": {
+    "name": "Ray Music",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Academia Musical do Lumiar",
-      "Academia do Lumiar",
-      "Rua de Santa Apolónia 59"
+      "Iate Ben",
+      "Soul Dance",
+      "Udance Escola de Dança"
     ],
     "genres": [
-      "Tango"
+      "Bachata",
+      "Salsa",
+      "Kizomba"
     ],
-    "lastSeen": "2027-03-05"
+    "lastSeen": "2026-11-28"
   },
-  "name:nuno melo": {
-    "name": "Nuno Melo",
+  "name:raydjmusic": {
+    "name": "RayDJMusic",
     "role": "dj",
     "socials": {},
     "venues": [
-      "Beira Mar Atlético Clube de Almada"
+      "Jardim Roque Gameiro"
     ],
     "genres": [
+      "Bachata"
+    ],
+    "lastSeen": "2026-07-08"
+  },
+  "name:raymusic": {
+    "name": "RayMusic",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Iate Ben"
+    ],
+    "genres": [
+      "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-09-26"
+  },
+  "name:ricard ferreira": {
+    "name": "Ricard Ferreira",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "B.Leza Club"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-10-16"
+  },
+  "name:ricardo ferreira": {
+    "name": "Ricardo Ferreira",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Armazém Cultural Lisboa",
+      "B.Leza Club",
+      "Dança Mais com Camila Delphim",
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-11-28"
+  },
+  "name:ricardo ornelas": {
+    "name": "Ricardo Ornelas",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Salsa Cubana"
+    ],
+    "lastSeen": "2026-11-29"
   },
   "name:rigueira": {
     "name": "Rigueira",
@@ -1334,9 +4773,193 @@
     "genres": [
       "Bachata",
       "Kizomba",
-      "Salsa"
+      "Salsa",
+      "Semba"
     ],
     "lastSeen": "2026-12-13"
+  },
+  "name:ritinha": {
+    "name": "Ritinha",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Golegã"
+    ],
+    "genres": [
+      "Forró",
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-09-18"
+  },
+  "name:rodric": {
+    "name": "Rodric",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Arena de Évora"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-07-03"
+  },
+  "name:rui ferreira": {
+    "name": "Rui Ferreira",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba",
+      "Zouk",
+      "Tango",
+      "Salsa Cubana",
+      "Samba"
+    ],
+    "lastSeen": "2026-11-22"
+  },
+  "name:rui marto": {
+    "name": "Rui Marto",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-03-22"
+  },
+  "name:samantha garcia": {
+    "name": "Samantha Garcia",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolónia 59",
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-10-24"
+  },
+  "name:sampa": {
+    "name": "Sampa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "B.Leza Club",
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-10-16"
+  },
+  "name:sarai": {
+    "name": "Sarai",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Discoteca ZEN - Night Club"
+    ],
+    "genres": [
+      "Afro"
+    ],
+    "lastSeen": "2026-03-06"
+  },
+  "name:silêncio": {
+    "name": "Silêncio",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Largo das Fontaínhas 19"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-05-23"
+  },
+  "name:simon": {
+    "name": "Simon",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fly Club",
+      "Texas"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-05-09"
+  },
+  "name:sonhador": {
+    "name": "Sonhador",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Discoteca ZEN - Night Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Semba"
+    ],
+    "lastSeen": "2026-03-20"
+  },
+  "name:sousa": {
+    "name": "Sousa",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-10-18"
+  },
+  "name:spencer": {
+    "name": "Spencer",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "O Coreto Esplanada",
+      "Praça São João Baptista"
+    ],
+    "genres": [
+      "Kizomba"
+    ],
+    "lastSeen": "2026-08-29"
+  },
+  "name:swingueiro": {
+    "name": "Swingueiro",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "B.Leza Club",
+      "Armazém Cultural Lisboa",
+      "Dança Mais com Camila Delphim",
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-11-28"
   },
   "name:tanya": {
     "name": "Tanya",
@@ -1344,25 +4967,264 @@
     "socials": {},
     "venues": [
       "BreakPoint Ericeira",
-      "Iate Ben"
+      "Iate Ben",
+      "Jazzy Dance Studios",
+      "Top Floor Club"
     ],
     "genres": [
       "Salsa",
-      "Bachata"
+      "Bachata",
+      "Kizomba",
+      "Latinas",
+      "Semba",
+      "Zouk"
     ],
     "lastSeen": "2026-12-26"
+  },
+  "name:tanya kuzmenko": {
+    "name": "Tanya Kuzmenko",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba",
+      "Zouk"
+    ],
+    "lastSeen": "2026-09-06"
+  },
+  "name:tati moreira": {
+    "name": "TATI MOREIRA",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fábrica Oitava Colina"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-06"
+  },
+  "name:tavas": {
+    "name": "Tavas",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "Udance Escola de Dança",
+      "Barrio Latino",
+      "Fly Club",
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa",
+      "Semba",
+      "Salsa Cubana",
+      "Tango",
+      "Afro",
+      "Samba"
+    ],
+    "lastSeen": "2026-11-29"
+  },
+  "name:tiago gomes": {
+    "name": "Tiago Gomes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-11-27"
+  },
+  "name:tropicaliente": {
+    "name": "Tropicaliente",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Aerlis - Associação Empresarial da Região de Lisboa"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-03-21"
+  },
+  "name:utku küley": {
+    "name": "Utku Küley",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. da Voz do Operário 13"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-06"
+  },
+  "name:vhinny": {
+    "name": "Vhinny",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "B.Leza Club"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-04-02"
+  },
+  "name:victor conde": {
+    "name": "Victor Conde",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolonia n 59 Lisboa"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2026-06-21"
+  },
+  "name:vimvim": {
+    "name": "Vimvim",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-01-31"
   },
   "name:vitor conde": {
     "name": "Vitor Conde",
     "role": "dj",
     "socials": {},
     "venues": [
-      "LAGAR S. VICENTE"
+      "LAGAR S. VICENTE",
+      "Casa dos Bicos/Fundação José Saramago",
+      "Mercado de Santa Clara - Campo de Santa Clara",
+      "Salão Nobre do Hospital Júlio de Matos",
+      "Foyer do Teatro das Avenidas",
+      "Giro'Giro",
+      "Mafondana Café - Centro Comercial Gemini(Estação Entrecampos) - Lisboa",
+      "Miradouro da Graça",
+      "Panteão Nacional - Campo De Santa Clara 1100 Lisboa",
+      "Salão Nobre da Junta de freguesia do Lumiar"
     ],
     "genres": [
       "Tango"
     ],
     "lastSeen": "2026-12-16"
+  },
+  "name:waldo": {
+    "name": "Waldo",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Fly Club"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Semba"
+    ],
+    "lastSeen": "2026-11-07"
+  },
+  "name:xenos": {
+    "name": "Xenos",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Jazzy Dance Studios",
+      "Arte&Dança - Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba",
+      "Tango",
+      "Zouk"
+    ],
+    "lastSeen": "2026-04-19"
+  },
+  "name:xenos palma": {
+    "name": "Xenos Palma",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Angels Bar"
+    ],
+    "genres": [
+      "Salsa",
+      "Semba"
+    ],
+    "lastSeen": "2026-11-01"
+  },
+  "name:yunior": {
+    "name": "Yunior",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Bar Hawaii"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-09-05"
+  },
+  "name:yunior dj": {
+    "name": "Yunior DJ",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Bar Havana"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-01-18"
+  },
+  "name:zen eyer": {
+    "name": "Zen Eyer",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "R. Serpa Pinto 19"
+    ],
+    "genres": [
+      "Zouk"
+    ],
+    "lastSeen": "2026-03-25"
+  },
+  "nuuck7": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/nuuck7/"
+    },
+    "venues": [
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-01-31"
   },
   "obaiaovai": {
     "role": "promoter",
@@ -1371,7 +5233,9 @@
     },
     "venues": [
       "A Voz do Operário",
-      "Lisboa"
+      "Lisboa",
+      "Jardim de Paço de Arcos",
+      "Parque urbano da quinta Santo antonio"
     ],
     "genres": [
       "Forró"
@@ -1420,14 +5284,22 @@
   },
   "only.cubancl": {
     "role": "promoter",
+    "aliases": [
+      "onlycuban"
+    ],
     "socials": {
-      "instagram": "https://www.instagram.com/only.cubancl/"
+      "instagram": "https://www.instagram.com/only.cubancl/",
+      "website": "https://salacubana.com"
     },
     "venues": [
       "Oliva | Restaurante Português e Galego",
       "Asha's Place Lisbon",
       "Copo Alto",
-      "Armazém Cultural Lisboa"
+      "Armazém Cultural Lisboa",
+      "Cais das Pombas",
+      "Grupo Desportivo Adicence",
+      "Rua dos Arameiros",
+      "Miradouro da Graça"
     ],
     "genres": [
       "Salsa",
@@ -1436,29 +5308,23 @@
     ],
     "lastSeen": "2026-12-12"
   },
-  "onlycuban": {
-    "role": "promoter",
-    "socials": {
-      "instagram": "https://www.instagram.com/onlycuban/"
-    },
-    "venues": [
-      "Armazém Cultural Lisboa"
-    ],
-    "genres": [
-      "Latinas"
-    ],
-    "lastSeen": "2026-12-12"
-  },
   "orobertoval": {
     "role": "other",
+    "aliases": [
+      "orobertov"
+    ],
     "socials": {
       "instagram": "https://www.instagram.com/orobertoval/"
     },
     "venues": [
-      "Jazzy Dance Studios"
+      "Jazzy Dance Studios",
+      "Grupo Desportivo Adicence",
+      "La Garderie",
+      "Bar Hawaii"
     ],
     "genres": [
-      "Salsa Cubana"
+      "Salsa Cubana",
+      "Salsa"
     ],
     "lastSeen": "2026-12-26"
   },
@@ -1468,25 +5334,129 @@
       "instagram": "https://www.instagram.com/osnuinos/"
     },
     "venues": [
-      "Stellae Studio | Escola de Dança Yoga e Pilates"
+      "Stellae Studio | Escola de Dança Yoga e Pilates",
+      "Arte&Dança - Escola de Dança"
     ],
     "genres": [
       "Zouk"
     ],
     "lastSeen": "2026-12-12"
   },
+  "out_jazz": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/out_jazz/"
+    },
+    "venues": [
+      "Largo 5 de Outubro"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-05-01"
+  },
+  "pachitomelao": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/pachitomelao/"
+    },
+    "venues": [
+      "R. de São Lázaro 72"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-04-18"
+  },
+  "pamela__anai": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/pamela__anai/"
+    },
+    "venues": [
+      "Asha's Place Lisbon"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-06-09"
+  },
   "paulofilipe77": {
     "role": "dj",
     "socials": {
       "instagram": "https://www.instagram.com/paulofilipe77/"
     },
-    "venues": [],
+    "venues": [
+      "Feel setubal"
+    ],
     "genres": [
       "Bachata",
       "Kizomba",
       "Salsa"
     ],
     "lastSeen": "2026-08-29"
+  },
+  "pedexumbo.oficial": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/pedexumbo.oficial/"
+    },
+    "venues": [
+      "Freguesia de Entradas"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-02-13"
+  },
+  "performers.pt": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/performers.pt/"
+    },
+    "venues": [
+      "Mercado Saloio"
+    ],
+    "genres": [
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-06-14"
+  },
+  "pisco.peruvianbar": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/pisco.peruvianbar/"
+    },
+    "venues": [
+      "PACHA BRUNCH/ restaurante"
+    ],
+    "genres": [
+      "Bachata",
+      "Merengue",
+      "Salsa"
+    ],
+    "lastSeen": "2026-03-26"
+  },
+  "porto_kizomba_festival": {
+    "role": "promoter",
+    "aliases": [
+      "portokizombafestival"
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/porto_kizomba_festival/",
+      "website": "https://salsero.es"
+    },
+    "venues": [
+      "Golden Tulip Porto Gaia (Lam Hotels)",
+      "R. da Bélgica 86"
+    ],
+    "genres": [
+      "Kizomba",
+      "Bachata",
+      "Salsa"
+    ],
+    "lastSeen": "2026-07-24"
   },
   "portugalsocialevents": {
     "role": "promoter",
@@ -1498,9 +5468,36 @@
     ],
     "genres": [
       "Bachata",
-      "Salsa"
+      "Salsa",
+      "Zouk"
     ],
     "lastSeen": "2026-08-22"
+  },
+  "prisma.lx": {
+    "role": "venue",
+    "socials": {
+      "instagram": "https://www.instagram.com/prisma.lx/"
+    },
+    "venues": [
+      "Prisma Estúdio Lisboa"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-05-03"
+  },
+  "purabachatacongress": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/purabachatacongress/"
+    },
+    "venues": [
+      "MS Aparthotel"
+    ],
+    "genres": [
+      "Bachata"
+    ],
+    "lastSeen": "2026-05-29"
   },
   "quiosquelasganas": {
     "role": "venue",
@@ -1516,6 +5513,32 @@
     ],
     "lastSeen": "2026-08-22"
   },
+  "rabafogosaaudhdj": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/rabafogosaaudhdj/"
+    },
+    "venues": [
+      "Sáficas"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-08-15"
+  },
+  "raoniroots": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/raoniroots/"
+    },
+    "venues": [
+      "FavelaLx"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-03-29"
+  },
   "raydjmusic": {
     "name": "Ray DJ Music",
     "role": "dj",
@@ -1527,14 +5550,24 @@
     },
     "venues": [
       "BreakPoint Ericeira",
-      "Udance Escola de Dança"
+      "Udance Escola de Dança",
+      "Jazzy Dance Studios",
+      "Fly Club",
+      "Texas | Rua Azedo Gneco 29",
+      "Top Floor Club",
+      "DS Dance ShowRoom by Daniela Santos",
+      "Jardim Roque Gameiro"
     ],
     "genres": [
       "Bachata",
       "Kizomba",
       "Latinas",
       "Salsa",
-      "Zouk"
+      "Zouk",
+      "Semba",
+      "Tango",
+      "Merengue",
+      "Salsa Cubana"
     ],
     "lastSeen": "2026-12-19"
   },
@@ -1551,22 +5584,51 @@
       "instagram": "https://www.instagram.com/ric.ornelas/"
     },
     "venues": [
-      "Split Sky Club"
+      "Split Sky Club",
+      "Jardim Roque Gameiro",
+      "Jazzy Dance Studios",
+      "Udance Escola de Dança",
+      "Praça do Bocage",
+      "STORY CLUB Montijo",
+      "Top Floor Club",
+      "Feel setubal"
     ],
     "genres": [
       "Bachata",
       "Kizomba",
-      "Salsa"
+      "Salsa",
+      "Semba",
+      "West Coast Swing",
+      "Zouk"
     ],
     "lastSeen": "2026-12-19"
   },
-  "riconlatino.pt": {
-    "role": "promoter",
+  "ricardo.ferreira.lisboa": {
+    "role": "other",
     "socials": {
-      "instagram": "https://www.instagram.com/riconlatino.pt/"
+      "instagram": "https://www.instagram.com/ricardo.ferreira.lisboa/"
     },
     "venues": [
-      "Cinnamon Indian Tapas Bar"
+      "Rua do Possolo 5"
+    ],
+    "genres": [
+      "Forró",
+      "Samba"
+    ],
+    "lastSeen": "2026-01-31"
+  },
+  "rinconlatino.pt": {
+    "role": "promoter",
+    "aliases": [
+      "riconlatino.pt"
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/rinconlatino.pt/"
+    },
+    "venues": [
+      "PACHA BRUNCH/ restaurante",
+      "Cinnamon Indian Tapas Bar",
+      "Bar Havana"
     ],
     "genres": [
       "Bachata",
@@ -1574,6 +5636,34 @@
       "Salsa"
     ],
     "lastSeen": "2026-10-22"
+  },
+  "river_party_kizomba": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/river_party_kizomba/"
+    },
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-01-03"
+  },
+  "rodopiopitoresco": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/rodopiopitoresco/"
+    },
+    "venues": [
+      "Junta de Freguesia de São Martinho"
+    ],
+    "genres": [
+      "Tradicionais"
+    ],
+    "lastSeen": "2026-10-16"
   },
   "rolezouk": {
     "role": "promoter",
@@ -1591,6 +5681,9 @@
   },
   "roteiro.zoukbrasileiro": {
     "role": "promoter",
+    "aliases": [
+      "roteiro.zoukbtasileiro"
+    ],
     "socials": {
       "instagram": "https://www.instagram.com/roteiro.zoukbrasileiro/"
     },
@@ -1604,6 +5697,21 @@
       "Urban Kiz"
     ],
     "lastSeen": "2026-12-04"
+  },
+  "salacubana": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/salacubana/"
+    },
+    "venues": [
+      "Grupo Desportivo Adicence",
+      "La Garderie",
+      "Bar Hawaii"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-05-09"
   },
   "salsaconsol": {
     "role": "promoter",
@@ -1653,7 +5761,8 @@
       "instagram": "https://www.instagram.com/setubailas_associacao/"
     },
     "venues": [
-      "Split Sky Club"
+      "Split Sky Club",
+      "Feel setubal"
     ],
     "genres": [
       "Bachata",
@@ -1661,6 +5770,33 @@
       "Salsa"
     ],
     "lastSeen": "2026-12-19"
+  },
+  "setubailas_festival": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/setubailas_festival/",
+      "website": "https://setubailasfestival.netlify.app"
+    },
+    "venues": [
+      "Hotel do Mar"
+    ],
+    "genres": [
+      "Bachata"
+    ],
+    "lastSeen": "2026-03-13"
+  },
+  "sienrafood": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/sienrafood/"
+    },
+    "venues": [
+      "R. de São Lázaro 72"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-04-18"
   },
   "sintraforro": {
     "role": "promoter",
@@ -1675,6 +5811,19 @@
     ],
     "lastSeen": "2026-12-12"
   },
+  "smashercoelho": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/smashercoelho/"
+    },
+    "venues": [
+      "Fábrica de Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-06-04"
+  },
   "sofiaylosdinos": {
     "role": "teacher",
     "socials": {
@@ -1688,6 +5837,32 @@
     ],
     "lastSeen": "2026-11-21"
   },
+  "soul_kitchen_bar": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/soul_kitchen_bar/"
+    },
+    "venues": [
+      "Soul kitchen & bar"
+    ],
+    "genres": [
+      "Kizomba"
+    ],
+    "lastSeen": "2026-03-26"
+  },
+  "ssoulia_": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/ssoulia_/"
+    },
+    "venues": [
+      "Fábrica do Braço de Prata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-22"
+  },
   "stellae_studio_pt": {
     "role": "other",
     "socials": {
@@ -1700,6 +5875,20 @@
       "Zouk"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "stompingatsix": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/stompingatsix/"
+    },
+    "venues": [
+      "EntreLinhas",
+      "Largo do Jogo da Bola"
+    ],
+    "genres": [
+      "Swing"
+    ],
+    "lastSeen": "2026-08-02"
   },
   "swaydancefestival": {
     "role": "other",
@@ -1723,12 +5912,30 @@
     },
     "venues": [
       "Fábrica de Braço de Prata",
-      "Grupo Dramático e Escolar \"Os Combatentes\""
+      "Grupo Dramático e Escolar \"Os Combatentes\"",
+      "Academia Dramática Familiar 1º de Novembro de 1898 (ADF)",
+      "Largo do Jogo da Bola"
     ],
     "genres": [
       "Swing"
     ],
     "lastSeen": "2026-12-12"
+  },
+  "tarynb87": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/tarynb87/"
+    },
+    "venues": [
+      "DS Dance ShowRoom by Daniela Santos"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Urban Kiz"
+    ],
+    "lastSeen": "2026-05-30"
   },
   "theinvisibletuba": {
     "role": "promoter",
@@ -1736,15 +5943,17 @@
       "instagram": "https://www.instagram.com/theinvisibletuba/"
     },
     "venues": [
-      "Tokyo Lisboa"
+      "Tokyo Lisboa",
+      "Largo 5 de Outubro"
     ],
     "genres": [
-      "Balboa"
+      "Balboa",
+      "Swing"
     ],
     "lastSeen": "2026-12-11"
   },
   "timeoutmarketlisboa": {
-    "role": "other",
+    "role": "venue",
     "socials": {
       "instagram": "https://www.instagram.com/timeoutmarketlisboa/"
     },
@@ -1755,6 +5964,50 @@
       "West Coast Swing"
     ],
     "lastSeen": "2026-08-21"
+  },
+  "tipdi_dancecamps": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/tipdi_dancecamps/"
+    },
+    "venues": [
+      "A Mata"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-07-18"
+  },
+  "titanicsurmer.pt": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/titanicsurmer.pt/"
+    },
+    "venues": [
+      "Titanic Sur Mer"
+    ],
+    "genres": [
+      "Blues",
+      "Forró"
+    ],
+    "lastSeen": "2026-05-20"
+  },
+  "top_floor_lisboa": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/top_floor_lisboa/"
+    },
+    "venues": [
+      "Top Floor Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Urban Kiz",
+      "Zouk"
+    ],
+    "lastSeen": "2026-03-21"
   },
   "tormalinapbforrofest": {
     "role": "promoter",
@@ -1769,6 +6022,17 @@
       "Forró"
     ],
     "lastSeen": "2026-11-08"
+  },
+  "tradidancas": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/tradidancas/"
+    },
+    "venues": [
+      "TRADIDANÇAS"
+    ],
+    "genres": [],
+    "lastSeen": "2026-07-29"
   },
   "tributodjangolisboa": {
     "role": "promoter",
@@ -1802,6 +6066,24 @@
     ],
     "lastSeen": "2026-12-01"
   },
+  "tropicodedanca": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/tropicodedanca/"
+    },
+    "venues": [
+      "Aerlis - Associação Empresarial da Região de Lisboa"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa",
+      "Semba",
+      "Samba",
+      "Tango"
+    ],
+    "lastSeen": "2026-07-11"
+  },
   "udancesocialset": {
     "role": "promoter",
     "socials": {
@@ -1810,7 +6092,8 @@
     },
     "venues": [
       "U Dance School",
-      "Udance Escola de Dança"
+      "Udance Escola de Dança",
+      "Largo Santo Antoninho"
     ],
     "genres": [
       "Bachata",
@@ -1818,7 +6101,8 @@
       "Salsa",
       "Zouk",
       "Semba",
-      "Salsa Cubana"
+      "Salsa Cubana",
+      "Merengue"
     ],
     "lastSeen": "2026-12-13"
   },
@@ -1843,13 +6127,43 @@
     "venues": [
       "Jardim São Bento",
       "Oliva | Restaurante Português e Galego",
-      "]Mude[ Cafeteria"
+      "]Mude[ Cafeteria",
+      "Bone Free",
+      "Fábrica de Braço de Prata"
     ],
     "genres": [
       "Salsa",
-      "Bachata"
+      "Bachata",
+      "Bolero",
+      "Salsa Cubana"
     ],
     "lastSeen": "2026-12-18"
+  },
+  "vai.danca": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/vai.danca/"
+    },
+    "venues": [
+      "La Garderie"
+    ],
+    "genres": [
+      "Salsa"
+    ],
+    "lastSeen": "2026-02-26"
+  },
+  "vivaosambalisboa": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/vivaosambalisboa/"
+    },
+    "venues": [
+      "Cavo Rooftop"
+    ],
+    "genres": [
+      "Samba"
+    ],
+    "lastSeen": "2026-08-14"
   },
   "wajirosdelisboa": {
     "role": "promoter",
@@ -1866,5 +6180,18 @@
       "Semba"
     ],
     "lastSeen": "2026-09-18"
+  },
+  "what_a_waste_lx": {
+    "role": "other",
+    "socials": {
+      "instagram": "https://www.instagram.com/what_a_waste_lx/"
+    },
+    "venues": [
+      "FavelaLx"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-05-30"
   }
 }

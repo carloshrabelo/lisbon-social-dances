@@ -2,8 +2,7 @@ import DOMPurify from 'dompurify'
 import { genreColorClasses } from '../../components/ui/genreColors'
 import { type SocialIconKind, socialIcon } from '../../components/ui/socialIcons'
 import { genreSpansInText } from '../../domain/parseGenres'
-import promoters from '../../content/promoters.json'
-import type { PromoterDirectory } from '../../domain/promoterDirectory'
+import promoterNames from '../../content/promoter-names.json'
 import { namedPeople } from '../../domain/promoters'
 
 const HAS_TAGS = /<[a-z][\s\S]*>/i
@@ -222,15 +221,10 @@ const PERSON_TAG = 'rounded-md bg-brand/15 px-1 py-px font-semibold text-(--bran
 
 /**
  * Nome → Instagram de quem foi ligado a um perfil no diretório ("name:ray dj music" nos `aliases` de
- * @raydjmusic): o nome vira link para o perfil, com o ícone.
+ * @raydjmusic, ver profileNames): o nome vira link para o perfil, com o ícone. Só o mapa
+ * (src/content/promoter-names.json), não o diretório inteiro: esta página é a mais vista.
  */
-const PROFILE_OF_NAME = new Map(
-  Object.entries(promoters as unknown as PromoterDirectory).flatMap(([handle, entry]) =>
-    (entry.aliases ?? [])
-      .filter((alias) => alias.startsWith('name:'))
-      .map((alias) => [alias.slice(5), entry.socials.instagram ?? `https://www.instagram.com/${handle}/`] as const),
-  ),
-)
+const PROFILE_OF_NAME = new Map(Object.entries(promoterNames as Record<string, string>))
 
 /** DJs e professores citados só pelo nome (namedPeople, "DJ Duarte Ferreira"), fora dos links, em destaque. */
 function tagPeople(root: DocumentFragment) {

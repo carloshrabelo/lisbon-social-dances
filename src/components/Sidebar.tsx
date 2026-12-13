@@ -39,7 +39,7 @@ export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; 
         <ul className="space-y-1">
           {navItems
             .filter((item) => !item.mobileOnly)
-            .map(({ to, label, icon: Icon }) => (
+            .map(({ to, label, icon: Icon, internal }) => (
               <li key={to}>
                 <NavLink
                   {...track('nav.link', to)}
@@ -48,9 +48,12 @@ export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; 
                   end={to === '/'}
                   className={({ isActive }) =>
                     `flex h-12 items-center gap-3 rounded-2xl border-2 px-3 text-sm font-bold tracking-wide uppercase ${FOCUS} ${
-                      isActive
-                        ? 'border-brand/50 bg-brand/10 text-brand'
-                        : 'border-transparent text-fg-muted hover:bg-surface hover:text-fg'
+                      internal
+                        ? // Lab: âmbar com borda tracejada (como o que vem de flag), também quando não está ativo.
+                          `border-dashed ${isActive ? 'border-amber-500 bg-amber-400/20' : 'border-amber-400/60 hover:bg-amber-400/10'} text-amber-800 dark:text-amber-300`
+                        : isActive
+                          ? 'border-brand/50 bg-brand/10 text-brand'
+                          : 'border-transparent text-fg-muted hover:bg-surface hover:text-fg'
                     }`
                   }
                 >

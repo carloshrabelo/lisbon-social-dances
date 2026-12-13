@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Card } from '../../../components/ui/Card'
-import { Segmented } from '../../../components/ui/Segmented'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
 import { useGeocodedEvents } from '../../../features/location/useGeocodedEvents'
 import { RangeFields } from '../../../features/range/RangeFields'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
+import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
+import { useReviewSources } from './reviewSources'
 import { lisbonDate } from '../../../lib/dates'
 import { htmlToText } from '../../../lib/text'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
+import { ToggleGroup } from '../components/ToggleGroup'
 
 type Kind = 'missing' | 'description' | 'unknown'
 type Row = { event: DanceEvent; kind: Kind; summary: string; hint?: string }
@@ -41,12 +43,17 @@ const osmPin = (lat: number, lng: number) => `https://www.openstreetmap.org/?mla
  */
 export default function NoVenue() {
   const { query, ...range } = useEventsInRange()
-  const [filter, setFilter] = useState<Kind | 'all'>('missing')
+  // Só os calendários marcados na revisão (ReviewLayout).
+  const sources = useReviewSources()
+  const events = useMemo(() => (query.data ?? []).filter((event) => sources.includes(event.source)), [query.data, sources])
+  // Tipos mostrados (vários ao mesmo tempo; "Todos" liga os três).
+  const [kinds, setKinds] = useState<Kind[]>(['missing'])
+  const single = kinds.length === 1 ? kinds[0] : undefined
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
   const rows = useMemo<Row[]>(
     () =>
-      (query.data ?? []).flatMap((event): Row[] => {
+      events.flatMap((event): Row[] => {
         const kind: Kind | undefined = !event.venue
           ? 'missing'
           : event.venue.fromDescription
@@ -59,7 +66,7 @@ export default function NoVenue() {
         const hint = kind === 'missing' ? placeHint(htmlToText(event.description ?? '')) : undefined
         return [{ event, kind, summary, ...(hint ? { hint } : {}) }]
       }),
-    [query.data],
+    [events],
   )
 
   // Locais fora do venues.json (do calendário ou da descrição): o que a busca do navegador (Photon)
@@ -81,7 +88,7 @@ export default function NoVenue() {
     unknown: unknownEvents.length,
   }
   const unknownPlaces = new Set(unknownEvents.map((event) => event.venue?.location)).size
-  const visible = filter === 'all' ? rows : rows.filter((row) => row.kind === filter)
+  const visible = rows.filter((row) => kinds.includes(row.kind))
   const selected = rows.find((row) => row.event.id === selectedId)
 
   function placeCell(row: Row) {
@@ -125,28 +132,33 @@ export default function NoVenue() {
             <code className="rounded bg-surface-muted px-1">pnpm venues:check --fix</code>).
           </p>
           <RangeFields {...range} />
-          <p className="text-sm text-fg-muted">
-            {query.isPending
-              ? 'Carregando eventos…'
-              : query.isError
-                ? `Erro: ${query.error.message}`
-                : `${query.data.length} eventos · ${counts.missing} sem local · ${counts.description} com local da descrição · ${counts.unknown} sem coordenadas (${unknownPlaces} locais)`}
+          <p className="text-sm text-fg-muted" aria-live="polite">
+            {query.isLoading ? (
+              <Loading />
+            ) : query.isPending ? (
+              'Escolha um período válido.'
+            ) : query.isError ? (
+              `Erro: ${query.error.message}`
+            ) : (
+              `${events.length} eventos · ${counts.missing} sem local · ${counts.description} com local da descrição · ${counts.unknown} sem coordenadas (${unknownPlaces} locais)`
+            )}
           </p>
-          <Segmented
+          <ToggleGroup
             label="Mostrar"
-            className="flex w-full max-w-2xl"
-            value={filter}
-            onChange={setFilter}
             options={[
               { value: 'missing', label: KIND_LABEL.missing },
               { value: 'description', label: KIND_LABEL.description },
               { value: 'unknown', label: KIND_LABEL.unknown },
-              { value: 'all', label: 'Todos' },
             ]}
+            selected={kinds}
+            onChange={setKinds}
+            allLabel="Todos"
           />
         </Card>
 
-        {visible.length > 0 ? (
+        {query.isLoading ? (
+          <TableSkeleton columns={['Quando', 'Título no calendário', 'Local']} />
+        ) : visible.length > 0 ? (
           <Card className="overflow-x-auto p-0">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-border text-fg-muted">
@@ -158,7 +170,7 @@ export default function NoVenue() {
                     Título no calendário
                   </th>
                   <th scope="col" className="px-4 py-2 font-medium">
-                    {filter === 'missing' ? 'Local na descrição' : filter === 'description' ? 'Local usado (da descrição)' : 'Local'}
+                    {single === 'missing' ? 'Local na descrição' : single === 'description' ? 'Local usado (da descrição)' : 'Local'}
                   </th>
                 </tr>
               </thead>
@@ -186,7 +198,7 @@ export default function NoVenue() {
                         >
                           {summary}
                         </button>
-                        {filter === 'all' && <span className="block text-xs text-fg-muted">{KIND_LABEL[kind]}</span>}
+                        {!single && <span className="block text-xs text-fg-muted">{KIND_LABEL[kind]}</span>}
                       </td>
                       <td className="relative z-[1] px-4 py-2 break-words">{placeCell(row)}</td>
                     </tr>

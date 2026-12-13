@@ -1,5 +1,6 @@
 import venues from '../../../content/venues.json'
 import { priceFromDescription } from '../../../domain/price/descriptionPrice'
+import { namedPeople } from '../../../domain/promoters'
 import { locationFromDescription } from '../../../domain/venueFromDescription'
 import { isPending, styleMatches } from './descriptionStyles'
 
@@ -8,10 +9,11 @@ import { isPending, styleMatches } from './descriptionStyles'
 // - price: o preço que o app lê na descrição (descriptionPrice: tabela "12€ | 10€", valor com bebida,
 //   entrada grátis);
 // - profile: @perfil (o papel, promotor/DJ/professor/local, sai de extractPromoters, no editor);
+// - person: pessoa citada só pelo nome, sem @ (DJ, professor: namedPeople); a tag é o papel;
 // - venue: o local na linha do 📍 (venueFromDescription), usado quando o campo Local está vazio.
 // O texto continua o mesmo: o chip é só a forma de mostrar o trecho.
 
-export type TokenKind = 'style' | 'price' | 'profile' | 'venue'
+export type TokenKind = 'style' | 'price' | 'profile' | 'person' | 'venue'
 
 export type Token = {
   start: number
@@ -107,6 +109,13 @@ export function descriptionTokens(text: string, caret: number | null = null): To
     const end = start + match[0].length
     if (caret !== null && caret >= start && caret <= end) continue
     if (free(start, end)) tokens.push({ start, end, text: match[0], kind: 'profile', tag: match[1].toLowerCase() })
+  }
+  // Pessoas pelo nome antes dos estilos: "DJ Salsa King" é um DJ, não o estilo Salsa. O nome sendo
+  // digitado (cursor dentro ou no fim) ainda não vira chip.
+  for (const person of namedPeople(text)) {
+    if (caret !== null && caret >= person.start && caret <= person.end) continue
+    if (free(person.start, person.end))
+      tokens.push({ start: person.start, end: person.end, text: text.slice(person.start, person.end), kind: 'person', tag: person.role })
   }
   for (const match of styleMatches(text)) {
     if (isPending(text, match, caret) || !free(match.start, match.end)) continue

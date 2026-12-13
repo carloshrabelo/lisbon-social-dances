@@ -5,7 +5,7 @@ import { Segmented } from '../../../components/ui/Segmented'
 import { lisbonDate } from '../../../lib/dates'
 import type { DanceEvent } from '../../../domain/event'
 import { visibleGenres } from '../../../domain/genres'
-import { mainRole } from '../../../domain/promoterDirectory'
+import { mainRole, namedKey } from '../../../domain/promoterDirectory'
 import { type EventPromoters, extractPromoters, type Role, ROLES } from '../../../domain/promoters'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
 import { eventPath } from '../../../features/events/useSelectedEvent'
@@ -17,7 +17,8 @@ import { useEventsInRange } from '../../../features/range/useEventsInRange'
 
 type View = 'promoters' | 'events'
 type EventRow = { event: DanceEvent; summary: string } & EventPromoters
-type PromoterRow = { handle: string; role: Role; events: DanceEvent[]; titles: number; genres: string[]; venues: string[] }
+/** `name`: citado só pelo nome, sem @ (a chave é `name:<nome>`). */
+type PromoterRow = { handle: string; name?: string; role: Role; events: DanceEvent[]; titles: number; genres: string[]; venues: string[] }
 
 const TH = 'px-4 py-2 font-medium'
 const TD = 'px-4 py-2 align-top'
@@ -59,18 +60,21 @@ export default function Promoters() {
   )
 
   const promoterRows = useMemo<PromoterRow[]>(() => {
-    const byHandle = new Map<string, { events: DanceEvent[]; roles: Map<Role, number> }>()
-    for (const { event, mentions } of eventRows) {
-      for (const mention of mentions) {
-        const entry = byHandle.get(mention.handle) ?? { events: [] as DanceEvent[], roles: new Map<Role, number>() }
-        entry.events.push(event)
-        entry.roles.set(mention.role, (entry.roles.get(mention.role) ?? 0) + 1)
-        byHandle.set(mention.handle, entry)
-      }
+    const byHandle = new Map<string, { name?: string; events: DanceEvent[]; roles: Map<Role, number> }>()
+    const add = (key: string, role: Role, event: DanceEvent, name?: string) => {
+      const entry = byHandle.get(key) ?? { name, events: [] as DanceEvent[], roles: new Map<Role, number>() }
+      entry.events.push(event)
+      entry.roles.set(role, (entry.roles.get(role) ?? 0) + 1)
+      byHandle.set(key, entry)
+    }
+    for (const { event, mentions, named } of eventRows) {
+      for (const mention of mentions) add(mention.handle, mention.role, event)
+      for (const person of named) add(namedKey(person.name), person.role, event, person.name)
     }
     return [...byHandle]
-      .map(([handle, { events, roles }]) => ({
+      .map(([handle, { name, events, roles }]) => ({
         handle,
+        name,
         role: mainRole(roles),
         events,
         titles: new Set(events.map((event) => event.title)).size,
@@ -94,10 +98,12 @@ export default function Promoters() {
   const matches = (...texts: (string | undefined)[]) => !term || texts.some((text) => text?.toLowerCase().includes(term))
 
   const visiblePromoters = promoterRows.filter(
-    (row) => (role === 'all' || row.role === role) && matches(row.handle, ...row.events.map((event) => event.title)),
+    (row) => (role === 'all' || row.role === role) && matches(row.handle, row.name, ...row.events.map((event) => event.title)),
   )
   const visibleEvents = eventRows.filter(
-    (row) => (!onlyMissing || !hasPromoter(row)) && matches(row.summary, row.organizedBy, ...row.mentions.map((mention) => mention.handle)),
+    (row) =>
+      (!onlyMissing || !hasPromoter(row)) &&
+      matches(row.summary, row.organizedBy, ...row.mentions.map((mention) => mention.handle), ...row.named.map((person) => person.name)),
   )
 
   return (
@@ -194,7 +200,7 @@ export default function Promoters() {
                   </tr>
                 </thead>
                 <tbody>
-                  {visibleEvents.map(({ event, summary, mentions, organizedBy }) => (
+                  {visibleEvents.map(({ event, summary, mentions, named, organizedBy }) => (
                     <tr key={event.id} className="border-b border-border last:border-0">
                       <td className={`${TD} whitespace-nowrap tabular-nums`}>
                         {formatDayHeading(lisbonDate(event.start), 'pt-BR')}
@@ -206,7 +212,7 @@ export default function Promoters() {
                         </Link>
                       </td>
                       <td className={TD}>
-                        {mentions.length === 0 && !organizedBy ? (
+                        {mentions.length === 0 && named.length === 0 && !organizedBy ? (
                           <span className="text-fg-muted">—</span>
                         ) : (
                           <div className="flex flex-wrap gap-x-3 gap-y-1">
@@ -221,6 +227,12 @@ export default function Promoters() {
                                   {mention.role !== 'promoter' && <RoleTag role={mention.role} />}
                                 </span>
                               ))}
+                            {/* Citados só pelo nome, sem @. */}
+                            {named.map((person) => (
+                              <span key={person.name} className="inline-flex items-center gap-1 font-medium">
+                                {person.name} <RoleTag role={person.role} />
+                              </span>
+                            ))}
                             {organizedBy && <span className="text-fg-muted">Organização: {organizedBy}</span>}
                           </div>
                         )}
@@ -242,12 +254,16 @@ function PromoterTableRow({ row, isOpen, onToggle }: { row: PromoterRow; isOpen:
       <tr className={`border-b border-border ${isOpen ? 'bg-brand/10' : 'hover:bg-surface-muted'}`}>
         <td className={TD}>
           <button type="button" aria-expanded={isOpen} onClick={onToggle} className="cursor-pointer text-left font-medium">
-            {isOpen ? '▾' : '▸'} @{row.handle}
+            {isOpen ? '▾' : '▸'} {row.name ?? `@${row.handle}`}
           </button>{' '}
           <RoleTag role={row.role} />{' '}
-          <a href={instagramUrl(row.handle)} target="_blank" rel="noreferrer" className="text-xs text-brand hover:underline">
-            Instagram
-          </a>
+          {row.name ? (
+            <span className="text-xs text-fg-muted">sem @</span>
+          ) : (
+            <a href={instagramUrl(row.handle)} target="_blank" rel="noreferrer" className="text-xs text-brand hover:underline">
+              Instagram
+            </a>
+          )}
         </td>
         <td className={`${TD} text-right tabular-nums`}>
           {row.events.length}

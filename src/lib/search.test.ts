@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createSearch } from './search'
+import { createSearch, matchRanges } from './search'
 
 type Item = { handle: string; name?: string; venues?: string[] }
 
@@ -40,5 +40,17 @@ describe('createSearch', () => {
 
   it('sem texto, todos na ordem da lista', () => {
     expect(search('')).toEqual(items)
+  })
+})
+
+describe('matchRanges', () => {
+  const marked = (text: string, query: string) => matchRanges(text, query).map(([start, end]) => text.slice(start, end))
+
+  it('começo de palavra, sem acento, no meio e com erro de digitação', () => {
+    expect(marked('Academia do Lumiar · Forró', 'forro lumi')).toEqual(['Lumi', 'Forró'])
+    expect(marked('ahistoryofswing', 'swing')).toEqual(['swing'])
+    expect(marked('Academia do Lumiar', 'lumar')).toEqual(['Lumiar'])
+    expect(marked('Rigueira', 'rigeira')).toEqual(['Rigueira'])
+    expect(marked('Salsa', 'sol')).toEqual([])
   })
 })

@@ -60,6 +60,27 @@ describe('renderDescription', () => {
     expect(div.querySelector('a')?.textContent).toBe('@ahistoryofswing')
   })
 
+  it('link repetido entre parênteses sai; a hashtag vira o link', () => {
+    const div = document.createElement('div')
+    div.innerHTML = render(
+      'Redes: @dancasdomundo.eu (https://www.instagram.com/dancasdomundo.eu/)\n#danceparty (https://www.instagram.com/explore/tags/danceparty/) #salsa',
+    )
+    expect(div.textContent).toBe('Redes: @dancasdomundo.eu#danceparty #salsa')
+    expect(anchors(div.innerHTML)).toEqual([
+      { text: '@dancasdomundo.eu', href: 'https://www.instagram.com/dancasdomundo.eu/' },
+      { text: '#danceparty', href: 'https://www.instagram.com/explore/tags/danceparty/' },
+    ])
+  })
+
+  it('DJs e professores citados pelo nome ficam em destaque; "Africanas" vira a tag Afro', () => {
+    const div = document.createElement('div')
+    div.innerHTML = render('🎶 DJ Duarte Ferreira – Pista Salsa\n🎶 DJ Rigueira – Pista Africanas\nProfessores: Marta, Xénia')
+    expect([...div.querySelectorAll('[data-person]')].map((span) => `${span.textContent}:${(span as HTMLElement).dataset.person}`)).toEqual(
+      ['DJ Duarte Ferreira:dj', 'DJ Rigueira:dj', 'Marta:teacher', 'Xénia:teacher'],
+    )
+    expect([...div.querySelectorAll('span.rounded-md:not([data-person])')].map((span) => span.textContent)).toEqual(['Salsa', 'Africanas'])
+  })
+
   it('remove scripts, handlers e javascript:', () => {
     const html = render('<p onclick="x()">oi</p><script>alert(1)</script><a href="javascript:alert(1)">x</a>')
     expect(html).not.toMatch(/script|onclick|javascript:/)

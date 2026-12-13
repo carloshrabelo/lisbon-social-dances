@@ -8,6 +8,7 @@ import { extractPromoters, type Role, ROLES } from './promoters'
 // (promotor, DJ, professor, local, outro), redes sociais, locais e estilos (sem a lista de eventos).
 // Edição à mão: `name`, `role`, redes e `aliases` (grafias erradas do mesmo perfil, que passam a
 // contar como ele) ficam como estão; o script só acrescenta. Estilos corrigidos à mão: `genresFixed`.
+// Quem é citado só pelo nome (DJs, professores, sem @) entra com a chave `name:<nome>` (ver `namedKey`).
 
 export const SOCIAL_KINDS = ['instagram', 'facebook', 'tiktok', 'youtube', 'linktree', 'whatsapp', 'website'] as const
 export type SocialKind = (typeof SOCIAL_KINDS)[number]
@@ -36,6 +37,13 @@ export type PromoterEntry = {
 }
 
 export type PromoterDirectory = Record<string, PromoterEntry>
+
+/**
+ * Chave de quem é citado só pelo nome, sem @ ("DJ Duarte Ferreira" → "name:duarte ferreira"): não colide
+ * com os perfis, e o `name` guarda a grafia.
+ */
+export const namedKey = (name: string) => `name:${name.toLowerCase()}`
+export const isNamedKey = (key: string) => key.startsWith('name:')
 
 // Plataformas (ingressos, mapas, formulários, encurtadores, transporte): o link não é o site do promotor.
 const PLATFORM =
@@ -86,7 +94,14 @@ export function mainRole(counts: Map<Role, number>): Role {
   return [...ROLES].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0))[0]
 }
 
-type Found = { roles: Map<Role, number>; venues: string[]; genres: string[]; socials: PromoterEntry['socials']; lastSeen: string }
+type Found = {
+  name?: string
+  roles: Map<Role, number>
+  venues: string[]
+  genres: string[]
+  socials: PromoterEntry['socials']
+  lastSeen: string
+}
 
 /**
  * Perfis citados nos eventos. As outras redes só contam em eventos com um único promotor
@@ -95,7 +110,7 @@ type Found = { roles: Map<Role, number>; venues: string[]; genres: string[]; soc
 export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent) => string): PromoterDirectory {
   const found = new Map<string, Found>()
   for (const event of events) {
-    const { mentions } = extractPromoters(event.description)
+    const { mentions, named } = extractPromoters(event.description)
     const promoters = mentions.filter((mention) => mention.role === 'promoter')
     for (const { handle, role } of mentions) {
       const entry: Found = found.get(handle) ?? {
@@ -118,11 +133,22 @@ export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent
       }
       found.set(handle, entry)
     }
+    for (const { name, role } of named) {
+      const key = namedKey(name)
+      const entry: Found = found.get(key) ?? { name, roles: new Map(), venues: [], genres: [], socials: {}, lastSeen: '' }
+      entry.roles.set(role, (entry.roles.get(role) ?? 0) + 1)
+      if (event.venue) entry.venues.push(event.venue.name)
+      entry.genres.push(...visibleGenres(event.genres))
+      const day = dayOf(event)
+      if (day > entry.lastSeen) entry.lastSeen = day
+      found.set(key, entry)
+    }
   }
   return Object.fromEntries(
     [...found].map(([handle, entry]) => [
       handle,
       {
+        ...(entry.name ? { name: entry.name } : {}),
         role: mainRole(entry.roles),
         socials: entry.socials,
         venues: byFrequency(entry.venues),
@@ -184,7 +210,7 @@ export function mergePromoters(existing: PromoterDirectory, found: PromoterDirec
 export function similarHandles(handles: string[]): [string, string][] {
   const plain = (handle: string) => handle.replace(/[._]/g, '')
   const pairs: [string, string][] = []
-  const sorted = [...handles].sort()
+  const sorted = handles.filter((handle) => !isNamedKey(handle)).sort()
   for (let i = 0; i < sorted.length; i++) {
     for (let j = i + 1; j < sorted.length; j++) {
       const [a, b] = [sorted[i], sorted[j]]

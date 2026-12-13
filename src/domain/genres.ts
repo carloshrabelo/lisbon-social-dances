@@ -37,6 +37,7 @@ export const ALIAS: Record<string, string> = {
   'AFRO-LATINO': 'LATINAS AFRO',
   AFRICANAS: 'AFRO',
   AFRICANA: 'AFRO',
+  AFRICAN: 'AFRO', // em inglês
   URBANKIZ: 'URBAN KIZ',
   KIZ4ALL: 'KIZOMBA SEMBA', // festa de Kizomba e Semba
   'KIZ 4 ALL': 'KIZOMBA SEMBA',

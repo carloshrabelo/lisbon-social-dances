@@ -2,6 +2,7 @@ import DOMPurify from 'dompurify'
 import { genreColorClasses } from '../../components/ui/genreColors'
 import { type SocialIconKind, socialIcon } from '../../components/ui/socialIcons'
 import { genreSpansInText } from '../../domain/parseGenres'
+import { namedPeople } from '../../domain/promoters'
 
 const HAS_TAGS = /<[a-z][\s\S]*>/i
 
@@ -24,7 +25,9 @@ export type DescriptionLabels = {
  * - URLs soltas e @perfis viram links; todos abrem em nova aba.
  * - Link cujo texto é a própria URL ganha um rótulo curto (ver `friendlyLinkText`).
  * - Os estilos que o app reconhece no texto viram tags com a cor do gênero (ver `tagGenres`).
- * - Links do Instagram e do Facebook ganham o ícone da rede antes do texto (menos o "Ver no Instagram").
+ * - DJs e professores citados só pelo nome (sem @) ficam em destaque (ver `tagPeople`).
+ * - Links de perfil do Instagram e do Facebook ganham o ícone da rede antes do texto.
+ * - Link repetido entre parênteses logo depois do mesmo link ou da hashtag dele sai (ver `removeParenthesizedRepeats`).
  */
 export function renderDescription(raw: string, labels: DescriptionLabels): string {
   // Sem suporte a DOMPurify, ele devolveria a entrada sem sanitizar: mostra só o texto.
@@ -41,7 +44,6 @@ export function renderDescription(raw: string, labels: DescriptionLabels): strin
   })
 
   linkifyTextNodes(fragment)
-  tagGenres(fragment)
 
   for (const anchor of fragment.querySelectorAll('a')) {
     anchor.setAttribute('target', '_blank')
@@ -51,17 +53,70 @@ export function renderDescription(raw: string, labels: DescriptionLabels): strin
       anchor.textContent = friendlyLinkText(anchor.href, labels)
       anchor.title = anchor.href // URL completa ao passar o mouse
     }
-    // "Ver no Instagram" (publicação) já diz a rede: sem ícone.
-    const network = anchor.textContent === labels.instagramPost ? undefined : socialNetwork(anchor.href)
+    const network = socialNetwork(anchor.href)
     if (network) anchor.prepend(socialIcon(network, 'mr-0.5 inline size-[1.05em] align-[-0.15em]'))
   }
 
+  removeParenthesizedRepeats(fragment)
   removeRepeatedLinkLines(fragment)
+  // Depois dos links: "#Salsa (…/tags/salsa)" vira link inteiro antes de "Salsa" virar tag de estilo.
+  tagPeople(fragment)
+  tagGenres(fragment)
 
   const container = document.createElement('div')
   container.append(fragment)
   // Mais de uma linha em branco seguida vira uma só.
   return container.innerHTML.replace(/(<br>\s*){3,}/g, '<br><br>')
+}
+
+/** Mesmo destino, com ou sem www, barra final ou caixa diferente. */
+const linkKey = (href: string) => {
+  let key = href.toLowerCase().replace('://www.', '://').replace(/\/+$/, '')
+  try {
+    key = decodeURIComponent(key)
+  } catch {
+    // URL com % solto: compara como está.
+  }
+  return key.normalize('NFC')
+}
+
+/** Hashtag do link de hashtag do Instagram (instagram.com/explore/tags/salsa → "salsa"). */
+function instagramTag(href: string): string | undefined {
+  const match = linkKey(href).match(/^https?:\/\/(?:[\w-]+\.)?instagram\.com\/explore\/tags\/([^/?#]+)/)
+  return match?.[1]
+}
+
+/**
+ * Link repetido entre parênteses (a descrição traz o texto e, depois, a URL por extenso):
+ * - "@perfil (instagram.com/perfil)": a URL vira "@perfil" de novo; o "(…)" sai.
+ * - "#salsa (instagram.com/explore/tags/salsa)": a hashtag vira o link e o "(…)" sai.
+ */
+function removeParenthesizedRepeats(root: DocumentFragment) {
+  for (const anchor of [...root.querySelectorAll('a')]) {
+    const before = anchor.previousSibling
+    const after = anchor.nextSibling
+    if (!(before instanceof Text) || !(after instanceof Text) || !/\(\s*$/.test(before.data) || !/^\s*\)/.test(after.data)) continue
+    const textBefore = before.data.replace(/\s*\(\s*$/, '')
+    const previous = before.previousSibling
+    const sameLink = !textBefore.trim() && previous instanceof HTMLAnchorElement && linkKey(previous.href) === linkKey(anchor.href)
+    const tag = instagramTag(anchor.href)
+    const hashtag = tag ? textBefore.match(/#([\p{L}\p{N}_]+)$/u) : null
+    const sameTag = hashtag && hashtag[1].toLowerCase().normalize('NFC') === tag
+    if (!sameLink && !sameTag) continue
+    after.data = after.data.replace(/^\s*\)/, '')
+    if (sameTag && hashtag) {
+      before.data = textBefore.slice(0, -hashtag[0].length)
+      const link = document.createElement('a')
+      link.href = anchor.href
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = hashtag[0]
+      before.after(link)
+    } else {
+      before.data = textBefore
+    }
+    anchor.remove()
+  }
 }
 
 const isBlank = (node: ChildNode | null) => !node || (node.nodeType === Node.TEXT_NODE && !node.textContent?.trim())
@@ -74,8 +129,7 @@ const isLineBreak = (node: ChildNode | null) => !node || (node instanceof HTMLEl
 function removeRepeatedLinkLines(root: DocumentFragment) {
   const seen = new Set<string>()
   for (const anchor of [...root.querySelectorAll('a')]) {
-    // Mesmo destino, com ou sem www e barra final.
-    const key = anchor.href.toLowerCase().replace('://www.', '://').replace(/\/+$/, '')
+    const key = linkKey(anchor.href)
     if (!seen.has(key)) {
       seen.add(key)
       continue
@@ -91,15 +145,21 @@ function removeRepeatedLinkLines(root: DocumentFragment) {
   }
 }
 
-/** Rede social do link (instagram.com, facebook.com, fb.com, fb.me), para o ícone. */
+/** Pastas do Instagram que não são perfil (publicação, reel, hashtag…): sem ícone. */
+const INSTAGRAM_NOT_PROFILE = new Set(['p', 'reel', 'reels', 'tv', 'stories', 'explore', 'accounts'])
+
+/** Rede social do link de perfil (instagram.com/perfil, facebook.com, fb.com, fb.me), para o ícone. */
 function socialNetwork(href: string): SocialIconKind | undefined {
-  let host: string
+  let url: URL
   try {
-    host = new URL(href).hostname.replace(/^(?:www|m)\./, '')
+    url = new URL(href)
   } catch {
     return undefined
   }
-  if (host === 'instagram.com' || host.endsWith('.instagram.com')) return 'instagram'
+  const host = url.hostname.replace(/^(?:www|m)\./, '')
+  const segments = url.pathname.split('/').filter(Boolean)
+  if (host === 'instagram.com' || host.endsWith('.instagram.com'))
+    return segments.length === 1 && !INSTAGRAM_NOT_PROFILE.has(segments[0]) ? 'instagram' : undefined
   if (['facebook.com', 'fb.com', 'fb.me'].includes(host) || host.endsWith('.facebook.com')) return 'facebook'
   return undefined
 }
@@ -133,13 +193,49 @@ export function friendlyLinkText(href: string, labels: DescriptionLabels): strin
 /** Classe da tag de estilo no meio do texto: a cor do gênero, como os chips, na altura da linha. */
 const GENRE_TAG = 'rounded-md px-1 py-px font-bold whitespace-nowrap'
 
-/** Estilos reconhecidos no texto (genreSpansInText), fora dos links, viram tags coloridas. */
-function tagGenres(root: DocumentFragment) {
+/** Nós de texto fora dos links e do que já foi destacado (pessoas, estilos). */
+function plainTextNodes(root: DocumentFragment): Text[] {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   const textNodes: Text[] = []
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!node.parentElement?.closest('a')) textNodes.push(node as Text)
+    if (!node.parentElement?.closest('a, [data-person]')) textNodes.push(node as Text)
   }
+  return textNodes
+}
+
+/** Troca trechos de um nó de texto por elementos (as partes sem trecho continuam texto). */
+function replaceSpans(node: Text, spans: { start: number; end: number }[], make: (text: string, index: number) => HTMLElement) {
+  const parts: (string | HTMLElement)[] = []
+  let last = 0
+  spans.forEach(({ start, end }, index) => {
+    parts.push(node.data.slice(last, start), make(node.data.slice(start, end), index))
+    last = end
+  })
+  parts.push(node.data.slice(last))
+  node.replaceWith(...parts.filter((part) => part !== ''))
+}
+
+/** Destaque de quem é citado pelo nome: o roxo dos @, em negrito, na altura da linha. */
+const PERSON_TAG = 'rounded-md bg-brand/15 px-1 py-px font-semibold text-(--brand-ink) whitespace-nowrap'
+
+/** DJs e professores citados só pelo nome (namedPeople, "DJ Duarte Ferreira"), fora dos links, em destaque. */
+function tagPeople(root: DocumentFragment) {
+  for (const node of plainTextNodes(root)) {
+    const people = namedPeople(node.data)
+    if (people.length === 0) continue
+    replaceSpans(node, people, (text, index) => {
+      const tag = document.createElement('span')
+      tag.dataset.person = people[index].role
+      tag.className = PERSON_TAG
+      tag.textContent = text
+      return tag
+    })
+  }
+}
+
+/** Estilos reconhecidos no texto (genreSpansInText), fora dos links e dos nomes, viram tags coloridas. */
+function tagGenres(root: DocumentFragment) {
+  const textNodes = plainTextNodes(root)
   for (const node of textNodes) {
     const spans = genreSpansInText(node.data)
     if (spans.length === 0) continue

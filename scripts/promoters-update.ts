@@ -47,7 +47,7 @@ try {
     `${events.length} eventos (${daysBefore} dias atrás a ${daysAfter} à frente); ${Object.keys(found).length} perfis citados; ` +
       `${added.length} novos; ${Object.keys(merged).length} no arquivo.`,
   )
-  for (const handle of added) console.log(`  + @${handle} (${merged[handle].role})`)
+  for (const handle of added) console.log(`  + ${handle.startsWith('name:') ? handle.slice(5) : `@${handle}`} (${merged[handle].role})`)
   const roles = Object.groupBy(Object.values(merged), (entry) => entry.role)
   console.log(
     `Papéis: ${Object.entries(roles)

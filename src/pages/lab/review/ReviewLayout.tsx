@@ -1,26 +1,35 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router'
+import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
 import { BackToLab } from '../components/BackToLab'
+import { ToggleGroup } from '../components/ToggleGroup'
 import { LAB_TOOLS } from '../registry'
+import { DEFAULT_REVIEW_SOURCES, type ReviewContext } from './reviewSources'
 
 const TABS = LAB_TOOLS.find((tool) => tool.path === '/review')?.tabs ?? []
 
 /**
- * Revisão dos eventos (/review, parte do laboratório): o que corrigir no calendário, em abas (registry.ts). Cada aba tem
- * o próprio período e a própria lista; o endereço guarda a aba aberta.
+ * Revisão dos eventos (/review, parte do laboratório): o que corrigir no calendário, em abas (registry.ts). Os
+ * calendários ficam presos embaixo da tela e valem para todas as abas (continuam marcados ao trocar de aba); cada aba tem o
+ * próprio período e a própria lista. O endereço guarda a aba aberta.
  */
 export default function ReviewLayout() {
+  const [sources, setSources] = useState<readonly CalendarSource[]>(DEFAULT_REVIEW_SOURCES)
+  const context: ReviewContext = { sources }
+
   return (
     <div className="mx-auto max-w-7xl space-y-4">
       <BackToLab />
-      <nav aria-label="Revisão" className="flex gap-1 overflow-x-auto rounded-2xl border-2 border-b-4 border-border bg-surface p-1">
+      {/* Abas de verdade: linha embaixo, a ativa sublinhada (os calendários, acima, são botões que ligam e desligam). */}
+      <nav aria-label="Revisão" className="flex gap-1 overflow-x-auto border-b-2 border-border">
         {TABS.map((tab) => (
           <NavLink
             key={tab.path}
             to={tab.path}
             end
             className={({ isActive }) =>
-              `inline-flex h-10 min-w-24 flex-1 items-center justify-center rounded-xl px-3 text-sm font-bold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-brand ${
-                isActive ? 'bg-brand text-brand-fg' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'
+              `-mb-0.5 inline-flex h-11 items-center border-b-4 px-4 text-sm font-bold whitespace-nowrap transition focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
+                isActive ? 'border-brand text-brand' : 'border-transparent text-fg-muted hover:border-border hover:text-fg'
               }`
             }
           >
@@ -28,7 +37,17 @@ export default function ReviewLayout() {
           </NavLink>
         ))}
       </nav>
-      <Outlet />
+      <Outlet context={context} />
+      {/* Calendários: valem para todas as abas; presos embaixo da tela enquanto a lista rola (acima da barra
+          de navegação até `xl`). */}
+      <ToggleGroup
+        label="Calendários"
+        look="buttons"
+        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 shadow-lg xl:bottom-4"
+        options={CALENDAR_SOURCES.map((source) => ({ value: source, label: CALENDARS[source].label }))}
+        selected={sources}
+        onChange={setSources}
+      />
     </div>
   )
 }

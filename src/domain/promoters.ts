@@ -15,9 +15,14 @@ export type Role = (typeof ROLES)[number]
 
 type Mention = { handle: string; role: Role }
 
+/** Pessoa citada só pelo nome, sem @ ("🎶 DJ Duarte Ferreira – Pista Salsa", "Professores: Marta, Xénia"). */
+type NamedMention = { name: string; role: Role }
+
 export type EventPromoters = {
   /** Perfis citados, em minúsculas, sem repetição, na ordem em que aparecem, com o papel no evento. */
   mentions: Mention[]
+  /** Pessoas citadas só pelo nome (sem @), sem repetição, na ordem do texto. */
+  named: NamedMention[]
   /** Texto de "Organização: …" / "Organized by …", quando houver. */
   organizedBy?: string
 }
@@ -46,6 +51,117 @@ const DJ_HANDLE = /(?:^|[._])dj|^djay/i
 const VENUE_BEFORE = /(?:(?<!\p{L})(?:at|in|em|no|na|junto\s+ao?|where|onde|local|venue)\s*[:\-–—]?\s*|venue\b[^@]{0,40})$/iu
 const TEACHER_LINE =
   /workshop|(?<!\p{L})aulas?(?!\p{L})|(?<!\p{L})class(?:es)?(?!\p{L})|foundations|professor|teacher|lesson|instrutor|bootcamp|curso|course|\d{1,2}[:h]\d{2}\s*[–-]\s*\d{1,2}[:h]\d{2}\s*\|/iu
+
+// Pessoas citadas só pelo nome, sem @ (ver `namedPeople`).
+// Palavras que não fazem parte do nome: "Com DJ X", "Por DJ X", "DJ X Pista Salsa".
+const NOT_NAME = new Set([
+  'com',
+  'with',
+  'e',
+  'and',
+  'por',
+  'by',
+  'pista',
+  'sala',
+  'live',
+  'ao',
+  'vivo',
+  'set',
+  'o',
+  'a',
+  'os',
+  'as',
+  'no',
+  'na',
+  'em',
+  'at',
+  'feat',
+  'ft',
+])
+// Função, não nome: "Resident DJ", "Guest DJ", "DJ: X and Guests", "DJ: Playlist TNIA".
+const DJ_FUNCTION = new Set([
+  'resident',
+  'residente',
+  'residentes',
+  'guest',
+  'guests',
+  'convidado',
+  'convidada',
+  'convidados',
+  'special',
+  'playlist',
+])
+// "Nuno Melo — Resident DJ": o nome antes do travessão, a função depois.
+const NAME_THEN_FUNCTION =
+  /^[^\p{L}\n]*((?:[\p{Lu}][\p{L}'’.]*[ \t]+){0,3}[\p{Lu}][\p{L}'’.]*)[ \t]*[—–-][ \t]*(?:resident|residente|guest|convidad[oa]|special)?[ \t]*DJ\b/iu
+const isNameWord = (word: string) =>
+  /^[\p{Lu}][\p{L}'’.]*$/u.test(word) && !NOT_NAME.has(word.toLowerCase()) && !DJ_FUNCTION.has(word.toLowerCase())
+const isDj = (word: string) => /^D[Jj]$/.test(word)
+// Linha de lista: "DJs: A, B e C", "Professores: Marta, Xénia, Edu & Brave" (emoji ou marcador antes, tudo bem).
+const LIST_LINE = /^[^\p{L}\n]*(djs?|deejays?|professor(?:es|as?)?|teachers?|instrutor(?:es|as?)?|instructors?)\s*:\s*(.+)$/iu
+const LIST_ROLE = (label: string): Role => (/^d/i.test(label) ? 'dj' : 'teacher')
+
+/** Pessoa citada só pelo nome, com a posição no texto. */
+export type NamedSpan = NamedMention & { start: number; end: number }
+
+/**
+ * Pessoas citadas só pelo nome num texto, linha a linha:
+ * - DJ: palavras com maiúscula em volta de "DJ" ("🎶 DJ Duarte Ferreira – Pista Salsa" → Duarte Ferreira,
+ *   "Ray DJ Music" → Ray DJ Music), até um separador (–, |, vírgula…) ou uma palavra minúscula;
+ * - listas: "DJs: A, B e C" e "Professores: Marta, Xénia, Edu & Brave" (dupla com "&" fica junta).
+ * Quem vem seguido de @ fica de fora ("DJ Oksi @ksuh_oh": o perfil já diz quem é).
+ */
+export function namedPeople(text: string): NamedSpan[] {
+  const found: NamedSpan[] = []
+  let offset = 0
+  for (const line of text.split('\n')) {
+    const list = line.match(LIST_LINE)
+    if (list) {
+      const role = LIST_ROLE(list[1])
+      let from = line.length - list[2].length
+      for (const item of list[2].split(/,|;|\s+e\s+|\s+and\s+/)) {
+        const at = line.indexOf(item, from)
+        from = at + item.length
+        const name = item.trim().replace(/[.!]+$/, '')
+        const words = name.split(/\s+/)
+        if (!name || name.includes('@') || /\d/.test(name) || words.length > 4 || !/^\p{Lu}/u.test(name)) continue
+        if (DJ_FUNCTION.has(words[0].toLowerCase())) continue
+        const start = offset + at + item.indexOf(name)
+        found.push({ name, role, start, end: start + name.length })
+      }
+    } else if (line.match(NAME_THEN_FUNCTION)) {
+      const name = line.match(NAME_THEN_FUNCTION)?.[1] ?? ''
+      const start = offset + line.indexOf(name)
+      found.push({ name, role: 'dj', start, end: start + name.length })
+    } else {
+      const tokens = [...line.matchAll(/\S+/g)].map((match) => ({ text: match[0], at: match.index }))
+      for (let i = 0; i < tokens.length; i++) {
+        if (!isDj(tokens[i].text)) continue
+        let first = i
+        while (first > 0 && i - first < 3 && isNameWord(tokens[first - 1].text)) first--
+        let last = i
+        let lastText = tokens[i].text
+        for (let k = i + 1; k < tokens.length && k - i <= 4; k++) {
+          const core = tokens[k].text.replace(/[,;:.!?)]+$/, '')
+          if (!isNameWord(core)) break
+          last = k
+          lastText = core
+          if (core !== tokens[k].text) break
+        }
+        const words = tokens.slice(first, last + 1).map((token) => token.text)
+        words[words.length - 1] = lastText
+        const nameWords = first === i ? words.slice(1) : words
+        if (nameWords.length === 0) continue
+        const end = tokens[last].at + lastText.length
+        if (/^\s*@/.test(line.slice(end))) continue
+        found.push({ name: nameWords.join(' '), role: 'dj', start: offset + tokens[first].at, end: offset + end })
+        i = last
+      }
+    }
+    offset += line.length + 1
+  }
+  return found
+}
 
 /** Papel de uma menção pelo texto da mesma linha antes dela. */
 export function roleOf(handle: string, lineBefore: string): Role {
@@ -84,7 +200,7 @@ function promoterBlocks(text: string): [number, number][] {
 }
 
 export function extractPromoters(description: string | undefined): EventPromoters {
-  if (!description) return { mentions: [] }
+  if (!description) return { mentions: [], named: [] }
   const text = htmlToText(description, { keepLinks: true, normalize: true, tagSeparator: ' ' })
   // Na ordem do texto: @perfil e links misturados.
   const found = [
@@ -127,8 +243,11 @@ export function extractPromoters(description: string | undefined): EventPromoter
     .match(ORGANIZED_BY)?.[1]
     .trim()
     .replace(/[.!]+$/, '')
+  const named = new Map<string, NamedMention>()
+  for (const { name, role } of namedPeople(text)) if (!named.has(name.toLowerCase())) named.set(name.toLowerCase(), { name, role })
   return {
     mentions: [...mentions].map(([handle, role]) => ({ handle, role })),
+    named: [...named.values()],
     ...(organizedBy ? { organizedBy } : {}),
   }
 }

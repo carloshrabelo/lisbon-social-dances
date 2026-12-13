@@ -198,3 +198,18 @@ describe('similarHandles', () => {
     ])
   })
 })
+
+describe('collectPromoters: citados só pelo nome', () => {
+  it('entram com a chave name:<nome>, o nome e o papel', () => {
+    const event = {
+      description: '🎶 DJ Duarte Ferreira – Pista Salsa\nProfessores: Marta',
+      venue: undefined,
+      genres: [],
+      links: [],
+    } as unknown as DanceEvent
+    const directory = collectPromoters([event], () => '2026-12-20')
+    expect(directory['name:duarte ferreira']).toMatchObject({ name: 'Duarte Ferreira', role: 'dj', socials: {}, lastSeen: '2026-12-20' })
+    expect(directory['name:marta']).toMatchObject({ name: 'Marta', role: 'teacher' })
+    expect(similarHandles(Object.keys(directory))).toEqual([])
+  })
+})

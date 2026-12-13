@@ -2,17 +2,18 @@ import { CheckIcon, CopyIcon } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
-import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
+import { CALENDARS } from '../../../domain/calendarSources'
 import { IGNORED_WORDS } from '../../../domain/spelling'
 import { RangeFields } from '../../../features/range/RangeFields'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { ReviewCard } from '../../../features/review/ReviewCard'
-import { CheckField, ReviewCardSkeleton, SpellingProgress } from '../../../features/review/ReviewParts'
+import { CheckField, Loading, ReviewCardSkeleton, SpellingProgress } from '../../../features/review/ReviewParts'
 import { DuplicateCard } from '../../../features/review/DuplicateCard'
 import { buildReport, type FieldIssue, findDuplicates, findIssues, groupEvents, VENUE_WORDS } from '../../../features/review/review'
 import { useSpellcheck } from '../../../features/review/useSpellcheck'
 import { useIgnoredWords } from '../../../features/review/ignoredWords'
 import { copyText } from '../../../lib/clipboard'
+import { useReviewSources } from './reviewSources'
 
 /**
  * O que verificar: ortografia (LanguageTool, mais lento), perfis escritos errado e eventos repetidos. Ao
@@ -20,8 +21,6 @@ import { copyText } from '../../../lib/clipboard'
  */
 type Checks = { spelling: boolean; aliases: boolean; duplicates: boolean }
 const DEFAULT_CHECKS: Checks = { spelling: false, aliases: true, duplicates: true }
-/** Calendários revisados ao abrir: só o principal; cada responsável marca o seu. */
-const DEFAULT_SOURCES: CalendarSource[] = ['pasdedeux']
 
 /**
  * Aba "Texto" da revisão (/review): erros de ortografia (LanguageTool) e perfis do Instagram
@@ -36,18 +35,11 @@ export default function TextReview() {
   const setIgnored = useIgnoredWords((state) => state.setWords)
   const [checks, setChecks] = useState(DEFAULT_CHECKS)
   const toggle = (key: keyof Checks) => (on: boolean) => setChecks((current) => ({ ...current, [key]: on }))
-  const [sources, setSources] = useState<CalendarSource[]>(DEFAULT_SOURCES)
-  const toggleSource = (source: CalendarSource) => (on: boolean) =>
-    setSources((current) => (on ? [...current, source] : current.filter((item) => item !== source)))
+  // Calendários marcados na revisão (ReviewLayout).
+  const sources = useReviewSources()
   const [choices, setChoices] = useState<Record<string, string | null>>({})
   const [copied, setCopied] = useState(false)
 
-  // Eventos do período por calendário (para a contagem ao lado de cada caixa).
-  const perSource = useMemo(
-    () =>
-      Object.fromEntries(CALENDAR_SOURCES.map((source) => [source, (query.data ?? []).filter((event) => event.source === source).length])),
-    [query.data],
-  )
   const groups = useMemo(() => groupEvents(query.data ?? [], sources), [query.data, sources])
   const texts = useMemo(() => [...new Set(groups.flatMap((group) => group.texts.map((text) => text.plain.text)))], [groups])
   const spelling = useSpellcheck(texts, checks.spelling)
@@ -73,26 +65,28 @@ export default function TextReview() {
 
   const checkingSpelling = checks.spelling && spelling.isFetching
   // Skeleton enquanto os eventos chegam, e no fim da lista enquanto a ortografia ainda não voltou.
-  const skeletons = query.isPending ? 3 : checkingSpelling ? 2 : 0
+  const skeletons = query.isLoading ? 3 : checkingSpelling ? 2 : 0
   const aliasCount = reviewed.filter(({ issues }) => issues.some((issue) => issue.kind === 'alias')).length
-  const status = query.isPending
-    ? 'Carregando eventos…'
-    : query.isError
-      ? `Erro: ${query.error.message}`
-      : [
-          `${groups.reduce((sum, group) => sum + group.events.length, 0)} de ${query.data.length} eventos (${groups.length} textos diferentes)`,
-          !checks.spelling
-            ? null
-            : spelling.isError
-              ? `ortografia: erro (${spelling.error.message})`
-              : spelling.isFetching
-                ? 'verificando ortografia…'
-                : null,
-          checks.duplicates ? `${duplicates.length} repetidos no mesmo dia` : null,
-          `${reviewed.length} com correções (${aliasCount} com perfil errado)`,
-        ]
-          .filter(Boolean)
-          .join(' · ')
+  const status = query.isLoading
+    ? null
+    : query.isPending
+      ? 'Escolha um período válido.'
+      : query.isError
+        ? `Erro: ${query.error.message}`
+        : [
+            `${groups.reduce((sum, group) => sum + group.events.length, 0)} eventos (${groups.length} textos diferentes)`,
+            !checks.spelling
+              ? null
+              : spelling.isError
+                ? `ortografia: erro (${spelling.error.message})`
+                : spelling.isFetching
+                  ? 'verificando ortografia…'
+                  : null,
+            checks.duplicates ? `${duplicates.length} repetidos no mesmo dia` : null,
+            `${reviewed.length} com correções (${aliasCount} com perfil errado)`,
+          ]
+            .filter(Boolean)
+            .join(' · ')
 
   return (
     <section className="max-w-5xl space-y-4">
@@ -105,20 +99,9 @@ export default function TextReview() {
         </p>
         <RangeFields {...range} />
         <p className="text-sm text-fg-muted" aria-live="polite">
-          {status}
+          {status ?? <Loading />}
         </p>
         {checkingSpelling && <SpellingProgress done={spelling.progress} total={spelling.total} />}
-        <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <legend className="mb-1 text-xs font-medium text-fg-muted">Calendários</legend>
-          {CALENDAR_SOURCES.map((source) => (
-            <CheckField
-              key={source}
-              label={`${CALENDARS[source].label} (${query.data ? perSource[source] : '…'})`}
-              checked={sources.includes(source)}
-              onChange={toggleSource(source)}
-            />
-          ))}
-        </fieldset>
         <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <legend className="mb-1 text-xs font-medium text-fg-muted">Verificar</legend>
           <CheckField label="Perfis escritos errado (aliases)" checked={checks.aliases} onChange={toggle('aliases')} />

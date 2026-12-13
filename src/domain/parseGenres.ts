@@ -37,6 +37,9 @@ export function parseGenres(tag: string): Genre[] {
   return GENRES.filter((genre) => found.has(genre))
 }
 
+/** "Africanas", "Africana" ou "African" (inglês): alias de Afro que vale em texto corrido. */
+const AFRICANAS = /(?<![\p{L}\p{N}])AFRICAN(?:AS?)?(?![\p{L}\p{N}])/u
+
 /** Gêneros que não são procurados em texto corrido (genéricos demais). */
 const NOT_IN_TEXT = new Set<Genre>(['Latinas', 'Afro', 'BR', 'American', 'Salão', 'Tradicionais']) // "músicas latinas", "afro house", "BR-116", "American bar", "Salão Lua", "doces tradicionais"
 
@@ -55,6 +58,8 @@ export function genresInText(text: string): Genre[] {
     .replace(/(?<![\p{L}\p{N}])URBANKIZ(?![\p{L}\p{N}])/gu, 'URBAN KIZ')
     .replace(/(?<![\p{L}\p{N}])CUBAN\s+SALSA(?![\p{L}\p{N}])/gu, 'SALSA CUBANA')
   const found = new Set<Genre>()
+  // "Africanas"/"African" (alias de Afro) é específico, ao contrário de "afro" ("afro house"): conta no texto.
+  if (AFRICANAS.test(upper)) found.add('Afro')
   for (const { genre, pattern } of GENRE_RULES) {
     if (upper.match(pattern)) {
       if (!NOT_IN_TEXT.has(genre)) found.add(genre)
@@ -73,6 +78,7 @@ const SPAN_TERMS: { genre: Genre; term: string }[] = [
   ...GENRES.filter((genre) => !NOT_IN_TEXT.has(genre)).map((genre) => ({ genre, term: genre })),
   { genre: 'Urban Kiz' as Genre, term: 'UrbanKiz' },
   { genre: 'Salsa Cubana' as Genre, term: 'Cuban Salsa' },
+  ...['Africanas', 'Africana', 'African'].map((term) => ({ genre: 'Afro' as Genre, term })),
 ].sort((a, b) => byLengthDesc(a.term, b.term))
 const SPAN_PATTERN = new RegExp(
   `(?<![\\p{L}\\p{N}])(?:${SPAN_TERMS.map(({ term }) => escapeRegExp(term).replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`,

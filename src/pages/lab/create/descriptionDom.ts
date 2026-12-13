@@ -1,5 +1,5 @@
 import { genreColorClasses, OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
-import { extractPromoters } from '../../../domain/promoters'
+import { extractPromoters, type Role } from '../../../domain/promoters'
 import { ROLE_LABEL } from '../people/roleLabels'
 import { readableInText } from './descriptionStyles'
 import { descriptionTokens, type Token, type TokenKind } from './descriptionTokens'
@@ -25,6 +25,7 @@ const CHIP_CLASS =
 const KIND: Record<Exclude<TokenKind, 'style'>, { className: string; label: string }> = {
   price: { className: 'bg-surface-muted text-fg ring-1 ring-border whitespace-nowrap', label: 'Preço' },
   profile: { className: 'bg-brand/15 text-brand whitespace-nowrap', label: 'Perfil' },
+  person: { className: 'bg-brand/15 text-brand whitespace-nowrap', label: 'Pessoa' },
   // O local é longo (nome, rua, código postal): quebra a linha em vez de alargar o campo.
   venue: { className: 'bg-surface-muted text-fg ring-1 ring-border', label: 'Local' },
 }
@@ -186,7 +187,8 @@ export function decorateChips(root: HTMLElement, { titleHasTag, hasLocation }: {
     const text = chip.dataset.text ?? ''
     const label = chip.querySelector<HTMLElement>('[data-label]')
     if (chip.dataset.kind === 'style') {
-      const warn = !titleHasTag && !readableInText(tag)
+      // "Africanas": o app não lê "Afro" no texto, mas lê o alias como está escrito.
+      const warn = !titleHasTag && !readableInText(tag) && !readableInText(text)
       chip.toggleAttribute('data-warn', warn)
       chip.title = warn
         ? `${tag}: com vários estilos o título fica sem tag, e o app não lê "${tag}" na descrição. Use os estilos (ex.: Salsa, Bachata).`
@@ -200,6 +202,11 @@ export function decorateChips(root: HTMLElement, { titleHasTag, hasLocation }: {
       const social = socialOf(tag)
       const network = social === 'instagram' ? ', no Instagram' : social === 'facebook' ? ', no Facebook' : ''
       chip.title = `${text}: ${name.toLowerCase()}${network} (o papel sai do texto em volta: "Mais info:", "DJ", "aula"…)`
+    } else if (chip.dataset.kind === 'person') {
+      // Pessoa citada pelo nome: o papel (DJ, professor) vem na tag.
+      const name = ROLE_LABEL[tag as Role] ?? 'Pessoa'
+      if (label) label.textContent = name
+      chip.title = `${text}: ${name.toLowerCase()}, citado pelo nome (sem @)`
     } else if (chip.dataset.kind === 'price') {
       pricesSeen += 1
       chip.toggleAttribute('data-muted', pricesSeen > 1)

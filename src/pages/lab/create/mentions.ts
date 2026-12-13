@@ -1,5 +1,5 @@
 import promoters from '../../../content/promoters.json'
-import type { PromoterDirectory } from '../../../domain/promoterDirectory'
+import { isNamedKey, type PromoterDirectory } from '../../../domain/promoterDirectory'
 import type { Role } from '../../../domain/promoters'
 import type { SocialIconKind } from '../../../components/ui/socialIcons'
 import { createSearch } from '../../../lib/search'
@@ -23,14 +23,17 @@ export type Person = {
 
 const DIRECTORY = promoters as PromoterDirectory
 
-const PEOPLE: readonly Person[] = Object.entries(DIRECTORY).map(([handle, entry]) => ({
-  handle,
-  name: entry.name,
-  role: entry.role,
-  genres: entry.genres ?? [],
-  venues: entry.venues ?? [],
-  social: socialOf(handle),
-}))
+const PEOPLE: readonly Person[] = Object.entries(DIRECTORY)
+  // O @ sugere perfis; quem só tem nome ("name:…") não tem @.
+  .filter(([handle]) => !isNamedKey(handle))
+  .map(([handle, entry]) => ({
+    handle,
+    name: entry.name,
+    role: entry.role,
+    genres: entry.genres ?? [],
+    venues: entry.venues ?? [],
+    social: socialOf(handle),
+  }))
 
 /** Papel do @ no diretório (promotor, DJ, professor…); undefined para quem não está nele. */
 export const directoryRole = (handle: string): Role | undefined => DIRECTORY[handle.toLowerCase()]?.role

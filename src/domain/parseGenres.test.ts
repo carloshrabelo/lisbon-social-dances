@@ -155,3 +155,14 @@ describe('genreSpansInText', () => {
     expect([...new Set(genreSpansInText(text).map((span) => span.genre))].sort()).toEqual([...genresInText(text)].sort())
   })
 })
+
+describe('Africanas (alias de Afro) no texto', () => {
+  it('conta como Afro em texto corrido; o "Pista" antes não entra na tag', () => {
+    expect(genresInText('🎶 DJ Rigueira – Pista Africanas')).toEqual(['Afro'])
+    expect(genresInText('afro house a noite toda')).toEqual([])
+    expect(genresInText('African dance night')).toEqual(['Afro'])
+    expect(
+      genreSpansInText('Pista Africanas e Salsa').map(({ start, end, genre }) => `${'Pista Africanas e Salsa'.slice(start, end)}→${genre}`),
+    ).toEqual(['Africanas→Afro', 'Salsa→Salsa'])
+  })
+})

@@ -105,7 +105,7 @@ const KNOWN_VENUES = Object.keys(venues)
 const searchVenues = createSearch(KNOWN_VENUES, { fields: { venue: (venue) => venue }, primary: (venue) => venue })
 
 /** Nome de cada tipo de chip no balão de edição. */
-const KIND_NAME: Record<string, string> = { style: 'estilo', profile: 'pessoa', price: 'preço', venue: 'local' }
+const KIND_NAME: Record<string, string> = { style: 'estilo', profile: 'pessoa', person: 'pessoa', price: 'preço', venue: 'local' }
 
 /** Sugestões do @ sendo digitado: onde fica a lista (abaixo do cursor) e a opção ativa. */
 type Mention = { query: string; people: Person[]; left: number; top: number; active: number }

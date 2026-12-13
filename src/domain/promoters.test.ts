@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractPromoters, roleOf } from './promoters'
+import { extractPromoters, namedPeople, roleOf } from './promoters'
 
 const handles = (html: string) => extractPromoters(html).mentions.map((mention) => mention.handle)
 
@@ -92,7 +92,7 @@ describe('extractPromoters', () => {
   })
 
   it('sem descrição', () => {
-    expect(extractPromoters(undefined)).toEqual({ mentions: [] })
+    expect(extractPromoters(undefined)).toEqual({ mentions: [], named: [] })
   })
 })
 
@@ -108,5 +108,43 @@ describe('roleOf', () => {
     ['x', '❤️ This event is also a special farewell for ', 'other'],
   ] as const)('%s / %s', (handle, before, role) => {
     expect(roleOf(handle, before)).toBe(role)
+  })
+})
+
+describe('namedPeople', () => {
+  const names = (text: string) => namedPeople(text).map(({ name, role, start, end }) => `${name}:${role}:${text.slice(start, end)}`)
+
+  it('DJs pelo nome, em volta de "DJ", até o separador', () => {
+    expect(names('🎶 Ray DJ Music – Pista Bachata\n🎶 DJ Duarte Ferreira – Pista Salsa\n🎶 DJ Rigueira – Pista Africanas')).toEqual([
+      'Ray DJ Music:dj:Ray DJ Music',
+      'Duarte Ferreira:dj:DJ Duarte Ferreira',
+      'Rigueira:dj:DJ Rigueira',
+    ])
+  })
+
+  it('listas de professores e DJs; dupla com "&" fica junta', () => {
+    expect(names('Professores: Marta, Xénia, Edu & Brave\nDJs: Ana e Rui')).toEqual([
+      'Marta:teacher:Marta',
+      'Xénia:teacher:Xénia',
+      'Edu & Brave:teacher:Edu & Brave',
+      'Ana:dj:Ana',
+      'Rui:dj:Rui',
+    ])
+  })
+
+  it('"Nome — Resident DJ": o nome antes do travessão; função e playlist não são nomes', () => {
+    expect(names('Nuno Melo — Resident DJ\nJosé Tavares — Guest DJ\nDJ: Alejandro Laguna and Guests\nDJ: Playlist TNIA')).toEqual([
+      'Nuno Melo:dj:Nuno Melo',
+      'José Tavares:dj:José Tavares',
+      'Alejandro Laguna:dj:Alejandro Laguna',
+    ])
+  })
+
+  it('sem nome, com @ ou só a palavra: nada', () => {
+    expect(names('🎧 DJ Oksi @ksuh_oh\nDJs convidados\nCom DJ\nDJs: @a @b\nmúsica com dj residente')).toEqual([])
+  })
+
+  it('extractPromoters junta os nomes, sem repetição', () => {
+    expect(extractPromoters('DJ Rigueira – Pista Afro\nMais tarde DJ Rigueira de novo').named).toEqual([{ name: 'Rigueira', role: 'dj' }])
   })
 })

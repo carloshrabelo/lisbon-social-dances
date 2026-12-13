@@ -4,7 +4,13 @@ import { Chip } from '../../../components/ui/Chip'
 import { Segmented } from '../../../components/ui/Segmented'
 import promoters from '../../../content/promoters.json'
 import { type Genre, GENRES } from '../../../domain/genres'
-import { type PromoterDirectory as Directory, similarHandles, SOCIAL_KINDS, type SocialKind } from '../../../domain/promoterDirectory'
+import {
+  type PromoterDirectory as Directory,
+  isNamedKey,
+  similarHandles,
+  SOCIAL_KINDS,
+  type SocialKind,
+} from '../../../domain/promoterDirectory'
 import { type Role, ROLES } from '../../../domain/promoters'
 import { ROLE_LABEL, type RoleFilter } from './roleLabels'
 import { RoleSelect, RoleTag } from './roles'
@@ -164,7 +170,11 @@ export default function PromoterDirectory() {
                 <tr key={handle} className="border-b border-border last:border-0">
                   <td className={`${TD} font-medium`}>
                     {entry.name ?? `@${handle}`} {role === 'all' && <RoleTag role={entry.role} />}
-                    {entry.name && <span className="block text-xs font-normal text-fg-muted">@{handle}</span>}
+                    {entry.name && (
+                      <span className="block text-xs font-normal text-fg-muted">
+                        {isNamedKey(handle) ? 'só pelo nome, sem @' : `@${handle}`}
+                      </span>
+                    )}
                     {entry.aliases && (
                       <span className="block text-xs font-normal text-fg-muted">
                         também: {entry.aliases.map((alias) => `@${alias}`).join(', ')}

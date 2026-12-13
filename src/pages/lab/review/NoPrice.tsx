@@ -6,6 +6,8 @@ import { formatDayHeading, formatTimeRange } from '../../../features/events/form
 import { RangeFields } from '../../../features/range/RangeFields'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
+import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
+import { useReviewSources } from './reviewSources'
 
 type Row = { event: DanceEvent; summary: string; hint?: string }
 
@@ -24,11 +26,14 @@ function descriptionText(html: string | undefined): string {
  */
 export default function NoPrice() {
   const { query, ...range } = useEventsInRange()
+  // Só os calendários marcados na revisão (ReviewLayout).
+  const sources = useReviewSources()
+  const events = useMemo(() => (query.data ?? []).filter((event) => sources.includes(event.source)), [query.data, sources])
   const [onlyWithHint, setOnlyWithHint] = useState(false)
 
   const rows = useMemo<Row[]>(
     () =>
-      (query.data ?? [])
+      events
         .filter((event) => !event.price)
         .map((event) => {
           // Título reconstruído no formato do calendário (`Tag • Nome`).
@@ -36,7 +41,7 @@ export default function NoPrice() {
           const hint = descriptionText(event.description).match(PRICE_IN_TEXT)?.[0].trim()
           return { event, summary, ...(hint ? { hint } : {}) }
         }),
-    [query.data],
+    [events],
   )
   const withHint = rows.filter((row) => row.hint).length
   const visible = onlyWithHint ? rows.filter((row) => row.hint) : rows
@@ -49,12 +54,16 @@ export default function NoPrice() {
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">Eventos sem preço</h2>
           <RangeFields {...range} />
-          <p className="text-sm text-fg-muted">
-            {query.isPending
-              ? 'Carregando eventos…'
-              : query.isError
-                ? `Erro: ${query.error.message}`
-                : `${query.data.length} eventos · ${rows.length} sem preço · ${withHint} com valor na descrição`}
+          <p className="text-sm text-fg-muted" aria-live="polite">
+            {query.isLoading ? (
+              <Loading />
+            ) : query.isPending ? (
+              'Escolha um período válido.'
+            ) : query.isError ? (
+              `Erro: ${query.error.message}`
+            ) : (
+              `${events.length} eventos · ${rows.length} sem preço · ${withHint} com valor na descrição`
+            )}
           </p>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={onlyWithHint} onChange={(e) => setOnlyWithHint(e.target.checked)} className="size-4" />
@@ -62,6 +71,7 @@ export default function NoPrice() {
           </label>
         </Card>
 
+        {query.isLoading && <TableSkeleton columns={['Quando', 'Título no calendário', 'Valor na descrição']} />}
         {visible.length > 0 && (
           <Card className="overflow-x-auto p-0">
             <table className="w-full text-left text-sm">

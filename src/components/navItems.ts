@@ -10,6 +10,8 @@ export type NavItem = {
   icon: Icon
   /** Só no celular (até 767px): a partir de `md` (tablet) o mapa já está na agenda. */
   mobileOnly?: boolean
+  /** Área interna (Lab): cor própria (âmbar, a das feature flags) no menu, para se ver que é diferente. */
+  internal?: boolean
 }
 
 // Ícones escolhidos em /lab/icons: Phosphor, peso Duotone (definido no IconContext, em main.tsx).
@@ -22,7 +24,7 @@ const NAV_ITEMS: NavItem[] = [
 ]
 
 /** Laboratório (/lab): ferramentas internas. Rótulo sem tradução. */
-const LAB_ITEM: NavItem = { to: '/lab', label: () => 'Lab', icon: FlaskIcon }
+const LAB_ITEM: NavItem = { to: '/lab', label: () => 'Lab', icon: FlaskIcon, internal: true }
 
 /**
  * Itens do menu. O "Lab" só aparece com VITE_TEST_PAGES=true (local), com a flag `ff:lab` ligada neste

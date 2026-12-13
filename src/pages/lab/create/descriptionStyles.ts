@@ -10,7 +10,9 @@ import { canonicalTag, TAG_SUGGESTIONS } from './styleTags'
 export type StyleMatch = { start: number; end: number; text: string; tag: string }
 
 /** Grafias procuradas, da mais longa para a mais curta ("Salsa Cubana" antes de "Salsa"). */
-const CANDIDATES = [...TAG_SUGGESTIONS, 'UrbanKiz', 'Africanas', 'Africana', 'African'].sort((a, b) => b.length - a.length)
+const CANDIDATES = [...TAG_SUGGESTIONS, 'UrbanKiz', 'Africanas', 'Africana', 'African', 'Cuban Salsa', 'Kiz4all', 'Samba de Gafieira'].sort(
+  (a, b) => b.length - a.length,
+)
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const PATTERN = new RegExp(
@@ -34,17 +36,24 @@ function inLinkOrHandle(text: string, start: number): boolean {
   return /^(?:https?:\/\/|www\.|@)/i.test(text.slice(tokenStart, start + 1))
 }
 
-/** Outras grafias que viram uma tag: "UrbanKiz" → Urban Kiz; "Africanas", "African" → Afro (alias). */
+/** Outras grafias que viram uma tag: "UrbanKiz" → Urban Kiz; "Africanas", "African" → Afro; "Cuban Salsa" → Salsa Cubana; "Kiz4all" → Kizomba;
+ * "Samba de Gafieira" → Samba (aliases). */
 const TEXT_ALIASES: Record<string, string> = {
   urbankiz: 'Urban Kiz',
   africanas: 'Afro',
   africana: 'Afro',
   african: 'Afro',
+  'cuban salsa': 'Salsa Cubana',
+  kiz4all: 'Kizomba',
+  'samba de gafieira': 'Samba',
 }
 
 function tagOf(text: string): string | undefined {
   const normalized = text.replace(/[\s ]+/g, ' ')
-  const tag = canonicalTag(normalized) ?? TEXT_ALIASES[fold(normalized)]
+  // Outro nome do mesmo estilo: é específico ("Kiz4all"), vira o chip do estilo.
+  const alias = TEXT_ALIASES[fold(normalized)]
+  if (alias) return alias
+  const tag = canonicalTag(normalized)
   if (!tag) return undefined
   if (readableInText(normalized)) return tag
   return normalized === tag || normalized === tag.toUpperCase() ? tag : undefined

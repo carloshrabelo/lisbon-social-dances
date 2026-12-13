@@ -39,8 +39,8 @@ export const ALIAS: Record<string, string> = {
   AFRICANA: 'AFRO',
   AFRICAN: 'AFRO', // em inglês
   URBANKIZ: 'URBAN KIZ',
-  KIZ4ALL: 'KIZOMBA SEMBA', // festa de Kizomba e Semba
-  'KIZ 4 ALL': 'KIZOMBA SEMBA',
+  KIZ4ALL: 'KIZOMBA', // nome de festa, não estilo: conta como Kizomba
+  'KIZ 4 ALL': 'KIZOMBA',
   'CUBAN SALSA': 'SALSA CUBANA',
   AFRO: 'AFRO',
   'PISTA LATINAS': 'LATINAS',
@@ -174,3 +174,6 @@ export function genreSlug(genre: Genre): string {
     .toLowerCase()
     .replace(/\s+/g, '-')
 }
+
+/** Se o texto é um dos gêneros do app (os estilos gravados no promoters.json são texto). */
+export const isGenre = (value: string): value is Genre => (GENRES as readonly string[]).includes(value)

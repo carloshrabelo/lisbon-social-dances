@@ -96,26 +96,15 @@ export const LAB_TOOLS = [
     },
   },
   {
-    path: '/lab/promoter-directory',
-    section: 'people',
-    title: 'Diretório de promotores',
-    description: 'Promotores com redes, locais e estilos',
-    load: () => import('./people/PromoterDirectory'),
-    card: {
-      title: 'Diretório: redes, locais e estilos',
-      description:
-        'Um registro por perfil do promoters.json (atualizado todo dia pela Action "Update data"), com as redes, os locais, os estilos e o último evento.',
-    },
-  },
-  {
     path: '/lab/people',
     section: 'people',
     title: 'Envolvidos',
     description: 'Promotores, professores e DJs',
     load: () => import('./people/People'),
     card: {
-      title: 'Envolvidos por grupo',
-      description: 'Promotores, professores, DJs, locais e outros, com foto (ou iniciais) e o @ de cada um.',
+      title: 'Envolvidos e diretório',
+      description:
+        'Todo mundo do promoters.json por papel (promotores, professores, DJs, locais), com busca, filtros e os detalhes de cada um: redes, locais, estilos e último evento.',
     },
   },
   {
@@ -196,4 +185,5 @@ export const LAB_REDIRECTS: [from: string, to: string][] = [
   ['/lab/no-price', '/review/no-price'],
   ['/lab/no-venue', '/review/no-venue'],
   ['/lab/review/*', '/review/*'],
+  ['/lab/promoter-directory', '/lab/people'],
 ]

@@ -1,5 +1,4 @@
 import {
-  AddressBookIcon,
   ArrowsOutIcon,
   CalendarPlusIcon,
   CaretRightIcon,
@@ -22,7 +21,6 @@ const ICONS: Record<LabToolPath, Icon> = {
   '/new': CalendarPlusIcon,
   '/review': ListChecksIcon,
   '/lab/promoters': MegaphoneIcon,
-  '/lab/promoter-directory': AddressBookIcon,
   '/lab/people': UsersIcon,
   '/lab/prices': TagIcon,
   '/lab/icons': ShapesIcon,

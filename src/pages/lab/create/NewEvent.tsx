@@ -374,18 +374,19 @@ export default function NewEvent() {
               espaço numa linha, o que quebra fica à direita (justify-end). Presa embaixo enquanto o formulário rola:
               acima da barra de navegação (h-16) até `xl`, no fim da janela depois. Ocupa a largura do card (-mx-4)
               com o fundo dele, para os campos passarem por baixo. */}
-          <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex flex-wrap justify-end gap-2 rounded-b-2xl border-t border-border bg-surface p-4 xl:bottom-0">
-            <Button variant="ghost" onClick={clear} className="mr-auto">
+          {/* No celular, só os ícones (o texto fica para o leitor de tela e no title): tudo numa linha. */}
+          <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex justify-end gap-2 rounded-b-2xl border-t border-border bg-surface p-4 sm:flex-wrap xl:bottom-0">
+            <Button variant="ghost" onClick={clear} className="mr-auto" title="Limpar">
               <TrashIcon className="size-5" aria-hidden="true" />
-              Limpar
+              <span className="max-sm:sr-only">Limpar</span>
             </Button>
-            <Button variant="secondary" onClick={() => void copyAll()}>
+            <Button variant="secondary" onClick={() => void copyAll()} title={copied ? 'Copiado!' : 'Copiar tudo'}>
               <CopyIcon className="size-5" aria-hidden="true" />
-              {copied ? 'Copiado!' : 'Copiar tudo'}
+              <span className="max-sm:sr-only">{copied ? 'Copiado!' : 'Copiar tudo'}</span>
             </Button>
-            <Button type="submit" disabled={!canSubmit}>
+            <Button type="submit" disabled={!canSubmit} title="Criar no Google Agenda">
               <ArrowSquareOutIcon className="size-5" aria-hidden="true" />
-              Criar no Google Agenda
+              <span className="max-sm:sr-only">Criar no Google Agenda</span>
             </Button>
           </div>
         </Card>

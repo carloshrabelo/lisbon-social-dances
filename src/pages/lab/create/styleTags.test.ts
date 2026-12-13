@@ -7,9 +7,12 @@ import { effectiveTags, includedIn, matchingGroups, TAG_GROUPS, TAG_SUGGESTIONS,
 describe('grupos', () => {
   it('separa por grupo, com as siglas no grupo delas', () => {
     const group = (label: string) => TAG_GROUPS.find((g) => g.label === label)?.tags
-    expect(group('Latinas')).toEqual(['Latinas', 'Salsa', 'Salsa Cubana', 'Bachata', 'Merengue', 'Cuban Salsa'])
+    expect(group('Latinas')).toEqual(['Latinas', 'Salsa', 'Salsa Cubana', 'Bachata', 'Merengue'])
     expect(group('American')).toContain('WCS')
-    expect(group('Afro')).toContain('Kiz4all')
+    // Outros nomes do mesmo estilo não viram sugestão.
+    expect(TAG_SUGGESTIONS).not.toContain('Kiz4all')
+    expect(TAG_SUGGESTIONS).not.toContain('Cuban Salsa')
+    expect(TAG_SUGGESTIONS).not.toContain('Samba de Gafieira')
     expect(group('Outros estilos')).toEqual(['Tradicionais', 'Bal Folk'])
     expect(group('Combinações')).toEqual(['SBK', 'SBKZ', 'Afro-Latinas'])
   })
@@ -45,7 +48,7 @@ describe('tag do título', () => {
     [['Salsa', 'Bachata', 'Kizomba'], 'SBK'],
     [['Kizomba', 'Bachata', 'Salsa'], 'SBK'],
     [['Salsa', 'Bachata', 'Kizomba', 'Zouk'], 'SBKZ'],
-    [['Kizomba', 'Semba'], 'Kiz4all'],
+    [['Kizomba', 'Semba'], undefined],
     [['Latinas', 'Afro'], 'Afro-Latinas'],
     [['Salsa', 'Bachata', 'Merengue'], 'Latinas'],
     [['Latinas', 'Salsa'], 'Latinas'],

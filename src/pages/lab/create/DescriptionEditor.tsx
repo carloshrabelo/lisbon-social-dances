@@ -29,7 +29,9 @@ import {
   unlinkVenue,
 } from './descriptionDom'
 import { mentionQuery, type Person, suggestPeople } from './mentions'
-import { FacebookLogoIcon, InstagramLogoIcon, MapPinIcon } from '@phosphor-icons/react'
+import { FacebookLogoIcon, InstagramLogoIcon, MapPinIcon, XIcon } from '@phosphor-icons/react'
+import { MD_QUERY, useMediaQuery } from '../../../hooks/useMediaQuery'
+import { IconButton } from '../../../components/ui/Button'
 import venues from '../../../content/venues.json'
 import { createSearch } from '../../../lib/search'
 import { PriceForm } from './PriceTag'
@@ -418,7 +420,7 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
         onPointerMove={onPointerMove}
         onPointerUp={(event) => endDrag(event)}
         onPointerCancel={(event) => endDrag(event, true)}
-        className="max-h-96 min-h-36 w-full overflow-y-auto rounded-lg border border-border bg-surface px-3 py-2 leading-7 break-words whitespace-pre-wrap focus:outline-2 focus:outline-brand"
+        className="min-h-36 w-full overflow-y-auto rounded-lg md:max-h-96 border border-border bg-surface px-3 py-2 leading-7 break-words whitespace-pre-wrap focus:outline-2 focus:outline-brand"
       />
       {empty && (
         <span aria-hidden="true" className="pointer-events-none absolute top-2 left-3 text-fg-muted/70">
@@ -578,6 +580,8 @@ function ChipEditor({
 }) {
   const box = useRef<HTMLDivElement>(null)
   const kind = KIND_NAME[editing.kind] ?? 'trecho'
+  // Celular: o balão vira uma tela cheia (modal), com título e fechar; não cabe ao lado do chip.
+  const fullscreen = !useMediaQuery(MD_QUERY)
 
   useEffect(() => {
     const outside = (event: Event) => {
@@ -613,17 +617,32 @@ function ChipEditor({
         event.stopPropagation()
         onClose()
       }}
+      aria-modal={fullscreen || undefined}
       // O do preço não rola inteiro: só a lista de formatos (uma rolagem só). Os outros rolam por dentro.
-      className={`fixed z-50 flex flex-col gap-2 rounded-xl border-2 border-border bg-surface p-3 shadow-md ${editing.kind === 'price' ? 'overflow-hidden' : 'overflow-y-auto'}`}
+      className={
+        fullscreen
+          ? 'fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-surface px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]'
+          : `fixed z-50 flex flex-col gap-2 rounded-xl border-2 border-border bg-surface p-3 shadow-md ${editing.kind === 'price' ? 'overflow-hidden' : 'overflow-y-auto'}`
+      }
       // Nunca maior que o espaço até a borda da janela.
-      style={{
-        left: editing.left,
-        top: editing.top,
-        bottom: editing.bottom,
-        width: editorSize(editing.kind).width,
-        maxHeight: window.innerHeight - (editing.top ?? editing.bottom ?? 0) - 8,
-      }}
+      style={
+        fullscreen
+          ? undefined
+          : {
+              left: editing.left,
+              top: editing.top,
+              bottom: editing.bottom,
+              width: editorSize(editing.kind).width,
+              maxHeight: window.innerHeight - (editing.top ?? editing.bottom ?? 0) - 8,
+            }
+      }
     >
+      {fullscreen && (
+        <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 border-b-2 border-border bg-surface px-4 py-1">
+          <h2 className="flex-1 text-lg font-bold">Editar {kind}</h2>
+          <IconButton label="Fechar" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={onClose} />
+        </div>
+      )}
       {editing.kind === 'profile' ? (
         <PersonEditor initial={editing.value} onSave={onSave} removeButton={removeButton} />
       ) : editing.kind === 'style' ? (

@@ -7,19 +7,12 @@ import { parseGenres } from '../../../domain/parseGenres'
 // incluída) e a tag do título: com um estilo só, ele; com vários que formam uma combinação conhecida
 // (Salsa + Bachata + Kizomba), a sigla dela (SBK); senão, sem tag ("Nome • Preço").
 
-/** Siglas e nomes que o app reconhece além dos estilos (aliases de src/domain/genres.ts), com a grafia de exibição. */
-const ALIAS_SUGGESTIONS = [
-  'SBK',
-  'SBKZ',
-  'Kiz4all',
-  'Afro-Latinas',
-  'WCS',
-  'Lindy Hop',
-  'Shag',
-  'Cuban Salsa',
-  'Samba de Gafieira',
-  'Bal Folk',
-]
+/**
+ * Siglas e nomes que o app reconhece além dos estilos (aliases de src/domain/genres.ts), com a grafia de exibição.
+ * Outros nomes do mesmo estilo (Cuban Salsa, Kiz4all, Samba de Gafieira) não entram: viram o estilo (ver
+ * descriptionStyles).
+ */
+const ALIAS_SUGGESTIONS = ['SBK', 'SBKZ', 'Afro-Latinas', 'WCS', 'Lindy Hop', 'Shag', 'Bal Folk']
 
 /** Tudo o que pode ser escolhido: os estilos e as siglas (só as que o parseGenres reconhece). */
 export const TAG_SUGGESTIONS: readonly string[] = [...GENRES, ...ALIAS_SUGGESTIONS.filter((tag) => tag.toUpperCase() in ALIAS)]
@@ -76,7 +69,7 @@ export const TAG_GROUPS: TagGroup[] = [
 ]
 
 // Busca dos estilos (src/lib/search): pelo nome, com erro de digitação ("bachta" → Bachata) e começo de
-// palavra ("cub" → Salsa Cubana, Cuban Salsa).
+// palavra ("cub" → Salsa Cubana).
 const ALL_TAGS = [...new Set(TAG_GROUPS.flatMap((group) => group.tags))]
 const searchTags = createSearch(ALL_TAGS, { fields: { tag: (tag) => tag }, primary: (tag) => tag })
 
@@ -99,7 +92,7 @@ const covered = (tag: string) => new Set(tagGenres(tag).flatMap((genre) => [genr
 
 /**
  * Outra tag da lista que já inclui esta, se houver: Salsa com Latinas (ou com SBK). Entre duas que se
- * cobrem uma à outra (Cuban Salsa e Salsa Cubana), a de depois é a incluída.
+ * cobrem uma à outra (Kizomba e Kiz), a de depois é a incluída.
  */
 export function includedIn(tag: string, tags: readonly string[]): string | undefined {
   const genres = tagGenres(tag)

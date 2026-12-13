@@ -6,7 +6,7 @@ import { Chip } from '../../../components/ui/Chip'
 import { genreColorClasses } from '../../../components/ui/genreColors'
 import promoters from '../../../content/promoters.json'
 import { type Genre, GENRES } from '../../../domain/genres'
-import { isNamedKey, type PromoterDirectory, type PromoterEntry } from '../../../domain/promoterDirectory'
+import { isNamedKey, type PromoterDirectory, type PromoterEntry, rolesOf } from '../../../domain/promoterDirectory'
 import type { Role } from '../../../domain/promoters'
 import { createSearch, hasMatch } from '../../../lib/search'
 import { BackToLab } from '../components/BackToLab'
@@ -70,7 +70,7 @@ export default function People() {
   const groups = ROLE_GROUP_ORDER.map((role) => ({
     role,
     people: visible
-      .filter(([, entry]) => entry.role === role)
+      .filter(([, entry]) => rolesOf(entry).includes(role))
       .sort(([a, x], [b, y]) =>
         term ? (rank.get(a) ?? 0) - (rank.get(b) ?? 0) : y.lastSeen.localeCompare(x.lastSeen) || a.localeCompare(b),
       ),

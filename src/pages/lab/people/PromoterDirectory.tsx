@@ -7,6 +7,7 @@ import { type Genre, GENRES } from '../../../domain/genres'
 import {
   type PromoterDirectory as Directory,
   isNamedKey,
+  rolesOf,
   similarHandles,
   SOCIAL_KINDS,
   type SocialKind,
@@ -64,7 +65,7 @@ export default function PromoterDirectory() {
 
   const term = search.trim().toLowerCase()
   const visible = entries
-    .filter(([, entry]) => role === 'all' || entry.role === role)
+    .filter(([, entry]) => role === 'all' || rolesOf(entry).includes(role))
     .filter(([, entry]) => !genre || entry.genres.includes(genre))
     .filter(
       ([handle, entry]) =>
@@ -169,7 +170,12 @@ export default function PromoterDirectory() {
               {visible.map(([handle, entry]) => (
                 <tr key={handle} className="border-b border-border last:border-0">
                   <td className={`${TD} font-medium`}>
-                    {entry.name ?? `@${handle}`} {role === 'all' && <RoleTag role={entry.role} />}
+                    {entry.name ?? `@${handle}`}{' '}
+                    {rolesOf(entry)
+                      .filter((each) => role === 'all' || each !== role)
+                      .map((each) => (
+                        <RoleTag key={each} role={each} />
+                      ))}
                     {entry.name && (
                       <span className="block text-xs font-normal text-fg-muted">
                         {isNamedKey(handle) ? 'só pelo nome, sem @' : `@${handle}`}
@@ -177,7 +183,7 @@ export default function PromoterDirectory() {
                     )}
                     {entry.aliases && (
                       <span className="block text-xs font-normal text-fg-muted">
-                        também: {entry.aliases.map((alias) => `@${alias}`).join(', ')}
+                        também: {entry.aliases.map((alias) => (isNamedKey(alias) ? `${alias.slice(5)} (sem @)` : `@${alias}`)).join(', ')}
                       </span>
                     )}
                   </td>

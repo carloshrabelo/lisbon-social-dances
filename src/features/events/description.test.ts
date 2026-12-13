@@ -81,6 +81,15 @@ describe('renderDescription', () => {
     expect([...div.querySelectorAll('span.rounded-md:not([data-person])')].map((span) => span.textContent)).toEqual(['Salsa', 'Africanas'])
   })
 
+  it('nome ligado a um perfil no diretório vira link do Instagram', () => {
+    const div = document.createElement('div')
+    div.innerHTML = render('🎶 Ray DJ Music – Pista Bachata')
+    const link = div.querySelector('a[data-person]') as HTMLAnchorElement
+    expect(link.textContent).toBe('Ray DJ Music')
+    expect(link.href).toBe('https://www.instagram.com/raydjmusic/')
+    expect(link.querySelector('svg')).not.toBeNull()
+  })
+
   it('remove scripts, handlers e javascript:', () => {
     const html = render('<p onclick="x()">oi</p><script>alert(1)</script><a href="javascript:alert(1)">x</a>')
     expect(html).not.toMatch(/script|onclick|javascript:/)

@@ -6,7 +6,7 @@ import { extractPromoters, type Role, ROLES } from './promoters'
 // Diretório de perfis (src/content/promoters.json), montado a partir dos eventos por
 // scripts/promoters-update.mjs, como o venues.json. Uma entrada por perfil do Instagram, com o papel
 // (promotor, DJ, professor, local, outro), redes sociais, locais e estilos (sem a lista de eventos).
-// Edição à mão: `name`, `role`, redes e `aliases` (grafias erradas do mesmo perfil, que passam a
+// Edição à mão: `name`, `role`, `otherRoles` (outros papéis), redes e `aliases` (grafias erradas do mesmo perfil, que passam a
 // contar como ele) ficam como estão; o script só acrescenta. Estilos corrigidos à mão: `genresFixed`.
 // Quem é citado só pelo nome (DJs, professores, sem @) entra com a chave `name:<nome>` (ver `namedKey`).
 
@@ -23,6 +23,8 @@ export type PromoterEntry = {
   photo?: string
   /** Papel deduzido na primeira vez (ver `roleOf`); corrigível à mão, o script não muda depois. */
   role: Role
+  /** Outros papéis da pessoa (DJ e também professor), preenchidos à mão: ela aparece também nesses grupos. */
+  otherRoles?: Role[]
   /** Grafias erradas deste perfil vistas no calendário ("dale.eventss"), preenchidas à mão. */
   aliases?: string[]
   socials: Partial<Record<SocialKind, string>>
@@ -37,6 +39,9 @@ export type PromoterEntry = {
 }
 
 export type PromoterDirectory = Record<string, PromoterEntry>
+
+/** Papel principal e os outros (otherRoles), sem repetir. */
+export const rolesOf = (entry: PromoterEntry): Role[] => [...new Set([entry.role, ...(entry.otherRoles ?? [])])]
 
 /**
  * Chave de quem é citado só pelo nome, sem @ ("DJ Duarte Ferreira" → "name:duarte ferreira"): não colide
@@ -166,6 +171,7 @@ function combine(base: PromoterEntry, extra: PromoterEntry): PromoterEntry {
     ...(base.name ? { name: base.name } : extra.name ? { name: extra.name } : {}),
     ...(base.photo ? { photo: base.photo } : extra.photo ? { photo: extra.photo } : {}),
     role: base.role,
+    ...(base.otherRoles ? { otherRoles: base.otherRoles } : {}),
     ...(aliases.length > 0 ? { aliases } : {}),
     socials: { ...extra.socials, ...base.socials },
     venues: [...new Set([...base.venues, ...extra.venues])],

@@ -2,6 +2,8 @@ import DOMPurify from 'dompurify'
 import { genreColorClasses } from '../../components/ui/genreColors'
 import { type SocialIconKind, socialIcon } from '../../components/ui/socialIcons'
 import { genreSpansInText } from '../../domain/parseGenres'
+import promoters from '../../content/promoters.json'
+import type { PromoterDirectory } from '../../domain/promoterDirectory'
 import { namedPeople } from '../../domain/promoters'
 
 const HAS_TAGS = /<[a-z][\s\S]*>/i
@@ -218,16 +220,35 @@ function replaceSpans(node: Text, spans: { start: number; end: number }[], make:
 /** Destaque de quem é citado pelo nome: o roxo dos @, em negrito, na altura da linha. */
 const PERSON_TAG = 'rounded-md bg-brand/15 px-1 py-px font-semibold text-(--brand-ink) whitespace-nowrap'
 
+/**
+ * Nome → Instagram de quem foi ligado a um perfil no diretório ("name:ray dj music" nos `aliases` de
+ * @raydjmusic): o nome vira link para o perfil, com o ícone.
+ */
+const PROFILE_OF_NAME = new Map(
+  Object.entries(promoters as unknown as PromoterDirectory).flatMap(([handle, entry]) =>
+    (entry.aliases ?? [])
+      .filter((alias) => alias.startsWith('name:'))
+      .map((alias) => [alias.slice(5), entry.socials.instagram ?? `https://www.instagram.com/${handle}/`] as const),
+  ),
+)
+
 /** DJs e professores citados só pelo nome (namedPeople, "DJ Duarte Ferreira"), fora dos links, em destaque. */
 function tagPeople(root: DocumentFragment) {
   for (const node of plainTextNodes(root)) {
     const people = namedPeople(node.data)
     if (people.length === 0) continue
     replaceSpans(node, people, (text, index) => {
-      const tag = document.createElement('span')
+      const profile = PROFILE_OF_NAME.get(people[index].name.toLowerCase())
+      const tag = document.createElement(profile ? 'a' : 'span')
       tag.dataset.person = people[index].role
       tag.className = PERSON_TAG
       tag.textContent = text
+      if (tag instanceof HTMLAnchorElement && profile) {
+        tag.href = profile
+        tag.target = '_blank'
+        tag.rel = 'noopener noreferrer'
+        tag.prepend(socialIcon('instagram', 'mr-0.5 inline size-[1.05em] align-[-0.15em]'))
+      }
       return tag
     })
   }

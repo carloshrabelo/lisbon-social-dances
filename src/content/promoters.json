@@ -1324,37 +1324,6 @@
     ],
     "lastSeen": "2026-12-12"
   },
-  "name:ornelas": {
-    "name": "Ornelas",
-    "role": "dj",
-    "socials": {},
-    "venues": [
-      "Split Sky Club"
-    ],
-    "genres": [
-      "Bachata",
-      "Kizomba",
-      "Salsa"
-    ],
-    "lastSeen": "2026-12-19"
-  },
-  "name:ray dj music": {
-    "name": "Ray DJ Music",
-    "role": "dj",
-    "socials": {},
-    "venues": [
-      "BreakPoint Ericeira",
-      "Udance Escola de Dança"
-    ],
-    "genres": [
-      "Bachata",
-      "Kizomba",
-      "Latinas",
-      "Salsa",
-      "Zouk"
-    ],
-    "lastSeen": "2026-12-19"
-  },
   "name:rigueira": {
     "name": "Rigueira",
     "role": "dj",
@@ -1546,6 +1515,50 @@
       "Salsa"
     ],
     "lastSeen": "2026-08-22"
+  },
+  "raydjmusic": {
+    "name": "Ray DJ Music",
+    "role": "dj",
+    "aliases": [
+      "name:ray dj music"
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/raydjmusic/"
+    },
+    "venues": [
+      "BreakPoint Ericeira",
+      "Udance Escola de Dança"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Latinas",
+      "Salsa",
+      "Zouk"
+    ],
+    "lastSeen": "2026-12-19"
+  },
+  "ric.ornelas": {
+    "name": "Ornelas",
+    "role": "dj",
+    "otherRoles": [
+      "teacher"
+    ],
+    "aliases": [
+      "name:ornelas"
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/ric.ornelas/"
+    },
+    "venues": [
+      "Split Sky Club"
+    ],
+    "genres": [
+      "Bachata",
+      "Kizomba",
+      "Salsa"
+    ],
+    "lastSeen": "2026-12-19"
   },
   "riconlatino.pt": {
     "role": "promoter",

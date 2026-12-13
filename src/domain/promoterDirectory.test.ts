@@ -213,3 +213,31 @@ describe('collectPromoters: citados só pelo nome', () => {
     expect(similarHandles(Object.keys(directory))).toEqual([])
   })
 })
+
+describe('mergePromoters: citado pelo nome ligado a um perfil', () => {
+  it('"name:<nome>" em aliases junta as citações pelo nome no @', () => {
+    const existing = {
+      raydjmusic: {
+        name: 'Ray DJ Music',
+        role: 'dj',
+        aliases: ['name:ray dj music'],
+        socials: { instagram: 'https://www.instagram.com/raydjmusic/' },
+        venues: [],
+        genres: [],
+        lastSeen: '2026-12-19',
+      },
+    } satisfies Record<string, PromoterEntry>
+    const event = { description: '🎶 Ray DJ Music – Pista Bachata', venue: venue('Udance'), genres: [], links: [] } as unknown as DanceEvent
+    const merged = mergePromoters(
+      existing,
+      collectPromoters([event], () => '2026-12-27'),
+    )
+    expect(Object.keys(merged)).toEqual(['raydjmusic'])
+    expect(merged.raydjmusic).toMatchObject({
+      name: 'Ray DJ Music',
+      socials: { instagram: 'https://www.instagram.com/raydjmusic/' },
+      venues: ['Udance'],
+      lastSeen: '2026-12-27',
+    })
+  })
+})

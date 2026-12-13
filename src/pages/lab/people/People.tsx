@@ -2,18 +2,25 @@ import { CaretRightIcon, CheckIcon, SortAscendingIcon } from '@phosphor-icons/re
 import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { useDrawerParams } from '../components/useDrawerParams'
 import { SourceFilter } from '../components/SourceFilter'
-import { CALENDAR_SOURCES, type CalendarSource } from '../../../domain/calendarSources'
+import { useCalendarPreference } from '../components/useCalendarPreference'
 import { matchesSources } from '../../../domain/eventLists'
 import { Card } from '../../../components/ui/Card'
 import { Chip } from '../../../components/ui/Chip'
 import { Highlight } from '../../../components/ui/Highlight'
 import promoters from '../../../content/promoters.json'
-import { isNamedKey, type PromoterDirectory, type PromoterEntry, rolesOf, similarHandles } from '../../../domain/promoterDirectory'
+import {
+  isNamedKey,
+  type PromoterDirectory,
+  type PromoterEntry,
+  rankedRoles,
+  rolesOf,
+  similarHandles,
+} from '../../../domain/promoterDirectory'
 import type { Role } from '../../../domain/promoters'
 import { createSearch, hasMatch } from '../../../lib/search'
 import { BackToLab } from '../components/BackToLab'
 import { ToggleGroup } from '../components/ToggleGroup'
-import { PersonDrawer, SocialLinks } from './PersonDrawer'
+import { PersonDrawer, SocialIcons, SocialLinks } from './PersonDrawer'
 import { buttonClassName } from '../../../components/ui/buttonStyles'
 import { charDiff, type DiffPart } from '../../../lib/text'
 import { isGenre } from '../../../domain/genres'
@@ -26,7 +33,7 @@ const BY_HANDLE = new Map(DIRECTORY)
 const DUPLICATES = similarHandles(DIRECTORY.map(([handle]) => handle))
 const ALL_SOURCES = DIRECTORY.map(([, entry]) => entry.sources)
 
-type Sort = 'lastSeen' | 'name'
+type Sort = 'lastSeen' | 'events' | 'name'
 const displayName = (handle: string, entry: PromoterEntry) => (isNamedKey(handle) ? (entry.name ?? '') : handle)
 
 /**
@@ -60,7 +67,7 @@ const hasNetwork = (handle: string, entry: PromoterEntry) => !isNamedKey(handle)
 export default function People() {
   const [search, setSearch] = useState('')
   const [network, setNetwork] = useState<readonly NetworkKind[]>(['with', 'without'])
-  const [sources, setSources] = useState<readonly CalendarSource[]>(CALENDAR_SOURCES)
+  const [sources, setSources] = useCalendarPreference()
   const [sort, setSort] = useState<Sort>('lastSeen')
   const { opened, open, close, openedEvent, openEvent, closeEvent } = useDrawerParams('p')
   const openedEntry = opened ? BY_HANDLE.get(opened) : undefined
@@ -82,7 +89,9 @@ export default function People() {
           ? (rank.get(a) ?? 0) - (rank.get(b) ?? 0)
           : sort === 'name'
             ? displayName(a, x).localeCompare(displayName(b, y), 'pt')
-            : y.lastSeen.localeCompare(x.lastSeen) || a.localeCompare(b),
+            : sort === 'events'
+              ? (y.eventCount ?? 0) - (x.eventCount ?? 0) || a.localeCompare(b)
+              : y.lastSeen.localeCompare(x.lastSeen) || a.localeCompare(b),
       ),
   })).filter(({ people }) => people.length > 0)
   // Atalho dos grupos: rola suave até o grupo, descontando o header e a barra presa, e o título pisca.
@@ -110,7 +119,8 @@ export default function People() {
         <p className="text-sm text-fg-muted">
           Quem é citado nos eventos: <code className="rounded bg-surface-muted px-1">src/content/promoters.json</code>, atualizado todo dia
           pela Action <em>Update data</em> (ou <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code>). À mão:{' '}
-          <code className="rounded bg-surface-muted px-1">name</code>, <code className="rounded bg-surface-muted px-1">role</code>,{' '}
+          <code className="rounded bg-surface-muted px-1">name</code>, <code className="rounded bg-surface-muted px-1">djName</code> (nome
+          de DJ, se for outro), <code className="rounded bg-surface-muted px-1">role</code>,{' '}
           <code className="rounded bg-surface-muted px-1">otherRoles</code>, redes,{' '}
           <code className="rounded bg-surface-muted px-1">notLinks</code> (links que não são da pessoa),{' '}
           <code className="rounded bg-surface-muted px-1">aliases</code> e <code className="rounded bg-surface-muted px-1">photo</code>{' '}
@@ -273,7 +283,7 @@ function DuplicateSide({
           </p>
           {entry.name && <p className="truncate text-sm">{entry.name}</p>}
           <div className="flex flex-wrap items-center gap-1 text-xs text-fg-muted">
-            {rolesOf(entry).map((role) => (
+            {rankedRoles(entry).map((role) => (
               <RoleTag key={role} role={role} />
             ))}
             {entry.venues[0] && <span className="truncate">{entry.venues[0]}</span>}
@@ -303,20 +313,36 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
       <Card className="flex h-full items-start gap-3 hover:border-brand">
         <Avatar handle={handle} entry={entry} />
         <div className="min-w-0 flex-1 space-y-1">
-          <p className={`truncate font-semibold ${named ? '' : 'text-brand'}`}>
-            {named ? (
-              <Highlight text={entry.name ?? ''} query={query} />
-            ) : (
-              <>
-                @<Highlight text={handle} query={query} />
-              </>
-            )}
-          </p>
+          <div className="flex items-center gap-2">
+            <p className={`min-w-0 truncate font-semibold ${named ? '' : 'text-brand'}`}>
+              {named ? (
+                <Highlight text={entry.name ?? ''} query={query} />
+              ) : (
+                <>
+                  @<Highlight text={handle} query={query} />
+                </>
+              )}
+            </p>
+            {/* Quantos eventos a pessoa tem (eventCount, do promoters:update). */}
+            <span
+              title={`${entry.eventCount ?? 0} ${entry.eventCount === 1 ? 'evento' : 'eventos'}`}
+              className="ml-auto shrink-0 rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand tabular-nums"
+            >
+              {entry.eventCount ?? 0}
+              <span className="sr-only"> {entry.eventCount === 1 ? 'evento' : 'eventos'}</span>
+            </span>
+          </div>
           {entry.name && !named && (
             <p className="truncate text-sm">
               <Highlight text={entry.name} query={query} />
             </p>
           )}
+          {/* Papéis, do mais importante (professor) para o menos. */}
+          <div className="flex flex-wrap gap-1">
+            {rankedRoles(entry).map((role) => (
+              <RoleTag key={role} role={role} />
+            ))}
+          </div>
           {entry.venues[0] && (
             <p className="truncate text-xs text-fg-muted">
               <Highlight text={entry.venues.slice(0, 2).join(' · ')} query={query} />
@@ -335,13 +361,14 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
               ))}
             </div>
           )}
+          <SocialIcons entry={entry} />
         </div>
       </Card>
     </button>
   )
 }
 
-const SORT_LABEL: Record<Sort, string> = { lastSeen: 'Recentes', name: 'A–Z' }
+const SORT_LABEL: Record<Sort, string> = { lastSeen: 'Recentes', events: 'Mais eventos', name: 'A–Z' }
 
 /**
  * Botão de ordenar (Recentes ou A–Z), na altura do grupo de redes: abre um menu com as duas opções.

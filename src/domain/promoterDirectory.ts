@@ -18,6 +18,8 @@ export type SocialKind = (typeof SOCIAL_KINDS)[number]
 export type PromoterEntry = {
   /** Nome para exibição, preenchido à mão (o script não mexe). */
   name?: string
+  /** Nome artístico como DJ, quando é outro ("Ornelas" para Ricardo Ornelas), à mão: usado quando citado como DJ. */
+  djName?: string
   /**
    * Foto do perfil, preenchida à mão: caminho em public/ ("promoters/perfil.jpg") ou URL. Sem foto,
    * as telas mostram as iniciais. O `promoters:update` não mexe.
@@ -44,6 +46,8 @@ export type PromoterEntry = {
   genresFixed?: true
   /** Último dia (Lisboa) em que apareceu num evento. */
   lastSeen: string
+  /** Quantos eventos tem no arquivo dela (src/content/promoters/), gravado pelo promoters:update. */
+  eventCount?: number
   /** Calendários em que apareceu (Pas de Deux, tango, tradicionais): para filtrar por quem corrige o evento. */
   sources?: CalendarSource[]
   /**
@@ -58,6 +62,12 @@ export type PromoterDirectory = Record<string, PromoterEntry>
 
 /** Papel principal e os outros (otherRoles), sem repetir. */
 export const rolesOf = (entry: PromoterEntry): Role[] => [...new Set([entry.role, ...(entry.otherRoles ?? [])])]
+
+/** Peso de cada papel para exibir: professor primeiro, depois promotor, DJ, local e outro. */
+const ROLE_WEIGHT: readonly Role[] = ['teacher', 'promoter', 'dj', 'venue', 'other']
+
+/** Os papéis da pessoa do mais importante para o menos (ver ROLE_WEIGHT), para as etiquetas. */
+export const rankedRoles = (entry: PromoterEntry): Role[] => rolesOf(entry).sort((a, b) => ROLE_WEIGHT.indexOf(a) - ROLE_WEIGHT.indexOf(b))
 
 /**
  * Chave de quem é citado só pelo nome, sem @ ("DJ Duarte Ferreira" → "name:duarte ferreira"): não colide
@@ -78,7 +88,7 @@ export const promoterFile = (key: string) => `${key.replace(/^name:/, 'name-').r
 
 // Plataformas (ingressos, mapas, formulários, encurtadores, transporte): o link não é o site do promotor.
 const PLATFORM =
-  /(^|\.)(google\.[a-z.]+|goo\.gl|forms\.gle|bit\.ly|tinyurl\.com|eventbrite\.[a-z.]+|fever(up)?\.[a-z.]+|shotgun\.live|ticketline\.pt|blueticket\.pt|thelastseat\.com|lebillet\.eu|xceed\.me|stripe\.com|localhost|luma\.com|lu\.ma|meetu\.ps|meetup\.com|jotform\.com|carris\.pt|whatsapp\.com|fb\.me|youtu\.be|spotify\.com|apple\.com)$/
+  /(^|\.)(google\.[a-z.]+|goo\.gl|forms\.gle|bit\.ly|tinyurl\.com|eventbrite\.[a-z.]+|fever(up)?\.[a-z.]+|shotgun\.live|ticketline\.pt|blueticket\.pt|thelastseat\.com|lebillet\.eu|tribeirl\.com|xceed\.me|stripe\.com|localhost|luma\.com|lu\.ma|meetu\.ps|meetup\.com|jotform\.com|carris\.pt|whatsapp\.com|fb\.me|youtu\.be|spotify\.com|apple\.com)$/
 
 // Caminhos de redes sociais que não são de um perfil: posts, eventos, compartilhamentos.
 const NOT_PROFILE_PATH = /^\/(?:events?|share|sharer|p|reel|reels|watch|shorts|groups|story|photo|posts?|hashtag)(?:\/|$)/i
@@ -238,6 +248,7 @@ function combine(base: PromoterEntry, extra: PromoterEntry): PromoterEntry {
   const aliases = [...new Set([...(base.aliases ?? []), ...(extra.aliases ?? [])])]
   return {
     ...(base.name ? { name: base.name } : extra.name ? { name: extra.name } : {}),
+    ...(base.djName ? { djName: base.djName } : {}),
     ...(base.photo ? { photo: base.photo } : extra.photo ? { photo: extra.photo } : {}),
     role: base.role,
     ...(base.otherRoles ? { otherRoles: base.otherRoles } : {}),
@@ -312,16 +323,29 @@ export function eventsOf(handle: string, entry: PromoterEntry, events: readonly 
   })
 }
 
+/** Perfil de um nome citado sem @: o Instagram e o nome completo do perfil (o `name`, se tiver). */
+export type ProfileName = { url: string; name?: string; djName?: string }
+
 /**
- * Nome → Instagram de quem foi ligado a um perfil ("name:ray dj music" nos `aliases` de @raydjmusic), em
- * ordem alfabética. Gravado em src/content/promoter-names.json pelo promoters:update: a página do evento usa
- * só isto (o nome vira link), sem carregar o diretório inteiro.
+ * Nome → perfil de quem foi ligado a um perfil ("name:ray dj music" nos `aliases` de @raydjmusic), em ordem
+ * alfabética. Gravado em src/content/promoter-names.json pelo promoters:update: a página do evento usa só
+ * isto (o nome vira link com o nome completo), sem carregar o diretório inteiro.
  */
-export function profileNames(directory: PromoterDirectory): Record<string, string> {
-  const pairs = Object.entries(directory).flatMap(([handle, entry]) =>
-    (entry.aliases ?? [])
-      .filter(isNamedKey)
-      .map((alias) => [alias.slice(5), entry.socials.instagram ?? `https://www.instagram.com/${handle}/`] as const),
+export function profileNames(directory: PromoterDirectory): Record<string, ProfileName> {
+  // Quem também é só nome, sem Instagram, não tem link para onde levar ("name:x" não é um @).
+  const linkable = Object.entries(directory).filter(([handle, entry]) => !isNamedKey(handle) || entry.socials.instagram)
+  const pairs = linkable.flatMap(([handle, entry]) =>
+    (entry.aliases ?? []).filter(isNamedKey).map(
+      (alias) =>
+        [
+          alias.slice(5),
+          {
+            url: entry.socials.instagram ?? `https://www.instagram.com/${handle}/`,
+            ...(entry.name ? { name: entry.name } : {}),
+            ...(entry.djName ? { djName: entry.djName } : {}),
+          },
+        ] as const,
+    ),
   )
   return Object.fromEntries(pairs.sort(([a], [b]) => a.localeCompare(b)))
 }

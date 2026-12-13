@@ -11,7 +11,7 @@ import { BackToLab } from '../components/BackToLab'
 import { ToggleGroup } from '../components/ToggleGroup'
 import { useDrawerParams } from '../components/useDrawerParams'
 import { SourceFilter } from '../components/SourceFilter'
-import { CALENDAR_SOURCES, type CalendarSource } from '../../../domain/calendarSources'
+import { useCalendarPreference } from '../components/useCalendarPreference'
 import { matchesSources } from '../../../domain/eventLists'
 import { VenueDrawer } from './VenueDrawer'
 import { eventCount, mapsLink, missingInfo, type Place, PLACE_BY_KEY, PLACES } from './venueData'
@@ -41,7 +41,7 @@ type Filter = 'complete' | 'missing'
 export default function Venues() {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<readonly Filter[]>(['complete', 'missing'])
-  const [sources, setSources] = useState<readonly CalendarSource[]>(CALENDAR_SOURCES)
+  const [sources, setSources] = useCalendarPreference()
   const { opened, open, close, openedEvent, openEvent, closeEvent } = useDrawerParams('l')
   const openedPlace = opened ? PLACE_BY_KEY.get(opened) : undefined
   const term = search.trim()

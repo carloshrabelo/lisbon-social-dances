@@ -9,14 +9,15 @@
 // Uso: pnpm venues:check [dias] [--fix] [--desde AAAA-MM-DD]   (padrão: 60 dias a partir de hoje)
 //   --fix  busca as coordenadas dos locais que faltam (Nominatim e Photon, dados do OpenStreetMap)
 //          e grava em src/content/venues.json. Roda todo dia na Action "Update venues".
-//   --desde  busca também, direto na Google Calendar API, os eventos desde esse dia (histórico dos locais).
+//   --desde  busca também, direto na Google Calendar API e mês a mês, os eventos desde esse dia (histórico dos
+//            locais), até --ate AAAA-MM-DD (padrão: onde o cache começa), só do --calendario pedido (padrão: todos).
 // Saída: 2 quando faltam locais (sem --fix); 0 com --fix, mesmo que alguns não sejam encontrados.
 // Cache com mais de 6 horas é gerado de novo (VITE_GOOGLE_API_KEY do ambiente ou do .env.local).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { geocodeLocation } from '../src/features/location/geocoding.ts'
 import { root, startApp } from './lib/app.ts'
-import { fetchEvents, loadCachedEvents } from './lib/eventsCache.ts'
+import { fetchEvents, historyArgs, loadCachedEvents, uniqueEvents } from './lib/eventsCache.ts'
 import type { DatesModule, ScriptEvent } from './lib/types.ts'
 
 type Venues = Record<string, { name: string; lat: number; lng: number }>
@@ -30,8 +31,7 @@ type EventListsModule = {
 const VENUES_FILE = join(root, 'src/content/venues.json')
 const VENUES_FOLDER = join(root, 'src/content/venues')
 const args = process.argv.slice(2)
-const since = args[args.indexOf('--desde') + 1]
-if (args.includes('--desde') && !/^\d{4}-\d{2}-\d{2}$/.test(since ?? '')) throw new Error('--desde AAAA-MM-DD')
+const { since, until, sources } = historyArgs(args)
 const fix = args.includes('--fix')
 const days = Number(args.find((arg) => /^\d+$/.test(arg))) || 60
 
@@ -51,9 +51,10 @@ try {
   }
   const from = addDays(today, -1)
   const recent = await loadCachedEvents(app, from, addDays(today, 90))
-  const history = since && since < from ? await fetchEvents(app, since, from) : []
-  if (history.length > 0) console.log(`Histórico: ${history.length} eventos desde ${since}.`)
-  listed = [...history, ...recent]
+  const end = until ?? from
+  const history = since && since < end ? await fetchEvents(app, since, end, sources) : []
+  if (since) console.log(`Histórico: ${history.length} eventos de ${since} a ${end}${sources ? ` (${sources.join(', ')})` : ''}.`)
+  listed = uniqueEvents(recent, history)
 } catch (error) {
   console.error(`venues:check: ${error instanceof Error ? error.message : String(error)}`)
   process.exit(1)

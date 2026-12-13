@@ -1,5 +1,158 @@
 {
-  "até terça": "https://www.instagram.com/ateterca/",
-  "ornelas": "https://www.instagram.com/ric.ornelas/",
-  "ray dj music": "https://www.instagram.com/raydjmusic/"
+  "até terça": {
+    "url": "https://www.instagram.com/ateterca/",
+    "name": "Até Terça"
+  },
+  "di dj love": {
+    "url": "https://www.instagram.com/diogopto/",
+    "name": "Dolvi"
+  },
+  "di love": {
+    "url": "https://www.instagram.com/diogopto/",
+    "name": "Dolvi"
+  },
+  "dilove": {
+    "url": "https://www.instagram.com/diogopto/",
+    "name": "Dolvi"
+  },
+  "diluvio": {
+    "url": "https://www.instagram.com/diluvio_____/",
+    "name": "Dilúvio"
+  },
+  "dilúvio": {
+    "url": "https://www.instagram.com/diluvio_____/",
+    "name": "Dilúvio"
+  },
+  "dilúviu": {
+    "url": "https://www.instagram.com/diluvio_____/",
+    "name": "Dilúvio"
+  },
+  "dj emerson": {
+    "url": "https://www.instagram.com/emersondfranklin/",
+    "name": "Emerson D'Franklin",
+    "djName": "Emerson"
+  },
+  "dolvi": {
+    "url": "https://www.instagram.com/diogopto/",
+    "name": "Dolvi"
+  },
+  "emerson": {
+    "url": "https://www.instagram.com/emersondfranklin/",
+    "name": "Emerson D'Franklin",
+    "djName": "Emerson"
+  },
+  "emerson d' franklin": {
+    "url": "https://www.instagram.com/emersondfranklin/",
+    "name": "Emerson D'Franklin",
+    "djName": "Emerson"
+  },
+  "emerson d'franklin": {
+    "url": "https://www.instagram.com/emersondfranklin/",
+    "name": "Emerson D'Franklin",
+    "djName": "Emerson"
+  },
+  "emerson d’franklin": {
+    "url": "https://www.instagram.com/emersondfranklin/",
+    "name": "Emerson D'Franklin",
+    "djName": "Emerson"
+  },
+  "franklin": {
+    "url": "https://www.instagram.com/emersondfranklin/",
+    "name": "Emerson D'Franklin",
+    "djName": "Emerson"
+  },
+  "guima": {
+    "url": "https://www.instagram.com/guima.rosario/",
+    "name": "Guima"
+  },
+  "guima rosário": {
+    "url": "https://www.instagram.com/guima.rosario/",
+    "name": "Guima"
+  },
+  "john richard": {
+    "url": "https://www.instagram.com/djjohnrichard/",
+    "name": "John Richard"
+  },
+  "jonh richard": {
+    "url": "https://www.instagram.com/djjohnrichard/",
+    "name": "John Richard"
+  },
+  "joshn richard": {
+    "url": "https://www.instagram.com/djjohnrichard/",
+    "name": "John Richard"
+  },
+  "kazukuta": {
+    "url": "https://www.instagram.com/marcio_kazukuta/",
+    "name": "Márcio Kazukuta"
+  },
+  "kazuluta": {
+    "url": "https://www.instagram.com/marcio_kazukuta/",
+    "name": "Márcio Kazukuta"
+  },
+  "kuzmenko": {
+    "url": "https://www.instagram.com/tetiana__kuzmenko/",
+    "name": "Tanya Kuzmenko"
+  },
+  "marcio kazukuta": {
+    "url": "https://www.instagram.com/marcio_kazukuta/",
+    "name": "Márcio Kazukuta"
+  },
+  "márcio kazukuta": {
+    "url": "https://www.instagram.com/marcio_kazukuta/",
+    "name": "Márcio Kazukuta"
+  },
+  "márciokazukuta": {
+    "url": "https://www.instagram.com/marcio_kazukuta/",
+    "name": "Márcio Kazukuta"
+  },
+  "markz": {
+    "url": "https://www.instagram.com/djmarkzkizomba/",
+    "name": "Markz"
+  },
+  "marto": {
+    "url": "https://www.instagram.com/djay.marto/",
+    "name": "Marto"
+  },
+  "ornelas": {
+    "url": "https://www.instagram.com/ric.ornelas/",
+    "name": "Ricardo Ornelas",
+    "djName": "Ornelas"
+  },
+  "raoni": {
+    "url": "https://www.instagram.com/djraoniroots/",
+    "name": "Raoni Roots"
+  },
+  "raoni roots": {
+    "url": "https://www.instagram.com/djraoniroots/",
+    "name": "Raoni Roots"
+  },
+  "ray dj music": {
+    "url": "https://www.instagram.com/raydjmusic/",
+    "name": "Ray DJ Music"
+  },
+  "ricardo ornelas": {
+    "url": "https://www.instagram.com/ric.ornelas/",
+    "name": "Ricardo Ornelas",
+    "djName": "Ornelas"
+  },
+  "rigueira": {
+    "url": "https://www.instagram.com/rigueiradj/",
+    "name": "Rigueira"
+  },
+  "rui ferreira": {
+    "url": "https://www.instagram.com/ptrferreira/",
+    "name": "Rui Ferreira"
+  },
+  "swingueiro": {
+    "url": "https://www.instagram.com/djswingueiroo/",
+    "name": "Swingueiro"
+  },
+  "tanya": {
+    "url": "https://www.instagram.com/tetiana__kuzmenko/",
+    "name": "Tanya Kuzmenko"
+  },
+  "tanya kuzmenko": {
+    "url": "https://www.instagram.com/tetiana__kuzmenko/",
+    "name": "Tanya Kuzmenko"
+  }
 }

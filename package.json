@@ -16,6 +16,7 @@
     "events:swr": "node scripts/events-swr.ts",
     "venues:check": "node scripts/venues-check.ts",
     "promoters:update": "node scripts/promoters-update.ts",
+    "history:backfill": "node scripts/history-backfill.ts",
     "e2e": "playwright test",
     "a11y": "playwright test e2e/a11y.spec.ts",
     "preview": "vite preview --host",

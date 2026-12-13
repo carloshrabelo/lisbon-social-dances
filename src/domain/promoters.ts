@@ -134,6 +134,29 @@ const NOT_A_PERSON = new Set([
   'spotify',
   'rock',
   'vinyl',
+  'line',
+  'lineup',
+  'trio',
+  'world',
+  'especial',
+  'special',
+  'our',
+  'the',
+  'having',
+  'wonderful',
+  'maravilhoso',
+  'maravilhosa',
+  'convidamos',
+  'convidado',
+  'convidada',
+  'guest',
+  'resident',
+  'residente',
+  'dia',
+  'pausa',
+  'pausas',
+  'nao',
+  'não',
 ])
 // "Nuno Melo — Resident DJ": o nome antes do travessão, a função depois.
 const NAME_THEN_FUNCTION =
@@ -208,16 +231,23 @@ export function namedPeople(text: string): NamedSpan[] {
     }
     offset += line.length + 1
   }
-  // Nome com estilo ou palavra de programação em qualquer caminho ("Cuban Salsa Party", "PM — DJ"), ou de uma
-  // letra só: não é pessoa.
-  return found.filter(
-    ({ name }) =>
+  // Nome com estilo ou palavra de programação em qualquer caminho ("Cuban Salsa Party", "PM — DJ"), de uma
+  // letra só, que começa ou termina em DJ ("Especial DJ", "Dj Ray Music": no meio vale, "Ray DJ Music"), que
+  // termina num conector ("Cabelinho dos") ou com palavras grudadas ("KazukutaPassada"): não é pessoa.
+  return found.filter(({ name }) => {
+    const words = name
+      .toLowerCase()
+      .split(/[\s&]+/)
+      .filter(Boolean)
+    return (
       /\p{L}.*\p{L}/u.test(name) &&
-      !name
-        .toLowerCase()
-        .split(/[\s&]+/)
-        .some((word) => NOT_A_PERSON.has(word.replace(/[()"]/g, ''))),
-  )
+      !words.some((word) => NOT_A_PERSON.has(word.replace(/[()"]/g, ''))) &&
+      !/^djs?$/.test(words[0]) &&
+      !/^djs?$/.test(words[words.length - 1]) &&
+      !['de', 'da', 'do', 'dos', 'das', 'e'].includes(words[words.length - 1]) &&
+      !/\p{Ll}\p{Lu}/u.test(name)
+    )
+  })
 }
 
 /** Papel de uma menção pelo texto da mesma linha antes dela. */

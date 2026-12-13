@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router'
-import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
+import { CALENDAR_SOURCES, CALENDARS } from '../../../domain/calendarSources'
+import { useCalendarPreference } from '../components/useCalendarPreference'
 import { BackToLab } from '../components/BackToLab'
 import { ToggleGroup } from '../components/ToggleGroup'
 import { LAB_TOOLS } from '../registry'
@@ -14,7 +14,7 @@ const TABS = LAB_TOOLS.find((tool) => tool.path === '/review')?.tabs ?? []
  * próprio período e a própria lista. O endereço guarda a aba aberta.
  */
 export default function ReviewLayout() {
-  const [sources, setSources] = useState<readonly CalendarSource[]>(DEFAULT_REVIEW_SOURCES)
+  const [sources, setSources] = useCalendarPreference(DEFAULT_REVIEW_SOURCES)
   const context: ReviewContext = { sources }
 
   return (

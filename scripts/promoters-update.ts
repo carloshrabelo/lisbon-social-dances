@@ -8,14 +8,15 @@
 // Eventos de cada pessoa ([id, nome], todos os já vistos) ficam em src/content/promoters/<arquivo>.json, um
 // por pessoa, e não no promoters.json (que vai na página dos eventos e ficaria pesado).
 //
-// Uso: pnpm promoters:update [dias à frente] [dias para trás] [--desde AAAA-MM-DD]   (padrão: 90 e 1)
-// --desde busca também, direto na Google Calendar API, os eventos desde esse dia (histórico).
+// Uso: pnpm promoters:update [dias à frente] [dias para trás] [--desde AAAA-MM-DD [--ate AAAA-MM-DD] [--calendario fonte]]
+// (padrão: 90 e 1). --desde busca também, direto na Google Calendar API e mês a mês, os eventos desde esse dia
+// até --ate (padrão: onde o cache começa), só do --calendario pedido (padrão: todos). Ver history:backfill.
 // Lê o cache dos eventos (pnpm events:cache; nunca o mock). Cache com mais de 6 horas é gerado de novo
 // (VITE_GOOGLE_API_KEY do ambiente ou do .env.local).
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, startApp } from './lib/app.ts'
-import { fetchEvents, loadCachedEvents } from './lib/eventsCache.ts'
+import { fetchEvents, historyArgs, loadCachedEvents, uniqueEvents } from './lib/eventsCache.ts'
 import type { DatesModule, ScriptEvent } from './lib/types.ts'
 
 type Entry = { role: string; aliases?: string[]; events?: [string, string][] }
@@ -32,8 +33,7 @@ const FILE = join(root, 'src/content/promoters.json')
 const FOLDER = join(root, 'src/content/promoters')
 const NAMES_FILE = join(root, 'src/content/promoter-names.json')
 const args = process.argv.slice(2)
-const since = args[args.indexOf('--desde') + 1]
-if (args.includes('--desde') && !/^\d{4}-\d{2}-\d{2}$/.test(since ?? '')) throw new Error('--desde AAAA-MM-DD')
+const { since, until, sources } = historyArgs(args)
 const [daysAfter = 90, daysBefore = 1] = args.filter((arg) => /^\d+$/.test(arg)).map(Number)
 
 const app = await startApp({ name: 'promoters', realData: true })
@@ -45,10 +45,11 @@ try {
   const today = todayIso()
   const from = addDays(today, -daysBefore)
   const recent = await loadCachedEvents(app, from, addDays(today, daysAfter))
-  // Histórico: da data pedida até onde o cache começa (sem repetir os do cache).
-  const history = since && since < from ? await fetchEvents(app, since, from) : []
-  const events = [...history, ...recent]
-  if (history.length > 0) console.log(`Histórico: ${history.length} eventos desde ${since}.`)
+  // Histórico: da data pedida até --ate (ou onde o cache começa), sem repetir os do cache.
+  const end = until ?? from
+  const history = since && since < end ? await fetchEvents(app, since, end, sources) : []
+  const events = uniqueEvents(recent, history)
+  if (since) console.log(`Histórico: ${history.length} eventos de ${since} a ${end}${sources ? ` (${sources.join(', ')})` : ''}.`)
   const found = collectPromoters(events, (event) => lisbonDate(event.start))
 
   // O arquivo, com os eventos de cada pessoa lidos da pasta (o merge junta, inclusive os dos aliases).
@@ -61,8 +62,8 @@ try {
   const aliases = new Set(Object.values(merged).flatMap((entry) => entry.aliases ?? []))
   const added = Object.keys(found).filter((handle) => !existing[handle] && !aliases.has(handle))
 
-  // promoters.json sem os eventos; os eventos, um arquivo por pessoa (só reescrito se mudou). Arquivo de quem
-  // saiu (grafia errada juntada ao perfil certo) é apagado.
+  // promoters.json sem os eventos, só o total (eventCount); os eventos, um arquivo por pessoa (só reescrito se
+  // mudou). Arquivo de quem saiu (grafia errada juntada ao perfil certo) é apagado.
   mkdirSync(FOLDER, { recursive: true })
   const files = new Set<string>()
   const directory = Object.fromEntries(
@@ -74,7 +75,7 @@ try {
         const content = `${JSON.stringify({ events: personEvents }, null, 2)}\n`
         if (!existsSync(path) || readFileSync(path, 'utf8') !== content) writeFileSync(path, content)
       }
-      return [key, entry]
+      return [key, { ...entry, eventCount: personEvents?.length ?? 0 }]
     }),
   )
   for (const name of readdirSync(FOLDER)) if (name.endsWith('.json') && !files.has(name)) rmSync(join(FOLDER, name))

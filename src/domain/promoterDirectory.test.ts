@@ -2,7 +2,16 @@ import { describe, expect, it } from 'vitest'
 import type { DanceEvent } from './event'
 import directory from '../content/promoters.json'
 import names from '../content/promoter-names.json'
-import { collectPromoters, eventsOf, mergePromoters, profileNames, type PromoterEntry, similarHandles, socialOf } from './promoterDirectory'
+import {
+  collectPromoters,
+  eventsOf,
+  mergePromoters,
+  profileNames,
+  type PromoterEntry,
+  rankedRoles,
+  similarHandles,
+  socialOf,
+} from './promoterDirectory'
 
 const venue = (name: string) => ({ name, location: name, address: '' })
 
@@ -307,7 +316,7 @@ describe('mergePromoters: eventos', () => {
 })
 
 describe('profileNames', () => {
-  it('nome → Instagram de quem tem "name:<nome>" nos aliases', () => {
+  it('nome → Instagram e nome completo de quem tem "name:<nome>" nos aliases', () => {
     const entry = (over: Partial<PromoterEntry>): PromoterEntry => ({
       role: 'dj',
       socials: {},
@@ -319,10 +328,14 @@ describe('profileNames', () => {
     expect(
       profileNames({
         raydjmusic: entry({ aliases: ['name:ray dj music'], socials: { instagram: 'https://www.instagram.com/raydjmusic/' } }),
-        'ric.ornelas': entry({ aliases: ['name:ornelas', 'ricornelas'] }),
+        'ric.ornelas': entry({ name: 'Ricardo Ornelas', aliases: ['name:ornelas', 'ricornelas'] }),
         outro: entry({}),
+        'name:fulano': entry({ aliases: ['name:fulaninho'] }),
       }),
-    ).toEqual({ ornelas: 'https://www.instagram.com/ric.ornelas/', 'ray dj music': 'https://www.instagram.com/raydjmusic/' })
+    ).toEqual({
+      ornelas: { url: 'https://www.instagram.com/ric.ornelas/', name: 'Ricardo Ornelas' },
+      'ray dj music': { url: 'https://www.instagram.com/raydjmusic/' },
+    })
   })
 
   it('src/content/promoter-names.json em dia com o promoters.json (senão: pnpm promoters:update)', () => {
@@ -350,5 +363,19 @@ describe('profileNames', () => {
     expect(merged.forro.socials).toEqual({ instagram: 'https://www.instagram.com/forro/', tiktok: 'https://tiktok.com/@forro' })
     expect(merged.forro.notLinks).toEqual(['bilhetes.example', 'https://facebook.com/outra'])
     expect(merged.outro.socials).toEqual({})
+  })
+
+  it('rankedRoles: professor antes de DJ e dos demais', () => {
+    const entry = (role: PromoterEntry['role'], otherRoles?: PromoterEntry['role'][]): PromoterEntry => ({
+      role,
+      ...(otherRoles ? { otherRoles } : {}),
+      socials: {},
+      venues: [],
+      genres: [],
+      lastSeen: '',
+    })
+    expect(rankedRoles(entry('dj', ['teacher']))).toEqual(['teacher', 'dj'])
+    expect(rankedRoles(entry('other', ['dj', 'promoter']))).toEqual(['promoter', 'dj', 'other'])
+    expect(rankedRoles(entry('venue'))).toEqual(['venue'])
   })
 })

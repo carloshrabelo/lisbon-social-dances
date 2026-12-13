@@ -102,16 +102,56 @@ export async function loadCachedEvents(app: App, from: IsoDate, to: IsoDate): Pr
 }
 
 /**
- * Eventos em [from, to) direto da Google Calendar API, sem o cache (que só cobre de ontem a 90 dias à
- * frente): para preencher o histórico (promoters:update --desde). Lança se a API falhar.
+ * Eventos de [from, to) direto na Google Calendar API, um mês por consulta (do dia 1 ao dia 1 seguinte;
+ * a primeira e a última janela cortadas em from e to), só dos calendários pedidos (todos, sem `sources`).
+ * Mostra quantos achou em cada mês. Sem repetidos.
  */
-export async function fetchEvents(app: App, from: IsoDate, to: IsoDate): Promise<ScriptEvent[]> {
+export async function fetchEvents(app: App, from: IsoDate, to: IsoDate, sources?: readonly string[]): Promise<ScriptEvent[]> {
   const { lisbonMidnight } = await app.load<DatesModule>('/src/lib/dates.ts')
   const { fetchCalendarItems } = await app.load<CalendarModule>('/src/api/googleCalendar.ts')
   const { CALENDAR_SOURCES } = await app.load<SourcesModule>('/src/domain/calendarSources.ts')
   const { cacheItem, eventsFromCache } = await app.load<CacheModule>('/src/api/eventsCache.ts')
-  const params = { timeMin: lisbonMidnight(from), timeMax: lisbonMidnight(to) }
-  const perSource = await Promise.all(CALENDAR_SOURCES.map((source) => fetchCalendarItems(source, params)))
-  const cache = { generatedAt: new Date().toISOString(), from, to, items: perSource.flat().map(cacheItem) }
-  return eventsFromCache(cache, from, to)
+  const chosen = sources ?? CALENDAR_SOURCES
+  const byId = new Map<string, ScriptEvent>()
+  for (let start = from; start < to;) {
+    const next = `${nextMonth(start.slice(0, 7))}-01`
+    const end = next < to ? next : to
+    const params = { timeMin: lisbonMidnight(start), timeMax: lisbonMidnight(end) }
+    const perSource = await Promise.all(chosen.map((source) => fetchCalendarItems(source, params)))
+    const cache = { generatedAt: new Date().toISOString(), from: start, to: end, items: perSource.flat().map(cacheItem) }
+    const events = eventsFromCache(cache, start, end)
+    for (const event of events) byId.set(event.id, event)
+    console.log(`  ${start.slice(0, 7)}: ${events.length} eventos`)
+    start = end
+  }
+  return [...byId.values()]
+}
+
+/** "2024-12" → "2025-01". */
+const nextMonth = (month: string) => {
+  const [year, number] = month.split('-').map(Number)
+  return number === 12 ? `${year + 1}-01` : `${year}-${String(number + 1).padStart(2, '0')}`
+}
+
+/**
+ * Opções de histórico dos scripts: --desde AAAA-MM-DD (começo), --ate AAAA-MM-DD (fim, exclusivo; pode ser
+ * no futuro; padrão: onde o cache começa) e --calendario <fonte> (só esse calendário; repetível).
+ */
+export function historyArgs(args: readonly string[]): { since?: IsoDate; until?: IsoDate; sources?: string[] } {
+  const value = (flag: string) => {
+    const at = args.indexOf(flag)
+    if (at < 0) return undefined
+    const date = args[at + 1]
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) throw new Error(`${flag} AAAA-MM-DD`)
+    return date
+  }
+  const sources = args.flatMap((arg, index) => (args[index - 1] === '--calendario' ? [arg] : []))
+  return { since: value('--desde'), until: value('--ate'), ...(sources.length > 0 ? { sources } : {}) }
+}
+
+/** Junta listas de eventos sem repetir o id (a primeira vez vale). */
+export function uniqueEvents(...lists: readonly ScriptEvent[][]): ScriptEvent[] {
+  const byId = new Map<string, ScriptEvent>()
+  for (const event of lists.flat()) if (!byId.has(event.id)) byId.set(event.id, event)
+  return [...byId.values()]
 }

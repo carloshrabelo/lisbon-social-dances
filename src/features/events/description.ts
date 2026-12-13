@@ -220,11 +220,24 @@ function replaceSpans(node: Text, spans: { start: number; end: number }[], make:
 const PERSON_TAG = 'rounded-md bg-brand/15 px-1 py-px font-semibold text-(--brand-ink) whitespace-nowrap'
 
 /**
- * Nome → Instagram de quem foi ligado a um perfil no diretório ("name:ray dj music" nos `aliases` de
- * @raydjmusic, ver profileNames): o nome vira link para o perfil, com o ícone. Só o mapa
- * (src/content/promoter-names.json), não o diretório inteiro: esta página é a mais vista.
+ * Nome → perfil de quem foi ligado a um perfil no diretório ("name:tanya" nos `aliases` de
+ * @tetiana__kuzmenko, ver profileNames): o nome vira link para o perfil, com o ícone e o nome completo. Só o
+ * mapa (src/content/promoter-names.json), não o diretório inteiro: esta página é a mais vista.
  */
-const PROFILE_OF_NAME = new Map(Object.entries(promoterNames as Record<string, string>))
+const PROFILE_OF_NAME = new Map(Object.entries(promoterNames as Record<string, { url: string; name?: string; djName?: string }>))
+
+/**
+ * Texto do link: o nome completo do perfil; citado como DJ ("DJ Tanya") ganha o "DJ " na frente ("DJ Tanya
+ * Kuzmenko"), a não ser que o nome já tenha ("Ray DJ Music"). Como DJ (o "DJ " no texto ou o papel da
+ * menção), o nome de DJ, se for outro ("DJ Ornelas"; como professor, "Ricardo Ornelas"). Sem nome no
+ * perfil, o texto como veio.
+ */
+export function profileLabel(text: string, profile: { name?: string; djName?: string }, role?: string): string {
+  const asDj = /^dj\b/i.test(text) || role === 'dj'
+  const name = (asDj && profile.djName) || profile.name
+  if (!name) return text
+  return /^dj\b/i.test(text) && !/\bdj\b/i.test(name) ? `DJ ${name}` : name
+}
 
 /** DJs e professores citados só pelo nome (namedPeople, "DJ Duarte Ferreira"), fora dos links, em destaque. */
 function tagPeople(root: DocumentFragment) {
@@ -236,9 +249,9 @@ function tagPeople(root: DocumentFragment) {
       const tag = document.createElement(profile ? 'a' : 'span')
       tag.dataset.person = people[index].role
       tag.className = PERSON_TAG
-      tag.textContent = text
+      tag.textContent = profile ? profileLabel(text, profile, people[index].role) : text
       if (tag instanceof HTMLAnchorElement && profile) {
-        tag.href = profile
+        tag.href = profile.url
         tag.target = '_blank'
         tag.rel = 'noopener noreferrer'
         tag.prepend(socialIcon('instagram', 'mr-0.5 inline size-[1.05em] align-[-0.15em]'))

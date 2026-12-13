@@ -15,7 +15,7 @@ import {
   type PromoterEntry,
   type PromoterFileData,
   promoterFile,
-  rolesOf,
+  rankedRoles,
   SOCIAL_KINDS,
   type SocialKind,
 } from '../../../domain/promoterDirectory'
@@ -73,8 +73,9 @@ export function PersonDrawer({
             {named ? entry.name : (entry.name ?? `@${handle}`)}
           </h2>
           <p className="text-sm text-fg-muted">{named ? 'Citado só pelo nome, sem @' : entry.name ? `@${handle}` : ''}</p>
+          {entry.djName && <p className="text-sm text-fg-muted">Como DJ: {entry.djName}</p>}
           <div className="flex flex-wrap gap-1">
-            {rolesOf(entry).map((role) => (
+            {rankedRoles(entry).map((role) => (
               <RoleTag key={role} role={role} />
             ))}
           </div>
@@ -198,5 +199,30 @@ export function SocialLinks({ entry }: { entry: PromoterEntry }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * Todas as redes em ícones, no card: as que a pessoa tem em roxo, as não identificadas em cinza claro. Só
+ * indicação (o card inteiro abre o drawer, onde estão os links).
+ */
+export function SocialIcons({ entry }: { entry: PromoterEntry }) {
+  const found = SOCIAL_KINDS.filter((kind) => entry.socials[kind]).map((kind) => SOCIAL[kind].label)
+  return (
+    <div
+      role="img"
+      aria-label={found.length > 0 ? `Redes: ${found.join(', ')}` : 'Nenhuma rede'}
+      className="flex gap-1.5 pt-1 [&_svg]:size-4"
+    >
+      {SOCIAL_KINDS.map((kind) => (
+        <span
+          key={kind}
+          title={entry.socials[kind] ? SOCIAL[kind].label : `${SOCIAL[kind].label}: não identificado`}
+          className={entry.socials[kind] ? 'text-brand' : 'text-fg-muted opacity-30'}
+        >
+          {SOCIAL[kind].icon}
+        </span>
+      ))}
+    </div>
   )
 }

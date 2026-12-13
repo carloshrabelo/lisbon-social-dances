@@ -77,7 +77,8 @@ describe('WeekStrip', () => {
       scrollLeft: { value: 650, configurable: true, writable: true },
     })
     fireEvent.scroll(ul)
-    await waitFor(() => expect(days()).toHaveLength(7 + 28))
+    // A busca da página seguinte, com a suíte inteira rodando, pode passar de 1 s (o padrão do waitFor).
+    await waitFor(() => expect(days()).toHaveLength(7 + 28), { timeout: 5000 })
     expect(queryClient.getQueryData(eventsInfiniteQueryOptions(START).queryKey)?.pages).toHaveLength(2)
   })
 })

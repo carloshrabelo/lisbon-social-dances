@@ -155,4 +155,15 @@ describe('namedPeople', () => {
   it('extractPromoters junta os nomes, sem repetição', () => {
     expect(extractPromoters('DJ Rigueira – Pista Afro\nMais tarde DJ Rigueira de novo').named).toEqual([{ name: 'Rigueira', role: 'dj' }])
   })
+
+  it('não são nomes: DJ na ponta, conector no fim, palavras grudadas, programação', () => {
+    const names = (text: string) => namedPeople(text).map(({ name }) => name)
+    expect(names('Especial DJ hoje')).toEqual([])
+    expect(names('Até Terça Dj')).toEqual([])
+    expect(names('DJ CABELINHO DOS')).toEqual([])
+    expect(names('DJ Márcio KazukutaPassada')).toEqual([])
+    expect(names('DJs: Line Up, World Music, Trio')).toEqual([])
+    expect(names('🎶 Ray DJ Music')).toEqual(['Ray DJ Music'])
+    expect(names('🎶 DJ Duarte Ferreira')).toEqual(['Duarte Ferreira'])
+  })
 })

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
-import { friendlyLinkText, renderDescription } from './description'
+import { friendlyLinkText, profileLabel, renderDescription } from './description'
 
 const labels = { instagramPost: 'Ver no Instagram' }
 const render = (raw: string) => renderDescription(raw, labels)
@@ -88,6 +88,23 @@ describe('renderDescription', () => {
     expect(link.textContent).toBe('Ray DJ Music')
     expect(link.href).toBe('https://www.instagram.com/raydjmusic/')
     expect(link.querySelector('svg')).not.toBeNull()
+  })
+
+  it('nome ligado: o nome completo do perfil; como DJ, com "DJ " na frente', () => {
+    const tanya = { name: 'Tanya Kuzmenko' }
+    expect(profileLabel('DJ Tanya', tanya)).toBe('DJ Tanya Kuzmenko')
+    expect(profileLabel('Tanya', tanya)).toBe('Tanya Kuzmenko')
+    expect(profileLabel('Ray DJ Music', { name: 'Ray DJ Music' })).toBe('Ray DJ Music')
+    expect(profileLabel('DJ Ray', { name: 'Ray DJ Music' })).toBe('Ray DJ Music')
+    expect(profileLabel('DJ Fulano', {})).toBe('DJ Fulano')
+    // Nome de DJ diferente: como DJ, ele; como professor, o nome.
+    const ornelas = { name: 'Ricardo Ornelas', djName: 'Ornelas' }
+    expect(profileLabel('DJ Ricardo Ornelas', ornelas)).toBe('DJ Ornelas')
+    expect(profileLabel('Ornelas', ornelas, 'dj')).toBe('Ornelas')
+    expect(profileLabel('Ornelas', ornelas, 'teacher')).toBe('Ricardo Ornelas')
+    const div = document.createElement('div')
+    div.innerHTML = render('🎶 DJ Tanya – Pista Kizomba<br>Professores: Tanya, Marta')
+    expect([...div.querySelectorAll('a[data-person]')].map((link) => link.textContent)).toEqual(['DJ Tanya Kuzmenko', 'Tanya Kuzmenko'])
   })
 
   it('remove scripts, handlers e javascript:', () => {

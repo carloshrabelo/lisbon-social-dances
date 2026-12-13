@@ -23,6 +23,7 @@ type Venues = Record<string, { name: string; lat: number; lng: number }>
 type EventRef = [string, string]
 type EventListsModule = {
   mergeEventLists: (base: readonly EventRef[], extra: readonly EventRef[]) => EventRef[]
+  mergeSources: (...lists: (readonly string[] | undefined)[]) => string[]
   venueFile: (location: string) => string
 }
 
@@ -69,19 +70,22 @@ for (const [location, count] of missing) console.log(`  (${count}×) ${location}
 /** Eventos de cada local conhecido (venues.json), um arquivo por local; só reescreve o que mudou. */
 function writeEventLists() {
   if (!lists) return
-  const { mergeEventLists, venueFile } = lists
+  const { mergeEventLists, mergeSources, venueFile } = lists
   const byLocation = new Map<string, EventRef[]>()
+  const sourcesOf = new Map<string, string[]>()
   for (const event of listed) {
     const location = event.venue?.location
     if (!location || !venues[location]) continue
     byLocation.set(location, [...(byLocation.get(location) ?? []), [event.id, event.title]])
+    sourcesOf.set(location, [...(sourcesOf.get(location) ?? []), event.source])
   }
   mkdirSync(VENUES_FOLDER, { recursive: true })
   let changed = 0
   for (const [location, found] of byLocation) {
     const path = join(VENUES_FOLDER, venueFile(location))
-    const stored = existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as { events: EventRef[] }).events : []
-    const content = `${JSON.stringify({ events: mergeEventLists(stored, found) }, null, 2)}\n`
+    const stored = existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as { sources?: string[]; events: EventRef[] }) : undefined
+    const sources = mergeSources(stored?.sources, sourcesOf.get(location))
+    const content = `${JSON.stringify({ sources, events: mergeEventLists(stored?.events ?? [], found) }, null, 2)}\n`
     if (!existsSync(path) || readFileSync(path, 'utf8') !== content) {
       writeFileSync(path, content)
       changed++

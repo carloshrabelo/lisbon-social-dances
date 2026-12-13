@@ -85,26 +85,27 @@ export const LAB_TOOLS = [
     ],
   },
   {
-    path: '/lab/promoters',
+    path: '/lab/people',
     section: 'people',
-    title: 'Promotores',
-    description: 'Responsáveis pelos eventos',
-    load: () => import('./people/Promoters'),
+    title: 'Pessoas',
+    description: 'Promotores, professores, DJs e locais',
+    load: () => import('./people/People'),
     card: {
-      title: 'Responsáveis pelos eventos',
-      description: 'Perfis do Instagram e "Organização: …" citados nos eventos (src/domain/promoters.ts), por promotor ou por evento.',
+      title: 'Pessoas',
+      description:
+        'Todo mundo do promoters.json por papel (promotores, professores, DJs, locais), com busca, filtros e os detalhes de cada um: redes, locais, estilos e eventos.',
     },
   },
   {
-    path: '/lab/people',
+    path: '/lab/venues',
     section: 'people',
-    title: 'Envolvidos',
-    description: 'Promotores, professores e DJs',
-    load: () => import('./people/People'),
+    title: 'Locais',
+    description: 'Locais dos eventos',
+    load: () => import('./venues/Venues'),
     card: {
-      title: 'Envolvidos e diretório',
+      title: 'Locais',
       description:
-        'Todo mundo do promoters.json por papel (promotores, professores, DJs, locais), com busca, filtros e os detalhes de cada um: redes, locais, estilos e último evento.',
+        'Todo mundo do venues.json, com as grafias do mesmo lugar juntas: duplicados lado a lado, nomes que são só o endereço e os eventos de cada um.',
     },
   },
   {
@@ -186,4 +187,5 @@ export const LAB_REDIRECTS: [from: string, to: string][] = [
   ['/lab/no-venue', '/review/no-venue'],
   ['/lab/review/*', '/review/*'],
   ['/lab/promoter-directory', '/lab/people'],
+  ['/lab/promoters', '/lab/people'],
 ]

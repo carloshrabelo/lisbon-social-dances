@@ -86,6 +86,7 @@ describe('collectPromoters', () => {
       genres: ['Forró', 'Samba'],
       lastSeen: '2026-12-01',
       // Mesmo id nos três (o padrão do teste): um evento só.
+      sources: ['pasdedeux'],
       events: [['x', 'Noite']],
     })
     // Link de evento com dois promotores não é atribuído a ninguém.
@@ -326,5 +327,28 @@ describe('profileNames', () => {
 
   it('src/content/promoter-names.json em dia com o promoters.json (senão: pnpm promoters:update)', () => {
     expect(names).toEqual(profileNames(directory as unknown as Record<string, PromoterEntry>))
+  })
+
+  it('notLinks: o link que não é da pessoa não entra, e o já gravado sai; bilheteria também não', () => {
+    const entry = (socials: PromoterEntry['socials'], notLinks?: string[]): PromoterEntry => ({
+      role: 'promoter',
+      socials,
+      venues: [],
+      genres: [],
+      lastSeen: '2026-01-01',
+      ...(notLinks ? { notLinks } : {}),
+    })
+    const existing = {
+      forro: entry({ instagram: 'https://www.instagram.com/forro/', website: 'https://bilhetes.example' }, [
+        'bilhetes.example',
+        'https://facebook.com/outra',
+      ]),
+      outro: entry({ website: 'https://book.stripe.com' }),
+    }
+    const found = { forro: entry({ facebook: 'https://facebook.com/outra', tiktok: 'https://tiktok.com/@forro' }) }
+    const merged = mergePromoters(existing, found)
+    expect(merged.forro.socials).toEqual({ instagram: 'https://www.instagram.com/forro/', tiktok: 'https://tiktok.com/@forro' })
+    expect(merged.forro.notLinks).toEqual(['bilhetes.example', 'https://facebook.com/outra'])
+    expect(merged.outro.socials).toEqual({})
   })
 })

@@ -1,6 +1,9 @@
 import { CaretRightIcon, CheckIcon, SortAscendingIcon } from '@phosphor-icons/react'
 import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useDrawerParams } from '../components/useDrawerParams'
+import { SourceFilter } from '../components/SourceFilter'
+import { CALENDAR_SOURCES, type CalendarSource } from '../../../domain/calendarSources'
+import { matchesSources } from '../../../domain/eventLists'
 import { Card } from '../../../components/ui/Card'
 import { Chip } from '../../../components/ui/Chip'
 import { Highlight } from '../../../components/ui/Highlight'
@@ -21,6 +24,7 @@ import { RoleTag } from './roles'
 const DIRECTORY = Object.entries(promoters as unknown as PromoterDirectory)
 const BY_HANDLE = new Map(DIRECTORY)
 const DUPLICATES = similarHandles(DIRECTORY.map(([handle]) => handle))
+const ALL_SOURCES = DIRECTORY.map(([, entry]) => entry.sources)
 
 type Sort = 'lastSeen' | 'name'
 const displayName = (handle: string, entry: PromoterEntry) => (isNamedKey(handle) ? (entry.name ?? '') : handle)
@@ -47,7 +51,7 @@ type NetworkKind = 'with' | 'without'
 const hasNetwork = (handle: string, entry: PromoterEntry) => !isNamedKey(handle) || Object.values(entry.socials).some(Boolean)
 
 /**
- * Envolvidos (/lab/people): todo mundo de src/content/promoters.json (atualizado todo dia pela Action
+ * Pessoas (/lab/people): todo mundo de src/content/promoters.json (atualizado todo dia pela Action
  * "Update data"), separado por papel, com foto (campo `photo`, à mão) ou as iniciais. Busca igual à do @ do
  * editor, filtro por link (Com Link / Sem Link), ordem (recentes ou A–Z) e os possíveis duplicados. Clicar numa pessoa
  * abre os detalhes num drawer (redes, grafias, locais, estilos, último evento); a pessoa aberta fica na URL
@@ -56,56 +60,18 @@ const hasNetwork = (handle: string, entry: PromoterEntry) => !isNamedKey(handle)
 export default function People() {
   const [search, setSearch] = useState('')
   const [network, setNetwork] = useState<readonly NetworkKind[]>(['with', 'without'])
+  const [sources, setSources] = useState<readonly CalendarSource[]>(CALENDAR_SOURCES)
   const [sort, setSort] = useState<Sort>('lastSeen')
-  const [params, setParams] = useSearchParams()
-  const opened = params.get('p')
+  const { opened, open, close, openedEvent, openEvent, closeEvent } = useDrawerParams('p')
   const openedEntry = opened ? BY_HANDLE.get(opened) : undefined
-  const open = (handle: string) =>
-    setParams((current) => {
-      const next = new URLSearchParams(current)
-      next.set('p', handle)
-      return next
-    })
-  const openedEvent = params.get('e') ?? undefined
-  const openEvent = (id: string) =>
-    setParams((current) => {
-      const next = new URLSearchParams(current)
-      next.set('e', id)
-      return next
-    })
-  // Fecha o segundo drawer (o do evento), como o da pessoa: volta no histórico ou tira o ?e=.
-  const closeEvent = () => {
-    if (window.history.state?.idx > 0) window.history.back()
-    else
-      setParams(
-        (current) => {
-          const next = new URLSearchParams(current)
-          next.delete('e')
-          return next
-        },
-        { replace: true },
-      )
-  }
-  const close = () => {
-    // Abriu pela lista: voltar no histórico (o "voltar" do navegador faz o mesmo). Link direto: tira o ?p=.
-    if (window.history.state?.idx > 0) window.history.back()
-    else
-      setParams(
-        (current) => {
-          const next = new URLSearchParams(current)
-          next.delete('p')
-          next.delete('e')
-          return next
-        },
-        { replace: true },
-      )
-  }
   const term = search.trim()
 
   // Busca igual à do @ no editor; com texto, a ordem é a da busca (a mais parecida primeiro).
   const found = useMemo(() => (term ? searchDirectory(term) : DIRECTORY), [term])
   const rank = new Map(found.map(([handle], index) => [handle, index]))
-  const visible = found.filter(([handle, entry]) => network.includes(hasNetwork(handle, entry) ? 'with' : 'without'))
+  const visible = found.filter(
+    ([handle, entry]) => network.includes(hasNetwork(handle, entry) ? 'with' : 'without') && matchesSources(entry.sources, sources),
+  )
   const withoutNetwork = DIRECTORY.filter(([handle, entry]) => !hasNetwork(handle, entry)).length
   const groups = ROLE_GROUP_ORDER.map((role) => ({
     role,
@@ -140,12 +106,13 @@ export default function People() {
     <section className="mx-auto max-w-6xl space-y-4">
       <BackToLab />
       <Card className="space-y-3">
-        <h2 className="text-lg font-semibold">Envolvidos</h2>
+        <h2 className="text-lg font-semibold">Pessoas</h2>
         <p className="text-sm text-fg-muted">
           Quem é citado nos eventos: <code className="rounded bg-surface-muted px-1">src/content/promoters.json</code>, atualizado todo dia
           pela Action <em>Update data</em> (ou <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code>). À mão:{' '}
           <code className="rounded bg-surface-muted px-1">name</code>, <code className="rounded bg-surface-muted px-1">role</code>,{' '}
           <code className="rounded bg-surface-muted px-1">otherRoles</code>, redes,{' '}
+          <code className="rounded bg-surface-muted px-1">notLinks</code> (links que não são da pessoa),{' '}
           <code className="rounded bg-surface-muted px-1">aliases</code> e <code className="rounded bg-surface-muted px-1">photo</code>{' '}
           (caminho em <code className="rounded bg-surface-muted px-1">public/</code> ou URL); o script não apaga nem sobrescreve.{' '}
           {DIRECTORY.length} pessoas, {withPhoto} com foto. Clique numa pessoa para ver os detalhes.
@@ -216,6 +183,8 @@ export default function People() {
         </section>
       ))}
       {groups.length === 0 && <p className="text-sm text-fg-muted">Ninguém com esses filtros.</p>}
+
+      <SourceFilter all={ALL_SOURCES} selected={sources} onChange={setSources} />
 
       {opened && openedEntry && (
         <PersonDrawer

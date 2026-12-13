@@ -1,5 +1,6 @@
 import { levenshtein } from '../lib/text'
-import { type EventListFile, mergeEventLists } from './eventLists'
+import { type EventListFile, mergeEventLists, mergeSources } from './eventLists'
+import type { CalendarSource } from './calendarSources'
 import type { DanceEvent } from './event'
 import { visibleGenres } from './genres'
 import { extractPromoters, type Role, ROLES } from './promoters'
@@ -29,6 +30,12 @@ export type PromoterEntry = {
   /** Grafias erradas deste perfil vistas no calendário ("dale.eventss"), preenchidas à mão. */
   aliases?: string[]
   socials: Partial<Record<SocialKind, string>>
+  /**
+   * Links que não são desta pessoa (o site da bilheteria que apareceu num evento dela), preenchidos à mão: o
+   * domínio ("lebillet.eu") ou o começo do link ("https://facebook.com/outra.pagina"). O script não liga mais
+   * nenhum deles (e tira o que já estava).
+   */
+  notLinks?: string[]
   /** Locais onde o promotor aparece, do mais frequente para o menos. */
   venues: string[]
   /** Estilos dos eventos dele, do mais frequente para o menos. */
@@ -37,6 +44,8 @@ export type PromoterEntry = {
   genresFixed?: true
   /** Último dia (Lisboa) em que apareceu num evento. */
   lastSeen: string
+  /** Calendários em que apareceu (Pas de Deux, tango, tradicionais): para filtrar por quem corrige o evento. */
+  sources?: CalendarSource[]
   /**
    * Todos os eventos em que apareceu, [id do calendário, nome], na ordem em que foram vistos. O script só
    * acrescenta: evento que saiu da janela de busca continua. Não fica no promoters.json (que vai na página
@@ -69,7 +78,7 @@ export const promoterFile = (key: string) => `${key.replace(/^name:/, 'name-').r
 
 // Plataformas (ingressos, mapas, formulários, encurtadores, transporte): o link não é o site do promotor.
 const PLATFORM =
-  /(^|\.)(google\.[a-z.]+|goo\.gl|forms\.gle|bit\.ly|tinyurl\.com|eventbrite\.[a-z.]+|fever(up)?\.[a-z.]+|shotgun\.live|ticketline\.pt|blueticket\.pt|thelastseat\.com|luma\.com|lu\.ma|meetu\.ps|meetup\.com|jotform\.com|carris\.pt|whatsapp\.com|fb\.me|youtu\.be|spotify\.com|apple\.com)$/
+  /(^|\.)(google\.[a-z.]+|goo\.gl|forms\.gle|bit\.ly|tinyurl\.com|eventbrite\.[a-z.]+|fever(up)?\.[a-z.]+|shotgun\.live|ticketline\.pt|blueticket\.pt|thelastseat\.com|lebillet\.eu|xceed\.me|stripe\.com|localhost|luma\.com|lu\.ma|meetu\.ps|meetup\.com|jotform\.com|carris\.pt|whatsapp\.com|fb\.me|youtu\.be|spotify\.com|apple\.com)$/
 
 // Caminhos de redes sociais que não são de um perfil: posts, eventos, compartilhamentos.
 const NOT_PROFILE_PATH = /^\/(?:events?|share|sharer|p|reel|reels|watch|shorts|groups|story|photo|posts?|hashtag)(?:\/|$)/i
@@ -124,6 +133,7 @@ type Found = {
   socials: PromoterEntry['socials']
   lastSeen: string
   events: Map<string, string>
+  sources: Set<string>
 }
 
 /**
@@ -143,8 +153,10 @@ export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent
         socials: { instagram: `https://www.instagram.com/${handle}/` },
         lastSeen: '',
         events: new Map(),
+        sources: new Set(),
       }
       entry.events.set(event.id, event.title)
+      entry.sources.add(event.source)
       entry.roles.set(role, (entry.roles.get(role) ?? 0) + 1)
       if (event.venue) entry.venues.push(event.venue.name)
       entry.genres.push(...visibleGenres(event.genres))
@@ -168,8 +180,10 @@ export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent
         socials: {},
         lastSeen: '',
         events: new Map(),
+        sources: new Set(),
       }
       entry.events.set(event.id, event.title)
+      entry.sources.add(event.source)
       entry.roles.set(role, (entry.roles.get(role) ?? 0) + 1)
       if (event.venue) entry.venues.push(event.venue.name)
       entry.genres.push(...visibleGenres(event.genres))
@@ -188,9 +202,34 @@ export function collectPromoters(events: DanceEvent[], dayOf: (event: DanceEvent
         venues: byFrequency(entry.venues),
         genres: byFrequency(entry.genres),
         lastSeen: entry.lastSeen,
+        sources: mergeSources([...entry.sources]),
         events: [...entry.events],
       },
     ]),
+  )
+}
+
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '').toLowerCase()
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Tira das redes o que não é da pessoa: os `notLinks` dela (domínio ou começo do link) e, no site, as
+ * plataformas (bilheteria, pagamento) que entraram antes de estarem na lista.
+ */
+function cleanSocials(socials: PromoterEntry['socials'], notLinks: readonly string[] = []): PromoterEntry['socials'] {
+  const blocked = (url: string) => {
+    const host = hostOf(url)
+    return notLinks.some((link) =>
+      link.includes('/') ? url.toLowerCase().startsWith(link.toLowerCase()) : host === link.replace(/^www\./, '').toLowerCase(),
+    )
+  }
+  return Object.fromEntries(
+    Object.entries(socials).filter(([kind, url]) => url && !blocked(url) && !(kind === 'website' && PLATFORM.test(hostOf(url)))),
   )
 }
 
@@ -203,11 +242,13 @@ function combine(base: PromoterEntry, extra: PromoterEntry): PromoterEntry {
     role: base.role,
     ...(base.otherRoles ? { otherRoles: base.otherRoles } : {}),
     ...(aliases.length > 0 ? { aliases } : {}),
-    socials: { ...extra.socials, ...base.socials },
+    socials: cleanSocials({ ...extra.socials, ...base.socials }, base.notLinks),
+    ...(base.notLinks ? { notLinks: base.notLinks } : {}),
     venues: [...new Set([...base.venues, ...extra.venues])],
     genres: base.genresFixed ? base.genres : [...new Set([...base.genres, ...extra.genres])],
     ...(base.genresFixed ? { genresFixed: true as const } : {}),
     lastSeen: extra.lastSeen > base.lastSeen ? extra.lastSeen : base.lastSeen,
+    ...(base.sources || extra.sources ? { sources: mergeSources(base.sources, extra.sources) } : {}),
     ...(base.events || extra.events ? { events: mergeEventLists(base.events ?? [], extra.events ?? []) } : {}),
   }
 }
@@ -228,7 +269,7 @@ export function mergePromoters(existing: PromoterDirectory, found: PromoterDirec
     const key = resolve(handle)
     // A instagram da grafia errada não serve: fica a do perfil certo.
     const fixed = key === handle ? entry : { ...entry, socials: { ...entry.socials, instagram: `https://www.instagram.com/${key}/` } }
-    merged[key] = merged[key] ? combine(merged[key], fixed) : fixed
+    merged[key] = merged[key] ? combine(merged[key], fixed) : { ...fixed, socials: cleanSocials(fixed.socials, fixed.notLinks) }
   }
   // Primeiro o arquivo (os perfis certos antes dos aliases), depois o que foi encontrado agora.
   const ordered = Object.entries(existing).sort(([a], [b]) => Number(canonical.has(a)) - Number(canonical.has(b)))

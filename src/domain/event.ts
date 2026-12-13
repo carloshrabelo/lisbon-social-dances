@@ -1,4 +1,4 @@
-import venues from '../content/venues.json'
+import { canonicalVenue, VENUE_DIRECTORY } from './venueDirectory'
 import { lisbonMidnight } from '../lib/dates'
 import type { GCalDateTime, GCalEvent } from './gcal'
 import type { CalendarSource } from './calendarSources'
@@ -48,16 +48,13 @@ export type DanceEvent = {
   updated?: Date
 }
 
-type VenueCoords = { name: string; lat: number; lng: number }
-const VENUES: Record<string, VenueCoords> = venues
-
 export function toDanceEvent(event: GCalEvent): DanceEvent {
   const { genres: tagGenres, rawTag, title, price: titlePrice, status } = parseSummary(event.summary)
   const description = event.description?.trim() || undefined
   // Sem preço no título, procura na descrição ("12€ | 10€", "Entrada grátis", "Free entry"…).
   const price = titlePrice ?? priceFromDescription(description)
   // Sem local no calendário, procura a linha do 📍 na descrição.
-  const pinLocation = event.location ? undefined : locationFromDescription(description, VENUES, title)
+  const pinLocation = event.location ? undefined : locationFromDescription(description, VENUE_DIRECTORY, title)
   const location = event.location ?? pinLocation
   const fromDescription = !!pinLocation || !!event.locationFromDescription
   // A tag do título é a fonte principal; gêneros citados no título ou na descrição completam
@@ -98,7 +95,8 @@ function toDate(value: GCalDateTime): Date {
 
 function toVenue(location: string, fromDescription: boolean): Venue {
   const [first, ...rest] = location.split(',').map((part) => part.trim())
-  const known = VENUES[location]
+  // Outra grafia do mesmo lugar (sameAs no venues.json): nome e pino da principal.
+  const known = VENUE_DIRECTORY[canonicalVenue(location)]
   return {
     location,
     name: known?.name ?? first,

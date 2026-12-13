@@ -8,7 +8,7 @@ export const ROLE_LABEL: Record<Role, string> = {
   other: 'Outro',
 }
 
-/** Título de cada grupo de pessoas (página Envolvidos, lista do @ na descrição). */
+/** Título de cada grupo de pessoas (página Pessoas, lista do @ na descrição). */
 export const ROLE_GROUP_TITLE: Record<Role, string> = {
   promoter: 'Promotores',
   teacher: 'Professores',
@@ -21,5 +21,3 @@ export const ROLE_GROUP_TITLE: Record<Role, string> = {
 export const ROLE_GROUP_ORDER: readonly Role[] = [...(['promoter', 'teacher', 'dj', 'venue', 'other'] as Role[]), ...ROLES].filter(
   (role, index, all) => all.indexOf(role) === index,
 )
-
-export type RoleFilter = Role | 'all'

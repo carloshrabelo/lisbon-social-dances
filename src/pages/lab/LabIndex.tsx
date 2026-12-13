@@ -3,7 +3,7 @@ import {
   CalendarPlusIcon,
   CaretRightIcon,
   ListChecksIcon,
-  MegaphoneIcon,
+  MapPinIcon,
   PaletteIcon,
   ShapesIcon,
   TagIcon,
@@ -20,8 +20,8 @@ import { LAB_SECTIONS, LAB_TOOLS, type LabToolPath } from './registry'
 const ICONS: Record<LabToolPath, Icon> = {
   '/new': CalendarPlusIcon,
   '/review': ListChecksIcon,
-  '/lab/promoters': MegaphoneIcon,
   '/lab/people': UsersIcon,
+  '/lab/venues': MapPinIcon,
   '/lab/prices': TagIcon,
   '/lab/icons': ShapesIcon,
   '/lab/genre-colors': PaletteIcon,

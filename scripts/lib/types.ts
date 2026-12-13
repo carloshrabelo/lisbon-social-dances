@@ -8,6 +8,8 @@ export type ScriptEvent = {
   /** Id do calendário (Google). */
   id: string
   title: string
+  /** Calendário de onde veio (pasdedeux, tangolx, tradicionais). */
+  source: string
   slug: string
   start: Date
   end: Date

@@ -10,7 +10,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "absolut.kizomba.events": {
     "role": "other",
@@ -23,7 +26,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2026-04-08"
+    "lastSeen": "2026-04-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "academialumiar": {
     "role": "promoter",
@@ -36,7 +42,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-14"
+    "lastSeen": "2026-12-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "aclaudio_nascimento": {
     "role": "other",
@@ -49,7 +58,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "agua.kangen.distribuciones": {
     "role": "other",
@@ -63,7 +75,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-07-24"
+    "lastSeen": "2026-07-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ahistoryofswing": {
     "role": "promoter",
@@ -77,7 +92,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ajoanalemos": {
     "role": "teacher",
@@ -91,7 +109,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-02-22"
+    "lastSeen": "2026-02-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "algodio.ericeira": {
     "role": "other",
@@ -104,7 +125,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-05-27"
+    "lastSeen": "2026-05-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "almacalena.lisboa": {
     "role": "promoter",
@@ -117,7 +141,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-08-20"
+    "lastSeen": "2026-08-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "aluanacarvalho": {
     "role": "teacher",
@@ -130,7 +157,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-02-22"
+    "lastSeen": "2026-02-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "amiracriativa": {
     "role": "other",
@@ -143,7 +173,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "angy.d03": {
     "role": "teacher",
@@ -156,7 +189,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-07-25"
+    "lastSeen": "2026-07-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "annecarestiato": {
     "role": "other",
@@ -169,7 +205,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-03-29"
+    "lastSeen": "2026-03-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "arrozestudios": {
     "role": "promoter",
@@ -185,7 +224,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-09-18"
+    "lastSeen": "2026-09-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "artistik_coach": {
     "role": "other",
@@ -199,7 +241,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-07-24"
+    "lastSeen": "2026-07-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ashasplacelisbon": {
     "role": "other",
@@ -212,7 +257,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-07-07"
+    "lastSeen": "2026-07-07",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ateterca": {
     "name": "Até Terça",
@@ -230,7 +278,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "atila_vimvim": {
     "role": "other",
@@ -244,13 +295,15 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "bachata_community_lisbon": {
     "role": "promoter",
     "socials": {
-      "instagram": "https://www.instagram.com/bachata_community_lisbon/",
-      "website": "https://book.stripe.com"
+      "instagram": "https://www.instagram.com/bachata_community_lisbon/"
     },
     "venues": [
       "Casa Amarela",
@@ -265,7 +318,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-29"
+    "lastSeen": "2026-12-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "bachata.lis": {
     "role": "promoter",
@@ -279,7 +335,10 @@
     "genres": [
       "Bachata"
     ],
-    "lastSeen": "2026-03-27"
+    "lastSeen": "2026-03-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "baiao.vintage": {
     "role": "promoter",
@@ -292,7 +351,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-16"
+    "lastSeen": "2026-12-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ballare_dance_studios": {
     "role": "promoter",
@@ -309,7 +371,10 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-11-29"
+    "lastSeen": "2026-11-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "barracuda_da_costa": {
     "role": "promoter",
@@ -322,7 +387,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-25"
+    "lastSeen": "2026-10-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "barrio_latino_lisboa": {
     "role": "promoter",
@@ -336,7 +404,10 @@
       "Kizomba",
       "Latinas"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "bluesjamsurmer": {
     "role": "other",
@@ -349,7 +420,10 @@
     "genres": [
       "Blues"
     ],
-    "lastSeen": "2026-05-20"
+    "lastSeen": "2026-05-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "bluesswinglisboa": {
     "role": "promoter",
@@ -363,7 +437,10 @@
       "Blues",
       "Swing"
     ],
-    "lastSeen": "2026-05-23"
+    "lastSeen": "2026-05-23",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "bquintela034": {
     "role": "other",
@@ -377,7 +454,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-08-18"
+    "lastSeen": "2026-08-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "breakpoint.ericeira": {
     "role": "promoter",
@@ -397,7 +477,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-26"
+    "lastSeen": "2026-12-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "bus.paragem.cultural": {
     "role": "promoter",
@@ -414,7 +497,10 @@
       "Bolero",
       "Merengue"
     ],
-    "lastSeen": "2027-03-10"
+    "lastSeen": "2027-03-10",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "camilamasiso": {
     "role": "other",
@@ -427,7 +513,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "carlarendall": {
     "role": "teacher",
@@ -443,7 +532,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "casavianacascais": {
     "role": "promoter",
@@ -456,7 +548,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-29"
+    "lastSeen": "2026-05-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "casrlasfc_pt": {
     "role": "promoter",
@@ -472,7 +567,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "cineteatroalba": {
     "role": "other",
@@ -485,7 +583,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-03-19"
+    "lastSeen": "2026-03-19",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "community_big_band": {
     "role": "promoter",
@@ -500,7 +601,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-14"
+    "lastSeen": "2026-12-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "copoalto": {
     "role": "venue",
@@ -513,7 +617,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-08-26"
+    "lastSeen": "2026-08-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "corucheus.umteatroemcadabairro": {
     "role": "promoter",
@@ -526,7 +633,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-06-27"
+    "lastSeen": "2026-06-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dale.eventss": {
     "role": "promoter",
@@ -544,7 +654,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dalebachata.pt": {
     "role": "promoter",
@@ -559,7 +672,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dalemambo": {
     "role": "promoter",
@@ -572,7 +688,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-07-04"
+    "lastSeen": "2026-07-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dalemamboeuropa": {
     "role": "promoter",
@@ -596,7 +715,10 @@
       "Salsa Cubana",
       "Merengue"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dalesalsa.pt": {
     "role": "promoter",
@@ -611,7 +733,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dancanapraia.ericeira": {
     "role": "promoter",
@@ -627,7 +752,10 @@
       "Salsa",
       "Afro"
     ],
-    "lastSeen": "2026-10-22"
+    "lastSeen": "2026-10-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dancaremsantarem": {
     "role": "other",
@@ -641,7 +769,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-08-15"
+    "lastSeen": "2026-08-15",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "dancasdomundo.eu": {
     "role": "promoter",
@@ -662,7 +793,10 @@
       "Afro",
       "Latinas"
     ],
-    "lastSeen": "2026-12-20"
+    "lastSeen": "2026-12-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dance.com.gabriel": {
     "role": "promoter",
@@ -677,7 +811,10 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-12-15"
+    "lastSeen": "2026-12-15",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dance.sync.pt": {
     "role": "other",
@@ -695,7 +832,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dancersclub.lx": {
     "role": "other",
@@ -710,7 +850,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dancilhas": {
     "role": "other",
@@ -723,7 +866,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "dani.bahamondes_": {
     "role": "dj",
@@ -743,7 +889,10 @@
       "Salsa Cubana",
       "Salsa"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dansundayoficial": {
     "role": "promoter",
@@ -766,7 +915,10 @@
       "West Coast Swing",
       "Samba"
     ],
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "danzaysonlatinos": {
     "role": "other",
@@ -779,7 +931,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-04-18"
+    "lastSeen": "2026-04-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dcasty": {
     "role": "teacher",
@@ -792,7 +947,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "diluvio_____": {
     "role": "dj",
@@ -805,7 +963,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-04-08"
+    "lastSeen": "2026-04-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "diogopto": {
     "role": "dj",
@@ -818,7 +979,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dj_lucas_exclusive": {
     "role": "dj",
@@ -837,7 +1001,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dj_noela_ares": {
     "role": "dj",
@@ -851,7 +1018,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-07-24"
+    "lastSeen": "2026-07-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dj_sergio_banderas": {
     "role": "dj",
@@ -868,7 +1038,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-02-20"
+    "lastSeen": "2026-02-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dj.leandro.kallajian": {
     "role": "dj",
@@ -881,7 +1054,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-04-08"
+    "lastSeen": "2026-04-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dj.peluk": {
     "role": "dj",
@@ -894,7 +1070,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-07-25"
+    "lastSeen": "2026-07-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "djay.marto": {
     "role": "dj",
@@ -912,7 +1091,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "djdourado.forro": {
     "role": "dj",
@@ -925,7 +1107,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-04-08"
+    "lastSeen": "2026-04-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "djmacalak": {
     "role": "dj",
@@ -938,7 +1123,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "djr1do": {
     "role": "dj",
@@ -953,7 +1141,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "djsampa.vinyl": {
     "role": "dj",
@@ -967,7 +1158,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "djswingueiroo": {
     "role": "dj",
@@ -981,7 +1175,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dsdance.pt": {
     "role": "promoter",
@@ -997,7 +1194,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-11-30"
+    "lastSeen": "2026-11-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "dsdanceshowroom": {
     "role": "promoter",
@@ -1013,7 +1213,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-11-30"
+    "lastSeen": "2026-11-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "e.g.setubal": {
     "role": "other",
@@ -1027,7 +1230,10 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "eddykizombaevent": {
     "role": "other",
@@ -1041,7 +1247,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-07-24"
+    "lastSeen": "2026-07-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "elyjanoville": {
     "role": "other",
@@ -1054,7 +1263,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "entrelinhas2019": {
     "role": "promoter",
@@ -1067,7 +1279,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-06-06"
+    "lastSeen": "2026-06-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ericeiradances": {
     "role": "promoter",
@@ -1085,7 +1300,10 @@
       "Kizomba",
       "Swing"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ericeiraforro": {
     "role": "other",
@@ -1098,7 +1316,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-07-29"
+    "lastSeen": "2026-07-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "espacobaiao": {
     "role": "promoter",
@@ -1130,7 +1351,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2027-05-16"
+    "lastSeen": "2027-05-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "estudio8escola": {
     "role": "other",
@@ -1143,7 +1367,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-09-05"
+    "lastSeen": "2026-09-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "exclusive_by_lucas": {
     "role": "other",
@@ -1158,7 +1385,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-07-11"
+    "lastSeen": "2026-07-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "fabricabracodeprata": {
     "role": "other",
@@ -1171,7 +1401,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "fabricadobra": {
     "role": "other",
@@ -1184,7 +1417,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "fantasy.events.23": {
     "role": "other",
@@ -1202,7 +1438,10 @@
       "Semba",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-07-24"
+    "lastSeen": "2026-07-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "favela": {
     "role": "other",
@@ -1215,7 +1454,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-04-24"
+    "lastSeen": "2026-04-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "favelalx": {
     "role": "promoter",
@@ -1230,7 +1472,10 @@
       "Forró",
       "Zouk"
     ],
-    "lastSeen": "2026-05-30"
+    "lastSeen": "2026-05-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "festaalocubanolisboa": {
     "role": "promoter",
@@ -1243,7 +1488,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-12-26"
+    "lastSeen": "2026-12-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "festival.dancarao": {
     "role": "other",
@@ -1256,7 +1504,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-07-10"
+    "lastSeen": "2026-07-10",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "festivalsaborlatino": {
     "role": "promoter",
@@ -1269,7 +1520,10 @@
     "genres": [
       "Latinas"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "filipaantunes_official": {
     "role": "other",
@@ -1285,7 +1539,10 @@
       "Zouk",
       "Salsa"
     ],
-    "lastSeen": "2026-02-21"
+    "lastSeen": "2026-02-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "flyclubmontijo": {
     "role": "other",
@@ -1298,7 +1555,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2026-11-07"
+    "lastSeen": "2026-11-07",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forro_de_rabeca": {
     "role": "promoter",
@@ -1311,7 +1571,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-09-05"
+    "lastSeen": "2026-09-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forro.vinyl": {
     "role": "promoter",
@@ -1324,7 +1587,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forro.vinyl.zurich": {
     "role": "other",
@@ -1338,7 +1604,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forrodamonike": {
     "role": "other",
@@ -1351,7 +1620,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-07"
+    "lastSeen": "2026-05-07",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forrodocoreto.lisboa": {
     "role": "promoter",
@@ -1368,7 +1640,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-09-10"
+    "lastSeen": "2026-09-10",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forroharmonize": {
     "role": "other",
@@ -1381,7 +1656,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forronomiradouro": {
     "role": "promoter",
@@ -1389,9 +1667,11 @@
       "forrinomiradouro"
     ],
     "socials": {
-      "instagram": "https://www.instagram.com/forronomiradouro/",
-      "website": "https://lebillet.eu"
+      "instagram": "https://www.instagram.com/forronomiradouro/"
     },
+    "notLinks": [
+      "lebillet.eu"
+    ],
     "venues": [
       "A Lanchonete - Benfica",
       "Miradouro da Graça",
@@ -1404,7 +1684,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-11-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forrowithcamila": {
     "role": "promoter",
@@ -1417,7 +1700,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-03-20"
+    "lastSeen": "2026-03-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "forrozinho_no_sul": {
     "role": "other",
@@ -1428,7 +1714,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-09-05"
+    "lastSeen": "2026-09-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "franciscobouzaserrano": {
     "role": "other",
@@ -1441,7 +1730,10 @@
     "genres": [
       "Blues"
     ],
-    "lastSeen": "2026-05-20"
+    "lastSeen": "2026-05-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "freedom_dancestudio": {
     "role": "promoter",
@@ -1461,7 +1753,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-26"
+    "lastSeen": "2026-12-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "freedomdance.events": {
     "role": "other",
@@ -1481,7 +1776,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-26"
+    "lastSeen": "2026-12-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "gdeoscombatentes": {
     "role": "venue",
@@ -1497,13 +1795,15 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "giragirassolforro": {
     "role": "promoter",
     "socials": {
-      "instagram": "https://www.instagram.com/giragirassolforro/",
-      "website": "https://xceed.me"
+      "instagram": "https://www.instagram.com/giragirassolforro/"
     },
     "venues": [
       "Teatro Dom Luiz Filipe / Teatro da Luz",
@@ -1512,7 +1812,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-04-12"
+    "lastSeen": "2026-04-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "girodancas": {
     "role": "promoter",
@@ -1526,7 +1829,10 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-11-22"
+    "lastSeen": "2026-11-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "gsadicense": {
     "role": "other",
@@ -1539,7 +1845,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-04-04"
+    "lastSeen": "2026-04-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "heidysamantha": {
     "role": "other",
@@ -1552,7 +1861,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "hugodavidfonseca": {
     "role": "other",
@@ -1568,7 +1880,10 @@
       "Salsa Cubana",
       "Semba"
     ],
-    "lastSeen": "2026-05-23"
+    "lastSeen": "2026-05-23",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "isavxla": {
     "role": "other",
@@ -1581,7 +1896,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-08-28"
+    "lastSeen": "2026-08-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "j0ana_vi3ira": {
     "role": "teacher",
@@ -1597,7 +1915,10 @@
       "Salsa Cubana",
       "Semba"
     ],
-    "lastSeen": "2026-05-23"
+    "lastSeen": "2026-05-23",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "jcviajeromx": {
     "role": "other",
@@ -1610,7 +1931,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-05-24"
+    "lastSeen": "2026-05-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "jhondouglas": {
     "role": "other",
@@ -1623,7 +1947,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "joao.fanha": {
     "role": "other",
@@ -1636,7 +1963,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-09-05"
+    "lastSeen": "2026-09-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "jonasrumba": {
     "role": "teacher",
@@ -1649,7 +1979,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-07-25"
+    "lastSeen": "2026-07-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ksuh_oh": {
     "role": "dj",
@@ -1662,7 +1995,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-10-23"
+    "lastSeen": "2026-10-23",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "kuba.luis": {
     "role": "other",
@@ -1677,7 +2013,10 @@
       "Bachata",
       "Latinas"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "la.ferp4rra": {
     "role": "teacher",
@@ -1696,7 +2035,10 @@
       "Salsa Cubana",
       "Salsa"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "la.salsa.del.pueblo": {
     "role": "promoter",
@@ -1715,7 +2057,10 @@
       "Bolero",
       "Merengue"
     ],
-    "lastSeen": "2027-03-10"
+    "lastSeen": "2027-03-10",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "lagarderie.lisboa": {
     "role": "other",
@@ -1728,7 +2073,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-02-26"
+    "lastSeen": "2026-02-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "larosariow": {
     "role": "other",
@@ -1741,7 +2089,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-05-09"
+    "lastSeen": "2026-05-09",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "larosariowurlitzer": {
     "role": "dj",
@@ -1754,7 +2105,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "latinnightsericeira": {
     "role": "other",
@@ -1770,7 +2124,10 @@
       "Kizomba",
       "Latinas"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "lets_dance.pt": {
     "role": "promoter",
@@ -1788,7 +2145,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "lisabdance": {
     "role": "other",
@@ -1801,7 +2161,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-02-26"
+    "lastSeen": "2026-02-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "lisbonwestiefestwcs": {
     "role": "promoter",
@@ -1820,7 +2183,10 @@
     "genres": [
       "West Coast Swing"
     ],
-    "lastSeen": "2026-07-30"
+    "lastSeen": "2026-07-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "little_big_apple_lisboa": {
     "role": "other",
@@ -1836,7 +2202,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "luisnunes_ln": {
     "role": "other",
@@ -1850,7 +2219,10 @@
       "Kizomba",
       "Latinas"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "lydiacreativeworld": {
     "role": "other",
@@ -1863,7 +2235,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-30"
+    "lastSeen": "2026-11-30",
+    "sources": [
+      "tangolx"
+    ]
   },
   "ma________du": {
     "role": "other",
@@ -1876,7 +2251,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ma_lingua": {
     "role": "promoter",
@@ -1887,7 +2265,10 @@
       "Má Lingua"
     ],
     "genres": [],
-    "lastSeen": "2026-12-29"
+    "lastSeen": "2026-12-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ma.tuta": {
     "role": "other",
@@ -1900,7 +2281,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "majumasalsa": {
     "role": "other",
@@ -1913,7 +2297,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-06-18"
+    "lastSeen": "2026-06-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "manasaferspace": {
     "role": "other",
@@ -1926,7 +2313,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-01-30"
+    "lastSeen": "2026-01-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "marcio_kazukuta": {
     "role": "other",
@@ -1941,7 +2331,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-07-13"
+    "lastSeen": "2026-07-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "mariabonitafestival": {
     "role": "other",
@@ -1954,7 +2347,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "marinalves": {
     "role": "other",
@@ -1967,7 +2363,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "maxdance96": {
     "role": "promoter",
@@ -1980,7 +2379,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-03-27"
+    "lastSeen": "2026-03-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "mercadosaloiorestaurante": {
     "role": "promoter",
@@ -1994,7 +2396,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-06-14"
+    "lastSeen": "2026-06-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "miradourodebaixo": {
     "role": "other",
@@ -2007,7 +2412,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-04-18"
+    "lastSeen": "2026-04-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "miragelounge.odivelas": {
     "role": "promoter",
@@ -2020,7 +2428,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2027-05-14"
+    "lastSeen": "2027-05-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "mr.gadiiii": {
     "role": "teacher",
@@ -2033,7 +2444,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "mude.cafeteria": {
     "role": "venue",
@@ -2050,7 +2464,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-18"
+    "lastSeen": "2026-12-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "musadabica": {
     "role": "promoter",
@@ -2063,7 +2480,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-11-27"
+    "lastSeen": "2026-11-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "musademarvila": {
     "role": "promoter",
@@ -2076,7 +2496,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:alejandro laguna": {
     "name": "Alejandro Laguna",
@@ -2088,7 +2511,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-03-07"
+    "lastSeen": "2027-03-07",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:alexa": {
     "name": "Alexa",
@@ -2100,7 +2526,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-09-20"
+    "lastSeen": "2026-09-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:alexia": {
     "name": "Alexia",
@@ -2112,7 +2541,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-03-25"
+    "lastSeen": "2026-03-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:amaia": {
     "name": "Amaia",
@@ -2124,7 +2556,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-01-11"
+    "lastSeen": "2027-01-11",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:amy b": {
     "name": "Amy B",
@@ -2136,7 +2571,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:anastasia starosseltseva": {
     "name": "Anastasia Starosseltseva",
@@ -2149,7 +2587,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-07-18"
+    "lastSeen": "2026-07-18",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:anastassia": {
     "name": "Anastassia",
@@ -2161,7 +2602,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-03-31"
+    "lastSeen": "2026-03-31",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:anastassia starosseltseva": {
     "name": "Anastassia Starosseltseva",
@@ -2175,7 +2619,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:animado dj emerson": {
     "name": "ANIMADO Dj Emerson",
@@ -2189,7 +2636,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:antonio carrasco": {
     "name": "Antonio Carrasco",
@@ -2201,7 +2651,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-05-30"
+    "lastSeen": "2026-05-30",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:antónio coimbra": {
     "name": "António Coimbra",
@@ -2214,7 +2667,10 @@
       "Latinas",
       "Salsa"
     ],
-    "lastSeen": "2026-06-06"
+    "lastSeen": "2026-06-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ariel yanovsky": {
     "name": "Ariel Yanovsky",
@@ -2226,7 +2682,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-23"
+    "lastSeen": "2026-06-23",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:arinto": {
     "name": "Arinto",
@@ -2239,7 +2698,10 @@
       "Forró",
       "Tradicionais"
     ],
-    "lastSeen": "2026-09-18"
+    "lastSeen": "2026-09-18",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:arkhz": {
     "name": "Arkhz",
@@ -2252,7 +2714,10 @@
       "Kizomba",
       "Latinas"
     ],
-    "lastSeen": "2026-11-30"
+    "lastSeen": "2026-11-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ayres": {
     "name": "Ayres",
@@ -2264,7 +2729,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-03-21"
+    "lastSeen": "2026-03-21",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:bahamondes": {
     "name": "Bahamondes",
@@ -2276,7 +2744,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-10-23"
+    "lastSeen": "2026-10-23",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:banderas": {
     "name": "Banderas",
@@ -2298,7 +2769,10 @@
       "Latinas",
       "Afro"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:bárbara contumélias": {
     "name": "Bárbara Contumélias",
@@ -2310,7 +2784,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-30"
+    "lastSeen": "2026-06-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:beau": {
     "name": "Beau",
@@ -2323,7 +2800,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-28"
+    "lastSeen": "2026-05-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:bruno sousa": {
     "name": "Bruno Sousa",
@@ -2341,7 +2821,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-02-04"
+    "lastSeen": "2027-02-04",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:carlos alegria": {
     "name": "Carlos Alegria",
@@ -2353,7 +2836,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-01-28"
+    "lastSeen": "2027-01-28",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:carlos matias": {
     "name": "Carlos Matias",
@@ -2365,7 +2851,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-06"
+    "lastSeen": "2026-06-06",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:carlos mercado": {
     "name": "Carlos Mercado",
@@ -2377,7 +2866,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-09-18"
+    "lastSeen": "2026-09-18",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:catadiscos": {
     "name": "Catadiscos",
@@ -2390,7 +2882,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-09-26"
+    "lastSeen": "2026-09-26",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:catarina canelas": {
     "name": "Catarina Canelas",
@@ -2406,7 +2901,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:chanks": {
     "name": "Chanks",
@@ -2418,7 +2916,10 @@
     "genres": [
       "Bachata"
     ],
-    "lastSeen": "2026-05-08"
+    "lastSeen": "2026-05-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:chu selecta": {
     "name": "Chu Selecta",
@@ -2430,7 +2931,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-11"
+    "lastSeen": "2026-06-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:dabi bahamondes": {
     "name": "Dabi Bahamondes",
@@ -2442,7 +2946,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-09-05"
+    "lastSeen": "2026-09-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:dani": {
     "name": "Dani",
@@ -2456,7 +2963,10 @@
       "Salsa",
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-10-10"
+    "lastSeen": "2026-10-10",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:dani bahamondes": {
     "name": "Dani Bahamondes",
@@ -2473,7 +2983,10 @@
       "Salsa",
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-10-10"
+    "lastSeen": "2026-10-10",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:dani benson": {
     "name": "Dani Benson",
@@ -2494,7 +3007,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-18"
+    "lastSeen": "2026-11-18",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:danilo": {
     "name": "DANILO",
@@ -2507,7 +3023,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:danny l": {
     "name": "Danny L",
@@ -2522,7 +3041,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-07-26"
+    "lastSeen": "2026-07-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:david": {
     "name": "David",
@@ -2534,7 +3056,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-06-20"
+    "lastSeen": "2026-06-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:di": {
     "name": "Di",
@@ -2549,7 +3074,10 @@
       "Salsa",
       "Zouk"
     ],
-    "lastSeen": "2026-02-21"
+    "lastSeen": "2026-02-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:di dj love": {
     "name": "Di Dj Love",
@@ -2564,7 +3092,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-05-17"
+    "lastSeen": "2026-05-17",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:di love": {
     "name": "Di Love",
@@ -2583,7 +3114,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:diatonique": {
     "name": "DIATONIQUE",
@@ -2596,7 +3130,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-05",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:diego d'rango": {
     "name": "Diego D'Rango",
@@ -2609,7 +3146,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-02-06"
+    "lastSeen": "2026-02-06",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:diego doignau": {
     "name": "Diego Doignau",
@@ -2621,7 +3161,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:diego doigneau": {
     "name": "Diego Doigneau",
@@ -2633,7 +3176,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-07"
+    "lastSeen": "2026-06-07",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:dilove": {
     "name": "Dilove",
@@ -2647,7 +3193,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-09-19"
+    "lastSeen": "2026-09-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:diluvio dj": {
     "name": "Diluvio Dj",
@@ -2659,7 +3208,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:diva": {
     "name": "DiVa",
@@ -2672,7 +3224,10 @@
       "Forró",
       "Tradicionais"
     ],
-    "lastSeen": "2026-09-18"
+    "lastSeen": "2026-09-18",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:dlove": {
     "name": "Dlove",
@@ -2688,7 +3243,10 @@
       "Zouk",
       "Semba"
     ],
-    "lastSeen": "2026-11-22"
+    "lastSeen": "2026-11-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:dnuno melo": {
     "name": "DNuno Melo",
@@ -2703,7 +3261,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-07-05"
+    "lastSeen": "2026-07-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:dolvi": {
     "name": "Dolvi",
@@ -2721,7 +3282,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:donnariccia": {
     "name": "Donnariccia",
@@ -2733,7 +3297,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-06-20"
+    "lastSeen": "2026-06-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:dourado": {
     "name": "Dourado",
@@ -2747,7 +3314,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-28"
+    "lastSeen": "2026-05-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:duarte": {
     "name": "Duarte",
@@ -2761,7 +3331,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-07-03"
+    "lastSeen": "2026-07-03",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:duarte ferreira": {
     "name": "Duarte Ferreira",
@@ -2781,7 +3354,10 @@
       "Zouk",
       "Merengue"
     ],
-    "lastSeen": "2026-12-13"
+    "lastSeen": "2026-12-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:duo pasion": {
     "name": "Duo Pasion",
@@ -2793,7 +3369,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-30"
+    "lastSeen": "2026-06-30",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:el turco": {
     "name": "El Turco",
@@ -2814,7 +3393,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-28"
+    "lastSeen": "2026-12-28",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:emanuelson": {
     "name": "Emanuelson",
@@ -2836,7 +3418,10 @@
       "Tango",
       "Zouk"
     ],
-    "lastSeen": "2026-11-15"
+    "lastSeen": "2026-11-15",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:emerson": {
     "name": "Emerson",
@@ -2860,7 +3445,10 @@
       "Merengue",
       "Tango"
     ],
-    "lastSeen": "2026-11-14"
+    "lastSeen": "2026-11-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:emotion": {
     "name": "Emotion",
@@ -2873,7 +3461,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2026-07-17"
+    "lastSeen": "2026-07-17",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ermelinda \"et\"": {
     "name": "Ermelinda \"ET\"",
@@ -2885,7 +3476,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-09-11"
+    "lastSeen": "2026-09-11",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:ezequiel merlo": {
     "name": "Ezequiel Merlo",
@@ -2897,7 +3491,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-03"
+    "lastSeen": "2026-06-03",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:faysal tekoglu": {
     "name": "Faysal Tekoglu",
@@ -2909,7 +3506,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-05-01"
+    "lastSeen": "2026-05-01",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:faysal tekoğlu": {
     "name": "Faysal Tekoğlu",
@@ -2921,7 +3521,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-04-10"
+    "lastSeen": "2026-04-10",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:feijão": {
     "name": "Feijão",
@@ -2934,7 +3537,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-09"
+    "lastSeen": "2026-11-09",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:fernando teixeira": {
     "name": "Fernando Teixeira",
@@ -2946,7 +3552,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-08"
+    "lastSeen": "2026-11-08",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:fertango": {
     "name": "Fertango",
@@ -2961,7 +3570,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-01-04"
+    "lastSeen": "2027-01-04",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:fi": {
     "name": "Fi",
@@ -2977,7 +3589,10 @@
       "Samba",
       "Semba"
     ],
-    "lastSeen": "2026-02-15"
+    "lastSeen": "2026-02-15",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:gaiteirinho": {
     "name": "Gaiteirinho",
@@ -2990,7 +3605,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-10-03"
+    "lastSeen": "2026-10-03",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:gaston godoy": {
     "name": "Gaston Godoy",
@@ -3002,7 +3620,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-06"
+    "lastSeen": "2026-06-06",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:gato milongueiro & silêncio": {
     "name": "Gato Milongueiro & Silêncio",
@@ -3014,7 +3635,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-10-24"
+    "lastSeen": "2026-10-24",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:gui": {
     "name": "GUI",
@@ -3027,7 +3651,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2026-10-18"
+    "lastSeen": "2026-10-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:guillermo": {
     "name": "Guillermo",
@@ -3039,7 +3666,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-06"
+    "lastSeen": "2026-11-06",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:guima": {
     "name": "Guima",
@@ -3056,7 +3686,10 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-11-29"
+    "lastSeen": "2026-11-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:hegza": {
     "name": "Hegza",
@@ -3072,7 +3705,10 @@
       "Salsa",
       "Zouk"
     ],
-    "lastSeen": "2026-09-27"
+    "lastSeen": "2026-09-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:helder moura": {
     "name": "Helder Moura",
@@ -3084,7 +3720,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-03-18"
+    "lastSeen": "2026-03-18",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:henrique": {
     "name": "Henrique",
@@ -3096,7 +3735,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-03-25"
+    "lastSeen": "2026-03-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:henrique matos": {
     "name": "Henrique Matos",
@@ -3108,7 +3750,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-11-06"
+    "lastSeen": "2026-11-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:horacio godoy": {
     "name": "Horacio Godoy",
@@ -3120,7 +3765,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-03-27"
+    "lastSeen": "2026-03-27",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:hugo boss": {
     "name": "Hugo Boss",
@@ -3137,7 +3785,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:hugo leite": {
     "name": "Hugo Leite",
@@ -3157,7 +3808,10 @@
       "West Coast Swing",
       "Tango"
     ],
-    "lastSeen": "2026-08-16"
+    "lastSeen": "2026-08-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:indelével": {
     "name": "Indelével",
@@ -3173,7 +3827,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-08-15"
+    "lastSeen": "2026-08-15",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:inês cecílio": {
     "name": "Inês Cecílio",
@@ -3185,7 +3842,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-21"
+    "lastSeen": "2026-12-21",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:iv manos": {
     "name": "Iv Manos",
@@ -3197,7 +3857,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-07"
+    "lastSeen": "2026-11-07",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:ivan dias": {
     "name": "Ivan Dias",
@@ -3209,7 +3872,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-08"
+    "lastSeen": "2026-10-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:james lima": {
     "name": "James Lima",
@@ -3223,7 +3889,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-11-08"
+    "lastSeen": "2026-11-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:joão fanha": {
     "name": "João Fanha",
@@ -3244,7 +3913,10 @@
       "Afro",
       "Semba"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:joão gomes": {
     "name": "João Gomes",
@@ -3258,7 +3930,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:joaquina": {
     "name": "Joaquina",
@@ -3270,7 +3945,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-12-26"
+    "lastSeen": "2026-12-26",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:johanna rodríguez": {
     "name": "Johanna Rodríguez",
@@ -3282,7 +3960,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-23"
+    "lastSeen": "2026-11-23",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:john richard": {
     "name": "John Richard",
@@ -3308,7 +3989,10 @@
       "Tango",
       "Zouk"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:jonh richard": {
     "name": "Jonh Richard",
@@ -3322,7 +4006,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-10-11"
+    "lastSeen": "2026-10-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:jony": {
     "name": "Jony",
@@ -3334,7 +4021,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-03-15"
+    "lastSeen": "2026-03-15",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:josé guilherme": {
     "name": "José Guilherme",
@@ -3346,7 +4036,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-01-01"
+    "lastSeen": "2026-01-01",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:josé mendes": {
     "name": "José Mendes",
@@ -3362,7 +4055,10 @@
       "Kizomba",
       "Swing"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:josé tavares": {
     "name": "José Tavares",
@@ -3376,7 +4072,10 @@
       "Afro",
       "Bachata"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:joshua": {
     "name": "Joshua",
@@ -3391,7 +4090,10 @@
       "Salsa",
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-11-07"
+    "lastSeen": "2026-11-07",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:joshua dj dani": {
     "name": "Joshua Dj Dani",
@@ -3403,7 +4105,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-06-13"
+    "lastSeen": "2026-06-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:juan capprioti": {
     "name": "Juan Capprioti",
@@ -3415,7 +4120,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-04-18"
+    "lastSeen": "2026-04-18",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:juan capriotti": {
     "name": "Juan Capriotti",
@@ -3427,7 +4135,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-05",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:kazukuta": {
     "name": "Kazukuta",
@@ -3442,7 +4153,10 @@
       "Salsa",
       "Bachata"
     ],
-    "lastSeen": "2026-05-24"
+    "lastSeen": "2026-05-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:kikarica": {
     "name": "KIKARICA",
@@ -3454,7 +4168,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-08-21"
+    "lastSeen": "2026-08-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:kristof elst": {
     "name": "Kristof Elst",
@@ -3466,7 +4183,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-07-31"
+    "lastSeen": "2026-07-31",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:kuzmenko": {
     "name": "Kuzmenko",
@@ -3480,7 +4200,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-07-25"
+    "lastSeen": "2026-07-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:la porteñita": {
     "name": "La Porteñita",
@@ -3492,7 +4215,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-01-02"
+    "lastSeen": "2026-01-02",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:la tigueresa": {
     "name": "La Tigueresa",
@@ -3504,7 +4230,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-09-20"
+    "lastSeen": "2026-09-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:lara": {
     "name": "Lara",
@@ -3516,7 +4245,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-08-13"
+    "lastSeen": "2026-08-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:lari": {
     "name": "Lari",
@@ -3528,7 +4260,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-03-25"
+    "lastSeen": "2026-03-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:leandro": {
     "name": "Leandro",
@@ -3542,7 +4277,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-09-15"
+    "lastSeen": "2026-09-15",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:leandro kallajan": {
     "name": "Leandro Kallajan",
@@ -3555,7 +4293,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-09-26"
+    "lastSeen": "2026-09-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:leandro kallajian": {
     "name": "Leandro Kallajian",
@@ -3567,7 +4308,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-08-01"
+    "lastSeen": "2026-08-01",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:leónia": {
     "name": "Leónia",
@@ -3579,7 +4323,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-05-30"
+    "lastSeen": "2026-05-30",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:lg": {
     "name": "LG",
@@ -3592,7 +4339,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:lidia sosnova": {
     "name": "Lidia Sosnova",
@@ -3605,7 +4355,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-09-02"
+    "lastSeen": "2026-09-02",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:limonada": {
     "name": "Limonada",
@@ -3618,7 +4371,10 @@
       "Forró",
       "Tradicionais"
     ],
-    "lastSeen": "2026-09-18"
+    "lastSeen": "2026-09-18",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:lino silva": {
     "name": "Lino Silva",
@@ -3634,7 +4390,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-02-26"
+    "lastSeen": "2027-02-26",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:lito jr": {
     "name": "Lito Jr",
@@ -3647,7 +4406,10 @@
       "Kizomba",
       "Semba"
     ],
-    "lastSeen": "2026-03-20"
+    "lastSeen": "2026-03-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ln": {
     "name": "LN",
@@ -3662,7 +4424,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-09-25"
+    "lastSeen": "2026-09-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:lobão": {
     "name": "Lobão",
@@ -3674,7 +4439,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-30"
+    "lastSeen": "2026-05-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:love": {
     "name": "Love",
@@ -3686,7 +4454,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-03-28"
+    "lastSeen": "2026-03-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:lua": {
     "name": "Lua",
@@ -3708,7 +4479,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-01-31"
+    "lastSeen": "2027-01-31",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:lucas": {
     "name": "LUCAS",
@@ -3729,7 +4503,10 @@
       "Semba",
       "Tango"
     ],
-    "lastSeen": "2026-12-07"
+    "lastSeen": "2026-12-07",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:luís monteiro": {
     "name": "Luís Monteiro",
@@ -3745,7 +4522,10 @@
       "Afro",
       "Bachata"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:luís moreira": {
     "name": "Luís Moreira",
@@ -3761,7 +4541,10 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-11-29"
+    "lastSeen": "2026-11-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:luís nunes": {
     "name": "Luís Nunes",
@@ -3775,7 +4558,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-10-24"
+    "lastSeen": "2026-10-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:lydia müller": {
     "name": "Lydia Müller",
@@ -3789,7 +4575,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-30"
+    "lastSeen": "2026-11-30",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:macalak": {
     "name": "Macalak",
@@ -3808,7 +4597,10 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-11-22"
+    "lastSeen": "2026-11-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:macalatin": {
     "name": "Macalatin",
@@ -3824,7 +4616,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:marc hussner": {
     "name": "Marc Hussner",
@@ -3838,7 +4633,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:márcio kazukuta": {
     "name": "Márcio Kazukuta",
@@ -3859,7 +4657,10 @@
       "West Coast Swing",
       "Samba"
     ],
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:márciokazukuta": {
     "name": "MÁRCIOKAZUKUTA",
@@ -3873,7 +4674,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-07-27"
+    "lastSeen": "2026-07-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:marco rossy": {
     "name": "Marco Rossy",
@@ -3888,7 +4692,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:maria béu": {
     "name": "Maria Béu",
@@ -3904,7 +4711,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-14"
+    "lastSeen": "2026-12-14",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:maria béu & nelson": {
     "name": "Maria Béu & Nelson",
@@ -3916,7 +4726,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-09-23"
+    "lastSeen": "2026-09-23",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:maria ermelinda": {
     "name": "Maria Ermelinda",
@@ -3931,7 +4744,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-30"
+    "lastSeen": "2026-12-30",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:maria ermelinda & feijão": {
     "name": "Maria Ermelinda & Feijão",
@@ -3943,7 +4759,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-01-11"
+    "lastSeen": "2026-01-11",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:marina": {
     "name": "Marina",
@@ -3955,7 +4774,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-11"
+    "lastSeen": "2026-12-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:mark": {
     "name": "Mark",
@@ -3970,7 +4792,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-03-01"
+    "lastSeen": "2026-03-01",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:markz": {
     "name": "Markz",
@@ -3990,7 +4815,10 @@
       "Zouk",
       "Latinas"
     ],
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:martinho": {
     "name": "Martinho",
@@ -4002,7 +4830,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-01-30"
+    "lastSeen": "2026-01-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:marto": {
     "name": "Marto",
@@ -4025,7 +4856,10 @@
       "Latinas",
       "Semba"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:mauri": {
     "name": "Mauri",
@@ -4037,7 +4871,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-25"
+    "lastSeen": "2026-10-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:messidor": {
     "name": "Messidor",
@@ -4049,7 +4886,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-03-14"
+    "lastSeen": "2026-03-14",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:mike": {
     "name": "Mike",
@@ -4061,7 +4901,10 @@
     "genres": [
       "Afro"
     ],
-    "lastSeen": "2026-03-06"
+    "lastSeen": "2026-03-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:mirna": {
     "name": "Mirna",
@@ -4073,7 +4916,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-03-19"
+    "lastSeen": "2026-03-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:mizuca": {
     "name": "Mizuca",
@@ -4085,7 +4931,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-07-25"
+    "lastSeen": "2026-07-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:monteyro": {
     "name": "Monteyro",
@@ -4100,7 +4949,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-07-05"
+    "lastSeen": "2026-07-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:moreno": {
     "name": "Moreno",
@@ -4113,7 +4965,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-22"
+    "lastSeen": "2026-10-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:naty": {
     "name": "Naty",
@@ -4125,7 +4980,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-02-26"
+    "lastSeen": "2026-02-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:neiken": {
     "name": "Neiken",
@@ -4144,7 +5002,10 @@
       "Salsa",
       "Latinas"
     ],
-    "lastSeen": "2026-11-14"
+    "lastSeen": "2026-11-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:nelson": {
     "name": "Nelson",
@@ -4156,7 +5017,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-08-05"
+    "lastSeen": "2026-08-05",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:nelson alves": {
     "name": "Nelson Alves",
@@ -4175,7 +5039,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-03-05"
+    "lastSeen": "2027-03-05",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:nelson alves \"el turco\"": {
     "name": "Nelson Alves \"El Turco\"",
@@ -4188,7 +5055,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-05-31"
+    "lastSeen": "2026-05-31",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:nicola": {
     "name": "Nicola",
@@ -4202,7 +5072,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-11-01"
+    "lastSeen": "2026-11-01",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:niguiri": {
     "name": "Niguiri",
@@ -4214,7 +5087,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-11-14"
+    "lastSeen": "2026-11-14",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:nino": {
     "name": "Nino",
@@ -4229,7 +5105,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-10"
+    "lastSeen": "2026-06-10",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:nino gomes": {
     "name": "Nino Gomes",
@@ -4243,7 +5122,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-07-15"
+    "lastSeen": "2026-07-15",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:nobru": {
     "name": "Nobru",
@@ -4255,7 +5137,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:nomad": {
     "name": "NOMAD",
@@ -4267,7 +5152,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2026-11-07"
+    "lastSeen": "2026-11-07",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:nuno dji": {
     "name": "Nuno DJI",
@@ -4280,7 +5168,10 @@
       "Kizomba",
       "Semba"
     ],
-    "lastSeen": "2026-03-20"
+    "lastSeen": "2026-03-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:nuno freitas": {
     "name": "Nuno Freitas",
@@ -4292,7 +5183,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-09"
+    "lastSeen": "2026-12-09",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:nuno melo": {
     "name": "Nuno Melo",
@@ -4310,7 +5204,10 @@
       "Semba",
       "Afro"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:oceano": {
     "name": "Oceano",
@@ -4325,7 +5222,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-08-01"
+    "lastSeen": "2026-08-01",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ola fluda": {
     "name": "Ola Fluda",
@@ -4337,7 +5237,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-11-14"
+    "lastSeen": "2026-11-14",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:olafluda": {
     "name": "Olafluda",
@@ -4349,7 +5252,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-02-25"
+    "lastSeen": "2026-02-25",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:ornella simonetto": {
     "name": "Ornella Simonetto",
@@ -4361,7 +5267,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-07"
+    "lastSeen": "2026-06-07",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:pac": {
     "name": "PAC",
@@ -4375,7 +5284,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-02-28"
+    "lastSeen": "2026-02-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:palhas": {
     "name": "Palhas",
@@ -4389,7 +5301,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-02-28"
+    "lastSeen": "2026-02-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:patita": {
     "name": "Patita",
@@ -4401,7 +5316,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-14"
+    "lastSeen": "2026-11-14",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:paulo bernardo": {
     "name": "Paulo Bernardo",
@@ -4415,7 +5333,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-01"
+    "lastSeen": "2026-12-01",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:paulo f": {
     "name": "Paulo F",
@@ -4429,7 +5350,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-07-25"
+    "lastSeen": "2026-07-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:paulo filipe": {
     "name": "Paulo Filipe",
@@ -4443,7 +5367,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-03-28"
+    "lastSeen": "2026-03-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:paulo matos": {
     "name": "Paulo Matos",
@@ -4459,7 +5386,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-10-09"
+    "lastSeen": "2026-10-09",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:pausado": {
     "name": "PAUSADO",
@@ -4472,7 +5402,10 @@
       "Afro",
       "Latinas"
     ],
-    "lastSeen": "2026-09-06"
+    "lastSeen": "2026-09-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:pedro": {
     "name": "Pedro",
@@ -4487,7 +5420,11 @@
       "Forró",
       "Tradicionais"
     ],
-    "lastSeen": "2026-11-22"
+    "lastSeen": "2026-11-22",
+    "sources": [
+      "pasdedeux",
+      "tradicionais"
+    ]
   },
   "name:pedro delgado": {
     "name": "Pedro Delgado",
@@ -4499,7 +5436,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-07-11"
+    "lastSeen": "2026-07-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:pedro dourado": {
     "name": "Pedro Dourado",
@@ -4514,7 +5454,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-11-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:pedro fonseca": {
     "name": "Pedro Fonseca",
@@ -4527,7 +5470,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-03-13"
+    "lastSeen": "2026-03-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:pedro nicola": {
     "name": "Pedro Nicola",
@@ -4543,7 +5489,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-06-28"
+    "lastSeen": "2026-06-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:pedro sousa": {
     "name": "Pedro Sousa",
@@ -4558,7 +5507,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-10"
+    "lastSeen": "2026-10-10",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:pedro souza": {
     "name": "PEDRO SOUZA",
@@ -4570,7 +5522,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-06"
+    "lastSeen": "2026-06-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:peluk": {
     "name": "Peluk",
@@ -4582,7 +5537,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-05-23"
+    "lastSeen": "2026-05-23",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:peter": {
     "name": "Peter",
@@ -4594,7 +5552,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-03-11"
+    "lastSeen": "2026-03-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:puro suco": {
     "name": "Puro Suco",
@@ -4611,7 +5572,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:raba fagosa": {
     "name": "Raba Fagosa",
@@ -4623,7 +5587,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:raba fogosa": {
     "name": "Raba Fogosa",
@@ -4638,7 +5605,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-09-05"
+    "lastSeen": "2026-09-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:rafa chacon": {
     "name": "Rafa Chacon",
@@ -4650,7 +5620,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-09-14"
+    "lastSeen": "2026-09-14",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:raoni roots": {
     "name": "Raoni Roots",
@@ -4664,7 +5637,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-07-05"
+    "lastSeen": "2026-07-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ray": {
     "name": "Ray",
@@ -4677,7 +5653,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-08-08"
+    "lastSeen": "2026-08-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ray music": {
     "name": "Ray Music",
@@ -4693,7 +5672,10 @@
       "Salsa",
       "Kizomba"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-11-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:raydjmusic": {
     "name": "RayDJMusic",
@@ -4705,7 +5687,10 @@
     "genres": [
       "Bachata"
     ],
-    "lastSeen": "2026-07-08"
+    "lastSeen": "2026-07-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:raymusic": {
     "name": "RayMusic",
@@ -4718,7 +5703,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-09-26"
+    "lastSeen": "2026-09-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ricard ferreira": {
     "name": "Ricard Ferreira",
@@ -4730,7 +5718,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ricardo ferreira": {
     "name": "Ricardo Ferreira",
@@ -4746,7 +5737,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-11-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ricardo ornelas": {
     "name": "Ricardo Ornelas",
@@ -4761,7 +5755,10 @@
       "Salsa",
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-11-29"
+    "lastSeen": "2026-11-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:rigueira": {
     "name": "Rigueira",
@@ -4776,7 +5773,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-12-13"
+    "lastSeen": "2026-12-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:ritinha": {
     "name": "Ritinha",
@@ -4789,7 +5789,10 @@
       "Forró",
       "Tradicionais"
     ],
-    "lastSeen": "2026-09-18"
+    "lastSeen": "2026-09-18",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:rodric": {
     "name": "Rodric",
@@ -4801,7 +5804,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-07-03"
+    "lastSeen": "2026-07-03",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "name:rui ferreira": {
     "name": "Rui Ferreira",
@@ -4821,7 +5827,10 @@
       "Salsa Cubana",
       "Samba"
     ],
-    "lastSeen": "2026-11-22"
+    "lastSeen": "2026-11-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:rui marto": {
     "name": "Rui Marto",
@@ -4835,7 +5844,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-03-22"
+    "lastSeen": "2026-03-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:samantha garcia": {
     "name": "Samantha Garcia",
@@ -4848,7 +5860,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-10-24"
+    "lastSeen": "2026-10-24",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:sampa": {
     "name": "Sampa",
@@ -4862,7 +5877,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:sarai": {
     "name": "Sarai",
@@ -4874,7 +5892,10 @@
     "genres": [
       "Afro"
     ],
-    "lastSeen": "2026-03-06"
+    "lastSeen": "2026-03-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:silêncio": {
     "name": "Silêncio",
@@ -4886,7 +5907,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-05-23"
+    "lastSeen": "2026-05-23",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:simon": {
     "name": "Simon",
@@ -4902,7 +5926,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-05-09"
+    "lastSeen": "2026-05-09",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:sonhador": {
     "name": "Sonhador",
@@ -4915,7 +5942,10 @@
       "Kizomba",
       "Semba"
     ],
-    "lastSeen": "2026-03-20"
+    "lastSeen": "2026-03-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:sousa": {
     "name": "Sousa",
@@ -4930,7 +5960,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-10-18"
+    "lastSeen": "2026-10-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:spencer": {
     "name": "Spencer",
@@ -4943,7 +5976,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:swingueiro": {
     "name": "Swingueiro",
@@ -4959,7 +5995,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-11-28"
+    "lastSeen": "2026-11-28",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:tanya": {
     "name": "Tanya",
@@ -4979,7 +6018,10 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-12-26"
+    "lastSeen": "2026-12-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:tanya kuzmenko": {
     "name": "Tanya Kuzmenko",
@@ -4995,7 +6037,10 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-09-06"
+    "lastSeen": "2026-09-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:tati moreira": {
     "name": "TATI MOREIRA",
@@ -5007,7 +6052,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-06"
+    "lastSeen": "2026-06-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:tavas": {
     "name": "Tavas",
@@ -5030,7 +6078,10 @@
       "Afro",
       "Samba"
     ],
-    "lastSeen": "2026-11-29"
+    "lastSeen": "2026-11-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:tiago gomes": {
     "name": "Tiago Gomes",
@@ -5044,7 +6095,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-11-27"
+    "lastSeen": "2026-11-27",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:tropicaliente": {
     "name": "Tropicaliente",
@@ -5059,7 +6113,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-03-21"
+    "lastSeen": "2026-03-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:utku küley": {
     "name": "Utku Küley",
@@ -5071,7 +6128,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-06"
+    "lastSeen": "2026-06-06",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:vhinny": {
     "name": "Vhinny",
@@ -5083,7 +6143,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-04-02"
+    "lastSeen": "2026-04-02",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:victor conde": {
     "name": "Victor Conde",
@@ -5095,7 +6158,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-06-21"
+    "lastSeen": "2026-06-21",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:vimvim": {
     "name": "Vimvim",
@@ -5108,7 +6174,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:vitor conde": {
     "name": "Vitor Conde",
@@ -5129,7 +6198,10 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-16"
+    "lastSeen": "2026-12-16",
+    "sources": [
+      "tangolx"
+    ]
   },
   "name:waldo": {
     "name": "Waldo",
@@ -5143,7 +6215,10 @@
       "Bachata",
       "Semba"
     ],
-    "lastSeen": "2026-11-07"
+    "lastSeen": "2026-11-07",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:xenos": {
     "name": "Xenos",
@@ -5161,7 +6236,10 @@
       "Tango",
       "Zouk"
     ],
-    "lastSeen": "2026-04-19"
+    "lastSeen": "2026-04-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:xenos palma": {
     "name": "Xenos Palma",
@@ -5174,7 +6252,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-11-01"
+    "lastSeen": "2026-11-01",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:yunior": {
     "name": "Yunior",
@@ -5186,7 +6267,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-09-05"
+    "lastSeen": "2026-09-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:yunior dj": {
     "name": "Yunior DJ",
@@ -5198,7 +6282,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-01-18"
+    "lastSeen": "2026-01-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "name:zen eyer": {
     "name": "Zen Eyer",
@@ -5210,7 +6297,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-03-25"
+    "lastSeen": "2026-03-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "nuuck7": {
     "role": "other",
@@ -5224,7 +6314,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "obaiaovai": {
     "role": "promoter",
@@ -5240,7 +6333,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-06"
+    "lastSeen": "2026-12-06",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "obidosdance": {
     "role": "promoter",
@@ -5253,7 +6349,10 @@
     "genres": [
       "Latinas"
     ],
-    "lastSeen": "2026-10-31"
+    "lastSeen": "2026-10-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "oldnewspt": {
     "role": "promoter",
@@ -5267,7 +6366,10 @@
     "genres": [
       "Blues"
     ],
-    "lastSeen": "2026-11-29"
+    "lastSeen": "2026-11-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "oliva_lisboa": {
     "role": "venue",
@@ -5280,7 +6382,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-10-23"
+    "lastSeen": "2026-10-23",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "only.cubancl": {
     "role": "promoter",
@@ -5306,7 +6411,10 @@
       "Salsa Cubana",
       "Latinas"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "orobertoval": {
     "role": "other",
@@ -5326,7 +6434,10 @@
       "Salsa Cubana",
       "Salsa"
     ],
-    "lastSeen": "2026-12-26"
+    "lastSeen": "2026-12-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "osnuinos": {
     "role": "promoter",
@@ -5340,7 +6451,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "out_jazz": {
     "role": "other",
@@ -5353,7 +6467,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-05-01"
+    "lastSeen": "2026-05-01",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "pachitomelao": {
     "role": "other",
@@ -5366,7 +6483,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-04-18"
+    "lastSeen": "2026-04-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "pamela__anai": {
     "role": "other",
@@ -5379,7 +6499,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-06-09"
+    "lastSeen": "2026-06-09",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "paulofilipe77": {
     "role": "dj",
@@ -5394,7 +6517,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-08-29"
+    "lastSeen": "2026-08-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "pedexumbo.oficial": {
     "role": "other",
@@ -5407,7 +6533,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-02-13"
+    "lastSeen": "2026-02-13",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "performers.pt": {
     "role": "promoter",
@@ -5421,7 +6550,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-06-14"
+    "lastSeen": "2026-06-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "pisco.peruvianbar": {
     "role": "promoter",
@@ -5436,7 +6568,10 @@
       "Merengue",
       "Salsa"
     ],
-    "lastSeen": "2026-03-26"
+    "lastSeen": "2026-03-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "porto_kizomba_festival": {
     "role": "promoter",
@@ -5456,7 +6591,10 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-07-24"
+    "lastSeen": "2026-07-24",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "portugalsocialevents": {
     "role": "promoter",
@@ -5471,7 +6609,10 @@
       "Salsa",
       "Zouk"
     ],
-    "lastSeen": "2026-08-22"
+    "lastSeen": "2026-08-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "prisma.lx": {
     "role": "venue",
@@ -5484,7 +6625,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-05-03"
+    "lastSeen": "2026-05-03",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "purabachatacongress": {
     "role": "other",
@@ -5497,7 +6641,10 @@
     "genres": [
       "Bachata"
     ],
-    "lastSeen": "2026-05-29"
+    "lastSeen": "2026-05-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "quiosquelasganas": {
     "role": "venue",
@@ -5511,7 +6658,10 @@
       "Afro",
       "Salsa"
     ],
-    "lastSeen": "2026-08-22"
+    "lastSeen": "2026-08-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "rabafogosaaudhdj": {
     "role": "other",
@@ -5524,7 +6674,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-08-15"
+    "lastSeen": "2026-08-15",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "raoniroots": {
     "role": "other",
@@ -5537,7 +6690,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-03-29"
+    "lastSeen": "2026-03-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "raydjmusic": {
     "name": "Ray DJ Music",
@@ -5569,7 +6725,10 @@
       "Merengue",
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ric.ornelas": {
     "name": "Ornelas",
@@ -5601,7 +6760,10 @@
       "West Coast Swing",
       "Zouk"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ricardo.ferreira.lisboa": {
     "role": "other",
@@ -5615,7 +6777,10 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-01-31"
+    "lastSeen": "2026-01-31",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "rinconlatino.pt": {
     "role": "promoter",
@@ -5635,7 +6800,10 @@
       "Merengue",
       "Salsa"
     ],
-    "lastSeen": "2026-10-22"
+    "lastSeen": "2026-10-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "river_party_kizomba": {
     "role": "promoter",
@@ -5650,7 +6818,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-01-03"
+    "lastSeen": "2026-01-03",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "rodopiopitoresco": {
     "role": "other",
@@ -5663,7 +6834,10 @@
     "genres": [
       "Tradicionais"
     ],
-    "lastSeen": "2026-10-16"
+    "lastSeen": "2026-10-16",
+    "sources": [
+      "tradicionais"
+    ]
   },
   "rolezouk": {
     "role": "promoter",
@@ -5677,7 +6851,10 @@
       "Zouk"
     ],
     "genresFixed": true,
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "roteiro.zoukbrasileiro": {
     "role": "promoter",
@@ -5696,7 +6873,10 @@
       "Kizomba",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-12-04"
+    "lastSeen": "2026-12-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "salacubana": {
     "role": "promoter",
@@ -5711,7 +6891,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-05-09"
+    "lastSeen": "2026-05-09",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "salsaconsol": {
     "role": "promoter",
@@ -5724,7 +6907,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-08-20"
+    "lastSeen": "2026-08-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "sambadegafieiralisboa": {
     "role": "promoter",
@@ -5740,7 +6926,10 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-12-15"
+    "lastSeen": "2026-12-15",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "schiaffo.pt": {
     "role": "other",
@@ -5753,7 +6942,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-10-25"
+    "lastSeen": "2026-10-25",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "setubailas_associacao": {
     "role": "promoter",
@@ -5769,7 +6961,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2026-12-19"
+    "lastSeen": "2026-12-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "setubailas_festival": {
     "role": "promoter",
@@ -5783,7 +6978,10 @@
     "genres": [
       "Bachata"
     ],
-    "lastSeen": "2026-03-13"
+    "lastSeen": "2026-03-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "sienrafood": {
     "role": "other",
@@ -5796,7 +6994,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-04-18"
+    "lastSeen": "2026-04-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "sintraforro": {
     "role": "promoter",
@@ -5809,7 +7010,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "smashercoelho": {
     "role": "other",
@@ -5822,7 +7026,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-06-04"
+    "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "sofiaylosdinos": {
     "role": "teacher",
@@ -5835,7 +7042,10 @@
     "genres": [
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-11-21"
+    "lastSeen": "2026-11-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "soul_kitchen_bar": {
     "role": "promoter",
@@ -5848,7 +7058,10 @@
     "genres": [
       "Kizomba"
     ],
-    "lastSeen": "2026-03-26"
+    "lastSeen": "2026-03-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "ssoulia_": {
     "role": "other",
@@ -5861,7 +7074,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-22"
+    "lastSeen": "2026-05-22",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "stellae_studio_pt": {
     "role": "other",
@@ -5874,7 +7090,10 @@
     "genres": [
       "Zouk"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "stompingatsix": {
     "role": "promoter",
@@ -5888,7 +7107,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-08-02"
+    "lastSeen": "2026-08-02",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "swaydancefestival": {
     "role": "other",
@@ -5903,7 +7125,10 @@
       "Kizomba",
       "Salsa"
     ],
-    "lastSeen": "2027-02-19"
+    "lastSeen": "2027-02-19",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "swingnsmile": {
     "role": "promoter",
@@ -5919,7 +7144,10 @@
     "genres": [
       "Swing"
     ],
-    "lastSeen": "2026-12-12"
+    "lastSeen": "2026-12-12",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "tarynb87": {
     "role": "other",
@@ -5935,7 +7163,10 @@
       "Salsa",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-05-30"
+    "lastSeen": "2026-05-30",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "theinvisibletuba": {
     "role": "promoter",
@@ -5950,7 +7181,10 @@
       "Balboa",
       "Swing"
     ],
-    "lastSeen": "2026-12-11"
+    "lastSeen": "2026-12-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "timeoutmarketlisboa": {
     "role": "venue",
@@ -5963,7 +7197,10 @@
     "genres": [
       "West Coast Swing"
     ],
-    "lastSeen": "2026-08-21"
+    "lastSeen": "2026-08-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "tipdi_dancecamps": {
     "role": "promoter",
@@ -5976,7 +7213,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-07-18"
+    "lastSeen": "2026-07-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "titanicsurmer.pt": {
     "role": "promoter",
@@ -5990,7 +7230,10 @@
       "Blues",
       "Forró"
     ],
-    "lastSeen": "2026-05-20"
+    "lastSeen": "2026-05-20",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "top_floor_lisboa": {
     "role": "other",
@@ -6007,7 +7250,10 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-03-21"
+    "lastSeen": "2026-03-21",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "tormalinapbforrofest": {
     "role": "promoter",
@@ -6021,7 +7267,10 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-11-08"
+    "lastSeen": "2026-11-08",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "tradidancas": {
     "role": "other",
@@ -6032,7 +7281,10 @@
       "TRADIDANÇAS"
     ],
     "genres": [],
-    "lastSeen": "2026-07-29"
+    "lastSeen": "2026-07-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "tributodjangolisboa": {
     "role": "promoter",
@@ -6043,7 +7295,10 @@
       "Má Lingua"
     ],
     "genres": [],
-    "lastSeen": "2026-12-29"
+    "lastSeen": "2026-12-29",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "tropicavana_bar": {
     "role": "promoter",
@@ -6064,7 +7319,10 @@
       "Salsa Cubana",
       "Latinas"
     ],
-    "lastSeen": "2026-12-01"
+    "lastSeen": "2026-12-01",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "tropicodedanca": {
     "role": "promoter",
@@ -6082,13 +7340,15 @@
       "Samba",
       "Tango"
     ],
-    "lastSeen": "2026-07-11"
+    "lastSeen": "2026-07-11",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "udancesocialset": {
     "role": "promoter",
     "socials": {
-      "instagram": "https://www.instagram.com/udancesocialset/",
-      "website": "https://localhost"
+      "instagram": "https://www.instagram.com/udancesocialset/"
     },
     "venues": [
       "U Dance School",
@@ -6104,7 +7364,10 @@
       "Salsa Cubana",
       "Merengue"
     ],
-    "lastSeen": "2026-12-13"
+    "lastSeen": "2026-12-13",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "uniaosetubalense": {
     "role": "other",
@@ -6117,7 +7380,10 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-12-05"
+    "lastSeen": "2026-12-05",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "vacubalisboa": {
     "role": "promoter",
@@ -6137,7 +7403,10 @@
       "Bolero",
       "Salsa Cubana"
     ],
-    "lastSeen": "2026-12-18"
+    "lastSeen": "2026-12-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "vai.danca": {
     "role": "other",
@@ -6150,7 +7419,10 @@
     "genres": [
       "Salsa"
     ],
-    "lastSeen": "2026-02-26"
+    "lastSeen": "2026-02-26",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "vivaosambalisboa": {
     "role": "promoter",
@@ -6163,7 +7435,10 @@
     "genres": [
       "Samba"
     ],
-    "lastSeen": "2026-08-14"
+    "lastSeen": "2026-08-14",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "wajirosdelisboa": {
     "role": "promoter",
@@ -6179,7 +7454,10 @@
       "Salsa",
       "Semba"
     ],
-    "lastSeen": "2026-09-18"
+    "lastSeen": "2026-09-18",
+    "sources": [
+      "pasdedeux"
+    ]
   },
   "what_a_waste_lx": {
     "role": "other",
@@ -6192,6 +7470,9 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-05-30"
+    "lastSeen": "2026-05-30",
+    "sources": [
+      "pasdedeux"
+    ]
   }
 }

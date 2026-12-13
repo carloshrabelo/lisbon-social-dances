@@ -1,4 +1,6 @@
 import DOMPurify from 'dompurify'
+import { genreColorClasses } from '../../components/ui/genreColors'
+import { genreSpansInText } from '../../domain/parseGenres'
 
 const HAS_TAGS = /<[a-z][\s\S]*>/i
 
@@ -20,6 +22,7 @@ export type DescriptionLabels = {
  * - Sanitiza com DOMPurify (sem scripts, estilos, iframes…).
  * - URLs soltas e @perfis viram links; todos abrem em nova aba.
  * - Link cujo texto é a própria URL ganha um rótulo curto (ver `friendlyLinkText`).
+ * - Os estilos que o app reconhece no texto viram tags com a cor do gênero (ver `tagGenres`).
  */
 export function renderDescription(raw: string, labels: DescriptionLabels): string {
   // Sem suporte a DOMPurify, ele devolveria a entrada sem sanitizar: mostra só o texto.
@@ -36,6 +39,7 @@ export function renderDescription(raw: string, labels: DescriptionLabels): strin
   })
 
   linkifyTextNodes(fragment)
+  tagGenres(fragment)
 
   for (const anchor of fragment.querySelectorAll('a')) {
     anchor.setAttribute('target', '_blank')
@@ -106,6 +110,34 @@ export function friendlyLinkText(href: string, labels: DescriptionLabels): strin
   if (segments.length === 0) return host
   const short = `${host}/${segments.join('/')}`
   return short.length <= 32 ? short : `${host}/…`
+}
+
+/** Classe da tag de estilo no meio do texto: a cor do gênero, como os chips, na altura da linha. */
+const GENRE_TAG = 'rounded-md px-1 py-px font-bold whitespace-nowrap'
+
+/** Estilos reconhecidos no texto (genreSpansInText), fora dos links, viram tags coloridas. */
+function tagGenres(root: DocumentFragment) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  const textNodes: Text[] = []
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.parentElement?.closest('a')) textNodes.push(node as Text)
+  }
+  for (const node of textNodes) {
+    const spans = genreSpansInText(node.data)
+    if (spans.length === 0) continue
+    const parts: (string | HTMLElement)[] = []
+    let last = 0
+    for (const { start, end, genre } of spans) {
+      parts.push(node.data.slice(last, start))
+      const tag = document.createElement('span')
+      tag.className = `${GENRE_TAG} ${genreColorClasses(genre)}`
+      tag.textContent = node.data.slice(start, end)
+      parts.push(tag)
+      last = end
+    }
+    parts.push(node.data.slice(last))
+    node.replaceWith(...parts.filter((part) => part !== ''))
+  }
 }
 
 function linkifyTextNodes(root: DocumentFragment) {

@@ -11,7 +11,12 @@ describe('descriptionTokens', () => {
   })
 
   it('preço: valores da tabela, valor com bebida e frase de gratuito', () => {
-    expect(summary('🎟️ 10€ | 8€ sócios')).toEqual(['price:10€ | 8€'])
+    expect(summary('🎟️ 10€ | 8€ sócios')).toEqual(['price:10€ | 8€ sócios'])
+    expect(summary('🎟️ 10€ | 8€ sócios | 12€ na porta')).toEqual(['price:10€ | 8€ sócios | 12€ na porta'])
+    expect(summary('🎟️ 10€ | 12€ (porta).')).toEqual(['price:10€ | 12€ (porta)'])
+    // Frase longa depois do valor não é o preço.
+    expect(summary('🎟️ 10€ | 12€ e o estacionamento fica na rua de trás')).toEqual(['price:10€ | 12€'])
+    expect(summary('🎟️ 10€ | 12€ na porta. Estacionamento na rua de trás')).toEqual(['price:10€ | 12€ na porta'])
     expect(summary('🍷 10€ inclui uma bebida')).toEqual(['price:10€ inclui uma bebida'])
     expect(summary('🎟️ Entrada grátis!')).toEqual(['price:Entrada grátis'])
     // Um valor só, sem bebida: o app não lê na descrição.

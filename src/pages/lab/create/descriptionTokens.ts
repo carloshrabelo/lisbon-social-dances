@@ -33,7 +33,17 @@ const DRINK = /\b(?:gets you|includes?|including|inclui|com|with)\b.*\b(?:beer|d
 const FREE =
   /\b(?:(?:entrada|entry|entrance)\s*:?\s*(?:gr[aá]tis|gratuit[ao]|livre|free)|free\s+(?:entry|entrance|admission|to\s+attend|community)|(?:price|pre[cç]o)\s*:?\s*(?:gr[aá]tis|gratuit[ao]|free))\b/iu
 
-/** Trecho do preço na linha que o app lê: dos valores (tabela), do valor até a bebida, ou a frase de gratuito. */
+/**
+ * O que qualifica o último valor ("12€ na porta", "9€ (porta)", "10€ sócios"): até 4 palavras antes de
+ * um ponto, "!", "?", ";" ou outra coluna. Devolve quantos caracteres entram no chip (0 se não há).
+ */
+function priceQualifier(rest: string): number {
+  const tail = rest.match(/^[^.!?;|]*/)![0].trimEnd()
+  const words = tail.match(/[\p{L}\p{N}]+/gu) ?? []
+  return words.length > 0 && words.length <= 4 ? tail.length : 0
+}
+
+/** Trecho do preço na linha que o app lê: dos valores (tabela) com o que qualifica o último, do valor até a bebida, ou a frase de gratuito. */
 function priceSpan(line: string): [number, number] | undefined {
   if (!priceFromDescription(line)) return undefined
   const amounts = [...line.matchAll(EURO)]
@@ -42,7 +52,8 @@ function priceSpan(line: string): [number, number] | undefined {
   if (first && last) {
     const end = last.index + last[0].length
     const drink = amounts.length === 1 ? line.slice(end).match(DRINK) : null
-    return [first.index, drink ? end + drink.index! + drink[0].length : end]
+    if (drink) return [first.index, end + drink.index! + drink[0].length]
+    return [first.index, end + priceQualifier(line.slice(end))]
   }
   const free = line.match(FREE)
   if (free) return [free.index!, free.index! + free[0].length]

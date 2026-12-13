@@ -1190,7 +1190,7 @@
     "lastSeen": "2026-10-22"
   },
   "rolezouk": {
-    "role": "other",
+    "role": "promoter",
     "socials": {
       "instagram": "https://www.instagram.com/rolezouk/"
     },
@@ -1198,10 +1198,9 @@
       "The Dog House"
     ],
     "genres": [
-      "Kizomba",
-      "Urban Kiz",
       "Zouk"
     ],
+    "genresFixed": true,
     "lastSeen": "2026-12-04"
   },
   "roteiro.zoukbrasileiro": {

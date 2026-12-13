@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ALIAS } from './genres'
-import { genresInText, genresInTitleWords, parseGenres } from './parseGenres'
+import { genreSpansInText, genresInText, genresInTitleWords, parseGenres } from './parseGenres'
 
 describe('parseGenres', () => {
   it.each([
@@ -129,5 +129,29 @@ describe('genresInText ignora links', () => {
 describe('famílias American e Salão', () => {
   it('não são procuradas em texto corrido ("Salão Lua", "American bar"); os estilos delas, sim', () => {
     expect(genresInText('Baile no Salão Lua, com Tango e Blues no American bar')).toEqual(['Blues', 'Tango'])
+  })
+})
+
+describe('genreSpansInText', () => {
+  const spans = (text: string) => genreSpansInText(text).map(({ start, end, genre }) => `${text.slice(start, end)}→${genre}`)
+
+  it('onde está cada estilo, com qualquer caixa, o mais longo primeiro', () => {
+    expect(spans('Aula de salsa cubana, depois Salsa e West Coast Swing')).toEqual([
+      'salsa cubana→Salsa Cubana',
+      'Salsa→Salsa',
+      'West Coast Swing→West Coast Swing',
+    ])
+  })
+
+  it('outras grafias, sem conjuntos genéricos, links nem @perfis', () => {
+    expect(spans('UrbanKiz e Cuban Salsa; músicas latinas; @salsa_lx https://x.pt/bachata/')).toEqual([
+      'UrbanKiz→Urban Kiz',
+      'Cuban Salsa→Salsa Cubana',
+    ])
+  })
+
+  it('reconhece os mesmos estilos que genresInText', () => {
+    const text = 'Festa de Kizomba, Bachata e Forró com aula de Zouk'
+    expect([...new Set(genreSpansInText(text).map((span) => span.genre))].sort()).toEqual([...genresInText(text)].sort())
   })
 })

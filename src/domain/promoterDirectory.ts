@@ -7,7 +7,7 @@ import { extractPromoters, type Role, ROLES } from './promoters'
 // scripts/promoters-update.mjs, como o venues.json. Uma entrada por perfil do Instagram, com o papel
 // (promotor, DJ, professor, local, outro), redes sociais, locais e estilos (sem a lista de eventos).
 // Edição à mão: `name`, `role`, redes e `aliases` (grafias erradas do mesmo perfil, que passam a
-// contar como ele) ficam como estão; o script só acrescenta.
+// contar como ele) ficam como estão; o script só acrescenta. Estilos corrigidos à mão: `genresFixed`.
 
 export const SOCIAL_KINDS = ['instagram', 'facebook', 'tiktok', 'youtube', 'linktree', 'whatsapp', 'website'] as const
 export type SocialKind = (typeof SOCIAL_KINDS)[number]
@@ -29,6 +29,8 @@ export type PromoterEntry = {
   venues: string[]
   /** Estilos dos eventos dele, do mais frequente para o menos. */
   genres: string[]
+  /** Estilos corrigidos à mão (ex.: só o que a pessoa faz, não tudo o que a festa tem): o script não acrescenta. */
+  genresFixed?: true
   /** Último dia (Lisboa) em que apareceu num evento. */
   lastSeen: string
 }
@@ -141,14 +143,16 @@ function combine(base: PromoterEntry, extra: PromoterEntry): PromoterEntry {
     ...(aliases.length > 0 ? { aliases } : {}),
     socials: { ...extra.socials, ...base.socials },
     venues: [...new Set([...base.venues, ...extra.venues])],
-    genres: [...new Set([...base.genres, ...extra.genres])],
+    genres: base.genresFixed ? base.genres : [...new Set([...base.genres, ...extra.genres])],
+    ...(base.genresFixed ? { genresFixed: true as const } : {}),
     lastSeen: extra.lastSeen > base.lastSeen ? extra.lastSeen : base.lastSeen,
   }
 }
 
 /**
  * Junta o que foi encontrado agora com o arquivo: não apaga ninguém; nome, foto, papel, redes e aliases já
- * gravados (inclusive à mão) ficam; locais e estilos novos entram depois dos já conhecidos; lastSeen
+ * gravados (inclusive à mão) ficam; locais e estilos novos entram depois dos já conhecidos (estilos não,
+ * com `genresFixed`); lastSeen
  * avança. Um perfil listado em `aliases` de outro é incorporado a ele (e sai do arquivo).
  */
 export function mergePromoters(existing: PromoterDirectory, found: PromoterDirectory): PromoterDirectory {

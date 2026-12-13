@@ -129,28 +129,53 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
         {value && <code className="text-xs text-fg-muted">{value}</code>}
       </div>
       <CheckLine check={check} className="mt-1" />
-      {open && <PricePopover id={popoverId} initial={value} withTag={withTag} onPick={pick} />}
+      {open && (
+        <PriceForm
+          id={popoverId}
+          initial={value}
+          withTag={withTag}
+          onPick={pick}
+          className="absolute top-full left-0 z-30 mt-2 w-[min(28rem,calc(100vw-2rem))] rounded-2xl border-2 border-b-4 border-border bg-surface p-3 shadow-md"
+        />
+      )}
     </div>
   )
 }
 
-function PricePopover({
+/**
+ * O editor do preço (campo livre checado ao digitar + os formatos que o app entende): no popover do campo
+ * Preço e no balão do chip de preço da descrição (`target: 'description'`, onde o preço fica na descrição).
+ */
+export function PriceForm({
   id,
   initial,
   withTag,
   onPick,
+  target = 'title',
+  className = '',
 }: {
-  id: string
+  id?: string
   initial: string
   withTag: boolean
   onPick: (price: string) => void
+  /** Para onde vai o preço escolhido: o título (ou a descrição, se não couber) ou fica na descrição. */
+  target?: 'title' | 'description'
+  /** Moldura e posição (quem usa decide). */
+  className?: string
 }) {
   const [input, setInput] = useState(initial)
   const typed = input.trim()
-  const fits = fitsTitle(typed, withTag)
+  const inDescription = target === 'description'
+  const fits = !inDescription && fitsTitle(typed, withTag)
   const blocked = typed.includes(' • ')
-  const check: PriceCheck =
-    fits || blocked
+  const check: PriceCheck = inDescription
+    ? readsFromDescription(typed)
+      ? { level: 'ok', message: 'O app lê este preço na descrição.' }
+      : {
+          level: 'warning',
+          message: 'O app não lê esse formato na descrição (só tabela de valores "12€ | 10€", valor com bebida ou entrada grátis).',
+        }
+    : fits || blocked
       ? checkPrice(typed, withTag)
       : readsFromDescription(typed)
         ? { level: 'ok', message: 'Não cabe no título sem tag: vai para a descrição, onde o app o lê.' }
@@ -163,12 +188,7 @@ function PricePopover({
   const inputId = useId()
 
   return (
-    <div
-      id={id}
-      role="dialog"
-      aria-label="Preço"
-      className="absolute top-full left-0 z-30 mt-2 w-[min(28rem,calc(100vw-2rem))] space-y-3 rounded-2xl border-2 border-b-4 border-border bg-surface p-3 shadow-md"
-    >
+    <div id={id} role="dialog" aria-label="Preço" className={`space-y-3 ${className}`}>
       <div className="space-y-1">
         <label htmlFor={inputId} className="text-sm font-semibold">
           Valor ou texto do preço
@@ -198,7 +218,7 @@ function PricePopover({
               onClick={() => onPick(typed)}
               className="cursor-pointer rounded-lg px-2 py-1 text-sm font-semibold text-brand hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {fits || blocked ? `Usar “${typed}”` : `Pôr “${typed}” na descrição`}
+              {inDescription || fits || blocked ? `Usar “${typed}”` : `Pôr “${typed}” na descrição`}
             </button>
           </div>
         )}

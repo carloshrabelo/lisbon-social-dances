@@ -7,6 +7,8 @@ import {
   insertChip,
   removeChips,
   renderDescription,
+  replaceChip,
+  unlinkVenue,
   serializeDescription,
 } from './descriptionDom'
 
@@ -54,6 +56,25 @@ describe('descrição com chips', () => {
     expect(again.hasAttribute('data-warn')).toBe(false)
     decorateChips(root, { titleHasTag: true, hasLocation: false })
     expect(latinas.hasAttribute('data-warn')).toBe(false)
+  })
+
+  it('editar um chip troca o texto, que volta a virar chip; vazio tira o chip', () => {
+    const root = editor('Aula de salsa às 21h com @prof_rui')
+    const [style, profile] = root.querySelectorAll<HTMLElement>('[data-style-chip]')
+    replaceChip(root, style, 'bachata')
+    chipifyDescription(root, null)
+    expect(chipTags(root)).toEqual(['Bachata', 'prof_rui'])
+    replaceChip(root, profile, '')
+    expect(serializeDescription(root)).toBe('Aula de bachata às 21h com ')
+  })
+
+  it('desvincular o local tira o 📍 da linha e deixa o texto, sem chip', () => {
+    const root = editor('Festa\n📍 Clube Recreativo do Exemplo, Rua Exemplo 10, 1100-000 Lisboa\nFim')
+    const chip = root.querySelector<HTMLElement>('[data-kind=venue]')!
+    unlinkVenue(root, chip)
+    expect(serializeDescription(root)).toBe('Festa\nClube Recreativo do Exemplo, Rua Exemplo 10, 1100-000 Lisboa\nFim')
+    chipifyDescription(root, null)
+    expect(root.querySelector('[data-kind=venue]')).toBeNull()
   })
 
   it('tira todos os chips de um estilo, sem deixar espaço duplo', () => {

@@ -42,6 +42,14 @@ describe('renderDescription', () => {
     ])
   })
 
+  it('os estilos reconhecidos viram tags com a cor do gênero; nos links e @perfis, não', () => {
+    const div = document.createElement('div')
+    div.innerHTML = render('Aula de salsa e festa de Kizomba com @bachata_lx\nhttps://site.pt/zouk')
+    const tags = [...div.querySelectorAll('span.rounded-md')].map((span) => span.textContent)
+    expect(tags).toEqual(['salsa', 'Kizomba'])
+    expect(div.textContent).toContain('Aula de salsa e festa de Kizomba com @bachata_lx')
+  })
+
   it('remove scripts, handlers e javascript:', () => {
     const html = render('<p onclick="x()">oi</p><script>alert(1)</script><a href="javascript:alert(1)">x</a>')
     expect(html).not.toMatch(/script|onclick|javascript:/)

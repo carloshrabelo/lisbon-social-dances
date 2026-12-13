@@ -64,6 +64,36 @@ export function genresInText(text: string): Genre[] {
   return GENRES.filter((genre) => found.has(genre))
 }
 
+/** Um estilo citado num texto livre: onde está e qual é. */
+export type GenreSpan = { start: number; end: number; genre: Genre }
+
+// Os estilos procurados em texto corrido (os de genresInText), do mais longo para o mais curto, com as
+// outras grafias: "UrbanKiz" e "Cuban Salsa".
+const SPAN_TERMS: { genre: Genre; term: string }[] = [
+  ...GENRES.filter((genre) => !NOT_IN_TEXT.has(genre)).map((genre) => ({ genre, term: genre })),
+  { genre: 'Urban Kiz' as Genre, term: 'UrbanKiz' },
+  { genre: 'Salsa Cubana' as Genre, term: 'Cuban Salsa' },
+].sort((a, b) => byLengthDesc(a.term, b.term))
+const SPAN_PATTERN = new RegExp(
+  `(?<![\\p{L}\\p{N}])(?:${SPAN_TERMS.map(({ term }) => escapeRegExp(term).replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`,
+  'giu',
+)
+const SPAN_GENRE = new Map(SPAN_TERMS.map(({ genre, term }) => [term.toUpperCase(), genre]))
+
+/**
+ * Onde estão, num texto livre, os estilos que genresInText reconhece (mesmas regras: nome inteiro, o
+ * mais longo primeiro, sem os conjuntos genéricos). Links e @perfis não contam ("@salsa_lx").
+ */
+export function genreSpansInText(text: string): GenreSpan[] {
+  const spans: GenreSpan[] = []
+  for (const match of text.normalize('NFC').matchAll(SPAN_PATTERN)) {
+    const genre = SPAN_GENRE.get(match[0].replace(/\s+/g, ' ').toUpperCase())
+    const word = text.slice(Math.max(text.lastIndexOf(' ', match.index - 1), text.lastIndexOf('\n', match.index - 1)) + 1, match.index + 1)
+    if (genre && !/^(?:https?:\/\/|www\.|@)/i.test(word)) spans.push({ start: match.index, end: match.index + match[0].length, genre })
+  }
+  return spans
+}
+
 /** Sem acento e em maiúsculas: "Forrozeira" e "Forró" comparam como FORROZEIRA e FORRO. */
 const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()
 

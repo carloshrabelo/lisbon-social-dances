@@ -45,7 +45,7 @@ describe('o que vira chip nos exemplos', () => {
   it('Festa social: estilos, @, local e preço', () => {
     expect(kinds(DESCRIPTION_SAMPLES[0].text)).toEqual({
       style: ['Salsa', 'Bachata', 'Kizomba', 'Bachata', 'Salsa'],
-      price: ['10€ | 8€ sócios | 12€'],
+      price: ['10€ | 8€ sócios | 12€ na porta'],
       profile: ['@noites_latinas_lx', '@prof_ana_bachata', '@prof_rui', '@dj_latino', '@dj_kizzy'],
       venue: ['Clube Recreativo do Exemplo, Rua Exemplo 10, 1100-000 Lisboa'],
     })

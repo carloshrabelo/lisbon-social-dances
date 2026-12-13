@@ -202,19 +202,54 @@ export function decorateChips(root: HTMLElement, { titleHasTag, hasLocation }: {
   }
 }
 
+/** Tira o chip do texto (e o espaço que sobraria). */
+function detachChip(chip: HTMLElement) {
+  const prev = chip.previousSibling
+  const next = chip.nextSibling
+  chip.remove()
+  if (next instanceof Text && next.data.startsWith(ANCHOR)) next.deleteData(0, 1)
+  if (next instanceof Text && (!(prev instanceof Text) || /\s$/.test(prev.data) || prev.data === '') && /^[ \u00a0]/.test(next.data))
+    next.deleteData(0, 1)
+}
+
 /** Tira todos os chips do estilo (e o espaço que sobraria). */
 export function removeChips(root: HTMLElement, tag: string) {
   for (const chip of root.querySelectorAll<HTMLElement>(`[${CHIP_ATTR}]`)) {
-    if (chip.dataset.kind !== 'style' || !sameTag(chip.dataset.tag ?? '', tag)) continue
-    const prev = chip.previousSibling
-    const next = chip.nextSibling
-    chip.remove()
-    if (next instanceof Text && next.data.startsWith(ANCHOR)) next.deleteData(0, 1)
-    if (next instanceof Text && (!(prev instanceof Text) || /\s$/.test(prev.data) || prev.data === '') && /^[ \u00a0]/.test(next.data))
-      next.deleteData(0, 1)
+    if (chip.dataset.kind === 'style' && sameTag(chip.dataset.tag ?? '', tag)) detachChip(chip)
   }
   root.normalize()
   anchorChips(root)
+}
+
+/**
+ * Troca o chip pelo texto editado (que volta a virar chip no próximo chipifyDescription, se ainda for
+ * estilo, @, preço ou local). Texto vazio tira o chip.
+ */
+export function replaceChip(root: HTMLElement, chip: HTMLElement, text: string) {
+  if (text) {
+    chip.replaceWith(text)
+  } else detachChip(chip)
+  root.normalize()
+  anchorChips(root)
+}
+
+/**
+ * Desvincula o local: tira o 📍 da linha do chip (é ele que faz o trecho ser lido como local, aqui e no
+ * app) e deixa o texto como estava, sem chip.
+ */
+export function unlinkVenue(root: HTMLElement, chip: HTMLElement) {
+  for (let node = chip.previousSibling; node; node = node.previousSibling) {
+    if (!(node instanceof Text)) continue
+    const pin = node.data.lastIndexOf('📍')
+    const lineStart = node.data.lastIndexOf('\n')
+    if (pin > lineStart) {
+      // O espaço logo depois do alfinete sai junto ("📍 Clube" → "Clube").
+      node.deleteData(pin, '📍'.length + (node.data.charAt(pin + '📍'.length) === ' ' ? 1 : 0))
+      break
+    }
+    if (lineStart >= 0) break
+  }
+  replaceChip(root, chip, chip.dataset.text ?? '')
 }
 
 /** Acrescenta uma linha no fim do texto. */

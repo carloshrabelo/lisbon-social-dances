@@ -134,6 +134,14 @@ describe('mergePromoters', () => {
     })
   })
 
+  it('estilos corrigidos à mão (genresFixed) não ganham os dos eventos', () => {
+    const merged = mergePromoters(
+      { rolezouk: entry({ genres: ['Zouk'], genresFixed: true }) },
+      { rolezouk: entry({ genres: ['Kizomba', 'Zouk'], lastSeen: '2026-02-01' }) },
+    )
+    expect(merged.rolezouk).toMatchObject({ genres: ['Zouk'], genresFixed: true, lastSeen: '2026-02-01' })
+  })
+
   it('incorpora os aliases ao perfil certo (do arquivo e do que foi encontrado)', () => {
     const merged = mergePromoters(
       {

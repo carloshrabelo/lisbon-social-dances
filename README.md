@@ -182,6 +182,7 @@ Recursos extras, escondidos do público, ficam atrás de flags no `localStorage`
 | Flag | O que mostra |
 | --- | --- |
 | `editor` | Nos detalhes do evento, abaixo de "Abrir no mapa": botão **Editar no calendário**, que abre o evento original no Google Agenda. |
+| `lab` | **Lab** no menu (barra de baixo no celular, barra lateral no desktop) em qualquer página, não só dentro do /lab. |
 
 | Switch no /lab | `ff:editor` nos detalhes |
 |---|---|
@@ -190,7 +191,7 @@ Recursos extras, escondidos do público, ficam atrás de flags no `localStorage`
 Todas começam desligadas, em dev e em produção. Para ligar ou desligar neste aparelho:
 
 - **No /lab**: um switch por flag, no topo da página.
-- **Pelo console do navegador** (vale na próxima abertura dos detalhes):
+- **Pelo console do navegador** (troque `editor` pelo nome da flag; vale no próximo render de quem usa, como abrir os detalhes ou mudar de página):
 
 ```js
 // Liga

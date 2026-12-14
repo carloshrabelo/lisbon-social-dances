@@ -379,3 +379,11 @@ describe('profileNames', () => {
     expect(rankedRoles(entry('venue'))).toEqual(['venue'])
   })
 })
+
+describe('promoters.json', () => {
+  it('quem é professor e DJ tem professor como papel principal', () => {
+    const entries = Object.entries(directory as Record<string, PromoterEntry>)
+    const djFirst = entries.filter(([, entry]) => entry.role === 'dj' && entry.otherRoles?.includes('teacher')).map(([key]) => key)
+    expect(djFirst).toEqual([])
+  })
+})

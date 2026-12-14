@@ -75,4 +75,10 @@ describe('fillFromDescription', () => {
     const result = fillFromDescription({ ...defaults, name: 'Meu nome' }, fields, defaults, true)
     expect(result.filled).toEqual(['name', 'date', 'startTime', 'location'])
   })
+  it('pelo botão, mantendo o nome: troca os outros; o nome só se estiver vazio', () => {
+    const kept = fillFromDescription({ ...defaults, name: 'Meu nome', location: 'Outro' }, fields, defaults, true, ['name'])
+    expect(kept.filled).toEqual(['date', 'startTime', 'location'])
+    expect(kept.draft).toMatchObject({ name: 'Meu nome', location: 'Lux' })
+    expect(fillFromDescription(defaults, fields, defaults, true, ['name']).draft.name).toBe('Festa')
+  })
 })

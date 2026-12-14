@@ -152,6 +152,10 @@ describe('namedPeople', () => {
     expect(names('🎧 DJ Oksi @ksuh_oh\nDJs convidados\nCom DJ\nDJs: @a @b\nmúsica com dj residente')).toEqual([])
   })
 
+  it('nome como rótulo do @ ("DJ Ray (@raydjmusic)"): o perfil já diz quem é', () => {
+    expect(names('Som com DJ Ray (@raydjmusic) e DJ Di Love ( @diogopto )')).toEqual([])
+  })
+
   it('extractPromoters junta os nomes, sem repetição', () => {
     expect(extractPromoters('DJ Rigueira – Pista Afro\nMais tarde DJ Rigueira de novo').named).toEqual([{ name: 'Rigueira', role: 'dj' }])
   })

@@ -37,6 +37,17 @@ export type LabTool = LabPage & {
   tabs?: readonly (LabPage & { label: string })[]
 }
 
+/**
+ * Editar evento (/edit/<id>): página do laboratório sem card no índice; abre pelo "Editar" nos detalhes de um
+ * evento (com a flag editor).
+ */
+export const LAB_EDIT_EVENT: LabPage = {
+  path: '/edit/:id',
+  title: 'Editar evento',
+  description: 'Editar um evento com prévia do card',
+  load: () => import('./create/EditEvent'),
+}
+
 export const LAB_TOOLS = [
   {
     path: '/new',

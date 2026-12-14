@@ -60,6 +60,8 @@ export const pt = {
     description: 'Descrição',
     openInMaps: 'Abrir no mapa',
     editInCalendar: 'Editar no calendário',
+    edit: 'Editar evento',
+    duplicate: 'Duplicar evento',
     instagramPost: 'Ver no Instagram',
     share: 'Compartilhar',
     copied: 'Copiado',

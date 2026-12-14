@@ -5,6 +5,7 @@ import {
   checkPrice,
   descriptionPriceSuggestions,
   draftAsText,
+  draftFromEvent,
   draftPrice,
   draftStyles,
   draftSummary,
@@ -12,6 +13,8 @@ import {
   emptyDraft,
   type EventDraft,
   googleCalendarCreateUrl,
+  pickTitleStyle,
+  withName,
   placeStyle,
   priceSuggestions,
   readsFromDescription,
@@ -185,5 +188,61 @@ describe('descriptionPriceSuggestions', () => {
     expect(prices).toContain('Gratuito')
     expect(prices).not.toContain('10€ ou 8€ ou 12€')
     expect(prices.every(readsFromDescription)).toBe(true)
+  })
+})
+
+describe('draftFromEvent (Duplicar)', () => {
+  const roundTrip = (patch: Partial<EventDraft>) => {
+    const original = draft({ calendar: 'pasdedeux', ...patch })
+    const gcal = draftToGCalEvent(original)
+    if (!gcal) throw new Error('rascunho inválido')
+    return { original, copy: draftFromEvent(toDanceEvent(gcal)) }
+  }
+
+  it('o rascunho volta igual: tag, nome, preço, dia, horário que vira a noite, local e descrição', () => {
+    const { original, copy } = roundTrip({ description: 'Aula às 21h\nCom DJ @diogopto' })
+    expect(copy).toEqual(original)
+  })
+
+  it('estilo no nome não vira tag; preço só na descrição fica nela; local do 📍 fica na descrição', () => {
+    const { copy } = roundTrip({
+      tags: [],
+      name: 'Noite de Kizomba',
+      price: '',
+      location: '',
+      description: '📍 Aerlis, Rua X 1, Lisboa\nPreço: 5€',
+    })
+    expect([copy.tags, copy.name, copy.price, copy.location]).toEqual([[], 'Noite de Kizomba', '', ''])
+    expect(copy.description).toBe('📍 Aerlis, Rua X 1, Lisboa\nPreço: 5€')
+  })
+
+  it('dia inteiro e cancelado', () => {
+    const { original, copy } = roundTrip({ allDay: true, status: 'cancelled' })
+    expect([copy.allDay, copy.status, copy.date]).toEqual([true, 'cancelled', original.date])
+  })
+})
+
+describe('pickTitleStyle (prefixo do nome)', () => {
+  const base = draft({ tags: [], name: 'Festa' })
+  it('sem nada: vira a tag; somando, se combinar; senão troca', () => {
+    expect(pickTitleStyle(base, 'Salsa')).toEqual({ tags: ['Salsa'] })
+    expect(pickTitleStyle({ ...base, tags: ['Salsa'] }, 'SBK')).toEqual({ tags: ['Salsa', 'SBK'] })
+    expect(pickTitleStyle({ ...base, tags: ['Salsa'] }, 'Tango')).toEqual({ tags: ['Tango'] })
+  })
+  it('estilo do nome fica preso: só soma o que combina; o resto é recusado (nada vai para a descrição)', () => {
+    const named = { ...base, name: 'Noite de Salsa' }
+    expect(pickTitleStyle(named, 'SBK')).toEqual({ tags: ['SBK'] })
+    expect(pickTitleStyle(named, 'Bachata')).toEqual({ reason: 'Não forma tag com Salsa (no nome)' })
+    expect(pickTitleStyle(named, 'Tango')).toEqual({ reason: 'Não forma tag com Salsa (no nome)' })
+  })
+})
+
+describe('withName', () => {
+  it('estilo no nome tira do prefixo o escolhido que não combina; o que combina fica', () => {
+    const base = draft({ tags: ['Tango'], name: '' })
+    expect(withName(base, 'Noite de Kizomba').tags).toEqual([])
+    expect(withName({ ...base, tags: ['SBK'] }, 'Noite de Kizomba').tags).toEqual(['SBK'])
+    expect(withName(base, 'Noite especial').tags).toEqual(['Tango'])
+    expect(withName(base, 'Noite de Kizomba').description).toBe(base.description)
   })
 })

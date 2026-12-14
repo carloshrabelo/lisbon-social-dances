@@ -1,7 +1,7 @@
 import type { RouteObject } from 'react-router'
 import type { RouteHandle } from '../../app'
 import { LegacyRedirect } from '../../components/LegacyRedirect'
-import { LAB_INDEX, LAB_REDIRECTS, LAB_TOOLS, type LabPage } from './registry'
+import { LAB_EDIT_EVENT, LAB_INDEX, LAB_REDIRECTS, LAB_TOOLS, type LabPage } from './registry'
 
 /** Handle das rotas do laboratório: o título do Header e a página, que o LabLayout usa para o <head>. */
 export type LabHandle = RouteHandle & { lab: LabPage }
@@ -23,6 +23,7 @@ export const labRoutes: RouteObject[] = [
     lazy: { Component: async () => (await import('./LabLayout')).default },
     children: [
       { path: relative(LAB_INDEX.path), handle: handle(LAB_INDEX), lazy: lazy(LAB_INDEX) },
+      { path: relative(LAB_EDIT_EVENT.path), handle: handle(LAB_EDIT_EVENT), lazy: lazy(LAB_EDIT_EVENT) },
       ...LAB_TOOLS.map((tool): RouteObject => {
         const tabs: readonly LabPage[] = 'tabs' in tool ? tool.tabs : []
         if (tabs.length === 0) return { path: relative(tool.path), handle: handle(tool), lazy: lazy(tool) }

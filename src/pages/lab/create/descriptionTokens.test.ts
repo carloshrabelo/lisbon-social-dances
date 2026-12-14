@@ -30,4 +30,9 @@ describe('descriptionTokens', () => {
     expect(summary('DJ @dj_lat', 10)).toEqual([])
     expect(summary('DJ @dj_lat ', 11)).toEqual(['profile:@dj_lat'])
   })
+
+  it('@ com ponto no meio: o ponto recém-digitado não fecha o chip', () => {
+    expect(summary('DJ @guima.', 10)).toEqual([])
+    expect(summary('DJ @guima. Hoje', 15)).toEqual(['profile:@guima'])
+  })
 })

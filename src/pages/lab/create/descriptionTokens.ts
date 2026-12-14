@@ -107,13 +107,15 @@ export function descriptionTokens(text: string, caret: number | null = null): To
   for (const match of text.matchAll(HANDLE)) {
     const start = match.index
     const end = start + match[0].length
-    if (caret !== null && caret >= start && caret <= end) continue
+    // O @ ainda sendo digitado; também "@guima." com o cursor depois do ponto (vem "rosario").
+    if (caret !== null && caret >= start && (caret <= end || (caret === end + 1 && text[end] === '.'))) continue
     if (free(start, end)) tokens.push({ start, end, text: match[0], kind: 'profile', tag: match[1].toLowerCase() })
   }
-  // Pessoas pelo nome antes dos estilos: "DJ Salsa King" é um DJ, não o estilo Salsa. O nome sendo
-  // digitado (cursor dentro ou no fim) ainda não vira chip.
+  // Pessoas pelo nome antes dos estilos: "DJ Salsa King" é um DJ, não o estilo Salsa. O nome na linha onde se
+  // está digitando (cursor nele ou depois dele) ainda não vira chip: "DJ Di" pode estar virando "DJ Di Love".
   for (const person of namedPeople(text)) {
-    if (caret !== null && caret >= person.start && caret <= person.end) continue
+    const lineEnd = text.indexOf('\n', person.end)
+    if (caret !== null && caret >= person.start && caret <= (lineEnd < 0 ? text.length : lineEnd)) continue
     if (free(person.start, person.end))
       tokens.push({ start: person.start, end: person.end, text: text.slice(person.start, person.end), kind: 'person', tag: person.role })
   }

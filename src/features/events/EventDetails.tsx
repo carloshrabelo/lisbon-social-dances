@@ -3,12 +3,14 @@ import {
   CalendarPlusIcon,
   CaretUpIcon,
   ClockIcon,
+  CopyIcon,
   MapPinIcon,
   NavigationArrowIcon,
   PencilSimpleIcon,
   TicketIcon,
 } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { Chip } from '../../components/ui/Chip'
 import { OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
 import { Skeleton } from '../../components/ui/Skeleton'
@@ -127,19 +129,19 @@ export function EventDetails({
         </div>
       )}
 
-      {/* Só com a flag ff:editor (dev ou ?editor): abre o evento original no Google Agenda para editar.
-          Amarelo pontilhado e borda tracejada: avisa que é recurso de flag, não do app público. */}
-      {isFeatureEnabled('editor') && event.calendarUrl && (
-        <section aria-label={t.event.editInCalendar} className={`${FEATURE_FLAG_SURFACE} p-3`}>
-          <a
-            href={event.calendarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClassName('secondary', 'h-9 w-full px-3 text-xs')}
-          >
+      {/* Só com a flag ff:editor (dev ou ?editor): edita (/edit/<id>: o formulário com os dados do evento, que
+          leva ao Google Agenda) ou duplica (o /new abre com os dados deste evento). Amarelo pontilhado e borda tracejada: avisa que é
+          recurso de flag, não do app público. */}
+      {isFeatureEnabled('editor') && (
+        <section aria-label={t.event.editInCalendar} className={`${FEATURE_FLAG_SURFACE} flex gap-2 p-3`}>
+          <Link to={`/edit/${encodeURIComponent(event.id)}`} className={buttonClassName('secondary', 'h-9 flex-1 px-3 text-xs')}>
             <PencilSimpleIcon className="size-4" aria-hidden="true" />
-            {t.event.editInCalendar}
-          </a>
+            {t.event.edit}
+          </Link>
+          <Link to="/new" state={{ duplicateOf: event }} className={buttonClassName('secondary', 'h-9 flex-1 px-3 text-xs')}>
+            <CopyIcon className="size-4" aria-hidden="true" />
+            {t.event.duplicate}
+          </Link>
         </section>
       )}
 

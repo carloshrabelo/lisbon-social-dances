@@ -29,6 +29,7 @@ export type DescriptionLabels = {
  * - DJs e professores citados só pelo nome (sem @) ficam em destaque (ver `tagPeople`).
  * - Links de perfil do Instagram e do Facebook ganham o ícone da rede antes do texto.
  * - Link repetido entre parênteses logo depois do mesmo link ou da hashtag dele sai (ver `removeParenthesizedRepeats`).
+ * - "Nome (@perfil)" vira um link só, com o ícone e o nome (ver `nameProfileLinks`).
  */
 export function renderDescription(raw: string, labels: DescriptionLabels): string {
   // Sem suporte a DOMPurify, ele devolveria a entrada sem sanitizar: mostra só o texto.
@@ -59,6 +60,7 @@ export function renderDescription(raw: string, labels: DescriptionLabels): strin
   }
 
   removeParenthesizedRepeats(fragment)
+  nameProfileLinks(fragment)
   removeRepeatedLinkLines(fragment)
   // Depois dos links: "#Salsa (…/tags/salsa)" vira link inteiro antes de "Salsa" virar tag de estilo.
   tagPeople(fragment)
@@ -117,6 +119,50 @@ function removeParenthesizedRepeats(root: DocumentFragment) {
       before.data = textBefore
     }
     anchor.remove()
+  }
+}
+
+/** Palavras de papel antes do nome que ficam fora do link ("Aula com Ana (@ana)" → link "Ana"); "DJ" fica. */
+const ROLE_WORDS = new Set([
+  'professor',
+  'professora',
+  'professores',
+  'prof',
+  'prof.',
+  'aula',
+  'aulas',
+  'com',
+  'mais',
+  'info',
+  'info:',
+  'por',
+  'e',
+])
+// Nome antes do "(": palavras que começam com maiúscula ou número ("DJ Ray", "Espaço Baião", "Ray DJ Music").
+const NAME_BEFORE_PAREN = /((?:[\p{Lu}\p{N}][\p{L}\p{N}'’.&-]*[ \t]+)*[\p{Lu}\p{N}][\p{L}\p{N}'’.&-]*)[ \t]*\([ \t]*$/u
+
+/**
+ * "Nome (@perfil)", o formato do /new: o nome vira o texto do link do perfil (com o ícone da rede) e o "(@…)" sai;
+ * o @ fica no title. As palavras de papel no começo ("Aula com", "Professor") ficam fora do link.
+ */
+function nameProfileLinks(root: DocumentFragment) {
+  for (const anchor of [...root.querySelectorAll('a')]) {
+    if (!socialNetwork(anchor.href)) continue
+    const before = anchor.previousSibling
+    const after = anchor.nextSibling
+    if (!(before instanceof Text) || !(after instanceof Text) || !/^[ \t]*\)/.test(after.data)) continue
+    const match = before.data.match(NAME_BEFORE_PAREN)
+    if (!match) continue
+    const words = match[1].split(/[ \t]+/)
+    while (words.length > 1 && ROLE_WORDS.has(words[0].toLowerCase())) words.shift()
+    const name = words.join(' ')
+    if (ROLE_WORDS.has(name.toLowerCase())) continue
+    const handle = anchor.textContent?.trim() ?? ''
+    before.data = before.data.slice(0, before.data.length - match[0].length) + match[1].slice(0, match[1].length - name.length)
+    after.data = after.data.replace(/^[ \t]*\)/, '')
+    const icon = anchor.querySelector('svg')
+    anchor.replaceChildren(...(icon ? [icon] : []), name)
+    if (handle.startsWith('@')) anchor.title = handle
   }
 }
 

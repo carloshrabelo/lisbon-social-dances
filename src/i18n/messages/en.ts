@@ -56,6 +56,8 @@ export const en: Messages = {
     description: 'Description',
     openInMaps: 'Open in maps',
     editInCalendar: 'Edit in calendar',
+    edit: 'Edit event',
+    duplicate: 'Duplicate event',
     instagramPost: 'View on Instagram',
     share: 'Share',
     copied: 'Copied',

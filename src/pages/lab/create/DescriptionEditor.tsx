@@ -1,5 +1,4 @@
 import {
-  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -12,15 +11,22 @@ import {
   useState,
 } from 'react'
 import { buttonClassName } from '../../../components/ui/buttonStyles'
-import { ROLE_GROUP_ORDER, ROLE_GROUP_TITLE } from '../people/roleLabels'
 import {
   CHIP_ATTR,
   chipifyDescription,
   decorateChips,
   dropPoint,
+  formatDescription,
+  caretOffset,
+  placeCaret,
+  charBeforeCaret,
+  prefixBefore,
+  setPrefixBefore,
+  unlabelChip,
   appendLine,
   insertChip,
   isChip,
+  lineStart,
   moveChip,
   removeChips,
   renderDescription,
@@ -28,15 +34,18 @@ import {
   serializeDescription,
   unlinkVenue,
 } from './descriptionDom'
-import { mentionQuery, type Person, suggestPeople } from './mentions'
-import { FacebookLogoIcon, InstagramLogoIcon, MapPinIcon, XIcon } from '@phosphor-icons/react'
+import { mentionQuery, type Person, personByName, personText, suggestPeople } from './mentions'
+import { type PersonPrefix, splitNamed } from './personPrefix'
+import { MapPinIcon, XIcon } from '@phosphor-icons/react'
+import { PeopleList, PrefixPicker } from './PeopleList'
 import { MD_QUERY, useMediaQuery } from '../../../hooks/useMediaQuery'
 import { IconButton } from '../../../components/ui/Button'
-import venues from '../../../content/venues.json'
-import { createSearch } from '../../../lib/search'
+import { KNOWN_VENUES, searchVenues } from './venueSearch'
+import { FormatToolbar } from './FormatToolbar'
+import { StyleChoices } from './StyleChoices'
+import { type InlineFormat, type LineFormat, MARKER, toggleInline, toggleLines } from './whatsappFormat'
 import { PriceForm } from './PriceTag'
-import { matchingGroups, sameTag, tagGenres } from './styleTags'
-import { genreColorClasses, OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
+import { matchingGroups } from './styleTags'
 
 /** O que o formulário pode pedir ao editor: estilos e preço que não cabem no título vêm para cá. */
 export type DescriptionEditorHandle = {
@@ -73,12 +82,22 @@ type Floating = { x: number; y: number; text: string; className: string }
  * chips), o texto no campo e onde fica o balão (abaixo do chip, ou acima quando não
  * cabe embaixo: `bottom` é a distância até a borda de baixo da janela).
  */
-type Editing = { index: number; kind: string; value: string; left: number; top?: number; bottom?: number }
+type Editing = {
+  index: number
+  kind: string
+  value: string
+  /** Chip de @perfil: o prefixo do papel escrito logo antes dele ("DJ @x"). */
+  prefix?: PersonPrefix
+  left: number
+  top?: number
+  bottom?: number
+}
 
 /** Largura e altura (aproximada) do balão de edição de cada tipo, para caber na janela. */
 const EDITOR_SIZE: Record<string, { width: number; height: number }> = {
   price: { width: 448, height: 560 },
   profile: { width: 320, height: 330 },
+  person: { width: 320, height: 330 },
   style: { width: 360, height: 420 },
   venue: { width: 360, height: 360 },
   text: { width: 288, height: 130 },
@@ -99,12 +118,6 @@ function placeEditor(chip: HTMLElement, kind: string): Pick<Editing, 'left' | 't
     ...(below ? { top: rect.bottom + 6 } : { bottom: window.innerHeight - rect.top + 6 }),
   }
 }
-
-/** Locais com coordenadas (src/content/venues.json): a lista do chip de local, como no campo Local. */
-const KNOWN_VENUES = Object.keys(venues)
-
-/** Busca dos locais (src/lib/search): palavras em qualquer ordem, começo de palavra e erro de digitação. */
-const searchVenues = createSearch(KNOWN_VENUES, { fields: { venue: (venue) => venue }, primary: (venue) => venue })
 
 /** Nome de cada tipo de chip no balão de edição. */
 const KIND_NAME: Record<string, string> = { style: 'estilo', profile: 'pessoa', person: 'pessoa', price: 'preço', venue: 'local' }
@@ -174,7 +187,116 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
     setMention(null)
   }
 
+  /** Seleção dentro da descrição; sem ela, volta o foco ao último ponto do cursor (ou ao fim do texto). */
+  const editorSelection = (): { selection: Selection; range: Range } | null => {
+    const root = rootRef.current
+    const selection = document.getSelection()
+    if (!root || !selection) return null
+    if (selection.rangeCount && root.contains(selection.anchorNode)) return { selection, range: selection.getRangeAt(0) }
+    root.focus({ preventScroll: true })
+    if (lastOffset.current !== null) placeCaret(root, lastOffset.current)
+    else {
+      const end = document.createRange()
+      end.selectNodeContents(root)
+      end.collapse(false)
+      selection.removeAllRanges()
+      selection.addRange(end)
+    }
+    return { selection, range: selection.getRangeAt(0) }
+  }
+
+  /** Troca o trecho pelo texto (inserção do navegador: o Ctrl+Z desfaz e o onInput refaz os chips). */
+  const replaceWith = (selection: Selection, range: Range, text: string) => {
+    selection.removeAllRanges()
+    selection.addRange(range)
+    // O input que o insertText dispara é da barra, não digitação: vira um passo próprio no Desfazer.
+    fromToolbar.current = true
+    document.execCommand('insertText', false, text)
+    fromToolbar.current = false
+  }
+
+  /**
+   * Pessoa no cursor com o prefixo do papel ("DJ Ray (@raydjmusic)", ver personText), com espaço antes se estiver colado numa palavra. "Mais info:"
+   * só vale no começo da linha: abre uma linha nova se o cursor não estiver no começo de uma.
+   */
+  const insertPerson = (person: Person, prefix: PersonPrefix) => {
+    const root = rootRef.current
+    const current = editorSelection()
+    if (!root || !current) return
+    const before = charBeforeCaret(root)
+    const lead = prefix.lineStart ? (before && before !== '\n' ? '\n' : '') : before && !/\s/.test(before) ? ' ' : ''
+    replaceWith(current.selection, current.range, `${lead}${prefix.text}${personText(person, prefix.role === 'dj')} `)
+  }
+
+  /** Local na linha do 📍 (o que o app lê como local): numa linha nova se o cursor não estiver no começo de uma. */
+  const insertVenue = (venue: string) => {
+    const root = rootRef.current
+    const current = editorSelection()
+    if (!root || !current) return
+    const before = charBeforeCaret(root)
+    replaceWith(current.selection, current.range, `${before && before !== '\n' ? '\n' : ''}📍 ${venue}`)
+  }
+
+  /** Negrito, itálico…: marca a seleção; sem seleção, põe as duas marcas e o cursor entre elas. */
+  const formatInline = (format: InlineFormat) => {
+    const current = editorSelection()
+    if (!current) return
+    const { selection, range } = current
+    if (range.collapsed) {
+      const marker = MARKER[format]
+      replaceWith(selection, range, marker + marker)
+      for (let i = 0; i < marker.length; i++) selection.modify('move', 'backward', 'character')
+      return
+    }
+    const text = serializeDescription(range.cloneContents())
+    const next = toggleInline(text, format)
+    if (next !== text) replaceWith(selection, range, next)
+  }
+
+  /** Lista e citação: do começo da linha do cursor (ou da seleção) até o fim da seleção. */
+  const formatLines = (format: LineFormat) => {
+    const root = rootRef.current
+    const current = editorSelection()
+    if (!root || !current) return
+    const { selection, range } = current
+    const start = lineStart(root, range.startContainer, range.startOffset)
+    const lines = document.createRange()
+    lines.setStart(start.node, start.offset)
+    lines.setEnd(range.endContainer, range.endOffset)
+    replaceWith(selection, lines, toggleLines(serializeDescription(lines.cloneContents()), format))
+  }
+
+  /** Estilo da barra: chip no cursor (ou onde ele estava antes de abrir a lista, ou no fim). */
+  const insertStyle = (tag: string) => {
+    const root = rootRef.current
+    const current = editorSelection()
+    if (!root || !current) return
+    current.range.collapse(false)
+    insertChip(root, tag, current.range)
+    lastCaret.current = null
+    emit()
+  }
+
+  const insertEmoji = (emoji: string) => {
+    const current = editorSelection()
+    if (current) replaceWith(current.selection, current.range, emoji)
+  }
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Desfazer (Cmd/Ctrl+Z) e refazer (Cmd/Ctrl+Shift+Z ou Ctrl+Y) pelo histórico do editor.
+    const mod = event.ctrlKey || event.metaKey
+    const key = event.key.toLowerCase()
+    if (mod && !event.altKey && (key === 'z' || (key === 'y' && event.ctrlKey))) {
+      event.preventDefault()
+      travel(key === 'y' || event.shiftKey ? 1 : -1)
+      return
+    }
+    // Atalhos de negrito e itálico, como no WhatsApp Web.
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && /^[bi]$/i.test(event.key)) {
+      event.preventDefault()
+      formatInline(event.key.toLowerCase() === 'b' ? 'bold' : 'italic')
+      return
+    }
     if (!mention) return
     const move = (step: number) =>
       setMention({ ...mention, active: (mention.active + step + mention.people.length) % mention.people.length })
@@ -192,7 +314,9 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
   // Só na montagem: depois disso o DOM é a fonte (re-renderizar o texto mexeria no cursor).
   const initial = useRef(initialValue)
   useLayoutEffect(() => {
-    if (rootRef.current) renderDescription(rootRef.current, initial.current)
+    if (!rootRef.current) return
+    renderDescription(rootRef.current, initial.current)
+    formatDescription(rootRef.current)
   }, [])
 
   useEffect(() => {
@@ -201,10 +325,15 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
 
   // Último ponto do cursor na descrição: o estilo escolhido no campo "Estilos" entra ali (senão, no fim).
   const lastCaret = useRef<Range | null>(null)
+  // O mesmo ponto em caracteres do texto: continua certo quando os chips dividem os nós (ao sair do campo).
+  const lastOffset = useRef<number | null>(null)
   useEffect(() => {
     const onSelection = () => {
       const selection = document.getSelection()
-      if (selection?.rangeCount && rootRef.current?.contains(selection.anchorNode)) lastCaret.current = selection.getRangeAt(0).cloneRange()
+      if (selection?.rangeCount && rootRef.current?.contains(selection.anchorNode)) {
+        lastCaret.current = selection.getRangeAt(0).cloneRange()
+        lastOffset.current = caretOffset(rootRef.current)
+      }
       setMention((current) => nextMention(rootRef.current, dismissed.current, current))
     }
     // Rolar a página ou o campo tira o cursor do lugar: a lista acompanha.
@@ -256,13 +385,19 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
   }
 
   /** Grava o texto editado no lugar do chip (ou o tira, se vazio) e volta o cursor para o campo. */
-  const saveEdit = (value: string) => {
+  /** Grava o balão: o texto novo do chip e, num @perfil, o prefixo do papel antes dele (se veio). */
+  const saveEdit = (value: string, prefix?: PersonPrefix) => {
     const root = rootRef.current
     const chip = root?.querySelectorAll<HTMLElement>(`[${CHIP_ATTR}]`)[editing?.index ?? -1]
     if (!root || !chip) return setEditing(null)
     setEditing(null)
     const index = editing?.index ?? -1
     keepPlace(root, () => {
+      // @perfil: grava "Nome (@perfil)" (personText); o rótulo antigo sai antes, para não ficar "Ray (Ray (@x))".
+      if (prefix && editing?.kind === 'profile') {
+        if (value.includes('(')) unlabelChip(chip)
+        setPrefixBefore(chip, prefix)
+      }
       const end = replaceChip(root, chip, value.trim())
       chipify(false)
       // O texto gravado volta a ser chip: o cursor fica logo depois dele.
@@ -280,11 +415,74 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
     const root = rootRef.current
     if (!root) return
     decorateChips(root, { titleHasTag, hasLocation })
+    formatDescription(root)
     const text = serializeDescription(root)
     setEmpty(!text)
     onChange(text)
+    record(root, text)
     return text
   }
+
+  /**
+   * Histórico próprio do Desfazer/Refazer: os chips e a formatação mexem no DOM por script, e o Ctrl+Z do navegador
+   * se perde. Cada mudança do texto vira um passo (com o cursor); digitação seguida (menos de 1s entre as teclas)
+   * fica num passo só. Desfazer volta o texto e o cursor; uma mudança nova descarta o que dava para refazer.
+   */
+  const history = useRef<{ steps: { text: string; caret: number }[]; index: number; at: number; typing: boolean }>({
+    steps: [{ text: initialValue, caret: initialValue.length }],
+    index: 0,
+    at: 0,
+    typing: false,
+  })
+  const typing = useRef(false)
+  const fromToolbar = useRef(false)
+  const restoring = useRef(false)
+
+  const record = (root: HTMLElement, text: string) => {
+    const state = history.current
+    if (restoring.current || state.steps[state.index].text === text) return
+    const step = { text, caret: caretOffset(root) ?? text.length }
+    const now = Date.now()
+    state.steps = state.steps.slice(0, state.index + 1)
+    // Só junta com o passo anterior se ele também foi digitação (um negrito no meio separa).
+    if (typing.current && state.typing && state.index > 0 && now - state.at < 1000) state.steps[state.index] = step
+    else {
+      state.steps.push(step)
+      state.index += 1
+    }
+    state.at = now
+    state.typing = typing.current
+    typing.current = false
+  }
+
+  const travel = (direction: -1 | 1) => {
+    const root = rootRef.current
+    const state = history.current
+    const step = state.steps[state.index + direction]
+    if (!root || !step) return
+    state.index += direction
+    state.at = 0
+    state.typing = false
+    restoring.current = true
+    renderDescription(root, step.text)
+    emit()
+    root.focus({ preventScroll: true })
+    placeCaret(root, step.caret)
+    restoring.current = false
+  }
+
+  // Desfazer pelo menu Editar (ou pelo gesto do celular): mesmo histórico.
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const onBeforeInput = (event: InputEvent) => {
+      if (event.inputType !== 'historyUndo' && event.inputType !== 'historyRedo') return
+      event.preventDefault()
+      travel(event.inputType === 'historyUndo' ? -1 : 1)
+    }
+    root.addEventListener('beforeinput', onBeforeInput)
+    return () => root.removeEventListener('beforeinput', onBeforeInput)
+  })
 
   const chipify = (keepTyping: boolean) => {
     const root = rootRef.current
@@ -367,6 +565,7 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
         index: [...root.querySelectorAll(`[${CHIP_ATTR}]`)].indexOf(current.chip),
         kind,
         value: current.chip.dataset.text ?? '',
+        ...(kind === 'profile' ? { prefix: prefixBefore(current.chip) } : {}),
         ...placeEditor(current.chip, kind),
       })
       return
@@ -385,48 +584,63 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
 
   return (
     <div className="relative">
-      <div
-        ref={rootRef}
-        id={id}
-        role="textbox"
-        aria-multiline="true"
-        aria-labelledby={`${id}-label`}
-        aria-describedby={describedBy}
-        aria-autocomplete="list"
-        aria-controls={mention ? `${id}-mentions` : undefined}
-        aria-activedescendant={mention ? `${id}-mentions-${mention.active}` : undefined}
-        onKeyDown={onKeyDown}
-        contentEditable="plaintext-only"
-        suppressContentEditableWarning
-        spellCheck
-        onInput={(event) => {
-          const input = event.nativeEvent as InputEvent
-          // Texto colado está pronto: vira chip inteiro, mesmo a linha onde o cursor fica.
-          if (!input.isComposing) chipify(input.inputType !== 'insertFromPaste')
-          const text = emit()
-          if (input.inputType === 'insertFromPaste' && text) onPaste?.(text)
-          updateMention()
-        }}
-        onCompositionEnd={() => {
-          chipify(true)
-          emit()
-        }}
-        onBlur={() => {
-          chipify(false)
-          emit()
-          setMention(null)
-        }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={(event) => endDrag(event)}
-        onPointerCancel={(event) => endDrag(event, true)}
-        className="min-h-36 w-full overflow-y-auto rounded-lg md:max-h-96 border border-border bg-surface px-3 py-2 leading-7 break-words whitespace-pre-wrap focus:outline-2 focus:outline-brand"
-      />
-      {empty && (
-        <span aria-hidden="true" className="pointer-events-none absolute top-2 left-3 text-fg-muted/70">
-          Aula de Salsa às 21h, depois festa com Bachata e Kizomba…
-        </span>
-      )}
+      {/* Uma caixa só: a barra presa no alto e o texto embaixo; o contorno de foco vale para as duas. */}
+      <div className="rounded-lg border border-border bg-surface focus-within:outline-2 focus-within:outline-brand">
+        <FormatToolbar
+          onInline={formatInline}
+          onLines={formatLines}
+          onEmoji={insertEmoji}
+          onStyle={insertStyle}
+          onPerson={insertPerson}
+          onVenue={insertVenue}
+        />
+        <div className="relative">
+          <div
+            ref={rootRef}
+            id={id}
+            role="textbox"
+            aria-multiline="true"
+            aria-labelledby={`${id}-label`}
+            aria-describedby={describedBy}
+            aria-autocomplete="list"
+            aria-controls={mention ? `${id}-mentions` : undefined}
+            aria-activedescendant={mention ? `${id}-mentions-${mention.active}` : undefined}
+            onKeyDown={onKeyDown}
+            contentEditable="plaintext-only"
+            suppressContentEditableWarning
+            spellCheck
+            onInput={(event) => {
+              const input = event.nativeEvent as InputEvent
+              // Digitação seguida vira um passo só no Desfazer.
+              typing.current = input.inputType === 'insertText' && !fromToolbar.current
+              // Texto colado está pronto: vira chip inteiro, mesmo a linha onde o cursor fica.
+              if (!input.isComposing) chipify(input.inputType !== 'insertFromPaste')
+              const text = emit()
+              if (input.inputType === 'insertFromPaste' && text) onPaste?.(text)
+              updateMention()
+            }}
+            onCompositionEnd={() => {
+              chipify(true)
+              emit()
+            }}
+            onBlur={() => {
+              chipify(false)
+              emit()
+              setMention(null)
+            }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={(event) => endDrag(event)}
+            onPointerCancel={(event) => endDrag(event, true)}
+            className="min-h-36 w-full overflow-y-auto rounded-b-lg px-3 py-2 leading-7 break-words whitespace-pre-wrap outline-none md:max-h-96"
+          />
+          {empty && (
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-3 text-fg-muted/70">
+              Aula de Salsa às 21h, depois festa com Bachata e Kizomba…
+            </span>
+          )}
+        </div>
+      </div>
       {editing && (
         <ChipEditor
           editing={editing}
@@ -468,92 +682,6 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
   )
 }
 
-/** Lista de pessoas (o @ ao digitar e o balão de editar pessoa): @, nome, papel e estilos. */
-/** Rola só a lista (não a página) para o item ficar à vista, abaixo do título fixo do grupo. */
-function keepInView(item: HTMLElement | null) {
-  const list = item?.closest<HTMLElement>('[role="listbox"]')
-  if (!item || !list) return
-  const header = item.parentElement?.querySelector<HTMLElement>('[data-group-title]')?.offsetHeight ?? 0
-  const top = item.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop
-  if (top - header < list.scrollTop) list.scrollTop = top - header
-  else if (top + item.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + item.offsetHeight - list.clientHeight
-}
-
-/**
- * Lista de pessoas por grupo (promotores, professores, DJs…), com o título do grupo fixo no alto ao rolar.
- * `people` já vem agrupado (suggestPeople): os índices de ↑/↓ seguem a ordem da tela.
- */
-function PeopleList({
-  id,
-  people,
-  active,
-  onPick,
-  className = '',
-  style,
-}: {
-  id: string
-  people: readonly Person[]
-  active: number
-  onPick: (person: Person) => void
-  className?: string
-  style?: CSSProperties
-}) {
-  const groups = ROLE_GROUP_ORDER.flatMap((role) => {
-    const members = people.flatMap((person, index) => (person.role === role ? [{ person, index }] : []))
-    return members.length ? [{ role, members }] : []
-  })
-  return (
-    // Todas as pessoas que combinam, rolando; o item ativo (↑/↓) fica sempre à vista.
-    <div
-      id={id}
-      role="listbox"
-      aria-label="Pessoas"
-      className={`max-h-64 overflow-y-auto overscroll-contain pb-1 ${className}`}
-      style={style}
-    >
-      {groups.map(({ role, members }) => (
-        <div key={role} role="group" aria-labelledby={`${id}-${role}`}>
-          <div
-            id={`${id}-${role}`}
-            data-group-title=""
-            className="sticky top-0 bg-surface px-3 pt-2 pb-1 text-[0.7rem] font-semibold tracking-wide text-fg-muted uppercase"
-          >
-            {ROLE_GROUP_TITLE[role]}
-          </div>
-          {members.map(({ person, index }) => (
-            <div
-              key={person.handle}
-              id={`${id}-${index}`}
-              ref={index === active ? keepInView : undefined}
-              role="option"
-              aria-selected={index === active}
-              // mousedown: escolhe antes de o campo perder o foco (e o cursor).
-              onMouseDown={(event) => {
-                event.preventDefault()
-                onPick(person)
-              }}
-              className="flex cursor-pointer items-baseline gap-2 px-3 py-1.5 text-sm aria-selected:bg-brand/15"
-            >
-              <span className="flex min-w-0 items-center gap-1 self-center font-semibold text-brand">
-                {person.social === 'instagram' ? (
-                  <InstagramLogoIcon weight="bold" className="size-4 shrink-0" aria-label="Instagram" />
-                ) : person.social === 'facebook' ? (
-                  <FacebookLogoIcon weight="bold" className="size-4 shrink-0" aria-label="Facebook" />
-                ) : null}
-                <span className="truncate">@{person.handle}</span>
-              </span>
-              {person.name && <span className="truncate">{person.name}</span>}
-              {person.genres.length > 0 && (
-                <span className="ml-auto shrink-0 text-xs text-fg-muted">{person.genres.slice(0, 2).join(' · ')}</span>
-              )}
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  )
-}
-
 /**
  * Balão de edição do chip clicado, conforme o tipo: pessoa (campo que filtra a mesma lista do @), estilo
  * (os outros estilos, por grupo), preço (o mesmo editor do campo Preço) e local (os locais conhecidos, como no campo Local). Fecha com Esc
@@ -570,7 +698,7 @@ function ChipEditor({
 }: {
   editing: Editing
   withTag: boolean
-  onSave: (value: string) => void
+  onSave: (value: string, prefix?: PersonPrefix) => void
   onRemove: () => void
   /** Desvincular o local (tira o 📍): o texto fica, sem ser lido como local. */
   onUnlink: () => void
@@ -643,8 +771,14 @@ function ChipEditor({
           <IconButton label="Fechar" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={onClose} />
         </div>
       )}
-      {editing.kind === 'profile' ? (
-        <PersonEditor initial={editing.value} onSave={onSave} removeButton={removeButton} />
+      {editing.kind === 'profile' || editing.kind === 'person' ? (
+        <PersonEditor
+          initial={editing.value}
+          named={editing.kind === 'person'}
+          initialPrefix={editing.prefix}
+          onSave={onSave}
+          removeButton={removeButton}
+        />
       ) : editing.kind === 'style' ? (
         <StyleEditor current={editing.value} onSave={onSave} removeButton={removeButton} />
       ) : editing.kind === 'venue' ? (
@@ -703,36 +837,7 @@ function StyleEditor({ current, onSave, removeButton }: { current: string; onSav
           className="h-9 rounded-lg border border-border bg-surface px-2 text-sm font-normal text-fg"
         />
       </label>
-      <div className="max-h-72 space-y-2 overflow-y-auto">
-        {groups.map((group) => (
-          <div key={group.label}>
-            <p className="mb-1 text-xs font-semibold tracking-wide text-fg-muted uppercase">
-              {group.emoji && <span aria-hidden="true">{group.emoji} </span>}
-              {group.label}
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {group.tags.map((tag) => {
-                const [genre] = tagGenres(tag)
-                const selected = sameTag(tag, current)
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => onSave(tag)}
-                    className={`cursor-pointer rounded-lg px-2 py-1 text-xs font-bold aria-pressed:ring-2 aria-pressed:ring-brand aria-pressed:ring-offset-1 ${
-                      genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        ))}
-        {groups.length === 0 && <p className="text-xs text-fg-muted">Nenhum estilo com esse nome.</p>}
-      </div>
+      <StyleChoices groups={groups} current={current} onPick={onSave} />
       <div className="flex justify-end">{removeButton}</div>
     </>
   )
@@ -860,16 +965,65 @@ function TextEditor({
 }
 
 /**
- * Pessoa do chip: o campo filtra a mesma lista do @ (↑/↓, Enter ou clique escolhe). Enter sem ninguém na
- * lista grava o @ digitado.
+ * Pessoa do chip: a lista do @ com todo mundo e a mais provável marcada (a do @, ou a mais parecida com o nome citado);
+ * digitando, filtra (↑/↓, Enter ou clique escolhe). `named`: chip de quem foi citado pelo nome ("DJ Tanya"), que vira o
+ * @ escolhido mantendo o "DJ " da frente. Enter sem ninguém na lista grava o que foi digitado.
  */
-function PersonEditor({ initial, onSave, removeButton }: { initial: string; onSave: (value: string) => void; removeButton: ReactNode }) {
+function PersonEditor({
+  initial,
+  named = false,
+  initialPrefix,
+  onSave,
+  removeButton,
+}: {
+  initial: string
+  named?: boolean
+  /** Chip de @perfil: o prefixo escrito antes dele. */
+  initialPrefix?: PersonPrefix
+  onSave: (value: string, prefix?: PersonPrefix) => void
+  removeButton: ReactNode
+}) {
   const [value, setValue] = useState(initial)
-  const [active, setActive] = useState(0)
-  const listId = useId()
-  const query = value.trim().replace(/^@/, '').toLowerCase()
+  // "DJ Tanya" → busca "Tanya" (o que vem depois do prefixo); "@perfil" → "perfil".
+  const searchText = (text: string) => (named ? splitNamed(text.trim()).name : text.trim().replace(/^@/, '')).toLowerCase()
+  // Enquanto o texto é o do chip, a lista mostra todo mundo (com a pessoa provável marcada); digitando, filtra.
+  const changed = value !== initial
+  const query = changed ? searchText(value) : ''
   const people = suggestPeople(query)
-  const pick = (person: Person) => onSave(`@${person.handle}`)
+  // Marcada: a pessoa do @ ou a que tem o nome citado ("DJ Di Love" → @diogopto pelos aliases). Nome fora do
+  // diretório: ninguém marcado (Enter grava o texto; ↓ começa a escolher).
+  const [active, setActive] = useState(() => {
+    const handle = named ? personByName(splitNamed(initial).name)?.handle : searchText(initial)
+    return people.findIndex((person) => person.handle.toLowerCase() === handle?.toLowerCase())
+  })
+  const current = active >= 0 ? Math.min(active, people.length - 1) : -1
+  // Citado pelo nome: o prefixo do papel fica no chip ("DJ Tanya" → "DJ @tetiana__kuzmenko") e dá para trocar; o que
+  // vem antes dele no chip ("Ray " em "Ray DJ Music") fica.
+  const parts = splitNamed(initial)
+  const prefix = named ? parts.prefix : (initialPrefix ?? parts.prefix)
+  const listId = useId()
+  /**
+   * Grava a pessoa com o prefixo, como "Nome (@perfil)": no chip pelo nome, o prefixo é parte do texto; no @perfil,
+   * fica antes do chip.
+   */
+  const save = (person: Person | undefined, chosen: PersonPrefix) => {
+    // O nome escrito no chip fica (a não ser que outra pessoa tenha sido buscada): "DJ Ray" → "DJ Ray (@raydjmusic)".
+    const written = named && !changed ? parts.name : undefined
+    if (named) onSave(`${parts.lead}${chosen.text}${person ? personText(person, chosen.role === 'dj', written) : parts.name}`)
+    else onSave(person ? personText(person, chosen.role === 'dj') : initial, chosen)
+  }
+  const pick = (person: Person) => save(person, prefix)
+  // Trocar o prefixo grava na hora e fecha o balão. A pessoa só muda se outra foi escolhida na busca; senão fica a do
+  // chip (o nome citado continua nome; o @ ganha o nome, "Nome (@perfil)").
+  const choosePrefix = (chosen: PersonPrefix) =>
+    save(
+      changed && current >= 0
+        ? people[current]
+        : named
+          ? undefined
+          : people.find((person) => `@${person.handle}`.toLowerCase() === initial.toLowerCase()),
+      chosen,
+    )
   return (
     <>
       <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">
@@ -881,7 +1035,7 @@ function PersonEditor({ initial, onSave, removeButton }: { initial: string; onSa
           aria-expanded={people.length > 0}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={people.length > 0 ? `${listId}-${Math.min(active, people.length - 1)}` : undefined}
+          aria-activedescendant={current >= 0 ? `${listId}-${current}` : undefined}
           value={value}
           onChange={(event) => {
             setValue(event.target.value)
@@ -890,23 +1044,24 @@ function PersonEditor({ initial, onSave, removeButton }: { initial: string; onSa
           onFocus={(event) => event.target.select()}
           onKeyDown={(event) => {
             const count = people.length
-            if (event.key === 'ArrowDown' && count) setActive((active + 1) % count)
-            else if (event.key === 'ArrowUp' && count) setActive((active - 1 + count) % count)
+            if (event.key === 'ArrowDown' && count) setActive((current + 1) % count)
+            else if (event.key === 'ArrowUp' && count) setActive((current <= 0 ? count : current) - 1)
             else if (event.key === 'Enter') {
-              const chosen = people[Math.min(active, count - 1)]
+              const chosen = current >= 0 ? people[current] : undefined
               if (chosen) pick(chosen)
-              else if (query) onSave(`@${query}`)
+              else if (named ? value.trim() : query) onSave(named ? value.trim() : `@${query}`)
             } else return
             event.preventDefault()
           }}
-          placeholder="@perfil"
+          placeholder={named ? 'Nome ou @perfil' : '@perfil'}
           className="h-9 rounded-lg border border-border bg-surface px-2 text-sm font-normal text-fg"
         />
       </label>
+      <PrefixPicker value={prefix} onChange={choosePrefix} inline />
       {people.length > 0 ? (
-        <PeopleList id={listId} people={people} active={Math.min(active, people.length - 1)} onPick={pick} className="-mx-3" />
+        <PeopleList id={listId} people={people} active={current} onPick={pick} className="-mx-3" />
       ) : (
-        <p className="text-xs text-fg-muted">Ninguém com esse @ nos eventos: Enter usa o que foi digitado.</p>
+        <p className="text-xs text-fg-muted">Ninguém com esse nome nos eventos: Enter usa o que foi digitado.</p>
       )}
       <div className="flex justify-end">{removeButton}</div>
     </>

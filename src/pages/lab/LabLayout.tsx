@@ -14,7 +14,8 @@ export default function LabLayout() {
   useDocumentHead({
     title: !page || page === LAB_INDEX ? 'Lab' : `${page.title} (lab)`,
     description: page?.description ?? LAB_INDEX.description,
-    canonical: `${siteUrl()}${(page ?? LAB_INDEX).path.slice(1)}`,
+    // Rota com parâmetro (/edit/:id): o canonical fica no começo dela (/edit).
+    canonical: `${siteUrl()}${(page ?? LAB_INDEX).path.replace(/\/:.*$/, '').slice(1)}`,
     noindex: true,
   })
   return <Outlet />

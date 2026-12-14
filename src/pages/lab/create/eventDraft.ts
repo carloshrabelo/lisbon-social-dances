@@ -6,7 +6,9 @@ import type { GCalEvent } from '../../../domain/gcal'
 import { type EventStatus, parseSummary } from '../../../domain/parseSummary'
 import { priceFromDescription } from '../../../domain/price/descriptionPrice'
 import { labeledPrice } from '../../../domain/price/labeledPrice'
-import { addDays, type IsoDate, isIsoDate, lisbonMidnight } from '../../../lib/dates'
+import { addDays, type IsoDate, isIsoDate, lisbonDate, lisbonMidnight } from '../../../lib/dates'
+import { htmlToText } from '../../../lib/text'
+import type { DanceEvent } from '../../../domain/event'
 
 // Rascunho de evento do formulário de criação (/new): o que a pessoa preenche → o evento no
 // formato do calendário principal ("Tag • Nome • Preço" no título), o link do Google Agenda para criar o
@@ -82,6 +84,33 @@ export function placeStyle(draft: EventDraft, tag: string): { tags: string[]; to
   if (titleTag([...styles.map((style) => style.tag), tag])) return { tags: [...draft.tags, tag], toDescription: [] }
   const inText = styles.filter((style) => style.source !== 'tag').map((style) => style.tag)
   return { tags: [], toDescription: [...draft.tags, tag].filter((picked) => !inText.some((other) => sameTag(other, picked))) }
+}
+
+/**
+ * Estilo escolhido no prefixo do nome (a tag do título): soma aos escolhidos se ainda couber numa tag; senão
+ * troca os escolhidos por ele. Nada vai para a descrição: os estilos do nome (presos, com cadeado) e os da
+ * descrição ficam; se o novo não combina com eles, a escolha é recusada com o motivo.
+ */
+export function pickTitleStyle(draft: EventDraft, tag: string): { tags: string[] } | { reason: string } {
+  const styles = draftStyles(draft)
+  if (styles.some((style) => style.source === 'tag' && sameTag(style.tag, tag))) return { tags: draft.tags }
+  if (titleTag([...styles.map((style) => style.tag), tag])) return { tags: [...draft.tags, tag] }
+  const fixed = styles.filter((style) => style.source !== 'tag')
+  if (titleTag([...fixed.map((style) => style.tag), tag])) return { tags: [tag] }
+  const where = (source: StyleSource) => (source === 'name' ? 'no nome' : 'na descrição')
+  return { reason: `Não forma tag com ${fixed.map((style) => `${style.tag} (${where(style.source)})`).join(', ')}` }
+}
+
+/**
+ * Nome novo: estilo escrito no nome manda na tag do título. Os escolhidos no prefixo que deixam de formar tag com
+ * ele saem (não vão para a descrição); sem estilo no nome, nada muda.
+ */
+export function withName(draft: EventDraft, name: string): EventDraft {
+  const next = { ...draft, name }
+  if (!nameTags(name).length || draftTitleTag(next)) return next
+  const fixed = draftStyles({ ...next, tags: [] }).map((style) => style.tag)
+  const tags = draft.tags.reduce<string[]>((kept, tag) => (titleTag([...fixed, ...kept, tag]) ? [...kept, tag] : kept), [])
+  return { ...next, tags }
 }
 
 /** Onde está o preço que o app vai ler: no título, na descrição; ou um valor no nome, que o app não lê como preço. */
@@ -286,4 +315,32 @@ export function descriptionPriceSuggestions(input: string): PriceSuggestion[] {
     seen.add(price)
     return [{ ...suggestion, price }]
   })
+}
+
+const LISBON_TIME = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+
+/**
+ * Evento do calendário → rascunho do /new (Duplicar): nome, estilo do título, preço do título, dia e horário em
+ * Lisboa, local, descrição em texto e o calendário de onde veio. O preço que só existe na descrição fica nela; o
+ * local lido do 📍 também (a linha continua na descrição).
+ */
+export function draftFromEvent(event: DanceEvent): EventDraft {
+  const description = htmlToText(event.description)
+  const name = event.title
+  const tag = event.rawTag.trim()
+  const inName = nameTags(name).some((other) => sameTag(other, tag))
+  const priceInDescription = !!event.price && priceFromDescription(event.description) === event.price
+  return {
+    status: event.status ?? '',
+    tags: tag && !inName ? [tag] : [],
+    name,
+    price: event.price && !priceInDescription ? event.price : '',
+    date: lisbonDate(event.start),
+    startTime: LISBON_TIME.format(event.start),
+    endTime: LISBON_TIME.format(event.end),
+    allDay: event.allDay,
+    location: event.venue && !event.venue.fromDescription ? event.venue.location : '',
+    description,
+    calendar: event.source,
+  }
 }

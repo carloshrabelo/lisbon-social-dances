@@ -1,14 +1,15 @@
-import { ArrowCounterClockwiseIcon, ArrowSquareOutIcon, CopyIcon, MagicWandIcon, MapPinIcon, TrashIcon } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, ArrowSquareOutIcon, CopyIcon, InfoIcon, MagicWandIcon, TrashIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
-import venues from '../../../content/venues.json'
 import { CALENDAR_SOURCES, CALENDARS } from '../../../domain/calendarSources'
 import { toDanceEvent } from '../../../domain/event'
 import { EventCard } from '../../../features/events/EventCard'
 import { copyText } from '../../../lib/clipboard'
 import { agendaToday } from '../../../lib/dates'
 import { readJson, writeJson, writeText } from '../../../lib/storage'
+import { useLocation, useNavigate } from 'react-router'
+import type { DanceEvent } from '../../../domain/event'
 import { BackToLab } from '../components/BackToLab'
 import { DescriptionEditor, type DescriptionEditorHandle } from './DescriptionEditor'
 import { type DescriptionFields, FIELD_LABEL, fieldsFromDescription, fillFromDescription } from './descriptionFields'
@@ -17,6 +18,7 @@ import {
   checkPrice,
   descriptionPriceLine,
   draftAsText,
+  draftFromEvent,
   draftPrice,
   type DraftStyle,
   draftStyles,
@@ -26,10 +28,15 @@ import {
   emptyDraft,
   type EventDraft,
   googleCalendarCreateUrl,
+  pickTitleStyle,
+  withName,
   placeStyle,
 } from './eventDraft'
 import { PriceTag } from './PriceTag'
+import { NameField } from './NameField'
 import { StylePicker } from './StylePicker'
+import { VenueInput } from './VenueInput'
+import { KNOWN_VENUES } from './venueSearch'
 import { effectiveTags, sameTag } from './styleTags'
 
 const STORAGE_KEY = 'lab.newEvent.draft'
@@ -38,27 +45,55 @@ const CALENDAR_KEY = 'lab.newEvent.calendar'
 const DEFAULT_CALENDAR: EventDraft['calendar'] = 'pasdedeux'
 const isCalendar = (value: unknown): value is EventDraft['calendar'] =>
   value === '' || (CALENDAR_SOURCES as readonly unknown[]).includes(value)
-const KNOWN_VENUES = Object.keys(venues)
+
+/** Edição em andamento (/edit/<id>): uma só, com o id do evento; abrir outro evento recomeça dele. */
+const EDIT_KEY = 'lab.editEvent.draft'
+type SavedEdit = { id: string; draft: EventDraft }
 
 /** Rascunho salvo com todos os campos de hoje (um salvo antes de um campo novo volta ao vazio). */
 const isDraft = (value: unknown): value is EventDraft =>
   typeof value === 'object' && value !== null && Object.keys(emptyDraft('')).every((key) => key in value)
+
+const isSavedEdit = (value: unknown): value is SavedEdit =>
+  typeof value === 'object' && value !== null && 'id' in value && 'draft' in value && isDraft(value.draft)
 
 const LINK_BUTTON =
   'inline-flex cursor-pointer items-center gap-1 rounded font-semibold text-brand hover:underline disabled:cursor-default disabled:opacity-40 disabled:hover:no-underline focus-visible:outline-2 focus-visible:outline-brand'
 
 const INPUT = 'h-11 w-full rounded-lg border border-border bg-surface px-3'
 
-/**
- * Criar evento (/new): formulário com o card do app ao lado, montado pelo mesmo caminho dos
- * eventos do calendário (toDanceEvent). "Criar no Google Agenda" abre a agenda já preenchida; "Copiar
- * tudo" copia título, data, local, descrição e o link. O rascunho fica salvo no navegador.
- */
+/** Criar evento (/new). */
 export default function NewEvent() {
-  const [draft, setDraft] = useState<EventDraft>(() => ({
-    ...readJson(STORAGE_KEY, emptyDraft(agendaToday()), isDraft),
-    calendar: readJson(CALENDAR_KEY, DEFAULT_CALENDAR, isCalendar),
-  }))
+  return <EventForm />
+}
+
+/**
+ * Formulário do evento com o card do app ao lado, montado pelo mesmo caminho dos eventos do calendário
+ * (toDanceEvent). Criando: "Criar no Google Agenda" abre a agenda já preenchida. Editando (`edit`, em
+ * /edit/<id>): começa com os dados do evento e "Editar no Google Agenda" copia a descrição e abre o evento lá
+ * (o Google não aceita alterações por link). "Copiar tudo" copia título, data, local, descrição e o link. O
+ * rascunho fica salvo no navegador.
+ */
+export function EventForm({ edit }: { edit?: DanceEvent }) {
+  // "Duplicar" nos detalhes de um evento chega aqui com o evento no state da navegação: ele vira o rascunho.
+  const location = useLocation()
+  const navigate = useNavigate()
+  const duplicateOf = (location.state as { duplicateOf?: DanceEvent } | null)?.duplicateOf
+  const [draft, setDraft] = useState<EventDraft>(() => {
+    if (edit) {
+      const saved = readJson<SavedEdit | null>(EDIT_KEY, null, isSavedEdit)
+      return saved?.id === edit.id ? saved.draft : draftFromEvent(edit)
+    }
+    if (duplicateOf) return draftFromEvent(duplicateOf)
+    return {
+      ...readJson(STORAGE_KEY, emptyDraft(agendaToday()), isDraft),
+      calendar: readJson(CALENDAR_KEY, DEFAULT_CALENDAR, isCalendar),
+    }
+  })
+  // Usado o evento, o state sai do histórico: recarregar a página fica com o rascunho editado, não volta à cópia.
+  useEffect(() => {
+    if (duplicateOf) void navigate('.', { replace: true, state: null })
+  }, [duplicateOf, navigate])
   const [copied, setCopied] = useState(false)
   // Último preenchimento pela descrição: os campos trocados e os valores de antes (para desfazer).
   const [filled, setFilled] = useState<{ keys: (keyof DescriptionFields)[]; before: DescriptionFields & { allDay: boolean } } | null>(null)
@@ -67,8 +102,11 @@ export default function NewEvent() {
   const editorRef = useRef<DescriptionEditorHandle>(null)
   const set = <K extends keyof EventDraft>(key: K, value: EventDraft[K]) => setDraft((current) => ({ ...current, [key]: value }))
 
-  useEffect(() => writeJson(STORAGE_KEY, draft), [draft])
-  useEffect(() => writeJson(CALENDAR_KEY, draft.calendar), [draft.calendar])
+  // Editando, o rascunho do /new e o calendário lembrado ficam como estavam.
+  useEffect(() => (edit ? writeJson(EDIT_KEY, { id: edit.id, draft }) : writeJson(STORAGE_KEY, draft)), [draft, edit])
+  useEffect(() => {
+    if (!edit) writeJson(CALENDAR_KEY, draft.calendar)
+  }, [draft.calendar, edit])
 
   const event = useMemo(() => {
     const gcal = draftToGCalEvent(draft)
@@ -80,7 +118,16 @@ export default function NewEvent() {
   const shownPrice = draftPrice(draft)
   const priceError = !!draft.price.trim() && checkPrice(draft.price, !!tag).level === 'error'
   const nameError = draft.name.includes(' • ') ? 'Com " • " no nome, o app pode ler parte dele como preço.' : undefined
-  const canSubmit = !!url && !!draft.name.trim() && !priceError
+  const canSubmit = edit ? !!edit.calendarUrl : !!url && !!draft.name.trim() && !priceError
+  const [descriptionCopied, setDescriptionCopied] = useState(false)
+  // Editar: a descrição vai para a área de transferência antes de abrir o evento (com a aba nova na frente, a
+  // página perde o foco e o navegador recusa a cópia).
+  const editInCalendar = async () => {
+    if (!edit) return
+    const copiedOk = await copyText(draft.description, 'Copie a descrição:')
+    window.open(edit.calendarUrl, '_blank', 'noopener,noreferrer')
+    setDescriptionCopied(copiedOk)
+  }
   const knownVenue = KNOWN_VENUES.includes(draft.location.trim())
 
   const copyAll = async () => {
@@ -119,9 +166,16 @@ export default function NewEvent() {
   }
 
   // Descrição colada (ou exemplo): nome, data, horário e local saem dela (descriptionFields). Ao colar, só
-  // os campos vazios ou no valor padrão; o botão "Preencher pela descrição" troca todos os encontrados.
+  // os campos vazios ou no valor padrão; o botão "Preencher pela descrição" troca todos os encontrados, menos o
+  // nome, que só entra se estiver vazio.
   const fillFrom = (text: string, overwrite: boolean) => {
-    const result = fillFromDescription(draft, fieldsFromDescription(text, agendaToday()), emptyDraft(agendaToday()), overwrite)
+    const result = fillFromDescription(
+      draft,
+      fieldsFromDescription(text, agendaToday()),
+      emptyDraft(agendaToday()),
+      overwrite,
+      overwrite ? ['name'] : [],
+    )
     if (!result.filled.length) {
       setFilled(null)
       return
@@ -158,9 +212,10 @@ export default function NewEvent() {
     editorRef.current?.replaceText(text)
   }
 
+  // Limpar (criando) ou desfazer as alterações (editando: volta ao evento como está no calendário).
   const clear = () => {
-    writeText(STORAGE_KEY, null)
-    setDraft({ ...emptyDraft(agendaToday()), calendar: draft.calendar })
+    writeText(edit ? EDIT_KEY : STORAGE_KEY, null)
+    setDraft(edit ? draftFromEvent(edit) : { ...emptyDraft(agendaToday()), calendar: draft.calendar })
     setEditorKey((key) => key + 1)
     setFilled(null)
   }
@@ -174,16 +229,18 @@ export default function NewEvent() {
           className="space-y-4"
           onSubmit={(submit) => {
             submit.preventDefault()
-            if (canSubmit && url) window.open(url, '_blank', 'noopener,noreferrer')
+            if (edit) void editInCalendar()
+            else if (canSubmit && url) window.open(url, '_blank', 'noopener,noreferrer')
           }}
         >
           <div>
-            <h2 className="text-lg font-semibold">Novo evento</h2>
+            <h2 className="text-lg font-semibold">{edit ? 'Editar evento' : 'Novo evento'}</h2>
             <p className="text-sm text-fg-muted">
               O título vai para o calendário como <code className="rounded bg-surface-muted px-1">Tag • Nome • Preço</code>, o formato que o
               app lê. Estilos e preço que não cabem no título vão para a descrição.
             </p>
           </div>
+          {edit && <EditLimits copied={descriptionCopied} />}
 
           {/* Passo 1: a descrição preenche o resto (nome, data, horário, local, estilos e preço). */}
           <div className="space-y-3">
@@ -197,20 +254,23 @@ export default function NewEvent() {
             >
               {(id) => (
                 <>
-                  <div className="flex flex-wrap items-center gap-1.5 pb-1 text-xs">
-                    <span className="text-fg-muted">Exemplos:</span>
-                    {DESCRIPTION_SAMPLES.map((sample) => (
-                      <button
-                        key={sample.name}
-                        type="button"
-                        title={sample.text}
-                        onClick={() => applySample(sample.text)}
-                        className="cursor-pointer rounded-lg border border-dashed border-border px-2 py-1 font-semibold text-fg-muted hover:border-fg-muted/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
-                      >
-                        {sample.name}
-                      </button>
-                    ))}
-                  </div>
+                  {/* Exemplos recomeçam o formulário: só criando. */}
+                  {!edit && (
+                    <div className="flex flex-wrap items-center gap-1.5 pb-1 text-xs">
+                      <span className="text-fg-muted">Exemplos:</span>
+                      {DESCRIPTION_SAMPLES.map((sample) => (
+                        <button
+                          key={sample.name}
+                          type="button"
+                          title={sample.text}
+                          onClick={() => applySample(sample.text)}
+                          className="cursor-pointer rounded-lg border border-dashed border-border px-2 py-1 font-semibold text-fg-muted hover:border-fg-muted/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
+                        >
+                          {sample.name}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <DescriptionEditor
                     key={editorKey}
                     ref={editorRef}
@@ -238,7 +298,7 @@ export default function NewEvent() {
                       disabled={!draft.description.trim()}
                       onClick={() => fillFrom(draft.description, true)}
                       className={LINK_BUTTON}
-                      title="Lê nome, data, início, fim e local da descrição e troca os campos (estilos e preço já vêm dela)"
+                      title="Lê data, início, fim e local da descrição e troca os campos; o nome, só se estiver vazio (estilos e preço já vêm dela)"
                     >
                       <MagicWandIcon className="size-3.5" aria-hidden="true" />
                       Preencher os campos pela descrição
@@ -254,7 +314,24 @@ export default function NewEvent() {
           </Step>
 
           <Field label="Nome do evento" error={nameError}>
-            {(id) => <input id={id} required value={draft.name} onChange={(e) => set('name', e.target.value)} className={INPUT} />}
+            {(id) => (
+              <NameField
+                id={id}
+                name={draft.name}
+                onName={(name) => setDraft((current) => withName(current, name))}
+                tag={tag}
+                styles={styles}
+                onPick={(picked) => {
+                  const result = pickTitleStyle(draft, picked)
+                  if ('tags' in result) set('tags', result.tags)
+                }}
+                blocked={(picked) => {
+                  const result = pickTitleStyle(draft, picked)
+                  return 'reason' in result ? result.reason : undefined
+                }}
+                onRemove={removeStyle}
+              />
+            )}
           </Field>
 
           <Field label="Estilos" hint={titleHint(styles, tag)}>
@@ -333,38 +410,24 @@ export default function NewEvent() {
                 ? knownVenue
                   ? 'Local conhecido: aparece no mapa.'
                   : 'Local novo: sem coordenadas até entrar em src/content/venues.json.'
-                : 'Nome, endereço (como no Google Maps). A lista sugere os locais já conhecidos.'
+                : 'Nome, endereço (como no Google Maps). A lista busca nos locais já conhecidos.'
+            }
+          >
+            {(id) => <VenueInput id={id} value={draft.location} onChange={(value) => set('location', value)} />}
+          </Field>
+
+          <Field
+            label="Calendário"
+            hint={
+              edit
+                ? 'O calendário onde o evento está: para mudar, use "Mudar para…" no Google Agenda.'
+                : 'Pré-seleciona o calendário no Google Agenda (só para quem pode editá-lo).'
             }
           >
             {(id) => (
-              <>
-                <div className="relative">
-                  <MapPinIcon
-                    className={`pointer-events-none absolute top-3 left-3 size-5 ${knownVenue ? 'text-brand' : 'text-fg-muted'}`}
-                    aria-hidden="true"
-                  />
-                  <input
-                    id={id}
-                    list={`${id}-venues`}
-                    value={draft.location}
-                    onChange={(e) => set('location', e.target.value)}
-                    className={`${INPUT} pl-10`}
-                    autoComplete="off"
-                  />
-                </div>
-                <datalist id={`${id}-venues`}>
-                  {KNOWN_VENUES.map((venue) => (
-                    <option key={venue} value={venue} />
-                  ))}
-                </datalist>
-              </>
-            )}
-          </Field>
-
-          <Field label="Calendário" hint="Pré-seleciona o calendário no Google Agenda (só para quem pode editá-lo).">
-            {(id) => (
               <select
                 id={id}
+                disabled={!!edit}
                 value={draft.calendar}
                 onChange={(e) => set('calendar', e.target.value as EventDraft['calendar'])}
                 className={INPUT}
@@ -385,17 +448,25 @@ export default function NewEvent() {
               com o fundo dele, para os campos passarem por baixo. */}
           {/* No celular, só os ícones (o texto fica para o leitor de tela e no title): tudo numa linha. */}
           <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex justify-end gap-2 rounded-b-2xl border-t border-border bg-surface p-4 sm:flex-wrap xl:bottom-0">
-            <Button variant="ghost" onClick={clear} className="mr-auto" title="Limpar">
-              <TrashIcon className="size-5" aria-hidden="true" />
-              <span className="max-sm:sr-only">Limpar</span>
+            <Button variant="ghost" onClick={clear} className="mr-auto" title={edit ? 'Desfazer alterações' : 'Limpar'}>
+              {edit ? (
+                <ArrowCounterClockwiseIcon className="size-5" aria-hidden="true" />
+              ) : (
+                <TrashIcon className="size-5" aria-hidden="true" />
+              )}
+              <span className="max-sm:sr-only">{edit ? 'Desfazer alterações' : 'Limpar'}</span>
             </Button>
             <Button variant="secondary" onClick={() => void copyAll()} title={copied ? 'Copiado!' : 'Copiar tudo'}>
               <CopyIcon className="size-5" aria-hidden="true" />
               <span className="max-sm:sr-only">{copied ? 'Copiado!' : 'Copiar tudo'}</span>
             </Button>
-            <Button type="submit" disabled={!canSubmit} title="Criar no Google Agenda">
+            <Button
+              type="submit"
+              disabled={!canSubmit}
+              title={edit ? 'Copia a descrição e abre o evento no Google Agenda' : 'Criar no Google Agenda'}
+            >
               <ArrowSquareOutIcon className="size-5" aria-hidden="true" />
-              <span className="max-sm:sr-only">Criar no Google Agenda</span>
+              <span className="max-sm:sr-only">{edit ? 'Editar no Google Agenda' : 'Criar no Google Agenda'}</span>
             </Button>
           </div>
         </Card>
@@ -408,12 +479,57 @@ export default function NewEvent() {
             <Card className="text-sm text-fg-muted">Preencha a data e a hora para ver o card.</Card>
           )}
           <Card className="space-y-1 text-sm">
-            <p className="text-fg-muted">Título no calendário</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-fg-muted">Título no calendário</p>
+              {edit && <CopyTitle text={draftSummary(draft)} />}
+            </div>
             <code className="block break-words">{draftSummary(draft) || '—'}</code>
           </Card>
         </aside>
       </div>
     </section>
+  )
+}
+
+/**
+ * Aviso da edição: o Google Agenda só preenche a criação pelo link; num evento que já existe, os campos são
+ * trocados lá, à mão. O botão copia a descrição (o campo mais longo) e o título tem o próprio botão de copiar.
+ */
+function EditLimits({ copied }: { copied: boolean }) {
+  return (
+    <div role="note" className="flex gap-2 rounded-lg border border-brand/30 bg-brand/5 p-3 text-sm">
+      <InfoIcon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+      <div className="space-y-1">
+        <p className="font-semibold">O Google Agenda não aceita alterações por link</p>
+        <p className="text-fg-muted">
+          Só a criação de um evento abre preenchida. Para editar, "Editar no Google Agenda" copia a descrição e abre o evento lá: clique em
+          editar (o lápis), cole a descrição e troque à mão o que mudou (título, data, horário e local). O título já no formato está na
+          prévia, com o botão de copiar.
+        </p>
+        {copied && <p className="font-semibold text-brand">Descrição copiada: é só colar no Google Agenda.</p>}
+      </div>
+    </div>
+  )
+}
+
+/** Copiar o título no formato do calendário (editando, ele também é trocado à mão no Google Agenda). */
+function CopyTitle({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      disabled={!text}
+      onClick={() =>
+        void copyText(text, 'Copie o título:').then((ok) => {
+          setCopied(ok)
+          if (ok) setTimeout(() => setCopied(false), 2000)
+        })
+      }
+      className={LINK_BUTTON}
+    >
+      <CopyIcon className="size-3.5" aria-hidden="true" />
+      {copied ? 'Copiado!' : 'Copiar'}
+    </button>
   )
 }
 

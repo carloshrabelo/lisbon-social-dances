@@ -35,6 +35,22 @@ describe('renderDescription', () => {
     ])
   })
 
+  it('"Nome (@perfil)" vira um link só, com o nome; palavras de papel ficam fora', () => {
+    const html = render(
+      'Som com DJ Ray (@raydjmusic) hoje\nAula com Tanya Kuzmenko (@tetiana__kuzmenko)\nMais info: Espaço Baião (@espacobaiao)',
+    )
+    expect(anchors(html)).toEqual([
+      { text: 'DJ Ray', href: 'https://www.instagram.com/raydjmusic/' },
+      { text: 'Tanya Kuzmenko', href: 'https://www.instagram.com/tetiana__kuzmenko/' },
+      { text: 'Espaço Baião', href: 'https://www.instagram.com/espacobaiao/' },
+    ])
+    const div = document.createElement('div')
+    div.innerHTML = html
+    expect(div.textContent).toBe('Som com DJ Ray hojeAula com Tanya KuzmenkoMais info: Espaço Baião')
+    expect(div.querySelector('a')?.title).toBe('@raydjmusic')
+    expect(div.querySelector('a svg')).not.toBeNull()
+  })
+
   it('e-mail não vira perfil; ponto final não entra no @', () => {
     expect(anchors(render('Contato: tropicodedanca@gmail.com'))).toEqual([])
     expect(anchors(render('Siga @lisbonwestiefest.'))).toEqual([

@@ -259,6 +259,8 @@ export function fillFromDescription(
   fields: DescriptionFields,
   defaults: EventDraft,
   overwrite: boolean,
+  /** Campos que só são preenchidos vazios, mesmo com `overwrite` (o nome, no botão "Preencher"). */
+  keep: readonly (keyof DescriptionFields)[] = [],
 ): { draft: EventDraft; filled: (keyof DescriptionFields)[] } {
   const next = { ...draft }
   const filled: (keyof DescriptionFields)[] = []
@@ -266,7 +268,7 @@ export function fillFromDescription(
     const value = fields[key]
     if (!value || value === draft[key]) continue
     const untouched = !draft[key].trim() || draft[key] === defaults[key]
-    if (!overwrite && !untouched) continue
+    if (keep.includes(key) ? !!draft[key].trim() : !overwrite && !untouched) continue
     next[key] = value
     filled.push(key)
   }

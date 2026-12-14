@@ -78,6 +78,13 @@ const NOT_NAME = new Set([
   'at',
   'feat',
   'ft',
+  // Quando, não nome: "Hoje DJ Tanya", "Tonight DJ X".
+  'hoje',
+  'amanhã',
+  'amanha',
+  'today',
+  'tonight',
+  'tomorrow',
 ])
 // Função, não nome: "Resident DJ", "Guest DJ", "DJ: X and Guests", "DJ: Playlist TNIA".
 const DJ_FUNCTION = new Set([
@@ -179,7 +186,8 @@ export type NamedSpan = NamedMention & { start: number; end: number }
  * - DJ: palavras com maiúscula em volta de "DJ" ("🎶 DJ Duarte Ferreira – Pista Salsa" → Duarte Ferreira,
  *   "Ray DJ Music" → Ray DJ Music), até um separador (–, |, vírgula…) ou uma palavra minúscula;
  * - listas: "DJs: A, B e C" e "Professores: Marta, Xénia, Edu & Brave" (dupla com "&" fica junta).
- * Quem vem seguido de @ fica de fora ("DJ Oksi @ksuh_oh": o perfil já diz quem é).
+ * Quem vem seguido de @ fica de fora ("DJ Oksi @ksuh_oh" e "DJ Ray (@raydjmusic)": o perfil já diz quem é; o
+ * nome é só o rótulo dele).
  */
 export function namedPeople(text: string): NamedSpan[] {
   const found: NamedSpan[] = []
@@ -234,7 +242,8 @@ export function namedPeople(text: string): NamedSpan[] {
   // Nome com estilo ou palavra de programação em qualquer caminho ("Cuban Salsa Party", "PM — DJ"), de uma
   // letra só, que começa ou termina em DJ ("Especial DJ", "Dj Ray Music": no meio vale, "Ray DJ Music"), que
   // termina num conector ("Cabelinho dos") ou com palavras grudadas ("KazukutaPassada"): não é pessoa.
-  return found.filter(({ name }) => {
+  return found.filter(({ name, end }) => {
+    if (/^\s*\(\s*@/.test(text.slice(end))) return false
     const words = name
       .toLowerCase()
       .split(/[\s&]+/)

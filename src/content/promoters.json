@@ -3866,9 +3866,9 @@
   },
   "guima.rosario": {
     "name": "Guima",
-    "role": "dj",
+    "role": "teacher",
     "otherRoles": [
-      "teacher"
+      "dj"
     ],
     "aliases": [
       "name:guima",
@@ -13347,9 +13347,9 @@
   },
   "tetiana__kuzmenko": {
     "name": "Tanya Kuzmenko",
-    "role": "dj",
+    "role": "teacher",
     "otherRoles": [
-      "teacher"
+      "dj"
     ],
     "aliases": [
       "name:tanya",

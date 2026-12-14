@@ -954,7 +954,8 @@
       "Salsa Cubana",
       "Semba",
       "Urban Kiz",
-      "Zouk"
+      "Zouk",
+      "Afro"
     ],
     "lastSeen": "2026-12-26",
     "sources": [
@@ -1972,7 +1973,8 @@
       "Bachata",
       "Salsa",
       "Urban Kiz",
-      "Zouk"
+      "Zouk",
+      "Afro"
     ],
     "lastSeen": "2026-12-12",
     "sources": [
@@ -3667,7 +3669,8 @@
       "Salsa Cubana",
       "Semba",
       "Urban Kiz",
-      "Zouk"
+      "Zouk",
+      "Afro"
     ],
     "lastSeen": "2026-12-26",
     "sources": [
@@ -3691,7 +3694,8 @@
       "Kizomba",
       "Semba",
       "Urban Kiz",
-      "Zouk"
+      "Zouk",
+      "Afro"
     ],
     "lastSeen": "2026-12-26",
     "sources": [
@@ -4671,7 +4675,8 @@
     ],
     "genres": [
       "Kizomba",
-      "Latinas"
+      "Latinas",
+      "Afro"
     ],
     "lastSeen": "2026-12-12",
     "sources": [
@@ -7707,7 +7712,8 @@
     "genres": [
       "Salsa",
       "Afro",
-      "Bachata"
+      "Bachata",
+      "Latinas"
     ],
     "lastSeen": "2026-12-12",
     "sources": [
@@ -8401,7 +8407,8 @@
       "Salsa",
       "Salsa Cubana",
       "Afro",
-      "Bachata"
+      "Bachata",
+      "Latinas"
     ],
     "lastSeen": "2026-12-12",
     "sources": [
@@ -9365,7 +9372,8 @@
       "Bachata",
       "Kizomba",
       "Semba",
-      "Afro"
+      "Afro",
+      "Latinas"
     ],
     "lastSeen": "2026-12-12",
     "sources": [
@@ -13378,7 +13386,7 @@
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 19
+    "eventCount": 20
   },
   "thaynatrovick": {
     "role": "other",

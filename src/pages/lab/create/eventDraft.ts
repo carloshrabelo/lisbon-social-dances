@@ -1,6 +1,6 @@
 import { readableInText, styleMatches } from './descriptionStyles'
 import { descriptionTags } from './descriptionTokens'
-import { sameTag, titleTag } from './styleTags'
+import { effectiveTags, sameTag, titleTag } from './styleTags'
 import { CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
 import type { GCalEvent } from '../../../domain/gcal'
 import { type EventStatus, parseSummary } from '../../../domain/parseSummary'
@@ -52,7 +52,7 @@ export const emptyDraft = (date: IsoDate): EventDraft => ({
 const STATUS_PREFIX: Record<EventStatus, string> = { cancelled: '(Cancelado) ', postponed: '(Adiado) ' }
 
 /** Onde o estilo está: na tag do título (escolhido no campo), no nome do evento ou na descrição. */
-export type StyleSource = 'tag' | 'name' | 'description'
+type StyleSource = 'tag' | 'name' | 'description'
 export type DraftStyle = { tag: string; source: StyleSource }
 
 /** Estilos que o app lê no nome (os de texto corrido: Salsa, Kizomba…; siglas e conjuntos, não). */
@@ -71,34 +71,31 @@ export function draftStyles(draft: EventDraft): DraftStyle[] {
   return all.filter((style, index) => all.findIndex((other) => sameTag(other.tag, style.tag)) === index)
 }
 
-/** Tag do título, a partir de todos os estilos (ver titleTag: um estilo, ou a sigla da combinação). */
-export const draftTitleTag = (draft: EventDraft) => titleTag(draftStyles(draft).map((style) => style.tag))
-
 /**
- * Estilo novo no campo "Estilos": se com ele os estilos ainda cabem numa tag do título, fica no título
- * (`tags`); senão vai para a descrição, junto com os escolhidos que estavam no título e deixam de caber
- * (os do nome já estão no título). Devolve os estilos que ficam no título e os que vão para a descrição.
+ * Tag do título (ver titleTag: um estilo, ou a sigla da combinação). Com estilo escolhido no prefixo, ele e os do
+ * nome decidem: os da descrição não tiram a tag ("Salsa Workshop" no texto de um evento Afro-Latinas). Sem
+ * escolha, todos os estilos, também os da descrição.
  */
-export function placeStyle(draft: EventDraft, tag: string): { tags: string[]; toDescription: string[] } {
+export function draftTitleTag(draft: EventDraft): string | undefined {
   const styles = draftStyles(draft)
-  if (titleTag([...styles.map((style) => style.tag), tag])) return { tags: [...draft.tags, tag], toDescription: [] }
-  const inText = styles.filter((style) => style.source !== 'tag').map((style) => style.tag)
-  return { tags: [], toDescription: [...draft.tags, tag].filter((picked) => !inText.some((other) => sameTag(other, picked))) }
+  const decide = draft.tags.length ? styles.filter((style) => style.source !== 'description') : styles
+  return titleTag(decide.map((style) => style.tag))
 }
 
 /**
  * Estilo escolhido no prefixo do nome (a tag do título): soma aos escolhidos se ainda couber numa tag; senão
- * troca os escolhidos por ele. Nada vai para a descrição: os estilos do nome (presos, com cadeado) e os da
- * descrição ficam; se o novo não combina com eles, a escolha é recusada com o motivo.
+ * troca os escolhidos por ele. Nada vai para a descrição. Os estilos do nome ficam presos (cadeado): se o novo não
+ * combina com eles, a escolha é recusada com o motivo. Os da descrição não contam.
  */
 export function pickTitleStyle(draft: EventDraft, tag: string): { tags: string[] } | { reason: string } {
-  const styles = draftStyles(draft)
+  // Os da descrição não prendem o prefixo (escolher manda na tag, ver draftTitleTag); os do nome, sim.
+  const styles = draftStyles(draft).filter((style) => style.source !== 'description')
   if (styles.some((style) => style.source === 'tag' && sameTag(style.tag, tag))) return { tags: draft.tags }
-  if (titleTag([...styles.map((style) => style.tag), tag])) return { tags: [...draft.tags, tag] }
-  const fixed = styles.filter((style) => style.source !== 'tag')
+  // Somando, o que o novo já inclui sai (Bachata + SBK → SBK).
+  if (titleTag([...styles.map((style) => style.tag), tag])) return { tags: effectiveTags([...draft.tags, tag]) }
+  const fixed = styles.filter((style) => style.source === 'name')
   if (titleTag([...fixed.map((style) => style.tag), tag])) return { tags: [tag] }
-  const where = (source: StyleSource) => (source === 'name' ? 'no nome' : 'na descrição')
-  return { reason: `Não forma tag com ${fixed.map((style) => `${style.tag} (${where(style.source)})`).join(', ')}` }
+  return { reason: `Não forma tag com ${fixed.map((style) => `${style.tag} (no nome)`).join(', ')}` }
 }
 
 /**

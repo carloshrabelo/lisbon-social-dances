@@ -15,7 +15,6 @@ import {
   googleCalendarCreateUrl,
   pickTitleStyle,
   withName,
-  placeStyle,
   priceSuggestions,
   readsFromDescription,
 } from './eventDraft'
@@ -53,19 +52,6 @@ describe('estilos e preço: título ou descrição', () => {
       { tag: 'Forró', source: 'tag' },
       { tag: 'Kizomba', source: 'description' },
     ])
-  })
-
-  it('estilo que cabe na tag do título fica nela', () => {
-    expect(placeStyle(draft({ tags: ['Salsa', 'Bachata'] }), 'Kizomba')).toEqual({
-      tags: ['Salsa', 'Bachata', 'Kizomba'],
-      toDescription: [],
-    })
-  })
-
-  it('estilo que não cabe vai para a descrição, com os escolhidos que deixam de caber', () => {
-    expect(placeStyle(draft({ tags: ['Forró'] }), 'Tango')).toEqual({ tags: [], toDescription: ['Forró', 'Tango'] })
-    // Salsa está no nome: já está no título.
-    expect(placeStyle(draft({ tags: [], name: 'Noite de Salsa' }), 'Kizomba')).toEqual({ tags: [], toDescription: ['Kizomba'] })
   })
 
   it('preço: do título, da descrição ou um valor no nome', () => {
@@ -226,7 +212,7 @@ describe('pickTitleStyle (prefixo do nome)', () => {
   const base = draft({ tags: [], name: 'Festa' })
   it('sem nada: vira a tag; somando, se combinar; senão troca', () => {
     expect(pickTitleStyle(base, 'Salsa')).toEqual({ tags: ['Salsa'] })
-    expect(pickTitleStyle({ ...base, tags: ['Salsa'] }, 'SBK')).toEqual({ tags: ['Salsa', 'SBK'] })
+    expect(pickTitleStyle({ ...base, tags: ['Salsa'] }, 'SBK')).toEqual({ tags: ['SBK'] })
     expect(pickTitleStyle({ ...base, tags: ['Salsa'] }, 'Tango')).toEqual({ tags: ['Tango'] })
   })
   it('estilo do nome fica preso: só soma o que combina; o resto é recusado (nada vai para a descrição)', () => {
@@ -234,6 +220,17 @@ describe('pickTitleStyle (prefixo do nome)', () => {
     expect(pickTitleStyle(named, 'SBK')).toEqual({ tags: ['SBK'] })
     expect(pickTitleStyle(named, 'Bachata')).toEqual({ reason: 'Não forma tag com Salsa (no nome)' })
     expect(pickTitleStyle(named, 'Tango')).toEqual({ reason: 'Não forma tag com Salsa (no nome)' })
+  })
+})
+
+describe('prefixo escolhido manda na tag; a descrição não prende', () => {
+  it('estilo da descrição não bloqueia nem tira a tag escolhida', () => {
+    const base = draft({ tags: ['Afro-Latinas'], name: 'Latin Dance Night', description: 'Salsa Workshop às 20h' })
+    expect(pickTitleStyle(base, 'Tango')).toEqual({ tags: ['Tango'] })
+    expect(draftSummary({ ...base, tags: ['Tango'] })).toBe('Tango • Latin Dance Night • 7€ (4€ Sócios)')
+  })
+  it('sem escolha, a descrição ainda decide', () => {
+    expect(draftSummary(draft({ tags: [], price: '', name: 'Festa', description: 'Salsa a noite toda' }))).toBe('Salsa • Festa')
   })
 })
 

@@ -47,10 +47,8 @@ import { type InlineFormat, type LineFormat, MARKER, toggleInline, toggleLines }
 import { PriceForm } from './PriceTag'
 import { matchingGroups } from './styleTags'
 
-/** O que o formulário pode pedir ao editor: estilos e preço que não cabem no título vêm para cá. */
+/** O que o formulário pode pedir ao editor: tirar um estilo, o preço que não cabe no título, trocar o texto. */
 export type DescriptionEditorHandle = {
-  /** Chip do estilo onde o cursor estava (ou no fim). */
-  insertTag: (tag: string) => void
   /** Tira todos os chips do estilo. */
   removeTag: (tag: string) => void
   /** Linha nova no fim (ex.: "Preço: …"). */
@@ -497,15 +495,6 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
   }
 
   useImperativeHandle(ref, () => ({
-    insertTag: (tag) => {
-      const root = rootRef.current
-      if (!root) return
-      const range = lastCaret.current
-      range?.collapse(false)
-      insertChip(root, tag, range)
-      lastCaret.current = null
-      emit()
-    },
     removeTag: (tag) => {
       if (!rootRef.current) return
       removeChips(rootRef.current, tag)

@@ -74,15 +74,15 @@ describe('toDanceEvent', () => {
     expect(event.genres).toEqual(['Salsa', 'Bachata', 'Kizomba'])
   })
 
-  it('"Latinas" com Salsa e Bachata na descrição: exibe Salsa e Bachata, oculta Latinas', () => {
+  it('"Latinas" com Salsa e Bachata na descrição: exibe Latinas e, depois, Salsa e Bachata', () => {
     const event = toDanceEvent({ ...base, summary: 'Latinas • Dance Night', description: 'Salsa, Bachata e mais' })
     expect(event.genres).toEqual(['Salsa', 'Bachata', 'Latinas']) // filtros usam todos
-    expect(visibleGenres(event.genres)).toEqual(['Salsa', 'Bachata'])
+    expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Salsa', 'Bachata'])
   })
 
-  it('"Latinas" com só Salsa na descrição também fica oculta', () => {
+  it('"Latinas" com só Salsa na descrição: Latinas e Salsa', () => {
     const event = toDanceEvent({ ...base, summary: 'Latinas • Dance Night', description: 'Pista de salsa' })
-    expect(visibleGenres(event.genres)).toEqual(['Salsa'])
+    expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Salsa'])
   })
 
   it('"Afro-Latinas" vale inteira, mesmo com conteúdo só latino (Latin Dance Night, 26/12/2026)', () => {
@@ -92,12 +92,12 @@ describe('toDanceEvent', () => {
       description: '20:00–21:00 — Salsa Workshop\n21:00–01:00 — Latin Party with DJ Tanya Kuzmenko',
     })
     expect(event.genres).toEqual(['Salsa', 'Latinas', 'Afro'])
-    expect(visibleGenres(event.genres)).toEqual(['Salsa', 'Afro'])
+    expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Salsa', 'Afro'])
   })
 
-  it('"Afro-Latinas" com Kizomba na descrição: Kizomba e Salsa à vista', () => {
+  it('"Afro-Latinas" com Kizomba na descrição: cada conjunto com o estilo citado', () => {
     const event = toDanceEvent({ ...base, summary: 'Afro-Latinas • Festa', description: 'Kizomba e salsa' })
-    expect(visibleGenres(event.genres)).toEqual(['Salsa', 'Kizomba'])
+    expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Salsa', 'Afro', 'Kizomba'])
     expect(event.genres).toEqual(['Salsa', 'Latinas', 'Kizomba', 'Afro'])
   })
 
@@ -114,22 +114,22 @@ describe('toDanceEvent', () => {
       description: 'Mais info:\n\nDj\nNuno Melo\nJosé Tavares\nLuís Monteiro\n\nhttps://www.facebook.com/share/1D1iAEtYVh/',
     })
     expect(event.genres).toEqual(['Salsa', 'Latinas', 'Afro'])
-    expect(visibleGenres(event.genres)).toEqual(['Salsa', 'Afro'])
+    expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Salsa', 'Afro'])
   })
 
-  it('"Afro" com Kizomba na descrição: exibe Kizomba, oculta Afro', () => {
+  it('"Afro" com Kizomba na descrição: Afro e Kizomba', () => {
     const event = toDanceEvent({ ...base, summary: 'Pista Africana • Noite', description: 'Kizomba até de manhã' })
-    expect(visibleGenres(event.genres)).toEqual(['Kizomba'])
+    expect(visibleGenres(event.genres)).toEqual(['Afro', 'Kizomba'])
   })
 
-  it('"Latinas" com Merengue na descrição: exibe Merengue, oculta Latinas', () => {
+  it('"Latinas" com Merengue na descrição: Latinas e Merengue', () => {
     const event = toDanceEvent({ ...base, summary: 'Latinas • Noite Dominicana', description: 'Merengue a noite toda' })
-    expect(visibleGenres(event.genres)).toEqual(['Merengue'])
+    expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Merengue'])
   })
 
-  it('"Latinas" com Salsa Cubana: exibe Salsa Cubana e oculta Latinas', () => {
+  it('"Latinas" com Salsa Cubana: Latinas e Salsa Cubana (no lugar de Salsa)', () => {
     const event = toDanceEvent({ ...base, summary: 'Latinas • Noite', description: 'Cuban salsa a noite toda' })
-    expect(visibleGenres(event.genres)).toEqual(['Salsa Cubana'])
+    expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Salsa Cubana'])
   })
 
   it('Salsa Cubana com "salsa" na descrição: exibe só Salsa Cubana', () => {

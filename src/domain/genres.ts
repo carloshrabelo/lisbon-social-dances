@@ -112,21 +112,27 @@ export const GENRE_GROUPS = Object.entries(GENRE_INCLUDES).map(([umbrella, genre
   genres: (genres as readonly Genre[]).flatMap((genre) => [genre, ...variantsOf(genre)]),
 }))
 
+/** Conjunto de cada gênero (Salsa → Latinas; Salsa Cubana, pelo pai, também). */
+const UMBRELLA_OF = new Map<Genre, Genre>(
+  (Object.entries(GENRE_INCLUDES) as [Genre, readonly Genre[]][]).flatMap(([umbrella, genres]) =>
+    genres.map((genre): [Genre, Genre] => [genre, umbrella]),
+  ),
+)
+const groupOf = (genre: Genre): Genre => UMBRELLA_OF.get(GENRE_PARENT[genre] ?? genre) ?? genre
+
 /**
- * Gêneros para exibir nas tags. Um gênero "guarda-chuva" fica oculto quando algum dos gêneros
- * que ele inclui já aparece: "Latinas" só é exibida se nem Salsa, nem Bachata, nem Merengue foram informadas;
- * "Afro", se nem Kizomba, nem Semba, nem Urban Kiz.
+ * Gêneros para exibir nas tags: o conjunto ("guarda-chuva") sempre aparece, e logo depois dele os gêneros dele
+ * citados no texto (Latinas, Salsa; Afro). Com a variação presente, o gênero "pai" não se repete: Salsa Cubana no
+ * lugar de Salsa. Ordem: por conjunto, na ordem de GENRES, o conjunto primeiro.
  * (Os filtros continuam usando todos os gêneros do evento.)
  */
 export function visibleGenres(genres: readonly Genre[]): Genre[] {
-  // Gênero informado, contando a variação como o "pai" (Salsa Cubana conta como Salsa).
-  const covers = (included: Genre) => genres.some((g) => g === included || GENRE_PARENT[g] === included)
-  return genres.filter(
-    (genre) =>
-      !GENRE_INCLUDES[genre]?.some(covers) &&
-      // Com a variação presente, o gênero "pai" não se repete: Salsa Cubana no lugar de Salsa.
-      !genres.some((other) => GENRE_PARENT[other] === genre),
-  )
+  const shown = genres.filter((genre) => !genres.some((other) => GENRE_PARENT[other] === genre))
+  const rank = (genre: Genre) => [GENRES.indexOf(groupOf(genre)), GENRE_INCLUDES[genre] ? 0 : 1, GENRES.indexOf(genre)]
+  return shown.toSorted((a, b) => {
+    const [ra, rb] = [rank(a), rank(b)]
+    return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2]
+  })
 }
 
 /** Gêneros do evento + os incluídos por eles + os "pais" das variações (para filtrar). */

@@ -30,14 +30,12 @@ import {
   googleCalendarCreateUrl,
   pickTitleStyle,
   withName,
-  placeStyle,
 } from './eventDraft'
 import { PriceTag } from './PriceTag'
 import { NameField } from './NameField'
-import { StylePicker } from './StylePicker'
 import { VenueInput } from './VenueInput'
 import { KNOWN_VENUES } from './venueSearch'
-import { effectiveTags, sameTag } from './styleTags'
+import { sameTag } from './styleTags'
 
 const STORAGE_KEY = 'lab.newEvent.draft'
 /** Calendário escolhido, guardado à parte do rascunho: vale para os próximos eventos (e depois de "Limpar"). */
@@ -136,12 +134,6 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  // Estilo novo: fica na tag do título se ainda couber; senão vai para a descrição (ver placeStyle).
-  const addStyle = (picked: string) => {
-    const { tags, toDescription } = placeStyle(draft, picked)
-    set('tags', tags)
-    for (const style of toDescription) editorRef.current?.insertTag(style)
-  }
   const removeStyle = (style: DraftStyle) => {
     if (style.source === 'tag')
       set(
@@ -313,7 +305,11 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
             Os campos abaixo vêm da descrição; preencha os que ficaram vazios e corrija o que o app leu errado.
           </Step>
 
-          <Field label="Nome do evento" error={nameError}>
+          <Field
+            label="Nome do evento"
+            error={nameError}
+            hint="O botão na frente é a tag do título (um estilo ou uma combinação, como SBK). Estilo escrito no nome prende a tag (cadeado); os da descrição contam só sem tag escolhida."
+          >
             {(id) => (
               <NameField
                 id={id}
@@ -332,10 +328,6 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
                 onRemove={removeStyle}
               />
             )}
-          </Field>
-
-          <Field label="Estilos" hint={titleHint(styles, tag)}>
-            {(id) => <StylePicker id={id} styles={styles} onPick={addStyle} onRemove={removeStyle} />}
           </Field>
 
           <div className="space-y-1">
@@ -531,16 +523,6 @@ function CopyTitle({ text }: { text: string }) {
       {copied ? 'Copiado!' : 'Copiar'}
     </button>
   )
-}
-
-/** O que os estilos fazem com o título. */
-function titleHint(styles: readonly DraftStyle[], tag: string | undefined): string {
-  const effective = effectiveTags(styles.map((style) => style.tag))
-  if (effective.length === 0)
-    return 'Os estilos citados no nome aparecem aqui. Os grupos incluem os estilos: com Latinas, Salsa e Bachata já estão incluídas.'
-  if (tag && effective.length === 1) return `Um estilo: vai na tag do título ("${tag} • Nome • Preço").`
-  if (tag) return `${effective.join(' + ')} formam ${tag}: vai na tag do título ("${tag} • Nome • Preço").`
-  return `Vários estilos (${effective.join(', ')}): o título fica sem tag; os que não estão no nome vão para a descrição.`
 }
 
 /** Passo do formulário: número na bolinha roxa, título e uma linha de explicação. */

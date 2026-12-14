@@ -2,7 +2,7 @@
 
 exports[`toDanceEvent com o mock > gêneros de cada summary 1`] = `
 [
-  "Afro-Latinas • Salsaviva Festa_ • 5€ → Salsa, Latinas",
+  "Afro-Latinas • Salsaviva Festa_ • 5€ → Salsa, Latinas, Afro",
   "Bachata • Bachata na Rua → Bachata",
   "Forró • Forró da Liberdade • Contribuição Voluntaria → Forró",
   "Forró • Forró do Bela • 5€ ou 7€ ou 10€ → Forró",

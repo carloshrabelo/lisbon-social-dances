@@ -2,7 +2,7 @@ import { canonicalVenue, VENUE_DIRECTORY } from './venueDirectory'
 import { lisbonMidnight } from '../lib/dates'
 import type { GCalDateTime, GCalEvent } from './gcal'
 import type { CalendarSource } from './calendarSources'
-import { confirmedUmbrellas, GENRES, type Genre } from './genres'
+import { GENRES, type Genre } from './genres'
 import { genresInText, genresInTitleWords } from './parseGenres'
 import { priceFromDescription } from './price/descriptionPrice'
 import { type EventStatus, parseSummary } from './parseSummary'
@@ -63,9 +63,8 @@ export function toDanceEvent(event: GCalEvent): DanceEvent {
   const text = `${title}\n${htmlToText(description, { tagSeparator: ' ' })}`
   // Também estilos colados no começo de uma palavra do título ("Salsaviva" → Salsa).
   const textGenres = [...new Set([...genresInText(text), ...genresInTitleWords(title)])]
-  // Tag composta ("Afro-Latinas"): só as partes que o conteúdo confirma.
-  const fromTag = confirmedUmbrellas(tagGenres, textGenres, text)
-  const genres = GENRES.filter((genre) => fromTag.includes(genre) || textGenres.includes(genre))
+  // A tag do título vale inteira, também a composta ("Afro-Latinas" → Latinas e Afro, mesmo sem Kizomba no texto).
+  const genres = GENRES.filter((genre) => tagGenres.includes(genre) || textGenres.includes(genre))
 
   return {
     id: event.id,

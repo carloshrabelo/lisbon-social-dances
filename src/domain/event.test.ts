@@ -85,12 +85,17 @@ describe('toDanceEvent', () => {
     expect(visibleGenres(event.genres)).toEqual(['Salsa'])
   })
 
-  it('"Afro-Latinas" com conteúdo só latino: fica só Latinas (evento c8o32p9l…)', () => {
-    const event = toDanceEvent({ ...base, summary: 'Afro-Latinas • Latin Dance Night', description: 'Latin Party with Dj Tanya' })
-    expect(event.genres).toEqual(['Latinas'])
+  it('"Afro-Latinas" vale inteira, mesmo com conteúdo só latino (Latin Dance Night, 26/12/2026)', () => {
+    const event = toDanceEvent({
+      ...base,
+      summary: 'Afro-Latinas • Latin Dance Night • 3€ ou 5€',
+      description: '20:00–21:00 — Salsa Workshop\n21:00–01:00 — Latin Party with DJ Tanya Kuzmenko',
+    })
+    expect(event.genres).toEqual(['Salsa', 'Latinas', 'Afro'])
+    expect(visibleGenres(event.genres)).toEqual(['Salsa', 'Afro'])
   })
 
-  it('"Afro-Latinas" com Kizomba na descrição: Kizomba confirma o Afro', () => {
+  it('"Afro-Latinas" com Kizomba na descrição: Kizomba e Salsa à vista', () => {
     const event = toDanceEvent({ ...base, summary: 'Afro-Latinas • Festa', description: 'Kizomba e salsa' })
     expect(visibleGenres(event.genres)).toEqual(['Salsa', 'Kizomba'])
     expect(event.genres).toEqual(['Salsa', 'Latinas', 'Kizomba', 'Afro'])
@@ -101,15 +106,15 @@ describe('toDanceEvent', () => {
     expect(visibleGenres(event.genres)).toEqual(['Latinas', 'Afro'])
   })
 
-  it('"Afro-Latinas" com o estilo colado no nome da festa: "Salsaviva" confirma Latinas e vira Salsa', () => {
+  it('"Afro-Latinas" com o estilo colado no nome da festa: "Salsaviva" vira Salsa; Afro fica', () => {
     // Evento de 12/12/2026: a descrição só tem os DJs e um link, sem "salsa" solto.
     const event = toDanceEvent({
       ...base,
       summary: 'Afro-Latinas • Salsaviva Festa_ • 5€',
       description: 'Mais info:\n\nDj\nNuno Melo\nJosé Tavares\nLuís Monteiro\n\nhttps://www.facebook.com/share/1D1iAEtYVh/',
     })
-    expect(event.genres).toEqual(['Salsa', 'Latinas'])
-    expect(visibleGenres(event.genres)).toEqual(['Salsa'])
+    expect(event.genres).toEqual(['Salsa', 'Latinas', 'Afro'])
+    expect(visibleGenres(event.genres)).toEqual(['Salsa', 'Afro'])
   })
 
   it('"Afro" com Kizomba na descrição: exibe Kizomba, oculta Afro', () => {

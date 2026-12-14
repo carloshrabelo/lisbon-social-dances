@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { PriceChips } from '../../../features/price/PriceChips'
-import { normalizePrice, translatePrice } from '../../../domain/price/translatePrice'
+import { priceRows } from './priceRows'
 import { RangeFields } from '../../../features/range/RangeFields'
 import { BackToLab } from '../components/BackToLab'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
@@ -31,8 +31,6 @@ const NO_PRICE_TERMS: { pt: string; en: string; icon?: boolean; note: string }[]
   { pt: 'Sem preço', en: 'No price', note: 'Evitar: pode ser lido como gratuito.' },
 ]
 
-type PriceRow = { price: string; count: number; pt: string; en: string; untranslated: boolean }
-
 /**
  * Dados (/lab/prices): todos os preços distintos dos
  * eventos do período e a tradução de cada um (src/domain/price/translatePrice.ts), para revisar e completar o
@@ -43,18 +41,7 @@ export default function Prices() {
   const [copied, setCopied] = useState<string | null>(null)
 
   const { rows, withPrice, untranslated } = useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const event of query.data ?? []) {
-      const price = event.price?.trim()
-      if (price) counts.set(price, (counts.get(price) ?? 0) + 1)
-    }
-    const rows: PriceRow[] = [...counts].map(([price, count]) => {
-      const pt = normalizePrice(price)
-      const en = translatePrice(price, 'en-US')
-      // Texto com letras que passou igual pelo tradutor: falta regra (ou não é preço).
-      return { price, count, pt, en, untranslated: /\p{L}/u.test(pt) && en === pt }
-    })
-    rows.sort((a, b) => b.count - a.count || a.price.localeCompare(b.price, 'pt'))
+    const rows = priceRows(query.data ?? [])
     return {
       rows,
       withPrice: rows.reduce((sum, row) => sum + row.count, 0),

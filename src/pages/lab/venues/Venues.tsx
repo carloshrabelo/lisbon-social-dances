@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { Card } from '../../../components/ui/Card'
 import { Highlight } from '../../../components/ui/Highlight'
 import { buttonClassName } from '../../../components/ui/buttonStyles'
-import { similarVenues, VENUE_DIRECTORY } from '../../../domain/venueDirectory'
+import { VENUE_DIRECTORY } from '../../../domain/venueDirectory'
 import { createSearch } from '../../../lib/search'
 import { charDiff, type DiffPart } from '../../../lib/text'
 import { BackToLab } from '../components/BackToLab'
@@ -14,10 +14,8 @@ import { SourceFilter } from '../components/SourceFilter'
 import { useCalendarPreference } from '../components/useCalendarPreference'
 import { matchesSources } from '../../../domain/eventLists'
 import { VenueDrawer } from './VenueDrawer'
-import { eventCount, mapsLink, missingInfo, type Place, PLACE_BY_KEY, PLACES } from './venueData'
+import { DUPLICATES, eventCount, mapsLink, MISSING, missingInfo, type Place, PLACE_BY_KEY, PLACES } from './venueData'
 
-const DUPLICATES = similarVenues()
-const MISSING = PLACES.filter((place) => missingInfo(place).length > 0)
 const ALL_SOURCES = PLACES.map((place) => place.sources)
 const code = 'rounded bg-surface-muted px-1'
 

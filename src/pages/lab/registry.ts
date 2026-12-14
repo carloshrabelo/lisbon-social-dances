@@ -18,14 +18,15 @@ export type LabPage = {
   load: Load
 }
 
-export type LabSectionId = 'create' | 'review' | 'people' | 'data' | 'design'
+export type LabSectionId = 'calendar' | 'design'
 
 export const LAB_SECTIONS: { id: LabSectionId; title: string; description: string }[] = [
-  { id: 'create', title: 'Criação', description: 'Eventos novos no formato que o app entende, antes de irem para o calendário.' },
-  { id: 'review', title: 'Revisão', description: 'O que corrigir no calendário: texto, preço e local dos eventos.' },
-  { id: 'people', title: 'Pessoas', description: 'Quem organiza, ensina e toca: lido dos eventos e de src/content/promoters.json.' },
-  { id: 'data', title: 'Dados', description: 'Textos que vêm do calendário e são traduzidos no app (src/i18n/).' },
-  { id: 'design', title: 'Design', description: 'Opções de interface comparadas antes de mudar o app (e o porquê do que foi escolhido).' },
+  {
+    id: 'calendar',
+    title: 'Manutenção do calendário',
+    description: 'O que criar e corrigir no calendário, com quanto falta em cada página.',
+  },
+  { id: 'design', title: 'Decisões de design', description: 'Opções comparadas antes de mudar o app e o porquê do que foi escolhido.' },
 ]
 
 export type LabTool = LabPage & {
@@ -39,26 +40,24 @@ export type LabTool = LabPage & {
 export const LAB_TOOLS = [
   {
     path: '/new',
-    section: 'create',
+    section: 'calendar',
     title: 'Novo evento',
     description: 'Criar um evento com prévia do card',
     load: () => import('./create/NewEvent'),
     card: {
       title: 'Novo evento',
-      description:
-        'Formulário com a prévia do card ao lado, preço com os formatos que o app entende, "Copiar tudo" e o Google Agenda já preenchido para criar o evento.',
+      description: 'Formulário com a prévia do card e o Google Agenda já preenchido.',
     },
   },
   {
     path: '/review',
-    section: 'review',
+    section: 'calendar',
     title: 'Revisão',
     description: 'Revisão dos eventos do calendário',
     load: () => import('./review/ReviewLayout'),
     card: {
       title: 'Revisão dos eventos',
-      description:
-        'Ortografia, perfis escritos errado e eventos repetidos; eventos sem preço; eventos sem local e locais sem coordenadas. Com o link do Google Agenda para corrigir.',
+      description: 'Texto, perfis e repetidos; eventos sem preço ou sem local.',
     },
     tabs: [
       {
@@ -86,37 +85,35 @@ export const LAB_TOOLS = [
   },
   {
     path: '/lab/people',
-    section: 'people',
+    section: 'calendar',
     title: 'Pessoas',
     description: 'Promotores, professores, DJs e locais',
     load: () => import('./people/People'),
     card: {
       title: 'Pessoas',
-      description:
-        'Todo mundo do promoters.json por papel (promotores, professores, DJs, locais), com busca, filtros e os detalhes de cada um: redes, locais, estilos e eventos.',
+      description: 'Promotores, professores e DJs: nomes, papéis, redes e eventos.',
     },
   },
   {
     path: '/lab/venues',
-    section: 'people',
+    section: 'calendar',
     title: 'Locais',
     description: 'Locais dos eventos',
     load: () => import('./venues/Venues'),
     card: {
       title: 'Locais',
-      description:
-        'Todo mundo do venues.json, com as grafias do mesmo lugar juntas: duplicados lado a lado, nomes que são só o endereço e os eventos de cada um.',
+      description: 'Grafias do mesmo lugar, duplicados e nomes que são só o endereço.',
     },
   },
   {
     path: '/lab/prices',
-    section: 'data',
+    section: 'calendar',
     title: 'Preços',
     description: 'Lista de preços dos eventos',
     load: () => import('./data/Prices'),
     card: {
       title: 'Tradução dos preços',
-      description: 'Preços distintos dos eventos, com a versão em pt-BR e en-US e o que ficou sem tradução.',
+      description: 'Preços dos eventos em pt-BR e en-US e o que ficou sem tradução.',
     },
   },
   {
@@ -127,7 +124,7 @@ export const LAB_TOOLS = [
     load: () => import('./design/Icons'),
     card: {
       title: 'Ícones e nomes',
-      description: 'Sugestões de ícone para Dança e para o filtro, e de nome e ícone para Mapa e Sobre, com prévia.',
+      description: 'Ícone para Dança e para o filtro; nome e ícone para Mapa e Sobre.',
     },
   },
   {
@@ -138,7 +135,7 @@ export const LAB_TOOLS = [
     load: () => import('./design/GenreColors'),
     card: {
       title: 'Cores dos estilos',
-      description: 'Nove paletas para os estilos (a atual, a do Pas de Deux e outras), com prévia nos dois temas e o porquê de cada cor.',
+      description: 'Nove paletas para os estilos, nos dois temas, e o porquê de cada cor.',
     },
   },
   {
@@ -149,8 +146,7 @@ export const LAB_TOOLS = [
     load: () => import('./design/PriceFormats'),
     card: {
       title: 'Formato de preços',
-      description:
-        'Como o app mostra os preços (chips com rótulo) no card de evento, as variações de chips com exemplos ou com os preços reais, e os formatos em texto de antes.',
+      description: 'Chips com rótulo no card de evento e as alternativas comparadas.',
     },
   },
   {
@@ -161,8 +157,7 @@ export const LAB_TOOLS = [
     load: () => import('./design/SkeletonResize'),
     card: {
       title: 'Skeleton que se ajusta ao conteúdo',
-      description:
-        'Protótipo: o mesmo contêiner do skeleton anima até a altura do card que chega (medindo a altura ou com View Transition), comparado com a troca direta.',
+      description: 'Protótipo: o skeleton anima até a altura do card que chega.',
     },
   },
 ] as const satisfies readonly LabTool[]

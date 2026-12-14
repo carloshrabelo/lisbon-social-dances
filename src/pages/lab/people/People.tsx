@@ -1,5 +1,5 @@
 import { CaretRightIcon, CheckIcon, SortAscendingIcon } from '@phosphor-icons/react'
-import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type MouseEvent, useCallback, useMemo, useRef, useState } from 'react'
 import { useDrawerParams } from '../components/useDrawerParams'
 import { SourceFilter } from '../components/SourceFilter'
 import { useCalendarPreference } from '../components/useCalendarPreference'
@@ -7,19 +7,13 @@ import { matchesSources } from '../../../domain/eventLists'
 import { Card } from '../../../components/ui/Card'
 import { Chip } from '../../../components/ui/Chip'
 import { Highlight } from '../../../components/ui/Highlight'
-import promoters from '../../../content/promoters.json'
-import {
-  isNamedKey,
-  type PromoterDirectory,
-  type PromoterEntry,
-  rankedRoles,
-  rolesOf,
-  similarHandles,
-} from '../../../domain/promoterDirectory'
+import { isNamedKey, type PromoterEntry, rankedRoles, rolesOf } from '../../../domain/promoterDirectory'
+import { DIRECTORY, DUPLICATES, matchesNetworks, type NetworkOption } from './peopleData'
+import { NetworkMenu } from './NetworkMenu'
+import { useDismiss } from '../components/useDismiss'
 import type { Role } from '../../../domain/promoters'
 import { createSearch, hasMatch } from '../../../lib/search'
 import { BackToLab } from '../components/BackToLab'
-import { ToggleGroup } from '../components/ToggleGroup'
 import { PersonDrawer, SocialIcons, SocialLinks } from './PersonDrawer'
 import { buttonClassName } from '../../../components/ui/buttonStyles'
 import { charDiff, type DiffPart } from '../../../lib/text'
@@ -28,9 +22,7 @@ import { Avatar } from './personParts'
 import { ROLE_GROUP_ORDER, ROLE_GROUP_TITLE } from './roleLabels'
 import { RoleTag } from './roles'
 
-const DIRECTORY = Object.entries(promoters as unknown as PromoterDirectory)
 const BY_HANDLE = new Map(DIRECTORY)
-const DUPLICATES = similarHandles(DIRECTORY.map(([handle]) => handle))
 const ALL_SOURCES = DIRECTORY.map(([, entry]) => entry.sources)
 
 type Sort = 'lastSeen' | 'events' | 'name'
@@ -52,21 +44,16 @@ const searchDirectory = createSearch(DIRECTORY, {
   primary: ([handle, entry]) => (isNamedKey(handle) ? (entry.name ?? '') : handle),
 })
 
-type NetworkKind = 'with' | 'without'
-
-/** Tem alguma rede: um @ (o Instagram) ou outra rede gravada. Quem é citado só pelo nome costuma não ter. */
-const hasNetwork = (handle: string, entry: PromoterEntry) => !isNamedKey(handle) || Object.values(entry.socials).some(Boolean)
-
 /**
  * Pessoas (/lab/people): todo mundo de src/content/promoters.json (atualizado todo dia pela Action
  * "Update data"), separado por papel, com foto (campo `photo`, à mão) ou as iniciais. Busca igual à do @ do
- * editor, filtro por link (Com Link / Sem Link), ordem (recentes ou A–Z) e os possíveis duplicados. Clicar numa pessoa
+ * editor, filtro por redes (somando, com "Vazio" para quem não tem nenhuma), ordem (recentes, mais eventos ou A–Z) e os possíveis duplicados. Clicar numa pessoa
  * abre os detalhes num drawer (redes, grafias, locais, estilos, último evento); a pessoa aberta fica na URL
  * (?p=…), então voltar fecha o drawer.
  */
 export default function People() {
   const [search, setSearch] = useState('')
-  const [network, setNetwork] = useState<readonly NetworkKind[]>(['with', 'without'])
+  const [networks, setNetworks] = useState<readonly NetworkOption[]>([])
   const [sources, setSources] = useCalendarPreference()
   const [sort, setSort] = useState<Sort>('lastSeen')
   const { opened, open, close, openedEvent, openEvent, closeEvent } = useDrawerParams('p')
@@ -76,10 +63,7 @@ export default function People() {
   // Busca igual à do @ no editor; com texto, a ordem é a da busca (a mais parecida primeiro).
   const found = useMemo(() => (term ? searchDirectory(term) : DIRECTORY), [term])
   const rank = new Map(found.map(([handle], index) => [handle, index]))
-  const visible = found.filter(
-    ([handle, entry]) => network.includes(hasNetwork(handle, entry) ? 'with' : 'without') && matchesSources(entry.sources, sources),
-  )
-  const withoutNetwork = DIRECTORY.filter(([handle, entry]) => !hasNetwork(handle, entry)).length
+  const visible = found.filter(([, entry]) => matchesNetworks(entry, networks) && matchesSources(entry.sources, sources))
   const groups = ROLE_GROUP_ORDER.map((role) => ({
     role,
     people: visible
@@ -143,20 +127,9 @@ export default function People() {
           className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm"
         />
         <div className="flex items-center gap-3">
-          <ToggleGroup
-            label="Redes"
-            look="buttons"
-            hideLabel
-            alternate
-            className="min-w-0 flex-1 flex-nowrap! sm:flex-none [&_button]:px-2 [&_button]:whitespace-nowrap sm:[&_button]:px-3"
-            options={[
-              { value: 'with', label: `Com Link (${DIRECTORY.length - withoutNetwork})` },
-              { value: 'without', label: `Sem Link (${withoutNetwork})` },
-            ]}
-            selected={network}
-            onChange={setNetwork}
-          />
+          <NetworkMenu selected={networks} onChange={setNetworks} />
           <SortMenu value={sort} onChange={setSort} disabled={!!term} />
+          {networks.length > 0 && <span className="text-sm text-fg-muted">{visible.length} pessoas</span>}
         </div>
         <nav aria-label="Grupos" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {groups.map(({ role, people }) => (
@@ -371,27 +344,17 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
 const SORT_LABEL: Record<Sort, string> = { lastSeen: 'Recentes', events: 'Mais eventos', name: 'A–Z' }
 
 /**
- * Botão de ordenar (Recentes ou A–Z), na altura do grupo de redes: abre um menu com as duas opções.
+ * Botão de ordenar (Recentes, Mais eventos ou A–Z), ao lado do filtro de redes: abre um menu com as opções.
  * Com busca, desligado: a ordem é a da busca.
  */
 function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value: Sort) => void; disabled: boolean }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const outside = (event: PointerEvent) => {
-      if (!box.current?.contains(event.target as Node)) setOpen(false)
-    }
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('pointerdown', outside)
-    document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', outside)
-      document.removeEventListener('keydown', escape)
-    }
-  }, [open])
+  useDismiss(
+    open,
+    box,
+    useCallback(() => setOpen(false), []),
+  )
   const label = disabled ? 'Ordem da busca' : `Ordenar: ${SORT_LABEL[value]}`
   return (
     <div ref={box} className="relative rounded-2xl border-2 border-b-4 border-border bg-surface p-1">

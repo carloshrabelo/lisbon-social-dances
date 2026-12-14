@@ -1,6 +1,6 @@
 import type { CalendarSource } from '../../../domain/calendarSources'
 import { type EventListFile, type EventRef, mergeEventLists, mergeSources, venueFile } from '../../../domain/eventLists'
-import { canonicalVenue, VENUE_DIRECTORY, type VenueEntry } from '../../../domain/venueDirectory'
+import { canonicalVenue, similarVenues, VENUE_DIRECTORY, type VenueEntry } from '../../../domain/venueDirectory'
 
 // Dados da página de locais: o venues.json, os eventos de cada local (src/content/venues/, gravados pelo
 // venues:check).
@@ -57,3 +57,9 @@ export function missingInfo(place: Place): string[] {
 }
 
 export const mapsLink = ({ lat, lng }: { lat: number; lng: number }) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+
+/** Lugares com alguma informação faltando (ver missingInfo). */
+export const MISSING = PLACES.filter((place) => missingInfo(place).length > 0)
+
+/** Grafias que parecem o mesmo lugar (mesmo nome ou pinos muito perto). */
+export const DUPLICATES = similarVenues()

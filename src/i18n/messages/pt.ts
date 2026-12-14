@@ -78,14 +78,20 @@ export const pt = {
   weekShot: {
     generatedBy: 'Gerado por Lisbon Dance · lisbondance.com',
     maintainedBy: 'Agenda atualizada e mantida pelo Até Terça · pasdedeux.pt',
-    button: 'Imagem da semana (com os filtros)',
-    hint: 'Screenshot da semana',
+    button: 'Exportar a agenda (com os filtros)',
+    day: 'Screenshot do dia',
+    week: 'Screenshot da semana',
+    text: 'Texto da semana',
+    copied: 'Texto copiado!',
+    hint: 'Exportar',
     making: 'Gerando a imagem…',
     title: 'Calendário semanal',
+    dayTitle: 'Agenda do dia',
     empty: 'Nenhum evento nesta semana.',
+    emptyDay: 'Nenhum evento neste dia.',
     priceNote:
       'Os preços foram inferidos das descrições; o valor do evento pode ser diferente ou depender de alguma condição (horário, lista, pré-venda…). Confirme com o organizador.',
-    failed: 'Não deu para gerar a imagem da semana.',
+    failed: 'Não deu para gerar a imagem.',
   },
   filters: {
     title: 'Filtros',

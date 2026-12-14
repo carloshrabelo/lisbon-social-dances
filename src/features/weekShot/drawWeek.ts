@@ -3,7 +3,7 @@ import { createElement } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { genreColorClasses, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
-import { type Genre, GENRE_EMOJI, visibleGenres } from '../../domain/genres'
+import type { Genre } from '../../domain/genres'
 import type { Locale } from '../../i18n/locale'
 import { formatDayHeading, formatTimeRange } from '../events/format'
 import type { WeekDay } from './weekShot'
@@ -13,9 +13,9 @@ import type { WeekDay } from './weekShot'
 // cores do app (lidas das classes do Tailwind, para seguir o tema).
 
 const WIDTH = 1080
-const PAD = 64
+const PAD = 56
 // Espaço entre a coluna da hora (largura do horário mais longo) e o nome do evento.
-const TIME_GAP = 48
+const TIME_GAP = 32
 const SANS = "'Nunito Variable', 'Nunito', system-ui, sans-serif"
 const DISPLAY = "'Fredoka Variable', 'Fredoka', 'Nunito Variable', system-ui, sans-serif"
 
@@ -27,6 +27,8 @@ export type WeekShotTexts = {
   empty: string
   /** Rodapé, uma linha por item: quem gerou a imagem e quem atualiza e mantém a agenda. */
   footer: readonly string[]
+  /** Sem a faixa de cada dia (a imagem de um dia só, que já tem a data no subtítulo). */
+  singleDay?: boolean
   /** Nota do asterisco dos preços (inferidos da descrição). */
   priceNote: string
 }
@@ -46,8 +48,8 @@ function classColors(className: string): { fg: string; bg: string } {
 
 /** Ícones das linhas do evento (os mesmos do card): hora, local e preço. */
 type Icons = { clock: HTMLImageElement; pin: HTMLImageElement; ticket: HTMLImageElement }
-const ICON = 28
-const ICON_GAP = 10
+const ICON = 22
+const ICON_GAP = 8
 
 /** Ícone do Phosphor como imagem na cor dada (renderiza o SVG fora da tela e carrega como data URL). */
 async function iconImage(component: Icon, color: string): Promise<HTMLImageElement> {
@@ -75,45 +77,6 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): strin
   }
   if (line) lines.push(line)
   return lines
-}
-
-/** Tag de gênero (cores do app) em (x, y); devolve a largura. Só mede com `draw` falso. */
-function chip(ctx: CanvasRenderingContext2D, label: string, genre: Genre | undefined, x: number, y: number, draw: boolean): number {
-  ctx.font = `700 24px ${SANS}`
-  const w = ctx.measureText(label).width + 28
-  if (draw) {
-    const colors = classColors(genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES)
-    ctx.fillStyle = colors.bg
-    roundRect(ctx, x, y, w, 38, 12)
-    ctx.fillStyle = colors.fg
-    ctx.fillText(label, x + 14, y + 7)
-  }
-  return w
-}
-
-const chipLabel = (genre: Genre) => `${GENRE_EMOJI[genre] ? `${GENRE_EMOJI[genre]} ` : ''}${genre}`
-
-/** Tags lado a lado a partir de `left`, quebrando a linha no fim; devolve o y depois delas. */
-function chips(
-  ctx: CanvasRenderingContext2D,
-  items: readonly { label: string; genre?: Genre }[],
-  left: number,
-  start: number,
-  top: number,
-  draw: boolean,
-): number {
-  let x = start
-  let y = top
-  for (const item of items) {
-    ctx.font = `700 24px ${SANS}`
-    const w = ctx.measureText(item.label).width + 28
-    if (x > left && x + w > WIDTH - PAD) {
-      x = left
-      y += 46
-    }
-    x += chip(ctx, item.label, item.genre, x, y, draw) + 10
-  }
-  return y + 38
 }
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -152,9 +115,9 @@ function layout(
     ctx.fillRect(0, 0, WIDTH, ctx.canvas.height)
   }
 
-  // Cabeçalho: título, período e o filtro.
-  // Título: "Calendário semanal" e, com filtro, os gêneros dele, cada um na cor da tag (quebra a linha se precisar).
-  ctx.font = `700 64px ${DISPLAY}`
+  // Cabeçalho. Título: "Calendário semanal" e, com filtro, os gêneros dele, cada um na cor da tag (quebra a linha se
+  // precisar).
+  ctx.font = `600 52px ${DISPLAY}`
   let x = PAD
   const words: { value: string; color: string }[] = [{ value: texts.title, color: brand.fg }]
   for (const [index, { name, genre }] of (texts.filter ?? []).entries())
@@ -166,111 +129,109 @@ function layout(
     const width = ctx.measureText(word.value).width
     if (x > PAD && x + width > WIDTH - PAD) {
       x = PAD
-      y += 76
+      y += 62
     }
     const value = x === PAD ? word.value.replace(/^,?\s/, '') : word.value
     text(value, x, y, ctx.font, word.color)
     x += ctx.measureText(value).width
   }
-  y += 80
-  text(texts.range, PAD, y, `700 36px ${SANS}`, page.fg)
-  y += 48
-  y += 24
+  y += 64
+  text(texts.range, PAD, y, `600 28px ${SANS}`, muted)
+  y += 56
 
   if (days.length === 0) {
-    text(texts.empty, PAD, y, `600 32px ${SANS}`, muted)
-    y += 60
+    text(texts.empty, PAD, y, `500 26px ${SANS}`, muted)
+    y += 48
   }
 
   // Coluna da hora: o horário mais longo da semana, para não encostar no nome.
-  ctx.font = `700 30px ${SANS}`
+  const timeFont = `600 24px ${SANS}`
+  ctx.font = timeFont
   const timeWidth = Math.max(
     0,
     ...days.flatMap(({ events }) => events.map((event) => ctx.measureText(formatTimeRange(event, locale)).width)),
   )
   const titleX = PAD + ICON + ICON_GAP + Math.ceil(timeWidth) + TIME_GAP
   const titleWidth = WIDTH - PAD - titleX
+  const detailFont = `400 22px ${SANS}`
   for (const { day, events } of days) {
-    // Dia: faixa com o nome do dia.
-    if (draw) {
-      ctx.fillStyle = brand.bg
-      roundRect(ctx, PAD - 16, y, WIDTH - 2 * PAD + 32, 64, 20)
+    // Dia: faixa com o nome do dia (menos na imagem de um dia só).
+    if (!texts.singleDay) {
+      if (draw) {
+        ctx.fillStyle = brand.bg
+        roundRect(ctx, PAD - 12, y, WIDTH - 2 * PAD + 24, 46, 14)
+      }
+      text(formatDayHeading(day, locale), PAD, y + 9, `600 28px ${DISPLAY}`, brand.fg)
+      y += 60
     }
-    text(formatDayHeading(day, locale), PAD, y + 12, `700 40px ${DISPLAY}`, brand.fg)
-    y += 84
 
     for (const [index, event] of events.entries()) {
       const top = y
-      if (draw) ctx.drawImage(icons.clock, PAD, y + 4, ICON, ICON)
-      text(formatTimeRange(event, locale), PAD + ICON + ICON_GAP, y + 4, `700 30px ${SANS}`, page.fg)
-      ctx.font = `600 36px ${DISPLAY}`
+      if (draw) ctx.drawImage(icons.clock, PAD, y + 3, ICON, ICON)
+      text(formatTimeRange(event, locale), PAD + ICON + ICON_GAP, y + 2, timeFont, page.fg)
+      ctx.font = `600 28px ${DISPLAY}`
       for (const row of wrap(ctx, event.title, titleWidth)) {
         text(row, titleX, y, ctx.font, page.fg)
-        y += 44
+        y += 34
       }
-      // Local e preço, cada um na sua linha com o ícone, como no card.
+      // Local e preço na mesma linha, cada um com o ícone do card (quebra para a linha de baixo se não couber).
+      ctx.font = detailFont
+      let dx = titleX
       for (const [value, icon] of [
         [event.venue?.name, icons.pin],
         [event.price && `${event.price}*`, icons.ticket],
       ] as const) {
         if (!value) continue
-        ctx.font = `600 28px ${SANS}`
-        if (draw) ctx.drawImage(icon, titleX, y + 4, ICON - 2, ICON - 2)
-        for (const row of wrap(ctx, value, titleWidth - ICON - ICON_GAP)) {
-          text(row, titleX + ICON + ICON_GAP, y + 2, ctx.font, muted)
-          y += 38
+        const width = ICON + 6 + ctx.measureText(value).width
+        if (dx > titleX && dx + width > WIDTH - PAD) {
+          dx = titleX
+          y += 30
         }
+        if (draw) ctx.drawImage(icon, dx, y + 3, ICON - 2, ICON - 2)
+        const label = wrap(ctx, value, titleWidth - ICON - 6)[0] ?? value
+        text(label, dx + ICON + 6, y + 1, detailFont, muted)
+        dx += ICON + 6 + ctx.measureText(label).width + 24
       }
-      // Tags dos gêneros, nas cores do app (as mesmas do card).
-      const genres = visibleGenres(event.genres)
-      if (genres.length)
-        y = chips(
-          ctx,
-          genres.map((genre) => ({ label: chipLabel(genre), genre })),
-          titleX,
-          titleX,
-          y + 8,
-          draw,
-        )
-      y = Math.max(y, top + 44) + 20
+      if (dx > titleX) y += 30
+      y = Math.max(y, top + 34) + 10
       // Linha entre os eventos do dia.
       if (draw && index < events.length - 1) {
         ctx.fillStyle = line
-        ctx.fillRect(titleX, y - 10, titleWidth, 2)
+        ctx.fillRect(titleX, y - 1, titleWidth, 1)
       }
-      y += 10
+      y += 12
     }
-    y += 20
+    y += 12
   }
 
   // Asterisco dos preços: só quando algum evento mostra preço.
   if (days.some(({ events }) => events.some((event) => event.price))) {
-    ctx.font = `600 24px ${SANS}`
+    ctx.font = `400 19px ${SANS}`
     for (const row of wrap(ctx, `* ${texts.priceNote}`, WIDTH - 2 * PAD)) {
       text(row, PAD, y, ctx.font, muted)
-      y += 32
+      y += 26
     }
-    y += 20
+    y += 14
   }
 
-  // Rodapé: de onde vem.
+  // Rodapé: quem gerou e quem mantém a agenda.
   if (draw) {
     ctx.fillStyle = line
-    ctx.fillRect(PAD, y, WIDTH - 2 * PAD, 2)
+    ctx.fillRect(PAD, y, WIDTH - 2 * PAD, 1)
   }
-  y += 24
+  y += 18
   for (const row of texts.footer) {
-    text(row, PAD, y, `700 28px ${DISPLAY}`, muted)
-    y += 38
+    text(row, PAD, y, `600 21px ${DISPLAY}`, muted)
+    y += 28
   }
-  return y - 2 + PAD
+  return y + PAD - 16
 }
 
 /** A semana como PNG, com as fontes do app já carregadas. */
 export async function drawWeek(days: readonly WeekDay[], texts: WeekShotTexts, locale: Locale): Promise<Blob> {
   // As fontes e pesos usados aqui (sem carregar, o canvas cai na fonte do sistema e as medidas mudam).
   await Promise.all(
-    [`700 64px ${DISPLAY}`, `600 36px ${DISPLAY}`, `700 30px ${SANS}`, `600 28px ${SANS}`, `700 24px ${SANS}`].map((font) =>
+    [`600 52px ${DISPLAY}`, `600 28px ${SANS}`, `600 24px ${SANS}`, `500 26px ${SANS}`, `400 22px ${SANS}`].map((font) =>
       document.fonts.load(font),
     ),
   )

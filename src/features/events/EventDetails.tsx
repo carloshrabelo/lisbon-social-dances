@@ -4,6 +4,7 @@ import {
   CaretUpIcon,
   ClockIcon,
   CopyIcon,
+  GoogleLogoIcon,
   MapPinIcon,
   NavigationArrowIcon,
   PencilSimpleIcon,
@@ -129,19 +130,48 @@ export function EventDetails({
         </div>
       )}
 
-      {/* Só com a flag ff:editor (dev ou ?editor): edita (/edit/<id>: o formulário com os dados do evento, que
-          leva ao Google Agenda) ou duplica (o /new abre com os dados deste evento). Amarelo pontilhado e borda tracejada: avisa que é
+      {/* De ponta a ponta (-mx-4 cobre o padding do painel), sem raio. O GCalendar (link externo) por último, no
+          azul do Google.
+          Só com a flag ff:editor (dev ou ?editor): abre o evento direto no Google Agenda, edita (/edit/<id>: o
+          formulário com os dados do evento, que leva ao Google Agenda) ou duplica (o /new abre com os dados deste evento). Amarelo pontilhado e borda tracejada: avisa que é
           recurso de flag, não do app público. */}
       {isFeatureEnabled('editor') && (
-        <section aria-label={t.event.editInCalendar} className={`${FEATURE_FLAG_SURFACE} flex gap-2 p-3`}>
-          <Link to={`/edit/${encodeURIComponent(event.id)}`} className={buttonClassName('secondary', 'h-9 flex-1 px-3 text-xs')}>
-            <PencilSimpleIcon className="size-4" aria-hidden="true" />
+        <section
+          aria-label={t.event.editInCalendar}
+          className={`${FEATURE_FLAG_SURFACE} -mx-4 flex gap-2 rounded-none border-x-0 px-4 py-3`}
+        >
+          <Link
+            to={`/edit/${encodeURIComponent(event.id)}`}
+            className={buttonClassName('secondary', 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
+          >
+            <PencilSimpleIcon className="size-4 shrink-0" aria-hidden="true" />
             {t.event.edit}
           </Link>
-          <Link to="/new" state={{ duplicateOf: event }} className={buttonClassName('secondary', 'h-9 flex-1 px-3 text-xs')}>
-            <CopyIcon className="size-4" aria-hidden="true" />
+          <Link
+            to="/new"
+            state={{ duplicateOf: event }}
+            className={buttonClassName('secondary', 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
+          >
+            <CopyIcon className="size-4 shrink-0" aria-hidden="true" />
             {t.event.duplicate}
           </Link>
+          {event.calendarUrl && (
+            <a
+              href={event.calendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClassName(
+                'secondary',
+                'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap text-[#1a73e8]! dark:text-[#8ab4f8]!',
+              )}
+            >
+              {/* "G" colado ao texto: o ícone faz as vezes da letra (GCalendar). */}
+              <span className="inline-flex items-center">
+                <GoogleLogoIcon weight="bold" className="size-[1.1em] shrink-0" aria-label="Google" />
+                {t.event.openInCalendar}
+              </span>
+            </a>
+          )}
         </section>
       )}
 

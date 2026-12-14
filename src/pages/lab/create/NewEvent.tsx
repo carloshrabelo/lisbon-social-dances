@@ -33,6 +33,11 @@ import { StylePicker } from './StylePicker'
 import { effectiveTags, sameTag } from './styleTags'
 
 const STORAGE_KEY = 'lab.newEvent.draft'
+/** Calendário escolhido, guardado à parte do rascunho: vale para os próximos eventos (e depois de "Limpar"). */
+const CALENDAR_KEY = 'lab.newEvent.calendar'
+const DEFAULT_CALENDAR: EventDraft['calendar'] = 'pasdedeux'
+const isCalendar = (value: unknown): value is EventDraft['calendar'] =>
+  value === '' || (CALENDAR_SOURCES as readonly unknown[]).includes(value)
 const KNOWN_VENUES = Object.keys(venues)
 
 /** Rascunho salvo com todos os campos de hoje (um salvo antes de um campo novo volta ao vazio). */
@@ -50,7 +55,10 @@ const INPUT = 'h-11 w-full rounded-lg border border-border bg-surface px-3'
  * tudo" copia título, data, local, descrição e o link. O rascunho fica salvo no navegador.
  */
 export default function NewEvent() {
-  const [draft, setDraft] = useState<EventDraft>(() => readJson(STORAGE_KEY, emptyDraft(agendaToday()), isDraft))
+  const [draft, setDraft] = useState<EventDraft>(() => ({
+    ...readJson(STORAGE_KEY, emptyDraft(agendaToday()), isDraft),
+    calendar: readJson(CALENDAR_KEY, DEFAULT_CALENDAR, isCalendar),
+  }))
   const [copied, setCopied] = useState(false)
   // Último preenchimento pela descrição: os campos trocados e os valores de antes (para desfazer).
   const [filled, setFilled] = useState<{ keys: (keyof DescriptionFields)[]; before: DescriptionFields & { allDay: boolean } } | null>(null)
@@ -60,6 +68,7 @@ export default function NewEvent() {
   const set = <K extends keyof EventDraft>(key: K, value: EventDraft[K]) => setDraft((current) => ({ ...current, [key]: value }))
 
   useEffect(() => writeJson(STORAGE_KEY, draft), [draft])
+  useEffect(() => writeJson(CALENDAR_KEY, draft.calendar), [draft.calendar])
 
   const event = useMemo(() => {
     const gcal = draftToGCalEvent(draft)
@@ -151,7 +160,7 @@ export default function NewEvent() {
 
   const clear = () => {
     writeText(STORAGE_KEY, null)
-    setDraft(emptyDraft(agendaToday()))
+    setDraft({ ...emptyDraft(agendaToday()), calendar: draft.calendar })
     setEditorKey((key) => key + 1)
     setFilled(null)
   }

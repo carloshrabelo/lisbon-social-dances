@@ -10,6 +10,9 @@ const ONLY_CITY = /^(?:lisboa|lisbon|porto|oporto|almada|cascais|sintra|oeiras|a
 /** Texto comparável: sem acento, minúsculo, espaços simples. */
 const comparable = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim()
 
+/** Marcas de formatação do WhatsApp/Markdown: *negrito*, _itálico_, ~riscado~, `código` (o _ só nas pontas das palavras). */
+const stripFormatting = (text: string) => text.replace(/[*~`]+|(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, '')
+
 const words = (text: string) => comparable(text).match(/\p{L}{3,}/gu) ?? []
 
 /**
@@ -37,9 +40,8 @@ export function locationFromDescription(
   const line = htmlToText(description, { tagSeparator: ' ' })
     .split('\n')
     .find((text) => text.includes('📍'))
-  const text = line
-    ?.slice(line.indexOf('📍') + '📍'.length)
-    .replace(/\s+/g, ' ')
+  const text = (line && stripFormatting(line.slice(line.indexOf('📍') + '📍'.length)))
+    ?.replace(/\s+/g, ' ')
     .replace(/^[\s:–—-]+|[\s.,;:!–—-]+$/g, '')
   if (!text || text.length > 120 || !/\p{L}{2}/u.test(text) || ONLY_CITY.test(comparable(text)) || isTitle(text, title)) return undefined
   const known = Object.entries(venues).find(([key, venue]) => comparable(venue.name) === comparable(text) || key === text)

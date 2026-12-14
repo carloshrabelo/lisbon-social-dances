@@ -12,6 +12,10 @@ describe('locationFromDescription', () => {
     ['<p>📍 <b>Lugar Novo</b></p><p>Outra linha</p>', 'Lugar Novo'],
     ['📍Lugar Novo.', 'Lugar Novo'],
     ['📍 Lugar Um\n📍 Lugar Dois', 'Lugar Um'],
+    // Formatação do WhatsApp: *negrito*, _itálico_, ~riscado~ (o _ do meio de uma palavra fica).
+    ['📍 *Casa do Alentejo*', 'Casa do Alentejo'],
+    ['📍*_Rua das Flores 10_*, ~Lisboa~', 'Rua das Flores 10, Lisboa'],
+    ['📍 **Espaço_Baião**', 'Espaço_Baião'],
   ])('linha do 📍: %s', (description, location) => {
     expect(locationFromDescription(description, VENUES)).toBe(location)
   })

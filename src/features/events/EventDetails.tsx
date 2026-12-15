@@ -141,6 +141,7 @@ export function EventDetails({
           className={`${FEATURE_FLAG_SURFACE} -mx-4 flex gap-2 rounded-none border-x-0 px-4 py-3`}
         >
           <Link
+            {...track('event.edit', event.slug)}
             to={`/edit/${encodeURIComponent(event.id)}`}
             className={buttonClassName('secondary', 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
           >
@@ -148,6 +149,7 @@ export function EventDetails({
             {t.event.edit}
           </Link>
           <Link
+            {...track('event.duplicate', event.slug)}
             to="/new"
             state={{ duplicateOf: event }}
             className={buttonClassName('secondary', 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
@@ -157,6 +159,7 @@ export function EventDetails({
           </Link>
           {event.calendarUrl && (
             <a
+              {...track('event.open-google-calendar', event.slug)}
               href={event.calendarUrl}
               target="_blank"
               rel="noopener noreferrer"

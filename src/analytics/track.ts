@@ -43,6 +43,13 @@ export type TrackId =
   | 'event.close'
   | 'event.change-view' // value: slug (aviso de mudança)
   | 'event.change-ok' // value: slug
+  | 'event.edit' // value: slug (flag editor)
+  | 'event.duplicate' // value: slug (flag editor)
+  | 'event.open-google-calendar' // value: slug (flag editor)
+  // Exportar a agenda (botão flutuante da lista)
+  | 'export.open'
+  | 'export.close'
+  | 'export.shot' // value: day | week | text
   // Mapa
   | 'map.pin' // value: nome do local
   | 'map.cluster' // value: total de eventos

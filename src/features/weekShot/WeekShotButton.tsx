@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { fetchEvents } from '../../api/googleCalendar'
 import { type DanceEvent, toDanceEvent } from '../../domain/event'
 import { type GenreFilterValue, OTHER_GENRES } from '../../domain/genreFilter'
+import { track } from '../../analytics/track'
 import { useI18n } from '../../i18n/useI18n'
 import { addDays, type IsoDate, lisbonMidnight } from '../../lib/dates'
 import { formatDayHeading, formatShortDay } from '../events/format'
@@ -201,6 +202,7 @@ export function WeekShotButton({ start, genres }: { start: IsoDate; genres: read
             >
               <button
                 type="button"
+                {...track('export.shot', shot)}
                 onClick={() => void make(shot)}
                 className="group inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-border bg-surface py-2 pr-4 pl-3 text-sm font-bold whitespace-nowrap text-fg shadow-lg transition hover:-translate-x-0.5 hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
               >
@@ -221,13 +223,14 @@ export function WeekShotButton({ start, genres }: { start: IsoDate; genres: read
           </span>
           <button
             type="button"
+            {...track(open ? 'export.close' : 'export.open')}
             onClick={() => setOpen((value) => !value)}
             disabled={busy}
             aria-label={label}
             aria-expanded={open}
             aria-controls="week-shot-menu"
             title={label}
-            className={`pointer-events-auto relative inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--brand-shadow)] bg-brand text-brand-fg shadow-[0_4px_0_var(--brand-shadow),0_8px_20px_rgb(0_0_0/0.25)] outline-2 outline-offset-2 outline-amber-400 outline-dashed transition duration-200 hover:brightness-105 focus-visible:outline-solid focus-visible:outline-brand active:translate-y-0.5 active:scale-95 disabled:cursor-wait ${
+            className={`pointer-events-auto relative inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--brand-shadow)] bg-brand text-brand-fg shadow-[0_4px_0_var(--brand-shadow),0_8px_20px_rgb(0_0_0/0.25)] transition duration-200 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0.5 active:scale-95 disabled:cursor-wait ${
               open ? 'scale-95' : ''
             }`}
           >

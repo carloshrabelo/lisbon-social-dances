@@ -3,7 +3,7 @@ import { type IsoDate } from '../../lib/dates'
 import { formatTimeRange } from '../events/format'
 import { type WeekDay } from './weekShot'
 
-// Texto da semana (flag weekShot): a mesma semana da imagem, no formato que o Até Terça posta nos grupos (WhatsApp).
+// Texto da semana: a mesma semana da imagem, no formato que o Até Terça posta nos grupos (WhatsApp).
 // O texto é fixo e bilíngue (português/inglês), seja qual for o idioma do app.
 
 const LINKS = '< More parties at https://lisbondance.com/ and https://pasdedeux.pt/ (created by AtéTerça) >'

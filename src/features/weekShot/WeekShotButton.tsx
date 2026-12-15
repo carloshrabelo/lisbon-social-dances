@@ -76,7 +76,7 @@ async function deliverText(text: string): Promise<boolean> {
 }
 
 /**
- * Botão flutuante da flag weekShot: abre um menu com a imagem do dia em foco na faixa de dias (`start`) e a da semana
+ * Botão flutuante da agenda: abre um menu com a imagem do dia em foco na faixa de dias (`start`) e a da semana
  * (dele até 6 dias depois), com os mesmos filtros de gênero da agenda. Busca os dias direto da API (a lista pode não
  * ter carregado todos).
  */

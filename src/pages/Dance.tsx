@@ -15,7 +15,6 @@ import { GenreFilterButton } from '../features/genres/GenreFilterButton'
 import { LocationControl } from '../features/location/LocationControl'
 import { useGenreFilter } from '../features/genres/useGenreFilter'
 import { WeekShotButton } from '../features/weekShot/WeekShotButton'
-import { isFeatureEnabled } from '../lib/featureFlags'
 import { useFeedCount } from '../features/events/useFeedCount'
 import { MapPanel } from '../features/map/MapPanel'
 import { MD_QUERY, useMediaQuery, XL_QUERY } from '../hooks/useMediaQuery'
@@ -143,8 +142,8 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
         <ChangesBanner startDate={startDate} onOpenEvent={openFromList} />
         <EventFeed startDate={startDate} genres={genres} onOpenEvent={openFromList} />
 
-        {/* Flag weekShot: botão flutuante no canto da lista, com a imagem da semana a partir do dia em foco e os filtros. */}
-        {isFeatureEnabled('weekShot') && <WeekShotButton start={activeDay} genres={genres} />}
+        {/* Botão flutuante no canto da lista: exporta o dia em foco ou a semana a partir dele, com os filtros. */}
+        <WeekShotButton start={activeDay} genres={genres} />
       </div>
 
       {/* A partir de `md` (tablet): coluna do mapa. A partir de `xl`, ela divide o espaço com os detalhes

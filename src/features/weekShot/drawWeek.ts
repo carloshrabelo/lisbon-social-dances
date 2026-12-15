@@ -2,13 +2,14 @@ import { ClockIcon, type Icon, MapPinIcon, TicketIcon } from '@phosphor-icons/re
 import { createElement } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
+import logoUrl from '../../assets/logo-256.webp'
 import { genreColorClasses, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
 import type { Genre } from '../../domain/genres'
 import type { Locale } from '../../i18n/locale'
 import { formatDayHeading, formatTimeRange } from '../events/format'
 import type { WeekDay } from './weekShot'
 
-// Imagem da semana (flag weekShot): a agenda desenhada num canvas de 1080 px de largura, para compartilhar
+// Imagem da semana: a agenda desenhada num canvas de 1080 px de largura, para compartilhar
 // (WhatsApp, Instagram). Sem biblioteca de screenshot: o layout é medido e desenhado aqui, com as fontes e as
 // cores do app (lidas das classes do Tailwind, para seguir o tema).
 
@@ -47,8 +48,11 @@ function classColors(className: string): { fg: string; bg: string } {
 }
 
 /** Ícones das linhas do evento (os mesmos do card): hora, local e preço. */
-type Icons = { clock: HTMLImageElement; pin: HTMLImageElement; ticket: HTMLImageElement }
+type Icons = { clock: HTMLImageElement; pin: HTMLImageElement; ticket: HTMLImageElement; logo: HTMLImageElement }
 const ICON = 22
+/** Logo do app no cabeçalho, à esquerda do título e da data. */
+const LOGO = 120
+const LOGO_GAP = 28
 const ICON_GAP = 8
 
 /** Ícone do Phosphor como imagem na cor dada (renderiza o SVG fora da tela e carrega como data URL). */
@@ -60,6 +64,13 @@ async function iconImage(component: Icon, color: string): Promise<HTMLImageEleme
   root.unmount()
   const image = new Image()
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+  await image.decode()
+  return image
+}
+
+async function loadImage(src: string): Promise<HTMLImageElement> {
+  const image = new Image()
+  image.src = src
   await image.decode()
   return image
 }
@@ -115,29 +126,40 @@ function layout(
     ctx.fillRect(0, 0, WIDTH, ctx.canvas.height)
   }
 
-  // Cabeçalho. Título: "Calendário semanal" e, com filtro, os gêneros dele, cada um na cor da tag (quebra a linha se
-  // precisar).
+  // Cabeçalho: a logo à esquerda e, ao lado, o título ("Calendário semanal" e, com filtro, os gêneros dele, cada um na
+  // cor da tag; quebra a linha se precisar) e a data.
+  const headerTop = y
+  if (draw) ctx.drawImage(icons.logo, PAD, y, LOGO, LOGO)
+  const headX = PAD + LOGO + LOGO_GAP
   ctx.font = `600 52px ${DISPLAY}`
-  let x = PAD
+  let x = headX
   const words: { value: string; color: string }[] = [{ value: texts.title, color: brand.fg }]
   for (const [index, { name, genre }] of (texts.filter ?? []).entries())
     words.push({
       value: `${index ? ', ' : ' '}${name}`,
       color: classColors(genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES).bg,
     })
+  // Posição de cada palavra (linha e x), para saber a altura do bloco e centrá-lo na altura da logo.
+  const placed: { value: string; color: string; x: number; row: number }[] = []
+  let row = 0
   for (const word of words) {
     const width = ctx.measureText(word.value).width
-    if (x > PAD && x + width > WIDTH - PAD) {
-      x = PAD
-      y += 62
+    if (x > headX && x + width > WIDTH - PAD) {
+      x = headX
+      row += 1
     }
-    const value = x === PAD ? word.value.replace(/^,?\s/, '') : word.value
-    text(value, x, y, ctx.font, word.color)
+    const value = x === headX ? word.value.replace(/^,?\s/, '') : word.value
+    placed.push({ ...word, value, x, row })
     x += ctx.measureText(value).width
   }
-  y += 64
-  text(texts.range, PAD, y, `600 28px ${SANS}`, muted)
-  y += 56
+  // Título (62 px por linha, a última com 64 até a data) e data (36 px).
+  const blockHeight = row * 62 + 64 + 36
+  y += Math.max(0, (LOGO - blockHeight) / 2)
+  for (const word of placed) text(word.value, word.x, y + word.row * 62, `600 52px ${DISPLAY}`, word.color)
+  y += row * 62 + 64
+  text(texts.range, headX, y, `600 28px ${SANS}`, muted)
+  y += 36
+  y = Math.max(y, headerTop + LOGO) + 36
 
   if (days.length === 0) {
     text(texts.empty, PAD, y, `500 26px ${SANS}`, muted)
@@ -205,13 +227,21 @@ function layout(
   }
 
   // Asterisco dos preços: só quando algum evento mostra preço.
+  // Numa caixa de fundo acinzentado.
   if (days.some(({ events }) => events.some((event) => event.price))) {
+    const notePad = 18
     ctx.font = `400 19px ${SANS}`
-    for (const row of wrap(ctx, `* ${texts.priceNote}`, WIDTH - 2 * PAD)) {
-      text(row, PAD, y, ctx.font, muted)
+    const rows = wrap(ctx, `* ${texts.priceNote}`, WIDTH - 2 * PAD - 2 * notePad)
+    if (draw) {
+      ctx.fillStyle = line
+      roundRect(ctx, PAD, y, WIDTH - 2 * PAD, rows.length * 26 + 2 * notePad - 4, 14)
+    }
+    y += notePad
+    for (const noteRow of rows) {
+      text(noteRow, PAD + notePad, y, `400 19px ${SANS}`, muted)
       y += 26
     }
-    y += 14
+    y += notePad - 4 + 24
   }
 
   // Rodapé: quem gerou e quem mantém a agenda.
@@ -245,6 +275,7 @@ export async function drawWeek(days: readonly WeekDay[], texts: WeekShotTexts, l
     clock: await iconImage(ClockIcon, classColors('text-fg').fg),
     pin: await iconImage(MapPinIcon, classColors('text-fg-muted').fg),
     ticket: await iconImage(TicketIcon, classColors('text-fg-muted').fg),
+    logo: await loadImage(logoUrl),
   }
   canvas.height = Math.ceil(layout(ctx, days, texts, locale, icons, false))
   layout(ctx, days, texts, locale, icons, true)

@@ -8,6 +8,8 @@ import { readText, writeText } from './storage'
 export const FEATURE_FLAGS = {
   editor:
     'Mostra no header o link "Criar evento" (o formulário em /new) e, nos detalhes do evento, um botão que abre o evento no Google Agenda, para corrigir ou ajustar alguma informação direto no calendário.',
+  classes:
+    'Mostra no card e nos detalhes a tag "Aula antes" quando a descrição tem aula ou workshop com horário (ou abrindo a noite). Os casos duvidosos ficam em /review/classes.',
   lab: 'Mostra o Lab no menu, em qualquer página, para chegar às ferramentas internas sem precisar do link.',
 } as const
 export type FeatureFlag = keyof typeof FEATURE_FLAGS

@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { classHint } from '../../domain/classes'
 import { useEventsInRange } from '../../features/range/useEventsInRange'
 import { useCalendarPreference } from './components/useCalendarPreference'
 import { priceRows } from './data/priceRows'
@@ -27,6 +28,7 @@ export function useLabCounts(): Partial<Record<LabToolPath, LabCount[]>> {
     return {
       noPrice: events.filter((event) => !event.price).length,
       noVenue: events.filter((event) => !event.venue).length,
+      classesMaybe: events.filter((event) => classHint(event)?.certainty === 'maybe').length,
       untranslated: priceRows(query.data).filter((row) => row.untranslated).length,
     }
   }, [query.data, sources])
@@ -35,6 +37,7 @@ export function useLabCounts(): Partial<Record<LabToolPath, LabCount[]>> {
     '/review': [
       { label: 'sem preço', value: fromEvents?.noPrice, todo: true, to: '/review/no-price' },
       { label: 'sem local', value: fromEvents?.noVenue, todo: true, to: '/review/no-venue' },
+      { label: 'talvez com aula', value: fromEvents?.classesMaybe, todo: true, to: '/review/classes' },
     ],
     '/lab/people': [
       { label: 'pessoas', value: DIRECTORY.length },

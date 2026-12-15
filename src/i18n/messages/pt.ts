@@ -72,6 +72,7 @@ export const pt = {
     loading: 'Carregando evento…',
     notFound: 'Evento não encontrado nas datas carregadas.',
     allDay: 'Dia inteiro',
+    classBefore: 'Aula antes',
     cancelled: 'Cancelado',
     postponed: 'Adiado',
   },

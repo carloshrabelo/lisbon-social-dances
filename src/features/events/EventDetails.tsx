@@ -13,6 +13,7 @@ import {
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Chip } from '../../components/ui/Chip'
+import { ClassChip } from './ClassChip'
 import { OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
 import { Skeleton } from '../../components/ui/Skeleton'
 import { lisbonDate } from '../../lib/dates'
@@ -79,6 +80,7 @@ export function EventDetails({
           {event.genres.length > 0
             ? visibleGenres(event.genres).map((genre) => <Chip key={genre} genre={genre} />)
             : event.rawTag && <Chip label={event.rawTag} colors={OTHER_COLOR_CLASSES} />}
+          <ClassChip event={event} />
         </div>
       </div>
 

@@ -68,6 +68,7 @@ export const en: Messages = {
     loading: 'Loading event…',
     notFound: 'Event not found in the loaded dates.',
     allDay: 'All day',
+    classBefore: 'Class first',
     cancelled: 'Cancelled',
     postponed: 'Postponed',
   },

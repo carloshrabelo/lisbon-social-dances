@@ -68,7 +68,7 @@ export const LAB_TOOLS = [
     load: () => import('./review/ReviewLayout'),
     card: {
       title: 'Revisão dos eventos',
-      description: 'Texto, perfis e repetidos; eventos sem preço ou sem local.',
+      description: 'Texto, perfis e repetidos; eventos sem preço, sem local ou com aula.',
     },
     tabs: [
       {
@@ -91,6 +91,13 @@ export const LAB_TOOLS = [
         title: 'Sem local',
         description: 'Eventos sem local',
         load: () => import('./review/NoVenue'),
+      },
+      {
+        path: '/review/classes',
+        label: 'Aulas',
+        title: 'Aulas',
+        description: 'Eventos com aula ou workshop',
+        load: () => import('./review/Classes'),
       },
     ],
   },

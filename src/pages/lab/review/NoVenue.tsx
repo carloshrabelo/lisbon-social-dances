@@ -143,8 +143,11 @@ export default function NoVenue() {
               `${events.length} eventos · ${counts.missing} sem local · ${counts.description} com local da descrição · ${counts.unknown} sem coordenadas (${unknownPlaces} locais)`
             )}
           </p>
+          {/* Vários ao mesmo tempo, no visual do Segmented (como o "Verificar" da aba Texto). */}
           <ToggleGroup
             label="Mostrar"
+            hideLabel
+            className="w-max max-w-full"
             options={[
               { value: 'missing', label: KIND_LABEL.missing },
               { value: 'description', label: KIND_LABEL.description },

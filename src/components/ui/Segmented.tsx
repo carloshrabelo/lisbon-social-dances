@@ -1,7 +1,15 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import { track, type TrackId } from '../../analytics/track'
 
-type Option<T extends string> = { value: T; label: string; lang?: string; /** Ícone decorativo antes do texto. */ icon?: ReactNode }
+type Option<T extends string> = {
+  value: T
+  label: string
+  lang?: string
+  /** Ícone decorativo antes do texto. */
+  icon?: ReactNode
+  /** Cor primária mesmo com `soft` (a opção "Todos"): roxo cheio quando marcada; desmarcada, o texto roxo. */
+  primary?: boolean
+}
 
 type Props<T extends string> = {
   label: string
@@ -10,17 +18,59 @@ type Props<T extends string> = {
   onChange: (value: T) => void
   /** Nome para analytics (data-track); o valor de cada opção vai em data-track-value. */
   trackId?: TrackId
+  /** Marcada em roxo claro (como os botões de ligar e desligar do Lab), em vez do roxo cheio. */
+  soft?: boolean
   className?: string
 }
 
 /** Grupo de opções exclusivas (radiogroup) em forma de botões lado a lado, na moldura do tema; a opção marcada fica roxa. */
-export function Segmented<T extends string>({ label, options, value, onChange, className = '', trackId }: Props<T>) {
+export function Segmented<T extends string>({ label, options, value, onChange, className = '', trackId, soft = false }: Props<T>) {
+  const groupRef = useRef<HTMLDivElement>(null)
+  const pillRef = useRef<HTMLSpanElement>(null)
+  const selectedIndex = options.findIndex((option) => option.value === value)
+  const strong = (option?: Option<T>) => !soft || !!option?.primary
+  const bgOf = (option?: Option<T>) => (strong(option) ? 'bg-brand' : 'bg-brand/15')
+  const textOf = (option?: Option<T>) => (strong(option) ? 'text-brand-fg' : 'text-brand')
+
+  // O fundo da marcada é um só, que desliza até a nova ao trocar (medido no DOM, e de novo quando o grupo muda de
+  // tamanho). Na primeira vez vai direto, sem animação.
+  const placed = useRef(false)
+  useLayoutEffect(() => {
+    const group = groupRef.current
+    const pill = pillRef.current
+    if (!group || !pill) return
+    const place = () => {
+      const button = group.querySelectorAll<HTMLElement>('[role="radio"]')[selectedIndex]
+      if (!button) return
+      pill.style.transform = `translateX(${button.offsetLeft}px)`
+      pill.style.width = `${button.offsetWidth}px`
+      pill.style.opacity = '1'
+    }
+    if (placed.current) place()
+    else {
+      pill.style.transition = 'none'
+      place()
+      void pill.offsetWidth
+      pill.style.transition = ''
+      placed.current = true
+    }
+    const observer = new ResizeObserver(place)
+    observer.observe(group)
+    return () => observer.disconnect()
+  }, [selectedIndex])
+
   return (
     <div
+      ref={groupRef}
       role="radiogroup"
       aria-label={label}
-      className={`inline-flex gap-1 rounded-2xl border-2 border-b-4 border-border bg-surface p-1 ${className}`}
+      className={`relative inline-flex gap-1 rounded-2xl border-2 border-b-4 border-border bg-surface p-1 ${className}`}
     >
+      <span
+        ref={pillRef}
+        aria-hidden="true"
+        className={`absolute top-1 bottom-1 left-0 rounded-xl opacity-0 transition-[transform,width,background-color] duration-300 ease-out motion-reduce:transition-none ${bgOf(options[selectedIndex])}`}
+      />
       {options.map((option) => (
         <button
           key={option.value}
@@ -30,8 +80,10 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
           lang={option.lang}
           aria-checked={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`inline-flex h-10 min-w-20 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-brand ${
-            value === option.value ? 'bg-brand text-brand-fg' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'
+          className={`relative inline-flex h-10 min-w-20 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold whitespace-nowrap transition duration-300 focus-visible:outline-2 focus-visible:outline-brand ${
+            value === option.value
+              ? textOf(option)
+              : `hover:bg-surface-muted ${option.primary ? 'text-brand' : 'text-fg-muted hover:text-fg'}`
           }`}
         >
           {option.icon}

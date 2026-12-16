@@ -109,6 +109,54 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- gatilho: trocar o início do feed recentra a faixa, sem animação na primeira vez
   }, [center, startDate])
 
+  // Fundo do dia ativo: um só, que desliza até o novo dia (como o Tema e o Idioma). Na primeira vez vai direto, sem
+  // animação; depois, anima (sem animação com movimento reduzido, pela classe).
+  const pillRef = useRef<HTMLSpanElement>(null)
+  const pillPlaced = useRef(false)
+  const placePill = useCallback(
+    (animate: boolean) => {
+      const strip = stripRef.current
+      const pill = pillRef.current
+      if (!strip || !pill) return
+      const item = strip.querySelector<HTMLElement>(`[data-strip-day="${activeDay}"]`)
+      pill.style.transition = animate ? '' : 'none'
+      if (item) {
+        pill.style.transform = `translateX(${item.offsetLeft}px)`
+        pill.style.width = `${item.offsetWidth}px`
+      }
+      pill.style.opacity = item ? '1' : '0'
+      if (!animate) {
+        // Aplica a posição sem animação antes de devolver a transição.
+        void pill.offsetWidth
+        pill.style.transition = ''
+      }
+    },
+    [activeDay],
+  )
+  useLayoutEffect(() => {
+    placePill(pillPlaced.current)
+    pillPlaced.current = true
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- gatilho: novos dias chegando mudam a posição dos itens
+  }, [placePill, days.length])
+  // Largura da faixa mudou: reposiciona na hora. Um observer só (pela ref, com o dia ativo atual), que ignora o aviso
+  // de quando é criado: recriá-lo a cada troca de dia cortava a animação.
+  const placePillRef = useRef(placePill)
+  useLayoutEffect(() => {
+    placePillRef.current = placePill
+  }, [placePill])
+  useEffect(() => {
+    const strip = stripRef.current
+    if (!strip) return
+    let width = strip.clientWidth
+    const observer = new ResizeObserver(() => {
+      if (strip.clientWidth === width) return
+      width = strip.clientWidth
+      placePillRef.current(false)
+    })
+    observer.observe(strip)
+    return () => observer.disconnect()
+  }, [])
+
   const mask = `linear-gradient(to right, ${edges.start ? 'transparent' : 'black'}, black ${FADE}px, black calc(100% - ${FADE}px), ${edges.end ? 'transparent' : 'black'})`
 
   return (
@@ -135,8 +183,13 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
           aria-label={t.dates.days}
           onScroll={onStripScroll}
           style={{ maskImage: mask, WebkitMaskImage: mask }}
-          className="flex gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
+          className="relative flex gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
         >
+          <span
+            ref={pillRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 h-10.5 rounded-xl bg-brand opacity-0 transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
+          />
           {days.map((day) => {
             const active = day === activeDay
             return (
@@ -146,8 +199,8 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => onSelect(day)}
-                  className={`relative flex h-10.5 w-full min-w-11 cursor-pointer flex-col items-center justify-center rounded-xl tabular-nums transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
-                    active ? 'bg-brand text-brand-fg' : 'text-fg hover:bg-surface-muted'
+                  className={`relative flex h-10.5 w-full min-w-11 cursor-pointer flex-col items-center justify-center rounded-xl tabular-nums transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
+                    active ? 'text-brand-fg' : 'text-fg hover:bg-surface-muted'
                   }`}
                 >
                   <span className="text-sm leading-tight font-bold">{formatDayOfMonth(day, locale)}</span>

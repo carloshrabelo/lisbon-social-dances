@@ -11,13 +11,15 @@ type Props = {
   onClose: () => void
   /** Elemento com o botão que abriu e o popover (posicionado: `relative`). Clique fora dele fecha. */
   containerRef: RefObject<HTMLElement | null>
+  /** Classes a mais no popover (ex.: largura, quando quem abre é estreito, como os campos do período). */
+  popoverClassName?: string
 }
 
 /**
  * Calendário para escolher um dia: popover logo abaixo do botão a partir de `xl` (Esc ou clique fora
  * fecham) e, abaixo disso, folha que sobe de baixo. Usado pela faixa de dias e por "Outra data".
  */
-export function DatePickerPopup({ value, onSelect, onClose, containerRef }: Props) {
+export function DatePickerPopup({ value, onSelect, onClose, containerRef, popoverClassName = '' }: Props) {
   const { t } = useI18n()
   const isXl = useMediaQuery(XL_QUERY)
 
@@ -48,7 +50,7 @@ export function DatePickerPopup({ value, onSelect, onClose, containerRef }: Prop
       <div
         role="dialog"
         aria-label={t.dates.pickDate}
-        className="absolute top-full left-0 z-20 mt-2 rounded-2xl border-2 border-b-4 border-border bg-surface p-3 shadow-md"
+        className={`absolute top-full left-0 z-20 mt-2 rounded-2xl border-2 border-b-4 border-border bg-surface p-3 shadow-md ${popoverClassName}`}
       >
         {picker}
       </div>

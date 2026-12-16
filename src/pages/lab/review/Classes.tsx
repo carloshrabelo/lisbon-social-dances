@@ -8,6 +8,7 @@ import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
 import { lisbonDate } from '../../../lib/dates'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
+import { ToggleGroup } from '../components/ToggleGroup'
 import { useReviewSources } from './reviewSources'
 
 type Row = { event: DanceEvent; summary: string; hint: ClassHint }
@@ -26,7 +27,8 @@ export default function Classes() {
   const { query, ...range } = useEventsInRange()
   const sources = useReviewSources()
   const events = useMemo(() => (query.data ?? []).filter((event) => sources.includes(event.source)), [query.data, sources])
-  const [show, setShow] = useState<'all' | ClassCertainty>('all')
+  // Como na aba Local: vários ao mesmo tempo; os dois marcados = Todos.
+  const [kinds, setKinds] = useState<ClassCertainty[]>(['yes', 'maybe'])
 
   const rows = useMemo<Row[]>(
     () =>
@@ -37,7 +39,7 @@ export default function Classes() {
     [events],
   )
   const sure = rows.filter((row) => row.hint.certainty === 'yes').length
-  const visible = show === 'all' ? rows : rows.filter((row) => row.hint.certainty === show)
+  const visible = rows.filter((row) => kinds.includes(row.hint.certainty))
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const selected = rows.find((row) => row.event.id === selectedId)
 
@@ -58,21 +60,21 @@ export default function Classes() {
               `${events.length} eventos · ${sure} com aula · ${rows.length - sure} talvez`
             )}
           </p>
-          <fieldset className="flex flex-wrap gap-4 text-sm">
-            <legend className="sr-only">Mostrar</legend>
-            {(
-              [
-                ['all', 'Todos'],
-                ['yes', 'Tem aula'],
-                ['maybe', 'Talvez'],
-              ] as const
-            ).map(([value, label]) => (
-              <label key={value} className="flex items-center gap-2">
-                <input type="radio" name="classes-show" checked={show === value} onChange={() => setShow(value)} className="size-4" />
-                {label}
-              </label>
-            ))}
-          </fieldset>
+          <ToggleGroup
+            label="Mostrar"
+            hideLabel
+            className="w-max max-w-full"
+            options={[
+              { value: 'yes', label: 'Tem aula' },
+              { value: 'maybe', label: 'Talvez' },
+            ]}
+            selected={kinds}
+            onChange={setKinds}
+            allLabel="Todos"
+            // Duas opções: desligar a única ligada liga a outra (alternam, como um toggle).
+            alternate
+            animated
+          />
         </Card>
 
         {query.isLoading && <TableSkeleton columns={['Quando', 'Título no calendário', 'Aula na descrição']} />}

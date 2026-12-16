@@ -1,63 +1,12 @@
-import {
-  ClockIcon,
-  DoorOpenIcon,
-  GiftIcon,
-  GraduationCapIcon,
-  type Icon,
-  MoonIcon,
-  QuestionIcon,
-  ReceiptIcon,
-  UserCheckIcon,
-  UserIcon,
-  WineIcon,
-} from '@phosphor-icons/react'
+import { QuestionIcon } from '@phosphor-icons/react'
 import { useContext } from 'react'
-import { formatEuro } from '../../lib/money'
-import { labeledPrice, type PriceLabel, type PriceOption } from '../../domain/price/labeledPrice'
 import type { Locale } from '../../i18n/locale'
-import { PriceDisplayOverride } from './priceDisplayOverride'
-import { translatePrice } from '../../domain/price/translatePrice'
-import { MESSAGES } from '../../i18n/messages'
 import { useI18n } from '../../i18n/useI18n'
+import { PriceDisplayOverride } from './priceDisplayOverride'
+import { groupDetails, type PriceItem as Item, priceItems } from './priceItems'
 
 // Preço em chips, cada valor com o seu rótulo ("5€ sócios", "3€ alunos LeT"), em variações para
 // comparar em /lab/price-formats.
-
-/** Texto do rótulo no idioma (textos em src/i18n/messages, seção `price`). */
-function labelText(label: PriceLabel, arg: string | undefined, locale: Locale): string {
-  const text = MESSAGES[locale].price
-  if (label === 'students') return text.students(arg)
-  if (label === 'until') return text.until(arg ?? '')
-  return text[label]
-}
-
-const ICONS: Record<PriceLabel, Icon> = {
-  members: UserCheckIcon,
-  nonMembers: UserIcon,
-  students: GraduationCapIcon,
-  door: DoorOpenIcon,
-  drink: WineIcon,
-  withDrink: WineIcon,
-  minimum: ReceiptIcon,
-  until: ClockIcon,
-  after: MoonIcon,
-}
-
-/** Valor da opção ("5€", "Gratuito", "Pago") e o rótulo dela, no idioma. */
-function describe(option: PriceOption, locale: Locale): { value: string; label?: string; icon?: Icon; uncertain?: string } {
-  const value =
-    option.amount !== undefined
-      ? formatEuro(option.amount, locale)
-      : option.free
-        ? MESSAGES[locale].price.free
-        : translatePrice(option.text ?? '', locale)
-  const uncertain = option.uncertain ? MESSAGES[locale].price.uncertain : undefined
-  if (option.label) return { value, uncertain, label: labelText(option.label, option.labelArg, locale), icon: ICONS[option.label] }
-  if (option.rawLabel) return { value, uncertain, label: option.rawLabel }
-  return { value, uncertain, ...(option.free ? { icon: GiftIcon } : {}) }
-}
-
-type Item = ReturnType<typeof describe> & { detail: boolean }
 
 /** Valor em negrito; não confirmado ("Pago (5€?)"), com o ícone de dúvida no lugar do "?". */
 function Amount({ value, uncertain }: { value: string; uncertain?: string }) {
@@ -89,16 +38,6 @@ function Joined({ items }: { items: Item[] }) {
   )
 }
 
-/** Cada valor com os seus detalhes logo depois: [[10€, 8€ bebida incluída]], [[5€], [10€]]. */
-function groupDetails(items: Item[]): Item[][] {
-  const groups: Item[][] = []
-  for (const item of items) {
-    if (item.detail && groups.length > 0) groups[groups.length - 1].push(item)
-    else groups.push([item])
-  }
-  return groups
-}
-
 /**
  * Variações de chips. O app usa `auto` (rótulo no chip; valor com detalhe unido a ele); as outras
  * ficam para comparar em /lab/price-formats.
@@ -111,15 +50,7 @@ const CHIP =
 
 /** Um preço do calendário (texto cru) em chips, na variação escolhida. */
 export function PriceChips({ price, variant, locale }: { price: string; variant: PriceChipVariant; locale: Locale }) {
-  const parsed = labeledPrice(price)
-  // Faixa ("5€ to 15€") também em dois chips: 5€ e 15€.
-  const items: Item[] = parsed.options.map((option) => ({ ...describe(option, locale), detail: !!option.detail }))
-  // Observação no idioma ("5€?" → "€5?"), sem a maiúscula que o translatePrice põe no começo.
-  const note = parsed.note && translatePrice(parsed.note, locale)
-  const extras = [
-    parsed.flexible ? MESSAGES[locale].price.flexible : undefined,
-    note && parsed.note && /^\p{Ll}/u.test(parsed.note) ? note.charAt(0).toLowerCase() + note.slice(1) : note,
-  ].filter(Boolean)
+  const { items, extras } = priceItems(price, locale)
 
   const trailing = extras.length > 0 && <span className="text-[13px] text-fg-muted">{extras.join(' · ')}</span>
 

@@ -3,12 +3,12 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { Card } from '../../../components/ui/Card'
 import { Highlight } from '../../../components/ui/Highlight'
+import { Segmented } from '../../../components/ui/Segmented'
 import { buttonClassName } from '../../../components/ui/buttonStyles'
 import { VENUE_DIRECTORY } from '../../../domain/venueDirectory'
 import { createSearch } from '../../../lib/search'
 import { charDiff, type DiffPart } from '../../../lib/text'
-import { BackToLab } from '../components/BackToLab'
-import { ToggleGroup } from '../components/ToggleGroup'
+import { BackToLab, BELOW_LAB_BAR } from '../components/BackToLab'
 import { useDrawerParams } from '../components/useDrawerParams'
 import { SourceFilter } from '../components/SourceFilter'
 import { useCalendarPreference } from '../components/useCalendarPreference'
@@ -38,14 +38,14 @@ type Filter = 'complete' | 'missing'
  */
 export default function Venues() {
   const [search, setSearch] = useState('')
-  const [filter, setFilter] = useState<readonly Filter[]>(['complete', 'missing'])
+  const [filter, setFilter] = useState<Filter>('complete')
   const [sources, setSources] = useCalendarPreference()
   const { opened, open, close, openedEvent, openEvent, closeEvent } = useDrawerParams('l')
   const openedPlace = opened ? PLACE_BY_KEY.get(opened) : undefined
   const term = search.trim()
   const found = useMemo(() => (term ? searchPlaces(term) : PLACES), [term])
   const visible = found.filter(
-    (place) => filter.includes(missingInfo(place).length > 0 ? 'missing' : 'complete') && matchesSources(place.sources, sources),
+    (place) => (missingInfo(place).length > 0 ? 'missing' : 'complete') === filter && matchesSources(place.sources, sources),
   )
   const spellings = Object.keys(VENUE_DIRECTORY).length
 
@@ -66,7 +66,7 @@ export default function Venues() {
         </p>
       </Card>
 
-      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 space-y-3 border-b-2 border-border bg-bg px-4 py-3 md:-mx-6 md:px-6">
+      <div className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-4 space-y-3 border-b-2 border-border bg-bg px-4 py-3 md:-mx-6 md:px-6`}>
         <input
           type="search"
           value={search}
@@ -75,17 +75,15 @@ export default function Venues() {
           aria-label="Buscar nome ou endereço"
           className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm"
         />
-        <ToggleGroup
+        <Segmented
+          soft
           label="Informações"
-          look="buttons"
-          hideLabel
-          alternate
-          className="flex-nowrap! [&_button]:px-2 [&_button]:whitespace-nowrap sm:[&_button]:px-3"
+          className="[&_[role=radio]]:px-2 sm:[&_[role=radio]]:px-3"
           options={[
             { value: 'complete', label: `Completos (${PLACES.length - MISSING.length})` },
             { value: 'missing', label: `Falta informação (${MISSING.length})` },
           ]}
-          selected={filter}
+          value={filter}
           onChange={setFilter}
         />
       </div>

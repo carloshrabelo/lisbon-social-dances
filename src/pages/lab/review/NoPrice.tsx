@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Card } from '../../../components/ui/Card'
+import { Segmented } from '../../../components/ui/Segmented'
 import { lisbonDate } from '../../../lib/dates'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
@@ -65,10 +66,18 @@ export default function NoPrice() {
               `${events.length} eventos · ${rows.length} sem preço · ${withHint} com valor na descrição`
             )}
           </p>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={onlyWithHint} onChange={(e) => setOnlyWithHint(e.target.checked)} className="size-4" />
-            Só os que citam valor na descrição
-          </label>
+          <Segmented
+            soft
+            className="[&_[role=radio]]:flex-auto"
+            label="Mostrar"
+            value={onlyWithHint ? 'hint' : 'all'}
+            // Toggle: clicar em qualquer uma das duas troca (a marcada também).
+            onChange={() => setOnlyWithHint((on) => !on)}
+            options={[
+              { value: 'all', label: 'Todos sem preço', primary: true },
+              { value: 'hint', label: 'Com valor na descrição' },
+            ]}
+          />
         </Card>
 
         {query.isLoading && <TableSkeleton columns={['Quando', 'Título no calendário', 'Valor na descrição']} />}

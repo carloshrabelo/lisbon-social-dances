@@ -80,14 +80,14 @@ export const LAB_TOOLS = [
       },
       {
         path: '/review/no-price',
-        label: 'Sem preço',
+        label: 'Preço',
         title: 'Sem preço',
         description: 'Eventos sem preço',
         load: () => import('./review/NoPrice'),
       },
       {
         path: '/review/no-venue',
-        label: 'Sem local',
+        label: 'Local',
         title: 'Sem local',
         description: 'Eventos sem local',
         load: () => import('./review/NoVenue'),
@@ -132,6 +132,28 @@ export const LAB_TOOLS = [
     card: {
       title: 'Tradução dos preços',
       description: 'Preços dos eventos em pt-BR e en-US e o que ficou sem tradução.',
+    },
+  },
+  {
+    path: '/lab/week-shot',
+    section: 'design',
+    title: 'Prévia do exportar',
+    description: 'Prévia da imagem do dia, da semana e do texto',
+    load: () => import('./design/WeekShotPreview'),
+    card: {
+      title: 'Prévia do exportar',
+      description: 'A imagem do dia, a da semana e o texto, com dia, estilos e tema escolhidos, sem baixar.',
+    },
+  },
+  {
+    path: '/lab/ui-kit',
+    section: 'design',
+    title: 'UI Kit',
+    description: 'Componentes do app com variações e estados',
+    load: () => import('./design/UiKit'),
+    card: {
+      title: 'UI Kit',
+      description: 'Cores, tipografia, botões, chips, controles e o card de evento, nos dois temas.',
     },
   },
   {

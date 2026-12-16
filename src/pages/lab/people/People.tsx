@@ -13,7 +13,7 @@ import { NetworkMenu } from './NetworkMenu'
 import { useDismiss } from '../components/useDismiss'
 import type { Role } from '../../../domain/promoters'
 import { createSearch, hasMatch } from '../../../lib/search'
-import { BackToLab } from '../components/BackToLab'
+import { BackToLab, BELOW_LAB_BAR } from '../components/BackToLab'
 import { PersonDrawer, SocialIcons, SocialLinks } from './PersonDrawer'
 import { buttonClassName } from '../../../components/ui/buttonStyles'
 import { charDiff, type DiffPart } from '../../../lib/text'
@@ -116,7 +116,7 @@ export default function People() {
       {/* Busca, filtro e atalhos ficam presos abaixo do header ao rolar. */}
       <div
         ref={toolbar}
-        className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 space-y-3 border-b-2 border-border bg-bg px-4 py-3 md:-mx-6 md:px-6"
+        className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-4 space-y-3 border-b-2 border-border bg-bg px-4 py-3 md:-mx-6 md:px-6`}
       >
         <input
           type="search"

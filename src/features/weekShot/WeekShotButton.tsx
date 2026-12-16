@@ -1,17 +1,11 @@
 import { ChatTextIcon, ExportIcon, ImageSquareIcon, ImagesIcon, SpinnerGapIcon, XIcon } from '@phosphor-icons/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import { fetchEvents } from '../../api/googleCalendar'
-import { type DanceEvent, toDanceEvent } from '../../domain/event'
-import { type GenreFilterValue, OTHER_GENRES } from '../../domain/genreFilter'
 import { track } from '../../analytics/track'
+import type { GenreFilterValue } from '../../domain/genreFilter'
 import { useI18n } from '../../i18n/useI18n'
-import { addDays, type IsoDate, lisbonMidnight } from '../../lib/dates'
-import { formatDayHeading, formatShortDay } from '../events/format'
-import { drawWeek } from './drawWeek'
-import { eventUrl } from '../../seo/useDocumentHead'
-import { fillDays, WEEK_DAYS, weekDays } from './weekShot'
-import { weekText } from './weekText'
+import type { IsoDate } from '../../lib/dates'
+import { loadShotEvents, type Shot, shotDays, shotFileName, shotImage, shotText } from './makeShot'
 
 /** Tempo parado depois da rolagem para o botão voltar. */
 const SHOW_AFTER_SCROLL_MS = 700
@@ -54,13 +48,6 @@ async function deliver(blob: Blob, name: string) {
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
-
-/** As opções do menu: a imagem do dia selecionado, a da semana a partir dele, ou a semana em texto. */
-type Shot = 'day' | 'week' | 'text'
-
-/** Link do evento no texto: o post (Instagram/Facebook) da descrição, outro link dela, ou a página no app. */
-const textLink = (event: DanceEvent) =>
-  event.links.find((url) => /instagram\.com|facebook\.com|fb\.me/i.test(url)) ?? event.links[0] ?? eventUrl(event.slug)
 
 /** Texto: no celular, o compartilhar do sistema; no computador, copia. Devolve se copiou (para avisar). */
 async function deliverText(text: string): Promise<boolean> {
@@ -111,48 +98,17 @@ export function WeekShotButton({ start, genres }: { start: IsoDate; genres: read
     setOpen(false)
     setBusy(true)
     try {
-      const count = shot === 'day' ? 1 : WEEK_DAYS
-      const end = addDays(start, count)
-      const events = await queryClient.fetchQuery({
-        queryKey: ['week-shot', start, count],
-        queryFn: async ({ signal }) =>
-          (await fetchEvents({ timeMin: lisbonMidnight(start), timeMax: lisbonMidnight(end), signal })).map(toDanceEvent),
-        staleTime: 5 * 60_000,
-      })
+      const count = shotDays(shot)
+      const events = await loadShotEvents(queryClient, start, count)
       if (shot === 'text') {
-        if (
-          await deliverText(
-            weekText(
-              fillDays(weekDays(events, genres, start, count), start, count),
-              textLink,
-              genres.map((genre) => (genre === OTHER_GENRES ? 'other' : genre)),
-            ),
-          )
-        ) {
+        if (await deliverText(shotText(events, genres, start, count))) {
           setCopied(true)
           setTimeout(() => setCopied(false), 2500)
         }
         return
       }
-      const blob = await drawWeek(
-        weekDays(events, genres, start, count),
-        {
-          title: shot === 'day' ? t.weekShot.dayTitle : t.weekShot.title,
-          range:
-            shot === 'day'
-              ? formatDayHeading(start, locale)
-              : `${formatShortDay(start, locale)} – ${formatShortDay(addDays(start, WEEK_DAYS - 1), locale)}`,
-          ...(genres.length
-            ? { filter: genres.map((genre) => (genre === OTHER_GENRES ? { name: t.filters.other } : { name: genre, genre })) }
-            : {}),
-          empty: shot === 'day' ? t.weekShot.emptyDay : t.weekShot.empty,
-          singleDay: shot === 'day',
-          footer: [t.weekShot.generatedBy, t.weekShot.maintainedBy],
-          priceNote: t.weekShot.priceNote,
-        },
-        locale,
-      )
-      await deliver(blob, `agenda-${shot === 'day' ? 'dia' : 'semana'}-${start}.png`)
+      const blob = await shotImage(shot, events, genres, start, t, locale)
+      await deliver(blob, shotFileName(shot, start))
     } catch (error) {
       console.error(error)
       window.alert(t.weekShot.failed)

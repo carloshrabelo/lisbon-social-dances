@@ -21,8 +21,11 @@ const STANDALONE = FILTER_VALUES.filter((value) => !GROUPED.has(value))
  * Painel "Filtros": os conjuntos (Latinas, Afro, BR), cada um com seus gêneros, e depois os
  * estilos avulsos e "Outros". Todos sempre visíveis. Marcar um conjunto filtra o grupo todo; desmarcar parte dos estilos deixa o conjunto intermediário.
  */
-export function GenreFilter({ plain = false }: { plain?: boolean } = {}) {
+export function GenreFilter({ plain = false, boxed = false }: { plain?: boolean; boxed?: boolean } = {}) {
   const { selected, toggle, toggleAll, clear } = useGenreFilter()
+  // "boxed" (prévia do exportar, no Lab): cada família num box, como um botão grande, lado a lado; clicar no box (fora
+  // dos chips) marca a família. Sem ele, o painel da agenda.
+  const Block = boxed ? FamilyBox : PlainBlock
   const { t } = useI18n()
 
   return (
@@ -50,9 +53,14 @@ export function GenreFilter({ plain = false }: { plain?: boolean } = {}) {
       {/* Blocos: título do bloco (chip do conjunto) + linha, e os gêneros embaixo.
           Em painel largo (tablet), 2 colunas; na sidebar e no celular, 1 (container query). */}
       <div role="group" aria-label={t.filters.genres} className="@container">
-        <div className="grid gap-x-6 gap-y-3 @md:grid-cols-2">
+        <div className={boxed ? 'grid gap-3 @xl:grid-cols-2 @4xl:grid-cols-3' : 'grid gap-x-6 gap-y-3 @md:grid-cols-2'}>
           {GENRE_GROUPS.map(({ umbrella, genres: members }) => (
-            <div key={umbrella} role="group" aria-label={t.filters.set(umbrella)} className="space-y-2">
+            <Block
+              key={umbrella}
+              label={t.filters.set(umbrella)}
+              pressed={umbrellaState(umbrella, selected)}
+              onToggle={() => toggle(umbrella)}
+            >
               <div className="flex items-center gap-2">
                 <GroupToggle
                   genre={umbrella}
@@ -67,11 +75,11 @@ export function GenreFilter({ plain = false }: { plain?: boolean } = {}) {
                   <MemberChip key={genre} genre={genre} selected={selected} onToggle={toggle} />
                 ))}
               </div>
-            </div>
+            </Block>
           ))}
 
           {/* Estilos fora dos conjuntos e "Outros". */}
-          <div role="group" aria-labelledby="genre-filter-others" className="space-y-2">
+          <Block labelledBy="genre-filter-others" pressed={groupState(STANDALONE, selected)} onToggle={() => toggleAll(STANDALONE)}>
             <div className="flex h-8 items-center gap-2">
               <GroupToggle
                 id="genre-filter-others"
@@ -94,7 +102,7 @@ export function GenreFilter({ plain = false }: { plain?: boolean } = {}) {
                 />
               ))}
             </div>
-          </div>
+          </Block>
         </div>
       </div>
     </Container>
@@ -110,5 +118,43 @@ function Container({ plain, children }: { plain: boolean; children: ReactNode })
     <Card variant="panel" as="section" aria-labelledby="genre-filter-title" className="space-y-2">
       {children}
     </Card>
+  )
+}
+
+type BlockProps = {
+  label?: string
+  labelledBy?: string
+  pressed: boolean | 'mixed'
+  onToggle: () => void
+  children: ReactNode
+}
+
+function PlainBlock({ label, labelledBy, children }: BlockProps) {
+  return (
+    <div role="group" aria-label={label} aria-labelledby={labelledBy} className="space-y-2">
+      {children}
+    </div>
+  )
+}
+
+/**
+ * Família como um botão grande: borda de botão (mais grossa embaixo), na cor da marca quando marcada. O clique no box
+ * (fora dos botões de dentro) marca ou desmarca a família; pelo teclado, a caixa de seleção do título faz o mesmo.
+ */
+function FamilyBox({ label, labelledBy, pressed, onToggle, children }: BlockProps) {
+  const tone = pressed === true ? 'border-brand bg-brand/5' : pressed === 'mixed' ? 'border-brand/50' : 'border-border'
+  return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atalho do mouse; o teclado usa o GroupToggle
+    <div
+      role="group"
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      onClick={(event) => {
+        if (!(event.target as HTMLElement).closest('button')) onToggle()
+      }}
+      className={`cursor-pointer space-y-2 rounded-2xl border-2 border-b-4 p-3 transition-colors hover:bg-surface-muted ${tone}`}
+    >
+      {children}
+    </div>
   )
 }

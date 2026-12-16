@@ -48,7 +48,7 @@ export function coveringUmbrella(value: GenreFilterValue, selected: readonly Gen
  * Merengue → Latinas). Os dois filtram os mesmos eventos: o estilo pega também os eventos marcados só
  * com o conjunto.
  */
-function canonical(values: readonly GenreFilterValue[]): GenreFilterValue[] {
+export function canonicalGenres(values: readonly GenreFilterValue[]): GenreFilterValue[] {
   let result = values.filter((value) => !coveringUmbrella(value, values))
   for (const [umbrella, members] of MEMBERS_OF) {
     if (members.every((member) => result.includes(member)))
@@ -90,7 +90,7 @@ export function toggleFilter(selected: readonly GenreFilterValue[], value: Genre
   if (umbrella) {
     return [...selected.filter((item) => item !== umbrella), ...(MEMBERS_OF.get(umbrella) ?? []).filter((member) => member !== value)]
   }
-  return canonical(selected.includes(value) ? selected.filter((item) => item !== value) : [...selected, value])
+  return canonicalGenres(selected.includes(value) ? selected.filter((item) => item !== value) : [...selected, value])
 }
 
 const BY_SLUG = new Map(FILTER_VALUES.map((value) => [filterSlug(value), value]))
@@ -108,13 +108,13 @@ export function parseGenresParam(raw: string | null): GenreFilterValue[] {
       .map((part) => BY_SLUG.get(normalizeSlug(part)))
       .filter((value): value is GenreFilterValue => !!value),
   )
-  const values = canonical(FILTER_VALUES.filter((value) => found.has(value)))
+  const values = canonicalGenres(FILTER_VALUES.filter((value) => found.has(value)))
   return FILTER_VALUES.filter((value) => values.includes(value))
 }
 
 /** Opções → valor canônico do parâmetro ('' quando vazio). */
 export function genresToParam(values: readonly GenreFilterValue[]): string {
-  const result = canonical(values)
+  const result = canonicalGenres(values)
   return FILTER_VALUES.filter((value) => result.includes(value))
     .map(filterSlug)
     .join(',')

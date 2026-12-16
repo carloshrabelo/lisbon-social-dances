@@ -10,7 +10,6 @@ function Links({ alternate }: { alternate?: boolean }) {
   return (
     <ToggleGroup
       label="Redes"
-      look="buttons"
       alternate={alternate}
       options={[
         { value: 'with', label: 'Com Link' },

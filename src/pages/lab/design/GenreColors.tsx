@@ -1,7 +1,7 @@
 import { WarningIcon } from '@phosphor-icons/react'
 import type { CSSProperties } from 'react'
 import { Card } from '../../../components/ui/Card'
-import { BackToLab } from '../components/BackToLab'
+import { BackToLab, BELOW_LAB_BAR } from '../components/BackToLab'
 import { autoFg, contrast, distance, hsl } from './colorMath'
 import { ALL_GENRES, FAMILIES, GOOGLE, type Palette, PALETTES, type Swatch } from './genrePalettes'
 
@@ -265,7 +265,7 @@ export default function GenreColors() {
           com rolagem para o lado (quebrando em linhas, cobria um terço da tela). */}
       <nav
         aria-label="Paletas"
-        className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-1 flex gap-2 overflow-x-auto bg-bg px-1 py-2 text-sm whitespace-nowrap md:flex-wrap md:overflow-visible"
+        className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-1 flex gap-2 overflow-x-auto bg-bg px-1 py-2 text-sm whitespace-nowrap md:flex-wrap md:overflow-visible`}
       >
         {PALETTES.map((palette) => (
           <a

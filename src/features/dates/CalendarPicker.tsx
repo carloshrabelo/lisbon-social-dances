@@ -157,7 +157,7 @@ export function CalendarPicker({ value, today, onSelect }: Props) {
               aria-current={day === today ? 'date' : undefined}
               aria-label={formatDayHeading(day, locale)}
               onClick={() => onSelect(day)}
-              className={`relative flex h-11 cursor-pointer items-center justify-center rounded-xl text-sm font-bold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
+              className={`relative flex h-9 cursor-pointer items-center justify-center rounded-xl text-sm font-bold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
                 selected ? 'bg-brand text-brand-fg' : outside ? 'text-fg-muted/60 hover:bg-surface-muted' : 'text-fg hover:bg-surface-muted'
               } ${day === today && !selected ? 'border-2 border-brand/50' : ''}`}
             >

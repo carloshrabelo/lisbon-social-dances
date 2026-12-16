@@ -7,7 +7,8 @@ import { IGNORED_WORDS } from '../../../domain/spelling'
 import { RangeFields } from '../../../features/range/RangeFields'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { ReviewCard } from '../../../features/review/ReviewCard'
-import { CheckField, Loading, ReviewCardSkeleton, SpellingProgress } from '../../../features/review/ReviewParts'
+import { ToggleGroup } from '../components/ToggleGroup'
+import { Loading, ReviewCardSkeleton, SpellingProgress } from '../../../features/review/ReviewParts'
 import { DuplicateCard } from '../../../features/review/DuplicateCard'
 import { buildReport, type FieldIssue, findDuplicates, findIssues, groupEvents, VENUE_WORDS } from '../../../features/review/review'
 import { useSpellcheck } from '../../../features/review/useSpellcheck'
@@ -28,13 +29,18 @@ const DEFAULT_CHECKS: Checks = { spelling: false, aliases: true, duplicates: tru
  * evento no Google Agenda. Fica na raiz, mas faz parte do laboratório. As regras ficam em
  * features/review/review.ts.
  */
+const CHECK_OPTIONS: { value: keyof Checks; label: string }[] = [
+  { value: 'aliases', label: 'Perfis escritos errado' },
+  { value: 'spelling', label: 'Ortografia' },
+  { value: 'duplicates', label: 'Repetidos no dia' },
+]
+
 export default function TextReview() {
   const { query, ...range } = useEventsInRange(90)
   // Palavras ignoradas: salvas no aparelho de quem revisa.
   const ignored = useIgnoredWords((state) => state.words)
   const setIgnored = useIgnoredWords((state) => state.setWords)
   const [checks, setChecks] = useState(DEFAULT_CHECKS)
-  const toggle = (key: keyof Checks) => (on: boolean) => setChecks((current) => ({ ...current, [key]: on }))
   // Calendários marcados na revisão (ReviewLayout).
   const sources = useReviewSources()
   const [choices, setChoices] = useState<Record<string, string | null>>({})
@@ -102,12 +108,17 @@ export default function TextReview() {
           {status ?? <Loading />}
         </p>
         {checkingSpelling && <SpellingProgress done={spelling.progress} total={spelling.total} />}
-        <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <legend className="mb-1 text-xs font-medium text-fg-muted">Verificar</legend>
-          <CheckField label="Perfis escritos errado (aliases)" checked={checks.aliases} onChange={toggle('aliases')} />
-          <CheckField label="Ortografia (LanguageTool)" checked={checks.spelling} onChange={toggle('spelling')} />
-          <CheckField label="Repetidos no mesmo dia" checked={checks.duplicates} onChange={toggle('duplicates')} />
-        </fieldset>
+        {/* Vários ao mesmo tempo, no visual do Segmented (pelo menos um fica ligado). */}
+        <ToggleGroup
+          label="Verificar"
+          hideLabel
+          className="w-max max-w-full"
+          options={CHECK_OPTIONS}
+          selected={CHECK_OPTIONS.filter(({ value }) => checks[value]).map(({ value }) => value)}
+          onChange={(on) =>
+            setChecks({ aliases: on.includes('aliases'), spelling: on.includes('spelling'), duplicates: on.includes('duplicates') })
+          }
+        />
         <div className="flex flex-wrap items-center gap-3">
           <Button onClick={() => void copyAll()} disabled={reviewed.length === 0 && duplicates.length === 0}>
             {copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}

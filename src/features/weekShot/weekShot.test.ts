@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { type DanceEvent } from '../../domain/event'
-import { fillDays, weekDays } from './weekShot'
+import { fillDays, organizerInstagram, shortAddress, shotPrice, venueLine, weekDays } from './weekShot'
 
 const event = (id: string, start: string, genres: DanceEvent['genres'] = ['Salsa']): DanceEvent =>
   ({ id, start: new Date(start), end: new Date(start), genres, title: id }) as DanceEvent
@@ -37,5 +37,40 @@ describe('weekDays', () => {
       ['2026-12-22', 0],
       ['2026-12-23', 1],
     ])
+  })
+})
+
+describe('shortAddress', () => {
+  it('sem país e sem código postal', () => {
+    expect(shortAddress('R. da Voz do Operário 13, 1100-621 Lisboa, Portugal')).toBe('R. da Voz do Operário 13, Lisboa')
+    expect(shortAddress('Largo Júlio Castilho 3, 1600-483 Lisboa')).toBe('Largo Júlio Castilho 3, Lisboa')
+    expect(shortAddress('')).toBe('')
+  })
+})
+
+describe('venueLine', () => {
+  it('nome e endereço curto, sem repetir o nome', () => {
+    expect(venueLine({ name: 'A Voz do Operário', address: 'R. da Voz do Operário 13, 1100-621 Lisboa, Portugal' })).toBe(
+      'A Voz do Operário · R. da Voz do Operário 13, Lisboa',
+    )
+    expect(venueLine({ name: 'R. Flores do Lima 8', address: 'R. Flores do Lima 8, 1700-196 Lisboa' })).toBe('R. Flores do Lima 8 · Lisboa')
+    expect(venueLine({ name: 'Split Sky Club', address: '' })).toBe('Split Sky Club')
+  })
+})
+
+describe('organizerInstagram', () => {
+  it('o organizador da descrição e, sem ele, o link do Instagram', () => {
+    expect(organizerInstagram({ description: 'Festa!\nMais info: \n@dalebachata.pt\n@dalesalsa.pt', links: [] })).toBe('dalebachata.pt')
+    expect(organizerInstagram({ description: 'Sem perfil', links: ['https://www.instagram.com/udance.pt/'] })).toBe('udance.pt')
+    expect(organizerInstagram({ description: undefined, links: ['https://www.instagram.com/p/ABC123/'] })).toBeUndefined()
+  })
+})
+
+describe('shotPrice', () => {
+  it('valor com asterisco; pago e gratuito sem, no idioma', () => {
+    expect(shotPrice('7€ ou 10€', 'pt-BR')).toBe('7€ ou 10€*')
+    expect(shotPrice('Pago', 'pt-BR')).toBe('Pago')
+    expect(shotPrice('Free', 'pt-BR')).toBe('Gratuito')
+    expect(shotPrice('Gratuito', 'en-US')).toBe('Free')
   })
 })

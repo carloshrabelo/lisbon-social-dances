@@ -1,4 +1,5 @@
 import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
+import { CalendarBar } from './CalendarBar'
 import { DrawerSection } from './SideDrawer'
 import { ToggleGroup } from './ToggleGroup'
 
@@ -6,8 +7,8 @@ import { ToggleGroup } from './ToggleGroup'
 const SHORT: Record<CalendarSource, string> = { pasdedeux: 'Pas de Deux', tangolx: 'Tango', tradicionais: 'Tradicionais' }
 
 /**
- * Filtro pelo calendário em que a pessoa ou o local aparece, preso embaixo da tela enquanto a lista rola
- * (acima da barra de navegação até `xl`), como o da revisão. Cada calendário tem um responsável (o Pas de
+ * Filtro pelo calendário em que a pessoa ou o local aparece, num segundo rodapé preso embaixo da tela enquanto a lista
+ * rola (CalendarBar), como o da revisão. Cada calendário tem um responsável (o Pas de
  * Deux é do @ateterca), então mostra o que dá para corrigir com cada um. Com a contagem de cada.
  */
 export function SourceFilter({
@@ -21,17 +22,20 @@ export function SourceFilter({
   onChange: (selected: CalendarSource[]) => void
 }) {
   return (
-    <ToggleGroup
-      label="Calendários"
-      look="buttons"
-      className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 shadow-lg xl:bottom-4 [&_button]:px-2 [&_button]:whitespace-nowrap sm:[&_button]:px-3"
-      options={CALENDAR_SOURCES.map((source) => ({
-        value: source,
-        label: `${SHORT[source]} (${all.filter((sources) => sources?.includes(source)).length})`,
-      }))}
-      selected={selected}
-      onChange={onChange}
-    />
+    <CalendarBar count={selected.length}>
+      <ToggleGroup
+        label="Calendários"
+        hideLabel
+        framed={false}
+        className="[&_button]:px-2 [&_button]:whitespace-nowrap sm:[&_button]:px-3"
+        options={CALENDAR_SOURCES.map((source) => ({
+          value: source,
+          label: `${SHORT[source]} (${all.filter((sources) => sources?.includes(source)).length})`,
+        }))}
+        selected={selected}
+        onChange={onChange}
+      />
+    </CalendarBar>
   )
 }
 

@@ -1901,17 +1901,18 @@
       "Ponto de Encontro - Casa Municipal da Juventude",
       "Quiosque Mustarda São Bento",
       "Titanic Sur Mer",
-      "Barracuda"
+      "Barracuda",
+      "Cavo Rooftop"
     ],
     "genres": [
       "Forró",
       "Swing"
     ],
-    "lastSeen": "2026-04-08",
+    "lastSeen": "2026-12-19",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 65
+    "eventCount": 66
   },
   "diogopto": {
     "name": "Dolvi",
@@ -2513,18 +2514,19 @@
       "Carpintarias de São Lázaro",
       "DeBru - cowork . craft beer . eventos",
       "Loja Dentu Zona",
-      "Quiosque Mustarda São Bento"
+      "Quiosque Mustarda São Bento",
+      "Cavo Rooftop"
     ],
     "genres": [
       "Forró",
       "Samba",
       "Swing"
     ],
-    "lastSeen": "2026-11-28",
+    "lastSeen": "2026-12-19",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 25
+    "eventCount": 26
   },
   "djumbaiafrofestival": {
     "role": "dj",
@@ -5460,16 +5462,17 @@
     "venues": [
       "Sociedade Recreativa Musical de Carcavelos",
       "Casa do Concelho de Tomar",
-      "Rua de Santa Apolónia 59"
+      "Rua de Santa Apolónia 59",
+      "Teatro Dom Luiz Filipe (Teatro da Luz)"
     ],
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-21",
+    "lastSeen": "2026-12-19",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 4
+    "eventCount": 5
   },
   "name:antonio carrasco": {
     "name": "Antonio Carrasco",
@@ -6852,7 +6855,8 @@
       "Rua de Santa Apolónia 59",
       "Av. da Liberdade 157",
       "R. dos Fanqueiros 286",
-      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5"
+      "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5",
+      "Largo das Fontaínhas 19"
     ],
     "genres": [
       "Tango"
@@ -6861,7 +6865,7 @@
     "sources": [
       "tangolx"
     ],
-    "eventCount": 6
+    "eventCount": 8
   },
   "name:fi": {
     "name": "Fi",
@@ -10387,18 +10391,19 @@
       "Jardim de Paço de Arcos",
       "Ponto de Encontro - Casa Municipal da Juventude",
       "Quiosque Mustarda São Bento",
-      "B.Leza"
+      "B.Leza",
+      "Cavo Rooftop"
     ],
     "genres": [
       "Forró",
       "Samba",
       "Swing"
     ],
-    "lastSeen": "2026-11-28",
+    "lastSeen": "2026-12-19",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 18
+    "eventCount": 19
   },
   "name:richard": {
     "name": "Richard",

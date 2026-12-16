@@ -169,6 +169,11 @@
     "lat": 38.748133,
     "lng": -9.145282
   },
+  "Cavo Rooftop, Doca Jardim do Tabaco, Terminal de Cruzeiros de Lisboa, Av. Infante Dom Henrique, 1100-651 Lisboa, Portugal": {
+    "name": "Cavo Rooftop",
+    "lat": 38.710926,
+    "lng": -9.127216
+  },
   "Centro Norton de Matos (CNM), Coimbra": {
     "name": "Centro Norton de Matos (CNM)",
     "lat": 40.199147,
@@ -183,6 +188,11 @@
     "name": "Coobital",
     "lat": 41.203151,
     "lng": -8.532218
+  },
+  "Culturgest, Headquarters building of Caixa Geral de Depósitos, R. Arco do Cego 50, 1000-300 Lisboa, Portugal": {
+    "name": "Culturgest",
+    "lat": 38.740949,
+    "lng": -9.142605
   },
   "Dança Mais com Camila Delphim, R. Luís Derouet 20A, 1250-248 Lisboa, Portugal": {
     "name": "Dança Mais com Camila Delphim",
@@ -513,6 +523,11 @@
     "name": "Santarém",
     "lat": 39.236364,
     "lng": -8.686708
+  },
+  "Sede do Clube de Futebol da Trafaria, Av. Bulhão Pato 33, Trafaria, Portugal": {
+    "name": "Sede do Clube de Futebol da Trafaria",
+    "lat": 38.672403,
+    "lng": -9.230955
   },
   "Sintra": {
     "name": "Sintra",

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import InstallButton from '../components/InstallButton'
 import LanguageToggle from '../components/LanguageToggle'
 import ThemeToggle from '../components/ThemeToggle'
+import { isAcucarPalette } from '../theme/palette'
 import { Card } from '../components/ui/Card'
 import { formatDateTime } from '../features/events/format'
 import { useI18n } from '../i18n/useI18n'
@@ -79,10 +80,13 @@ export default function Info() {
 
       {/* Rótulo em cima e botões sempre embaixo, ocupando a largura (não mudam de lugar). */}
       <Card className="space-y-4">
-        <div className="space-y-2">
-          <span className="block text-sm font-bold">{t.info.theme}</span>
-          <ThemeToggle className="w-full" />
-        </div>
+        {/* Com a paleta Açúcar FM (link ?theme=acucar), o tema é fixo: sem seletor. */}
+        {!isAcucarPalette() && (
+          <div className="space-y-2">
+            <span className="block text-sm font-bold">{t.info.theme}</span>
+            <ThemeToggle className="w-full" />
+          </div>
+        )}
         <div className="space-y-2">
           <span className="block text-sm font-bold">{t.info.language}</span>
           <LanguageToggle className="w-full" />

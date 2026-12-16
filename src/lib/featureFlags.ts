@@ -1,4 +1,3 @@
-import { applyAcucarPalette } from '../theme/palette'
 import { readText, writeText } from './storage'
 
 // Feature flags no localStorage (chave `ff:<nome>`, valor "1"): recursos extras só para quem mantém o
@@ -12,8 +11,6 @@ export const FEATURE_FLAGS = {
   classes:
     'Mostra no card e nos detalhes a tag "Aula antes" quando a descrição tem aula ou workshop com horário (ou abrindo a noite). Os casos duvidosos ficam em /review/classes.',
   lab: 'Mostra o Lab no menu, em qualquer página, para chegar às ferramentas internas sem precisar do link.',
-  acucar:
-    'Paleta Açúcar FM: laranja, rosa-magenta e roxo da rádio (acucarfm.com) no lugar do roxo do app, e títulos em Anton, em maiúsculas. Vale nos temas claro e escuro.',
 } as const
 export type FeatureFlag = keyof typeof FEATURE_FLAGS
 
@@ -27,8 +24,4 @@ export const FEATURE_FLAG_SURFACE =
 export const isFeatureEnabled = (flag: FeatureFlag) => readText(storageKey(flag)) === '1'
 
 /** Liga ou desliga neste aparelho (desligar apaga a chave). */
-export const setFeatureEnabled = (flag: FeatureFlag, enabled: boolean) => {
-  writeText(storageKey(flag), enabled ? '1' : null)
-  // A paleta muda a página inteira (<html data-palette>): aplica na hora, sem recarregar.
-  if (flag === 'acucar') applyAcucarPalette(enabled)
-}
+export const setFeatureEnabled = (flag: FeatureFlag, enabled: boolean) => writeText(storageKey(flag), enabled ? '1' : null)

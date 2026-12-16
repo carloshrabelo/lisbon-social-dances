@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { legacyStorage } from '../lib/persistStorage'
-import { themeColor } from './palette'
+import { isAcucarPalette, themeColor } from './palette'
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -30,6 +30,8 @@ const useThemeStore = create<ThemeState>()(
 )
 
 function resolve(mode: ThemeMode): 'light' | 'dark' {
+  // Paleta Açúcar FM: sempre o claro (o site da rádio não tem tema escuro).
+  if (isAcucarPalette()) return 'light'
   if (mode !== 'system') return mode
   return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light'
 }

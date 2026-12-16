@@ -56,14 +56,32 @@
           mode = localStorage.getItem('theme') || 'system'
         } catch (e) {}
         var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-        // Paleta Açúcar FM (ff:acucar, src/theme/palette.ts): outras cores e o fundo do header no escuro.
+        // Paleta Açúcar FM (src/theme/palette.ts): ?theme=acucar liga nesta aba; chegar de fora sem o parâmetro desliga.
         var acucar = false
         try {
-          acucar = localStorage.getItem('ff:acucar') === '1'
+          var params = new URLSearchParams(location.search)
+          var asked = params.get('theme')
+          if (asked !== null) {
+            if (asked === 'acucar') sessionStorage.setItem('palette', 'acucar')
+            else sessionStorage.removeItem('palette')
+            // Tira o parâmetro da URL antes do app subir: links compartilhados não levam o tema.
+            params.delete('theme')
+            var query = params.toString()
+            history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash)
+          } else {
+            var nav = performance.getEntriesByType('navigation')[0]
+            var fromSite = document.referrer && new URL(document.referrer).origin === location.origin
+            if (nav && nav.type === 'navigate' && !fromSite) sessionStorage.removeItem('palette')
+          }
+          acucar = sessionStorage.getItem('palette') === 'acucar'
         } catch (e) {}
-        if (acucar) document.documentElement.dataset.palette = 'acucar'
+        // Com a paleta, sempre o tema claro (o site da rádio não tem escuro).
+        if (acucar) {
+          document.documentElement.dataset.palette = 'acucar'
+          dark = false
+        }
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? (acucar ? '#1c1426' : '#131f24') : '#ffffff')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#131f24' : '#ffffff')
       })()
     </script>
     <meta name="mobile-web-app-capable" content="yes" />

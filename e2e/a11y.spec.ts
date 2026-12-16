@@ -4,7 +4,7 @@ import { openAgenda, tracked } from './helpers'
 
 /**
  * Acessibilidade (axe-core): WCAG 2.1 AA + boas práticas nas telas principais, nos dois temas e com a paleta Açúcar FM
- * (ff:acucar). Substitui o antigo
+ * (link ?theme=acucar). Substitui o antigo
  * scripts/a11y-check.mjs; mesmas regras, e falha com qualquer violação.
  */
 async function expectNoViolations(page: Page) {
@@ -23,39 +23,42 @@ async function expectNoViolations(page: Page) {
   expect(summary, summary.join('\n')).toEqual([])
 }
 
-for (const palette of ['padrão', 'acucar'] as const)
-  for (const scheme of ['light', 'dark'] as const) {
-    test.describe(`tema ${scheme === 'light' ? 'claro' : 'escuro'}, paleta ${palette}`, () => {
-      test.beforeEach(async ({ page }) => {
-        await page.emulateMedia({ colorScheme: scheme })
-        if (palette === 'acucar') await page.addInitScript(() => localStorage.setItem('ff:acucar', '1'))
-      })
+// Paleta Açúcar FM: ligada pelo link (?theme=acucar) e sempre no tema claro.
+const VARIANTS = [
+  { name: 'tema claro', scheme: 'light', query: '' },
+  { name: 'tema escuro', scheme: 'dark', query: '' },
+  { name: 'paleta Açúcar FM', scheme: 'light', query: '?theme=acucar' },
+] as const
 
-      test('agenda', async ({ page }) => {
-        await openAgenda(page)
-        await expectNoViolations(page)
-      })
+for (const { name, scheme, query } of VARIANTS) {
+  test.describe(name, () => {
+    test.beforeEach(async ({ page }) => page.emulateMedia({ colorScheme: scheme }))
 
-      test('filtros abertos', async ({ page }) => {
-        await openAgenda(page)
-        await tracked(page, 'filters.open').filter({ visible: true }).click()
-        await expect(tracked(page, 'filters.group', 'Latinas').filter({ visible: true })).toBeVisible()
-        await expectNoViolations(page)
-      })
-
-      test('detalhes do evento', async ({ page }) => {
-        await openAgenda(page)
-        await tracked(page, 'event.open').first().click()
-        await expect(page).toHaveURL(/\/event\//)
-        await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible()
-        await expectNoViolations(page)
-      })
-
-      test('mapa (celular) e Sobre', async ({ page }, testInfo) => {
-        await page.goto(testInfo.project.name === 'celular' ? '/map' : '/about')
-        await expect(page.getByRole('main')).toBeVisible()
-        await page.waitForLoadState('networkidle')
-        await expectNoViolations(page)
-      })
+    test('agenda', async ({ page }) => {
+      await openAgenda(page, `/${query}`)
+      await expectNoViolations(page)
     })
-  }
+
+    test('filtros abertos', async ({ page }) => {
+      await openAgenda(page, `/${query}`)
+      await tracked(page, 'filters.open').filter({ visible: true }).click()
+      await expect(tracked(page, 'filters.group', 'Latinas').filter({ visible: true })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('detalhes do evento', async ({ page }) => {
+      await openAgenda(page, `/${query}`)
+      await tracked(page, 'event.open').first().click()
+      await expect(page).toHaveURL(/\/event\//)
+      await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('mapa (celular) e Sobre', async ({ page }, testInfo) => {
+      await page.goto(`${testInfo.project.name === 'celular' ? '/map' : '/about'}${query}`)
+      await expect(page.getByRole('main')).toBeVisible()
+      await page.waitForLoadState('networkidle')
+      await expectNoViolations(page)
+    })
+  })
+}

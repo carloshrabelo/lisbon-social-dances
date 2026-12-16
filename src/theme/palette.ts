@@ -1,22 +1,14 @@
-// Paleta alternativa (ff:acucar): <html data-palette="acucar"> troca as cores e a fonte dos títulos (src/index.css).
-// O script inline do index.html aplica no carregamento; aqui, quando o switch do /lab muda.
+// Paleta Açúcar FM (<html data-palette="acucar">, cores e títulos em src/index.css): ligada pelo link ?theme=acucar
+// (o site da rádio linka assim) e guardada só nesta aba (sessionStorage, chave PALETTE_KEY). Quem chega de fora sem o
+// parâmetro (endereço digitado, link de outro site, aba nova) volta à paleta normal; recarregar e voltar/avançar
+// mantêm. ?theme= com outro valor desliga. Tudo no script inline do index.html, antes do primeiro paint; o
+// parâmetro sai da URL (links compartilhados não levam o tema). Com a paleta, o tema é sempre o claro, como no site
+// da rádio, e o seletor de tema some.
 
-/** Cor da barra do navegador/PWA (a do header, `--header`) em cada tema, com e sem a paleta. */
-const THEME_COLOR = {
-  default: { light: '#ffffff', dark: '#131f24' },
-  acucar: { light: '#ffffff', dark: '#1c1426' },
-} as const
+/** Cor da barra do navegador/PWA (a do header, `--header`) em cada tema. Mesmos valores no index.html e no manifest. */
+const THEME_COLOR = { light: '#ffffff', dark: '#131f24' } as const
 
-const paletteOf = () => (document.documentElement.dataset.palette === 'acucar' ? 'acucar' : 'default')
+/** A paleta Açúcar FM está ligada nesta página. */
+export const isAcucarPalette = () => typeof document !== 'undefined' && document.documentElement.dataset.palette === 'acucar'
 
-/** Cor da barra do navegador para o tema, na paleta atual. */
-export const themeColor = (theme: 'light' | 'dark') => THEME_COLOR[paletteOf()][theme]
-
-/** Liga ou desliga a paleta Açúcar FM na página aberta. */
-export function applyAcucarPalette(enabled: boolean) {
-  const root = document.documentElement
-  if (enabled) root.dataset.palette = 'acucar'
-  else delete root.dataset.palette
-  const theme = root.dataset.theme === 'dark' ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor(theme))
-}
+export const themeColor = (theme: 'light' | 'dark') => THEME_COLOR[theme]

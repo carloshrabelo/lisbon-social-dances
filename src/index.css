@@ -215,11 +215,11 @@
   }
 
   /*
-   * Paleta Açúcar FM (ff:acucar, <html data-palette="acucar">), a partir do site da rádio (acucarfm.com): laranja da
-   * logo e do player, rosa-magenta das etiquetas de seção, dourado das categorias e o roxo escuro do tema. No claro, o
-   * laranja vivo (#ff6f00) com texto branco fica em 2,8:1; a marca usa o laranja queimado (6:1 com branco e 4,6:1 como
-   * texto, mesmo sobre o próprio tom a 10%, no item ativo do menu) e o vivo fica no pulso do mapa. No escuro, o laranja vivo funciona como texto (6,4:1) e, nos botões,
-   * com texto escuro (6,1:1). Os estilos mantêm as cores de sempre.
+   * Paleta Açúcar FM (<html data-palette="acucar">, ligada pelo link ?theme=acucar; ver src/theme/palette.ts), a
+   * partir do site da rádio (acucarfm.com): laranja da logo e do player, rosa-magenta das etiquetas de seção e títulos
+   * em Anton. Só no tema claro, como o site. O laranja vivo (#ff6f00) com texto branco fica em 2,8:1; a marca usa o
+   * laranja queimado (6:1 com branco e 4,6:1 como texto, mesmo sobre o próprio tom a 10%, no item ativo do menu) e o
+   * vivo fica no pulso do mapa. Os estilos mantêm as cores de sempre.
    */
   [data-palette='acucar'],
   [data-palette='acucar'] [data-theme='light'] {
@@ -240,26 +240,6 @@
     --badge-fg: #1a0a14;
     --header: #ffffff;
     --header-fg: #262626;
-  }
-
-  [data-palette='acucar'][data-theme='dark'],
-  [data-palette='acucar'] [data-theme='dark'] {
-    --bg: #1c1426; /* o roxo escuro do tema (#352748), mais fundo */
-    --surface: #2a2036;
-    --surface-muted: #241b2f;
-    --border: #44385a;
-    --fg: #f6f0fb;
-    --fg-muted: #c2b5d0; /* 9,2:1 */
-    --brand: #ff6f00;
-    --brand-fg: #1f1a24;
-    --brand-shadow: #b34700;
-    --brand-ink: #ff9a4d;
-    --pulse: #ff9a4d;
-    --accent: #ff6fae; /* 6,9:1 */
-    --badge: #f3227b;
-    --badge-fg: #1a0a14;
-    --header: #1c1426;
-    --header-fg: #f6f0fb;
   }
 
   /* Anton só tem um peso: sem negrito sintetizado. Títulos em maiúsculas, como no site da rádio. */

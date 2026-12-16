@@ -49,15 +49,21 @@
 
     <meta name="theme-color" content="#ffffff" />
     <script>
-      // Aplica o tema antes do primeiro paint (mesma lógica e cores — THEME_COLOR — de src/theme/useTheme.ts).
+      // Aplica o tema antes do primeiro paint (mesma lógica e cores — THEME_COLOR — de src/theme/useTheme.ts e src/theme/palette.ts).
       ;(function () {
         var mode = 'system'
         try {
           mode = localStorage.getItem('theme') || 'system'
         } catch (e) {}
         var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        // Paleta Açúcar FM (ff:acucar, src/theme/palette.ts): outras cores e o fundo do header no escuro.
+        var acucar = false
+        try {
+          acucar = localStorage.getItem('ff:acucar') === '1'
+        } catch (e) {}
+        if (acucar) document.documentElement.dataset.palette = 'acucar'
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#131f24' : '#ffffff')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? (acucar ? '#1c1426' : '#131f24') : '#ffffff')
       })()
     </script>
     <meta name="mobile-web-app-capable" content="yes" />

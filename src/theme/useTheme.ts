@@ -1,18 +1,13 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { legacyStorage } from '../lib/persistStorage'
+import { themeColor } from './palette'
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
 /** Mesma chave lida pelo script inline do index.html (evita piscar no carregamento). */
 const STORAGE_KEY = 'theme'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
-
-/**
- * Cor da barra do navegador/PWA em cada tema: a do header (`--header` em index.css). Mesmos valores
- * no script inline do index.html e no manifest (vite.config.ts).
- */
-const THEME_COLOR = { light: '#ffffff', dark: '#131f24' } as const
 
 type ThemeState = {
   mode: ThemeMode
@@ -42,7 +37,9 @@ function resolve(mode: ThemeMode): 'light' | 'dark' {
 function apply(mode: ThemeMode) {
   const theme = resolve(mode)
   document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
+  // Cor da barra do navegador/PWA: a do header (`--header`), na paleta atual (src/theme/palette.ts; mesmos valores no
+  // script inline do index.html e no manifest em vite.config.ts).
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor(theme))
 }
 
 // Aplica o tema em qualquer página (não só com o seletor aberto) e acompanha o sistema em "Sistema".

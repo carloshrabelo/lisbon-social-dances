@@ -28,6 +28,7 @@ export const ENTRIES = [
   'components/ui/select.tsx',
   'components/ui/side-nav.tsx',
   'components/ui/skeleton.tsx',
+  'components/ui/slider.tsx',
   'components/ui/speed-dial.tsx',
   'components/ui/spinner.tsx',
   'components/ui/switch.tsx',

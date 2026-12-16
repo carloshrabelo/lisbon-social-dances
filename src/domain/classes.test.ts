@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classHint } from './classes'
+import { classHint, classStartMinutes } from './classes'
 
 const hint = (description: string, title = 'Dance Night') => classHint({ title, description })
 
@@ -8,6 +8,7 @@ describe('classHint', () => {
     expect(hint('🕢 19:45-20:00 Warm-up<br>🕗 20:00-21:00 Workshop by Ana')).toEqual({
       certainty: 'yes',
       snippet: '🕗 20:00-21:00 Workshop by Ana',
+      startMinutes: 20 * 60,
     })
     expect(hint('📚 Aulas de Abertura | 17h30 às 18h30:')?.certainty).toBe('yes')
     expect(hint('Bachata lesson (1 hour – starts at 19:00) 💃')?.certainty).toBe('yes')
@@ -55,5 +56,22 @@ describe('classHint', () => {
   it('sem aula: undefined (palavras parecidas não contam)', () => {
     expect(hint('Mais informações e inscrições em breve. Classic tunes all night.')).toBeUndefined()
     expect(classHint({ title: 'Social' })).toBeUndefined()
+  })
+
+  it('hora da aula, da linha onde ela aparece', () => {
+    expect(hint('📚 Aulas de Abertura | 17h30 às 18h30:')?.startMinutes).toBe(17 * 60 + 30)
+    expect(hint('Bachata lesson (1 hour – starts at 19:00) 💃')?.startMinutes).toBe(19 * 60)
+    expect(hint('🕥21h30 Aula Salsa com Tanya')?.startMinutes).toBe(21 * 60 + 30)
+    expect(hint('📚 Opening Classes | 5:30 PM – 6:30 PM:')?.startMinutes).toBe(17 * 60 + 30)
+    expect(hint('A noite começa com uma aula de salsa pela Tanya')?.startMinutes).toBeUndefined()
+  })
+})
+
+describe('classStartMinutes', () => {
+  it('aceita 20:00, 21h, 18h30 e 7pm; ignora números soltos', () => {
+    expect(classStartMinutes('Aula às 21h')).toBe(21 * 60)
+    expect(classStartMinutes('workshop 7pm')).toBe(19 * 60)
+    expect(classStartMinutes('Aula 1 de 3, às 20:15')).toBe(20 * 60 + 15)
+    expect(classStartMinutes('Aula para 20 pessoas')).toBeUndefined()
   })
 })

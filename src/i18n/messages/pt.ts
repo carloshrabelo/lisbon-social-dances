@@ -56,6 +56,9 @@ export const pt = {
     emptyForGenres: (genres: string) => `Nenhum evento de ${genres} a partir desta data.`,
     pausedNone: (genres: string, day: string) => `Nenhum evento de ${genres} até ${day}.`,
     pausedNoOther: (genres: string, day: string) => `Nenhum outro evento de ${genres} até ${day}.`,
+    emptyForFilters: 'Nenhum evento com esses filtros a partir desta data.',
+    pausedNoneFiltered: (day: string) => `Nenhum evento com esses filtros até ${day}.`,
+    pausedNoOtherFiltered: (day: string) => `Nenhum outro evento com esses filtros até ${day}.`,
   },
   event: {
     addToCalendar: 'Adicionar à agenda',
@@ -86,6 +89,8 @@ export const pt = {
     notFound: 'Evento não encontrado nas datas carregadas.',
     allDay: 'Dia inteiro',
     classIncluded: 'Aula incluída',
+    /** Tag da aula com a hora dela. */
+    classIncludedAt: (time: string) => `Aula incluída · ${time}`,
     cancelled: 'Cancelado',
     postponed: 'Adiado',
   },
@@ -120,6 +125,23 @@ export const pt = {
     close: 'Fechar filtros',
     done: (count: number) => (count === 0 ? 'Ver eventos' : count === 1 ? 'Ver 1 evento' : `Ver ${count} eventos`),
     other: 'Outros',
+    when: 'Quando',
+    now: 'Agora',
+    time: { day: 'De dia (até 18h)', evening: 'Fim de tarde (18h–22h)', night: 'Noite (22h–5h)' } as Record<
+      'day' | 'evening' | 'night',
+      string
+    >,
+    price: 'Preço',
+    maxPrice: 'Preço máximo',
+    priceValue: (max: number | undefined) =>
+      max === undefined ? 'Qualquer valor' : max === 0 ? 'Só grátis ou contribuição' : `Até ${max}€`,
+    showUnknownPrice: 'Mostrar eventos sem preço informado',
+    area: 'Onde',
+    areas: { '5': 'Até 5 km', '15': 'Até 15 km', south: 'Margem Sul' } as Record<'5' | '15' | 'south', string>,
+    needsLocation: 'Para filtrar por distância, permita a sua localização.',
+    useLocation: 'Usar minha localização',
+    classTitle: 'Aula',
+    withClass: 'Com aula incluída',
   },
   location: {
     show: 'Ver distâncias',

@@ -57,6 +57,28 @@ test('a URL marca o chip: /?genres=salsa vai para /salsa/', async ({ page }) => 
   await expect(tracked(page, 'filters.genre', 'Salsa').filter({ visible: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('outros filtros ficam na query: a página de estilo continua, o canonical não muda e limpar volta a /', async ({ page }) => {
+  await openAgenda(page, '/?genres=bachata&time=night')
+  // O redirecionamento para a página do estilo leva os outros filtros junto.
+  await expect(page).toHaveURL(/\/bachata\/\?time=night$/)
+  await tracked(page, 'filters.open').filter({ visible: true }).click()
+  await expect(tracked(page, 'filters.time', 'night').filter({ visible: true })).toHaveAttribute('aria-pressed', 'true')
+
+  await tracked(page, 'filters.now').filter({ visible: true }).click()
+  await expect(page).toHaveURL(/\/bachata\/\?(.*&)?now=1/)
+  expect(await head(page, 'link[rel="canonical"]', 'href')).toMatch(/\/bachata\/$/)
+  // O botão de filtros conta o estilo e os outros dois.
+  await expect(tracked(page, 'filters.open').filter({ visible: true })).toContainText('3')
+
+  // Outro estilo: vai para a agenda com os dois estilos e mantém os outros filtros.
+  await tracked(page, 'filters.genre', 'Zouk').filter({ visible: true }).click()
+  await expect(page).toHaveURL(/\/\?.*genres=/)
+  await expect(page).toHaveURL(/now=1/)
+
+  await tracked(page, 'filters.clear').filter({ visible: true }).click()
+  await expect(page).toHaveURL(/:\d+\/$/)
+})
+
 test('/en/zouk/ em inglês: lang, título, canonical, hreflang e JSON-LD', async ({ page }) => {
   // O mock pode não ter zouk nos próximos dias: espera a página, não os cards.
   await page.goto('/en/zouk/')

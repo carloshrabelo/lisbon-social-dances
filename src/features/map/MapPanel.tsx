@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react'
+import type { DanceEvent } from '../../domain/event'
 import { type IsoDate, lisbonDate } from '../../lib/dates'
-import type { GenreFilterValue } from '../../domain/genreFilter'
 import { formatDayHeading, formatTimeRange } from '../events/format'
 import { useDayEvents } from '../events/useDayEvents'
 import { useEventFocus } from '../events/eventFocusStore'
@@ -15,16 +15,17 @@ type Props = {
   startDate: IsoDate
   /** Dia ativo do feed: o mapa mostra os eventos dele. */
   day: IsoDate
-  genres: readonly GenreFilterValue[]
+  /** Filtro da agenda (o mesmo da lista). */
+  matches: (event: DanceEvent) => boolean
   onOpenEvent: (slug: string) => void
   /** Altura do painel (padrão: coluna inteira). */
   className?: string
 }
 
 /** Coluna do mapa (`md+`): pinos dos eventos do dia ativo, com o filtro de gêneros aplicado. */
-export function MapPanel({ startDate, day, genres, onOpenEvent, className = 'h-full' }: Props) {
+export function MapPanel({ startDate, day, matches, onOpenEvent, className = 'h-full' }: Props) {
   const { t, locale } = useI18n()
-  const { events, isPending } = useDayEvents(startDate, day, genres)
+  const { events, isPending } = useDayEvents(startDate, day, matches)
   // O evento aberto aparece no mapa mesmo se for de outro dia ou estiver fora do filtro.
   const selectedSlug = useEventFocus((state) => state.selectedSlug)
   const selected = useEventBySlug(startDate, selectedSlug)

@@ -15,7 +15,7 @@ import { GenreIntro } from '../features/genres/GenreIntro'
 import { GenreFilterPopover } from '../features/genres/GenreFilterPopover'
 import { GenreFilterButton } from '../features/genres/GenreFilterButton'
 import { LocationControl } from '../features/location/LocationControl'
-import { useGenreFilter } from '../features/genres/useGenreFilter'
+import { useEventFilter } from '../features/filters/useEventFilter'
 import { WeekShotButton } from '../features/weekShot/WeekShotButton'
 import { isAcucarPalette } from '../theme/palette'
 import { useFeedCount } from '../features/events/useFeedCount'
@@ -53,8 +53,9 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
     observer.observe(bar)
     return () => observer.disconnect()
   }, [])
-  const { selected: genres } = useGenreFilter()
-  const feedCount = useFeedCount(startDate, genres)
+  const { filter } = useEventFilter()
+  const { genres } = filter
+  const feedCount = useFeedCount(startDate, filter.matches)
   const { selectedSlug: slugInUrl, open: openSlug, close } = useSelectedEvent()
   // Link fixo de uma série (/event/forro-da-liberdade/) → a edição que ele mostra agora; lista, mapa e detalhes só
   // conhecem o slug do dia. O contrário ao abrir: a próxima edição de uma série vai para o link fixo.
@@ -127,7 +128,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
                 open={filtersOpen}
                 onToggle={() => setFiltersOpen((value) => !value)}
                 controls={filtersId}
-                activeCount={genres.length}
+                activeCount={filter.activeCount}
               />
             }
           />
@@ -161,7 +162,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
         {!isXl && <LocationControl compact />}
         <OfflineBanner startDate={startDate} />
         <ChangesBanner startDate={startDate} onOpenEvent={openFromList} />
-        <EventFeed startDate={startDate} genres={genres} onOpenEvent={openFromList} />
+        <EventFeed startDate={startDate} filter={filter} onOpenEvent={openFromList} />
 
         {/* Botão flutuante no canto da lista: exporta o dia em foco ou a semana a partir dele, com os filtros. */}
         {!embedded && <WeekShotButton start={activeDay} genres={genres} />}
@@ -187,7 +188,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
               key="map"
               startDate={startDate}
               day={activeDay}
-              genres={genres}
+              matches={filter.matches}
               onOpenEvent={openFromMap}
               className={!isXl || !selectedSlug ? 'flex-1' : fromList ? 'grow basis-0' : 'grow-2 basis-0'}
             />

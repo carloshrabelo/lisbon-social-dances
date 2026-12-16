@@ -45,6 +45,13 @@ export type TrackId =
   | 'feed.load-more'
   | 'feed.search-more'
   | 'feed.retry'
+  | 'filters.now'
+  | 'filters.time' // value: day | evening | night
+  | 'filters.price' // value: máximo em euros (ou any)
+  | 'filters.price-unknown' // value: show | hide
+  | 'filters.area' // value: 5 | 15 | south
+  | 'filters.class'
+  | 'filters.location'
   // Eventos
   | 'event.open' // value: slug
   | 'event.card-add-to-calendar' // value: slug

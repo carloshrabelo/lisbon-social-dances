@@ -18,7 +18,7 @@ import { localizedPath, splitLocalePath } from '../i18n/localePath'
 import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { GenreFilter } from '../features/genres/GenreFilter'
 import { GenreFilterButton } from '../features/genres/GenreFilterButton'
-import { useGenreFilter } from '../features/genres/useGenreFilter'
+import { useEventFilter } from '../features/filters/useEventFilter'
 import { useGeocodedEvents } from '../features/location/useGeocodedEvents'
 import { useMediaQuery } from '../puniui/hooks/use-media-query'
 import { MD_QUERY } from '../lib/breakpoints'
@@ -54,7 +54,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
   const localized = useLocalizedPath()
   const pageSlug = usePageSlug(startDate)
   const [searchParams, setSearchParams] = useSearchParams()
-  const { selected: genres } = useGenreFilter()
+  const { filter } = useEventFilter()
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filtersId = useId()
   const carouselTitleId = useId()
@@ -74,7 +74,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
   const dayParam = searchParams.get(DAY_PARAM)
   const day: IsoDate = isIsoDate(dayParam) && dayParam >= startDate ? dayParam : startDate
 
-  const { events, isPending, isError, refetch, loadedEnd } = useDayEvents(startDate, day, genres)
+  const { events, isPending, isError, refetch, loadedEnd } = useDayEvents(startDate, day, filter.matches)
 
   /**
    * Busca de datas independente da agenda: dia dentro do que já foi carregado → só troca ?day=; antes
@@ -174,7 +174,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
               open={filtersOpen}
               onToggle={() => setFiltersOpen((value) => !value)}
               controls={filtersId}
-              activeCount={genres.length}
+              activeCount={filter.activeCount}
             />
           }
         />

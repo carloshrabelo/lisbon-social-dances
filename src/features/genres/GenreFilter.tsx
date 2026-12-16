@@ -5,6 +5,8 @@ import { genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreCo
 import { FILTER_VALUES, type GenreFilterValue, groupState, OTHER_GENRES, umbrellaState } from '../../domain/genreFilter'
 import { GENRE_GROUPS } from '../../domain/genres'
 import { useGenreFilter } from './useGenreFilter'
+import { MoreFilters } from '../filters/MoreFilters'
+import { useEventFilter } from '../filters/useEventFilter'
 import { useI18n } from '../../i18n/useI18n'
 import { GroupToggle } from './GroupToggle'
 import { MemberChip } from './MemberChip'
@@ -23,6 +25,10 @@ const STANDALONE = FILTER_VALUES.filter((value) => !GROUPED.has(value))
  */
 export function GenreFilter({ plain = false, boxed = false }: { plain?: boolean; boxed?: boolean } = {}) {
   const { selected, toggle, toggleAll, clear } = useGenreFilter()
+  const { activeCount, clearAll } = useEventFilter()
+  // Na agenda, o título conta e o "Limpar" desliga também os outros filtros; na prévia do exportar (boxed), só estilos.
+  const count = boxed ? selected.length : activeCount
+  const onClear = boxed ? clear : clearAll
   // "boxed" (prévia do exportar, no Lab): cada família num box, como um botão grande, lado a lado; clicar no box (fora
   // dos chips) marca a família. Sem ele, o painel da agenda.
   const Block = boxed ? FamilyBox : PlainBlock
@@ -35,13 +41,13 @@ export function GenreFilter({ plain = false, boxed = false }: { plain?: boolean;
         <FunnelIcon className="size-5 text-muted-foreground" aria-hidden="true" />
         <h2 id="genre-filter-title" className="flex-1 text-sm font-semibold">
           {t.filters.title}
-          {selected.length > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(selected.length)}</span>}
+          {count > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(count)}</span>}
         </h2>
-        {selected.length > 0 && (
+        {count > 0 && (
           <button
             type="button"
             {...track('filters.clear')}
-            onClick={clear}
+            onClick={onClear}
             className="-my-2 -mr-2 inline-flex h-11 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-primary-ink hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
           >
             <FunnelXIcon className="size-4" aria-hidden="true" />
@@ -107,6 +113,8 @@ export function GenreFilter({ plain = false, boxed = false }: { plain?: boolean;
           </Block>
         </div>
       </div>
+
+      {!boxed && <MoreFilters />}
     </Container>
   )
 }

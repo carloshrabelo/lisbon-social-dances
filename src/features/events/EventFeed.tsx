@@ -10,10 +10,10 @@ import type { Locale } from '../../i18n/locale'
 import type { Messages } from '../../i18n/messages'
 import { type DanceEventsPage, eventsInfiniteQueryOptions, flattenEvents } from '../../api/queries'
 import type { DanceEvent } from '../../domain/event'
-import { type GenreFilterValue, matchesGenres } from '../../domain/genreFilter'
 import { EventCard, EventCardSkeleton } from './EventCard'
 import { GrowIn } from './GrowIn'
 import { lastSearchedDay, shouldPauseFilteredSearch } from './filteredSearch'
+import type { FeedFilter } from '../filters/useEventFilter'
 import { formatDayHeading, formatDayInSentence } from './format'
 import { useI18n } from '../../i18n/useI18n'
 import { track } from '../../analytics/track'
@@ -41,8 +41,8 @@ function useMeasureSkeletons(onShown: (grid: HTMLElement) => void) {
 /** Feed de eventos agrupado por dia, com skeleton, erro isolado e scroll infinito. */
 type FeedProps = {
   startDate: IsoDate
-  /** Gêneros do filtro (vazio = todos). */
-  genres: readonly GenreFilterValue[]
+  /** Filtro da agenda (estilos e os outros filtros). */
+  filter: FeedFilter
   onOpenEvent: (id: string) => void
 }
 
@@ -87,13 +87,14 @@ type Growth = { serial: number; first: IsoDate | undefined; pages: number; from:
 
 function EventFeedContent({
   startDate,
-  genres,
+  filter,
   onOpenEvent,
   skeleton,
   onSkeletonShown,
 }: FeedProps & { skeleton: SkeletonShown | null; onSkeletonShown: (grid: HTMLElement) => void }) {
   const { t, locale, orList } = useI18n()
   const today = agendaToday()
+  const { genres, matches } = filter
   const genreNames = orList(genres.map((genre) => genreLabel(genre, t)))
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError } = useSuspenseInfiniteQuery(
     eventsInfiniteQueryOptions(startDate),
@@ -101,9 +102,9 @@ function EventFeedContent({
 
   const days = useMemo(() => {
     const rangeEnd = data.pages.at(-1)?.end ?? startDate
-    const events = flattenEvents(data.pages).filter((event) => matchesGenres(event.genres, genres))
+    const events = flattenEvents(data.pages).filter(matches)
     return groupByDay(events, startDate, rangeEnd)
-  }, [data.pages, startDate, genres])
+  }, [data.pages, startDate, matches])
 
   // Skeleton then grow: só os cards que chegam depois de um skeleton crescem a partir dele. Com os dados
   // no HTML, no aparelho ou no cache, nenhum skeleton apareceu e os cards são desenhados direto.
@@ -142,10 +143,10 @@ function EventFeedContent({
 
   // Com filtro ativo, a busca automática para depois de 3 janelas seguidas sem resultado.
   // "Buscar mais" libera mais 3 a partir dali; trocar o filtro recomeça a contagem.
-  const filterKey = genres.join(',')
+  const filterKey = filter.key
   const [resume, setResume] = useState({ filterKey, fromPage: 0 })
   const fromPage = resume.filterKey === filterKey ? resume.fromPage : 0
-  const paused = hasNextPage && shouldPauseFilteredSearch(data.pages, genres, fromPage)
+  const paused = hasNextPage && shouldPauseFilteredSearch(data.pages, filter, fromPage)
   const searchMore = () => {
     setResume({ filterKey, fromPage: data.pages.length })
     void fetchNextPage()
@@ -175,7 +176,11 @@ function EventFeedContent({
           image={<CalendarXIcon className="size-16 text-primary-ink/70" aria-hidden="true" />}
           description={
             <p className="max-w-sm font-bold text-foreground">
-              {genres.length > 0 ? t.feed.emptyForGenres(genreNames) : t.feed.emptyFromDate}
+              {filter.activeCount > genres.length
+                ? t.feed.emptyForFilters
+                : genres.length > 0
+                  ? t.feed.emptyForGenres(genreNames)
+                  : t.feed.emptyFromDate}
             </p>
           }
         />
@@ -219,10 +224,14 @@ function EventFeedContent({
         <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
           <MagnifyingGlassIcon className="size-14 text-primary-ink/70" aria-hidden="true" />
           <p className="max-w-sm font-bold">
-            {(days.length === 0 ? t.feed.pausedNone : t.feed.pausedNoOther)(
-              genreNames,
-              formatDayInSentence(lastSearchedDay(data.pages, startDate), locale),
-            )}
+            {filter.activeCount > genres.length
+              ? (days.length === 0 ? t.feed.pausedNoneFiltered : t.feed.pausedNoOtherFiltered)(
+                  formatDayInSentence(lastSearchedDay(data.pages, startDate), locale),
+                )
+              : (days.length === 0 ? t.feed.pausedNone : t.feed.pausedNoOther)(
+                  genreNames,
+                  formatDayInSentence(lastSearchedDay(data.pages, startDate), locale),
+                )}
           </p>
           <Button {...track('feed.search-more')} onClick={searchMore}>
             {t.feed.searchMore}

@@ -9,6 +9,8 @@ import { GroupToggle } from './GroupToggle'
 import { MemberChip } from './MemberChip'
 import { genreLabel } from './genreLabel'
 import { useGenreFilter } from './useGenreFilter'
+import { MoreFilters } from '../filters/MoreFilters'
+import { useEventFilter } from '../filters/useEventFilter'
 import { track } from '../../analytics/track'
 
 const GROUPED = new Set<GenreFilterValue>(GENRE_GROUPS.flatMap(({ umbrella, genres }) => [umbrella, ...genres]))
@@ -38,7 +40,8 @@ type Props = {
  * clique fora ou no botão. Fica em `top-full` do pai posicionado (a área fixa da agenda), alinhado ao conteúdo dela.
  */
 export function GenreFilterPopover({ id, onClose }: Props) {
-  const { selected, toggle, toggleAll, clear } = useGenreFilter()
+  const { selected, toggle, toggleAll } = useGenreFilter()
+  const { activeCount, clearAll } = useEventFilter()
   const { t } = useI18n()
   const ref = useRef<HTMLElement>(null)
 
@@ -68,18 +71,18 @@ export function GenreFilterPopover({ id, onClose }: Props) {
       ref={ref}
       id={id}
       aria-labelledby={`${id}-title`}
-      className="absolute top-full right-6 left-8 z-20 mt-2 space-y-3 rounded-2xl border-2 border-b-4 border-border bg-card p-4 shadow-lg"
+      className="absolute top-full right-6 left-8 z-20 mt-2 max-h-[calc(100dvh-12rem)] space-y-3 overflow-y-auto overscroll-contain rounded-2xl border-2 border-b-4 border-border bg-card p-4 shadow-lg"
     >
       <div className="flex items-center gap-2">
         <h2 id={`${id}-title`} className="flex-1 text-sm font-semibold">
           {t.filters.title}
-          {selected.length > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(selected.length)}</span>}
+          {activeCount > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(activeCount)}</span>}
         </h2>
-        {selected.length > 0 && (
+        {activeCount > 0 && (
           <button
             type="button"
             {...track('filters.clear')}
-            onClick={clear}
+            onClick={clearAll}
             className="-my-2 inline-flex h-11 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-primary-ink hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
           >
             <FunnelXIcon className="size-4" aria-hidden="true" />
@@ -145,6 +148,10 @@ export function GenreFilterPopover({ id, onClose }: Props) {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="border-t border-border pt-3">
+        <MoreFilters />
       </div>
     </section>
   )

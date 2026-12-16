@@ -7,7 +7,12 @@ import { slugify } from './slug'
 
 /** `yes`: a aula tem horário ou é a abertura da noite; `maybe`: só cita aula ou workshop (pode ser outra coisa). */
 export type ClassCertainty = 'yes' | 'maybe'
-export type ClassHint = { certainty: ClassCertainty; snippet: string }
+export type ClassHint = {
+  certainty: ClassCertainty
+  snippet: string
+  /** Hora de início da aula, quando a linha dela tem uma ("20:00", "18h30", "7pm"): minutos desde 0h. */
+  startMinutes?: number
+}
 
 const CLASS = /(?<!\p{L})(?:aulas?|workshops?|masterclass(?:es)?|bootcamp|class(?:es)?|lessons?)(?!\p{L})/iu
 // Horário na mesma linha: "20:00", "18h30", "21h", "5:30 PM", "7pm", "starts at".
@@ -44,16 +49,37 @@ const NO_CLASS = [
 
 const SNIPPET = 140
 
+// Primeira hora da linha: "20:00", "18h30", "21h", "7pm", "5:30 PM".
+const CLOCK = /(?<!\d)(\d{1,2})(?::(\d{2})|h(\d{2})?)?\s*(am|pm)?(?!\d)/giu
+
+/** Hora de início da aula na linha, em minutos desde 0h (só horas com ":", "h" ou am/pm, entre 0h e 23h59). */
+export function classStartMinutes(line: string): number | undefined {
+  for (const match of line.matchAll(CLOCK)) {
+    const [text, hours, colonMinutes, hMinutes, meridiem] = match
+    if (!/[:h]|am|pm/iu.test(text)) continue
+    let hour = Number(hours)
+    const minute = Number(colonMinutes ?? hMinutes ?? 0)
+    if (meridiem) hour = (hour % 12) + (meridiem.toLowerCase() === 'pm' ? 12 : 0)
+    if (hour < 24 && minute < 60) return hour * 60 + minute
+  }
+  return undefined
+}
+
 /** Aula ou workshop do evento, com a linha onde aparece; `undefined` quando não cita nenhum ou avisa que não há. */
 export function classHint(event: { title: string; description?: string }): ClassHint | undefined {
   const text = htmlToText(event.description, { normalize: true })
     .split('\n')
     .map((line) => line.trim())
   if (text.some((line) => NO_CLASS.some((notice) => notice.test(line)))) return undefined
-  if (CLASS.test(event.title) || isMarkedWithClass(event.title)) return { certainty: 'yes', snippet: event.title }
+  if (CLASS.test(event.title) || isMarkedWithClass(event.title)) return withTime({ certainty: 'yes', snippet: event.title }, event.title)
   const lines = text.filter((line) => CLASS.test(line))
   if (lines.length === 0) return undefined
   const sure = lines.find((line) => TIME.test(line) || OPENING.some((phrase) => phrase.test(line)))
   const line = sure ?? lines[0]
-  return { certainty: sure ? 'yes' : 'maybe', snippet: line.length > SNIPPET ? `${line.slice(0, SNIPPET - 1)}…` : line }
+  return withTime({ certainty: sure ? 'yes' : 'maybe', snippet: line.length > SNIPPET ? `${line.slice(0, SNIPPET - 1)}…` : line }, line)
+}
+
+function withTime(hint: ClassHint, line: string): ClassHint {
+  const startMinutes = classStartMinutes(line)
+  return startMinutes === undefined ? hint : { ...hint, startMinutes }
 }

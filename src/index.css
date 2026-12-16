@@ -214,6 +214,43 @@
     --genre-salao: #7a46a8;
   }
 
+  /*
+   * Paleta Açúcar FM (<html data-palette="acucar">, ligada pelo link ?theme=acucar; ver src/theme/palette.ts), a
+   * partir do site da rádio (acucarfm.com): laranja da logo e do player, rosa-magenta das etiquetas de seção e títulos
+   * em Anton. Só no tema claro, como o site. O laranja vivo (#ff6f00) com texto branco fica em 2,8:1; a marca usa o
+   * laranja queimado (6:1 com branco e 4,6:1 como texto, mesmo sobre o próprio tom a 10%, no item ativo do menu) e o
+   * vivo fica no pulso do mapa. Os estilos mantêm as cores de sempre.
+   */
+  [data-palette='acucar'],
+  [data-palette='acucar'] [data-theme='light'] {
+    --font-display: 'Anton', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+    --bg: #fbf8f5;
+    --surface: #ffffff;
+    --surface-muted: #f6f1ec;
+    --border: #eadfd6;
+    --fg: #262626;
+    --fg-muted: #6b5f5c; /* 5,8:1 */
+    --brand: #b33a0a;
+    --brand-fg: #ffffff;
+    --brand-shadow: #842a06;
+    --brand-ink: #b33a0a;
+    --pulse: #ff6f00;
+    --accent: #c2185b; /* rosa-magenta das etiquetas, escurecido para texto: 5,5:1 */
+    --badge: #f3227b; /* rosa das etiquetas, com texto quase preto: 4,9:1 */
+    --badge-fg: #1a0a14;
+    --header: #ffffff;
+    --header-fg: #262626;
+  }
+
+  /* Anton só tem um peso: sem negrito sintetizado. Títulos em maiúsculas, como no site da rádio. */
+  [data-palette='acucar'] {
+    font-synthesis-weight: none;
+  }
+  [data-palette='acucar'] :is(h1, h2, h3) {
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
   /* Títulos na fonte "gordinha" (no Duolingo, Feather Bold). */
   h1,
   h2,

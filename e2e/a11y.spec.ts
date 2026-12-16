@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { openAgenda, tracked } from './helpers'
 
 /**
- * Acessibilidade (axe-core): WCAG 2.1 AA + boas práticas nas telas principais, nos dois temas. Substitui o antigo
+ * Acessibilidade (axe-core): WCAG 2.1 AA + boas práticas nas telas principais, nos dois temas e com a paleta Açúcar FM
+ * (link ?theme=acucar). Substitui o antigo
  * scripts/a11y-check.mjs; mesmas regras, e falha com qualquer violação.
  */
 async function expectNoViolations(page: Page) {
@@ -22,24 +23,31 @@ async function expectNoViolations(page: Page) {
   expect(summary, summary.join('\n')).toEqual([])
 }
 
-for (const scheme of ['light', 'dark'] as const) {
-  test.describe(`tema ${scheme === 'light' ? 'claro' : 'escuro'}`, () => {
+// Paleta Açúcar FM: ligada pelo link (?theme=acucar) e sempre no tema claro.
+const VARIANTS = [
+  { name: 'tema claro', scheme: 'light', query: '' },
+  { name: 'tema escuro', scheme: 'dark', query: '' },
+  { name: 'paleta Açúcar FM', scheme: 'light', query: '?theme=acucar' },
+] as const
+
+for (const { name, scheme, query } of VARIANTS) {
+  test.describe(name, () => {
     test.beforeEach(async ({ page }) => page.emulateMedia({ colorScheme: scheme }))
 
     test('agenda', async ({ page }) => {
-      await openAgenda(page)
+      await openAgenda(page, `/${query}`)
       await expectNoViolations(page)
     })
 
     test('filtros abertos', async ({ page }) => {
-      await openAgenda(page)
+      await openAgenda(page, `/${query}`)
       await tracked(page, 'filters.open').filter({ visible: true }).click()
       await expect(tracked(page, 'filters.group', 'Latinas').filter({ visible: true })).toBeVisible()
       await expectNoViolations(page)
     })
 
     test('detalhes do evento', async ({ page }) => {
-      await openAgenda(page)
+      await openAgenda(page, `/${query}`)
       await tracked(page, 'event.open').first().click()
       await expect(page).toHaveURL(/\/event\//)
       await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible()
@@ -47,7 +55,7 @@ for (const scheme of ['light', 'dark'] as const) {
     })
 
     test('mapa (celular) e Sobre', async ({ page }, testInfo) => {
-      await page.goto(testInfo.project.name === 'celular' ? '/map' : '/about')
+      await page.goto(`${testInfo.project.name === 'celular' ? '/map' : '/about'}${query}`)
       await expect(page.getByRole('main')).toBeVisible()
       await page.waitForLoadState('networkidle')
       await expectNoViolations(page)

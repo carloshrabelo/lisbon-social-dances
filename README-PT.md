@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/carloshrabelo/lisbon-social-dances/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/carloshrabelo/lisbon-social-dances/deploy.yml?branch=main&label=deploy" /></a>
+  <a href="https://github.com/carloshrabelo/lisbon-social-dances/actions/workflows/deploy.yml"><img alt="Deploy" src="https://github.com/carloshrabelo/lisbon-social-dances/actions/workflows/deploy.yml/badge.svg?branch=main" /></a>
   <img alt="Status: ativo" src="https://img.shields.io/badge/status-ativo-brightgreen" />
   <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" />
   <img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white" />

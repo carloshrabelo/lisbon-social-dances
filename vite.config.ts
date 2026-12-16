@@ -65,8 +65,8 @@ const appVersion = (process.env.GITHUB_SHA ?? '').slice(0, 7) || 'local'
 // https://vite.dev/config/
 export default defineConfig({
   base,
-  // Vitest: os testes de ponta a ponta (e2e/) são do Playwright (`pnpm e2e`).
-  test: { exclude: ['**/node_modules/**', 'e2e/**'] },
+  // Vitest: os testes de ponta a ponta (e2e/) são do Playwright (`pnpm e2e`); .cache tem os worktrees do visual:diff.
+  test: { exclude: ['**/node_modules/**', 'e2e/**', '.cache/**'] },
   define: {
     __APP_VERSION__: JSON.stringify(appVersion),
     __APP_BUILD_TIME__: JSON.stringify(new Date().toISOString()),

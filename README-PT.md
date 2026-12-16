@@ -131,6 +131,8 @@ pnpm dev
 | `pnpm venues:check [dias] [--fix]` | Lista os locais dos próximos eventos (do cache) sem coordenadas; com `--fix`, busca e grava em `src/content/venues.json`. |
 | `pnpm e2e` | Testes de ponta a ponta (Playwright, em `e2e/`): fluxos principais no celular e no desktop, com o mock. Sobe o `pnpm dev` sozinho; localmente usa o Chrome instalado. Roda no CI antes do build. |
 | `pnpm a11y` | Só a parte de acessibilidade do `e2e` (axe-core, WCAG 2.1 AA + boas práticas) nas telas principais, nos dois temas. |
+| `pnpm screenshots [telas]` | Refaz os prints do README com o mock (sexta às 18:00): pt-BR em `docs/screenshots`, en-US em `docs/screenshots/en`. Sobe o próprio Vite. |
+| `pnpm visual:diff` | Diferença visual entre duas versões (`--old main --new local` por padrão; aceita branch, tag ou commit): fotografa as mesmas telas nas duas, compara pixel a pixel e gera um relatório com antes, depois e diff em `.cache/visual-diff/`. Opções: `--only`, `--locale en-US`, `--fresh`, `--min-pixels`, `--no-open`. |
 | `pnpm generate-pwa-assets` | Gera os ícones do PWA a partir de `docs/assets/logo_new.png` (as logos antigas ficam como `*_legacy`). |
 | `pnpm promoters:update` | Atualiza `src/content/promoters.json` a partir do cache dos eventos (roda também na Action diária). |
 

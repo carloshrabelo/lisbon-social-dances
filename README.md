@@ -131,6 +131,8 @@ pnpm dev
 | `pnpm venues:check [days] [--fix]` | Lists the venues of upcoming events (from the cache) without coordinates; with `--fix`, looks them up and writes them to `src/content/venues.json`. |
 | `pnpm e2e` | End-to-end tests (Playwright, in `e2e/`): main flows on mobile and desktop, with the mock. Starts `pnpm dev` by itself; locally it uses the installed Chrome. Runs in CI before the build. |
 | `pnpm a11y` | Only the accessibility part of `e2e` (axe-core, WCAG 2.1 AA + best practices) on the main screens, in both themes. |
+| `pnpm screenshots [screens]` | Retakes the README screenshots with the mock (Friday 18:00): pt-BR in `docs/screenshots`, en-US in `docs/screenshots/en`. Starts its own Vite. |
+| `pnpm visual:diff` | Visual diff between two versions (`--old main --new local` by default; takes a branch, tag or commit): shoots the same screens on both, compares them pixel by pixel and writes a report with before, after and diff to `.cache/visual-diff/`. Options: `--only`, `--locale en-US`, `--fresh`, `--min-pixels`, `--no-open`. |
 | `pnpm generate-pwa-assets` | Generates the PWA icons from `docs/assets/logo_new.png` (the old logos are kept as `*_legacy`). |
 | `pnpm promoters:update` | Updates `src/content/promoters.json` from the events cache (also runs in the daily Action). |
 

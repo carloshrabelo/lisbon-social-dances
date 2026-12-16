@@ -19,6 +19,8 @@
     "history:backfill": "node scripts/history-backfill.ts",
     "e2e": "playwright test",
     "a11y": "playwright test e2e/a11y.spec.ts",
+    "screenshots": "node scripts/screenshots.ts",
+    "visual:diff": "node scripts/visual-diff.ts",
     "preview": "vite preview --host",
     "analyze": "ANALYZE=true vite build",
     "generate-pwa-assets": "pwa-assets-generator",

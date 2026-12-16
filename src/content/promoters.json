@@ -1420,7 +1420,7 @@
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 9
+    "eventCount": 10
   },
   "dalebachata.pt": {
     "role": "promoter",
@@ -1439,7 +1439,7 @@
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 13
+    "eventCount": 14
   },
   "dalemambo": {
     "role": "promoter",
@@ -1503,7 +1503,7 @@
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 18
+    "eventCount": 19
   },
   "dancamaislisboa": {
     "role": "promoter",
@@ -5316,11 +5316,11 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-03-07",
+    "lastSeen": "2027-03-14",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 62
+    "eventCount": 63
   },
   "name:alexa": {
     "name": "Alexa",
@@ -9581,11 +9581,11 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-12-01",
+    "lastSeen": "2026-12-15",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 17
+    "eventCount": 18
   },
   "name:paulo cruz": {
     "name": "Paulo Cruz",
@@ -11520,17 +11520,19 @@
     "venues": [
       "Bar Hawaii",
       "Miami Vice",
-      "My House Alvalade"
+      "My House Alvalade",
+      "Bar Havana"
     ],
     "genres": [
       "Salsa",
-      "Salsa Cubana"
+      "Salsa Cubana",
+      "Bachata"
     ],
-    "lastSeen": "2026-09-05",
+    "lastSeen": "2026-12-19",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 5
+    "eventCount": 6
   },
   "name:yunior cubano": {
     "name": "Yunior Cubano",

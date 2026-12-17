@@ -138,6 +138,7 @@ export const pt = {
     otherCalendars: 'Outros calendários',
     whatsapp: 'Grupos do WhatsApp',
     instagram: 'Instagram',
+    radio: 'Rádio',
     subscribe: 'Assinar no app de agenda',
     subscribeHint:
       'Assine para ver os eventos junto com os seus. No Android (ou na sua conta Google), use o Google Agenda; no iPhone e no Mac, o Calendário da Apple; em outro app (Outlook…), copie o link .ics.',

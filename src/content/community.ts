@@ -44,6 +44,9 @@ export const INSTAGRAM: CommunityLink[] = [
   },
 ]
 
+/** Rádios da comunidade. */
+export const RADIO: CommunityLink[] = [{ name: 'Açúcar FM', url: 'https://www.acucarfm.com/', detail: 'acucarfm.com' }]
+
 /** Calendários do Pas de Deux: id do Google Agenda (assinar .ics e abrir no Google). */
 export const PASDEDEUX_CALENDARS: { name: string; id: string }[] = [
   { name: 'Pas de Deux', id: CALENDARS.pasdedeux.calendarId },

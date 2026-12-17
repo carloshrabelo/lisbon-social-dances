@@ -8,6 +8,7 @@ import {
   CopyIcon,
   type Icon,
   InstagramLogoIcon,
+  RadioIcon,
   WhatsappLogoIcon,
 } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
@@ -20,6 +21,7 @@ import {
   INSTAGRAM,
   OTHER_CALENDARS,
   PASDEDEUX_CALENDARS,
+  RADIO,
   webcalUrl,
   WHATSAPP_GROUPS,
 } from '../content/community'
@@ -59,6 +61,7 @@ export default function Community() {
       <LinkSection title={t.community.otherCalendars} icon={CalendarDotsIcon} links={OTHER_CALENDARS} />
       <LinkSection title={t.community.whatsapp} icon={WhatsappLogoIcon} links={WHATSAPP_GROUPS} columns />
       <LinkSection title={t.community.instagram} icon={InstagramLogoIcon} links={INSTAGRAM} />
+      <LinkSection title={t.community.radio} icon={RadioIcon} links={RADIO} />
 
       <Card className="space-y-3">
         <SectionTitle icon={CalendarPlusIcon}>{t.community.subscribe}</SectionTitle>

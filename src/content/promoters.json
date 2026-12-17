@@ -5762,7 +5762,8 @@
       "Casa dos Bicos/Fundação José Saramago",
       "Foyer do Teatro das Avenidas",
       "Mafondana Café - Centro Comercial Gemini(Estação Entrecampos) - Lisboa",
-      "Panteão Nacional - Campo De Santa Clara 1100Lisboa"
+      "Panteão Nacional - Campo De Santa Clara 1100Lisboa",
+      "Av. da Liberdade 157"
     ],
     "genres": [
       "Tango"
@@ -5771,7 +5772,7 @@
     "sources": [
       "tangolx"
     ],
-    "eventCount": 12
+    "eventCount": 13
   },
   "name:cabelinho": {
     "name": "CABELINHO",

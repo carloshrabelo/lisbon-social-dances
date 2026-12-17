@@ -3,8 +3,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { openAgenda, tracked } from './helpers'
 
 /**
- * Acessibilidade (axe-core): WCAG 2.1 AA + boas práticas nas telas principais, nos dois temas e com a paleta Açúcar FM
- * (link ?theme=acucar). Substitui o antigo
+ * Acessibilidade (axe-core): WCAG 2.1 AA + boas práticas nas telas principais, nos dois temas (o tema externo Açúcar FM,
+ * num iframe, está em palette.spec.ts). Substitui o antigo
  * scripts/a11y-check.mjs; mesmas regras, e falha com qualquer violação.
  */
 async function expectNoViolations(page: Page) {
@@ -23,11 +23,9 @@ async function expectNoViolations(page: Page) {
   expect(summary, summary.join('\n')).toEqual([])
 }
 
-// Paleta Açúcar FM: ligada pelo link (?theme=acucar) e sempre no tema claro.
 const VARIANTS = [
   { name: 'tema claro', scheme: 'light', query: '' },
   { name: 'tema escuro', scheme: 'dark', query: '' },
-  { name: 'paleta Açúcar FM', scheme: 'light', query: '?theme=acucar' },
 ] as const
 
 for (const { name, scheme, query } of VARIANTS) {

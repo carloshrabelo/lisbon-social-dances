@@ -50,6 +50,7 @@ test('no iframe, o seletor de tema some do Sobre (navegando dentro do app)', asy
   await frame.locator('[data-track="nav.link"][data-track-value="/about"]').filter({ visible: true }).first().click()
   await expect(frame.getByRole('radiogroup', { name: 'Idioma' })).toBeVisible()
   await expect(frame.getByRole('radiogroup', { name: 'Tema' })).toHaveCount(0)
+  await expect(frame.getByRole('heading', { name: 'Instalar o app' })).toHaveCount(0)
   expect(await palette(frame)).toBe('acucar')
 })
 

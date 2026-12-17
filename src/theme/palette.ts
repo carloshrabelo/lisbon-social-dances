@@ -4,7 +4,7 @@
 // 'external_theme'): recarregar e navegar dentro do site mantêm; chegar de fora sem o parâmetro desliga, e
 // ?external_theme= com outro valor também. Tudo no script inline do index.html, antes do primeiro paint; o parâmetro
 // sai da URL. Com o tema externo, o app fica sempre no claro, como o site da rádio, e somem o seletor de tema
-// (Sobre), os atalhos de dia e o botão flutuante de exportar (agenda).
+// (Sobre), os atalhos de dia e o botão flutuante de exportar (agenda) e o aviso e o card (Sobre) de instalar o app.
 
 /** Cor da barra do navegador/PWA (a do header, `--header`) em cada tema. Mesmos valores no index.html e no manifest. */
 const THEME_COLOR = { light: '#ffffff', dark: '#131f24' } as const

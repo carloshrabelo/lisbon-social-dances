@@ -1,0 +1,49 @@
+// @vitest-environment jsdom
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { setLocaleMode } from '../i18n/locale'
+import InstallBanner from './InstallBanner'
+
+// Navegador que permite instalar (iPhone: caminho pelo Compartilhar).
+vi.mock('../pwa/installPrompt', () => ({ useInstallBanner: () => 'ios', promptInstall: vi.fn(), dismissInstallBanner: vi.fn() }))
+
+const renderAfterDelay = (path = '/') => {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <InstallBanner />
+    </MemoryRouter>,
+  )
+  act(() => {
+    vi.advanceTimersByTime(8000)
+  })
+}
+const banner = () => screen.queryByRole('dialog') ?? document.getElementById('install-banner-title')
+
+beforeEach(() => {
+  setLocaleMode('pt-BR')
+  vi.useFakeTimers()
+})
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  delete document.documentElement.dataset.palette
+})
+
+describe('InstallBanner', () => {
+  it('aparece depois da espera', () => {
+    renderAfterDelay()
+    expect(banner()).not.toBeNull()
+  })
+
+  it('não aparece em Sobre', () => {
+    renderAfterDelay('/about')
+    expect(banner()).toBeNull()
+  })
+
+  it('não aparece com o tema externo (site embutido no iframe da rádio)', () => {
+    document.documentElement.dataset.palette = 'acucar'
+    renderAfterDelay()
+    expect(banner()).toBeNull()
+  })
+})

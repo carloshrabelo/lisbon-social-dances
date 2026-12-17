@@ -93,7 +93,8 @@ export default function Info() {
         </div>
       </Card>
 
-      <InstallButton />
+      {/* Com o tema externo (site embutido no iframe da rádio), sem convite para instalar o app. */}
+      {!isAcucarPalette() && <InstallButton />}
 
       <Card className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-bold">

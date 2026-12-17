@@ -35,6 +35,10 @@ test('no iframe, ?external_theme=acucar liga o tema, sai da URL e fica no claro'
   // O parâmetro sai; os outros ficam.
   expect(await appFrame(page).evaluate(() => location.search)).toBe('?genres=salsa')
 
+  // Sem os atalhos de dia nem o botão de exportar.
+  await expect(frame.getByRole('group', { name: 'Atalhos de dia' })).toHaveCount(0)
+  await expect(frame.getByRole('button', { name: 'Exportar' })).toHaveCount(0)
+
   // Recarregar o iframe mantém.
   await appFrame(page).evaluate(() => location.reload())
   await expect(frame.locator('article').first()).toBeVisible()
@@ -54,6 +58,8 @@ test('aberto direto (fora do iframe), o parâmetro é ignorado e vale o tema da 
   await openAgenda(page, '/?external_theme=acucar')
   await expect(page.locator(':root')).not.toHaveAttribute('data-palette', /./)
   await expect(page.locator(':root')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.getByRole('group', { name: 'Atalhos de dia' }).filter({ visible: true })).toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Exportar' })).toBeVisible()
   await expect(page).not.toHaveURL(/external_theme/)
   await page.goto('/about')
   await expect(page.getByRole('radiogroup', { name: 'Tema' })).toBeVisible()

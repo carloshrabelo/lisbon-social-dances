@@ -15,6 +15,7 @@ import { GenreFilterButton } from '../features/genres/GenreFilterButton'
 import { LocationControl } from '../features/location/LocationControl'
 import { useGenreFilter } from '../features/genres/useGenreFilter'
 import { WeekShotButton } from '../features/weekShot/WeekShotButton'
+import { isAcucarPalette } from '../theme/palette'
 import { useFeedCount } from '../features/events/useFeedCount'
 import { MapPanel } from '../features/map/MapPanel'
 import { MD_QUERY, useMediaQuery, XL_QUERY } from '../hooks/useMediaQuery'
@@ -82,7 +83,9 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
 
   const detailsProps = { startDate, slug: selectedSlug ?? '', onClose: close }
 
-  const shortcuts = <DayShortcuts today={today} activeDay={activeDay} onSelect={selectDay} />
+  // Com o tema externo (site embutido no iframe da rádio): sem os atalhos de dia nem o botão de exportar.
+  const embedded = isAcucarPalette()
+  const shortcuts = embedded ? null : <DayShortcuts today={today} activeDay={activeDay} onSelect={selectDay} />
 
   return (
     <div className="flex gap-6">
@@ -96,7 +99,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
           ref={stickyRef}
           className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 flex flex-col gap-2 bg-bg px-4 py-2 md:-mx-6 md:px-6 xl:-mr-6 xl:-ml-8 xl:pr-6 xl:pl-8"
         >
-          <div className="xl:hidden">{shortcuts}</div>
+          {shortcuts && <div className="xl:hidden">{shortcuts}</div>}
           <WeekStrip
             startDate={startDate}
             activeDay={activeDay}
@@ -131,7 +134,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
           )}
         </div>
 
-        <SidebarPortal>{shortcuts}</SidebarPortal>
+        {shortcuts && <SidebarPortal>{shortcuts}</SidebarPortal>}
         <SidebarPortal position="bottom">
           <LocationControl />
         </SidebarPortal>
@@ -143,7 +146,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
         <EventFeed startDate={startDate} genres={genres} onOpenEvent={openFromList} />
 
         {/* Botão flutuante no canto da lista: exporta o dia em foco ou a semana a partir dele, com os filtros. */}
-        <WeekShotButton start={activeDay} genres={genres} />
+        {!embedded && <WeekShotButton start={activeDay} genres={genres} />}
       </div>
 
       {/* A partir de `md` (tablet): coluna do mapa. A partir de `xl`, ela divide o espaço com os detalhes

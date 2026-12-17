@@ -133,6 +133,7 @@ export const en: Messages = {
     otherCalendars: 'Other calendars',
     whatsapp: 'WhatsApp groups',
     instagram: 'Instagram',
+    radio: 'Radio',
     subscribe: 'Subscribe in your calendar app',
     subscribeHint:
       'Subscribe to see the events alongside yours. On Android (or your Google account), use Google Calendar; on iPhone and Mac, Apple Calendar; in other apps (Outlook…), copy the .ics link.',

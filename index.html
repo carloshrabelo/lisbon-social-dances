@@ -56,24 +56,30 @@
           mode = localStorage.getItem('theme') || 'system'
         } catch (e) {}
         var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-        // Paleta Açúcar FM (src/theme/palette.ts): ?theme=acucar liga nesta aba; chegar de fora sem o parâmetro desliga.
+        // Tema externo (src/theme/palette.ts): ?external_theme=acucar, só com o site dentro de um iframe (o site da
+        // rádio embute assim). Aberto direto, vale o tema da pessoa e o parâmetro é ignorado.
         var acucar = false
         try {
+          var embedded = true
+          try {
+            embedded = window.self !== window.top
+          } catch (e) {}
           var params = new URLSearchParams(location.search)
-          var asked = params.get('theme')
+          var asked = params.get('external_theme')
           if (asked !== null) {
-            if (asked === 'acucar') sessionStorage.setItem('palette', 'acucar')
-            else sessionStorage.removeItem('palette')
-            // Tira o parâmetro da URL antes do app subir: links compartilhados não levam o tema.
-            params.delete('theme')
+            if (embedded && asked === 'acucar') sessionStorage.setItem('external_theme', 'acucar')
+            else sessionStorage.removeItem('external_theme')
+            // Tira o parâmetro da URL antes do app subir: links copiados não levam o tema.
+            params.delete('external_theme')
             var query = params.toString()
             history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash)
           } else {
+            // Chegar de fora sem o parâmetro desliga; recarregar e navegar dentro do site mantêm.
             var nav = performance.getEntriesByType('navigation')[0]
             var fromSite = document.referrer && new URL(document.referrer).origin === location.origin
-            if (nav && nav.type === 'navigate' && !fromSite) sessionStorage.removeItem('palette')
+            if (nav && nav.type === 'navigate' && !fromSite) sessionStorage.removeItem('external_theme')
           }
-          acucar = sessionStorage.getItem('palette') === 'acucar'
+          acucar = embedded && sessionStorage.getItem('external_theme') === 'acucar'
         } catch (e) {}
         // Com a paleta, sempre o tema claro (o site da rádio não tem escuro).
         if (acucar) {

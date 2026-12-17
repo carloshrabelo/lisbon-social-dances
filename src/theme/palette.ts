@@ -1,9 +1,9 @@
-// Paleta Açúcar FM (<html data-palette="acucar">, cores e títulos em src/index.css): ligada pelo link ?theme=acucar
-// (o site da rádio linka assim) e guardada só nesta aba (sessionStorage, chave PALETTE_KEY). Quem chega de fora sem o
-// parâmetro (endereço digitado, link de outro site, aba nova) volta à paleta normal; recarregar e voltar/avançar
-// mantêm. ?theme= com outro valor desliga. Tudo no script inline do index.html, antes do primeiro paint; o
-// parâmetro sai da URL (links compartilhados não levam o tema). Com a paleta, o tema é sempre o claro, como no site
-// da rádio, e o seletor de tema some.
+// Tema externo Açúcar FM (<html data-palette="acucar">, cores e títulos em src/index.css): o site da rádio embute a
+// agenda num iframe com ?external_theme=acucar. Só vale dentro de um iframe (window.self !== window.top); aberto
+// direto, o parâmetro é ignorado e vale o tema da pessoa. Fica guardado só nesta aba (sessionStorage,
+// 'external_theme'): recarregar e navegar dentro do site mantêm; chegar de fora sem o parâmetro desliga, e
+// ?external_theme= com outro valor também. Tudo no script inline do index.html, antes do primeiro paint; o parâmetro
+// sai da URL. Com o tema externo, o app fica sempre no claro, como o site da rádio, e o seletor de tema some.
 
 /** Cor da barra do navegador/PWA (a do header, `--header`) em cada tema. Mesmos valores no index.html e no manifest. */
 const THEME_COLOR = { light: '#ffffff', dark: '#131f24' } as const

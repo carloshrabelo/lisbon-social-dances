@@ -80,7 +80,7 @@ export default function Info() {
 
       {/* Rótulo em cima e botões sempre embaixo, ocupando a largura (não mudam de lugar). */}
       <Card className="space-y-4">
-        {/* Com a paleta Açúcar FM (link ?theme=acucar), o tema é fixo: sem seletor. */}
+        {/* Com o tema externo Açúcar FM (iframe com ?external_theme=acucar), o tema é fixo: sem seletor. */}
         {!isAcucarPalette() && (
           <div className="space-y-2">
             <span className="block text-sm font-bold">{t.info.theme}</span>

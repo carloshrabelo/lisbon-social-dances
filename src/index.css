@@ -215,7 +215,7 @@
   }
 
   /*
-   * Paleta Açúcar FM (<html data-palette="acucar">, ligada pelo link ?theme=acucar; ver src/theme/palette.ts), a
+   * Paleta Açúcar FM (<html data-palette="acucar">, ligada por ?external_theme=acucar num iframe; ver src/theme/palette.ts), a
    * partir do site da rádio (acucarfm.com): laranja da logo e do player, rosa-magenta das etiquetas de seção e títulos
    * em Anton. Só no tema claro, como o site. O laranja vivo (#ff6f00) com texto branco fica em 2,8:1; a marca usa o
    * laranja queimado (6:1 com branco e 4,6:1 como texto, mesmo sobre o próprio tom a 10%, no item ativo do menu) e o

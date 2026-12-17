@@ -88,7 +88,11 @@ test('abrir e fechar os detalhes: URL do evento, título e "Abrir no mapa" fixos
   await openAgenda(page)
   const card = tracked(page, 'event.open').first()
   const slug = await card.getAttribute('data-track-value')
-  const title = (await card.textContent())!.trim()
+  // Sem o selo "Agora" (evento acontecendo na hora do teste), que fica no card e não no título dos detalhes.
+  const title = (await card.textContent())!
+    .trim()
+    .replace(/^Agora/, '')
+    .trim()
   await card.click()
   await expect(page).toHaveURL(new RegExp(`/event/${slug}/`))
   const heading = page.getByRole('heading', { level: 2, name: title })

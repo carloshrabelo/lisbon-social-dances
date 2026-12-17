@@ -5,6 +5,7 @@ import { useI18n } from '../i18n/useI18n'
 import { dismissInstallBanner, promptInstall, useInstallBanner } from '../pwa/installPrompt'
 import { Button } from './ui/Button'
 import { track } from '../analytics/track'
+import { isAcucarPalette } from '../theme/palette'
 
 /** Espera antes de mostrar: não cobre a tela logo ao abrir (nem o aviso "pronto para offline"). */
 const SHOW_AFTER_MS = 8000
@@ -13,7 +14,8 @@ const SHOW_AFTER_MS = 8000
  * Aviso de que o app pode ser instalado. Com o convite do navegador (Chrome, Edge, Samsung Internet),
  * o botão abre a instalação nativa; no iPhone/iPad (sem convite), mostra o caminho pelo Compartilhar.
  * Não aparece se o app já está instalado, se o navegador não permite instalar (ex.: Firefox desktop),
- * em Sobre (que já tem o card de instalação) nem durante 30 dias depois de dispensado.
+ * em Sobre (que já tem o card de instalação), com o tema externo (site embutido no iframe da rádio, com
+ * ?external_theme) nem durante 30 dias depois de dispensado.
  */
 export default function InstallBanner() {
   const { t } = useI18n()
@@ -26,7 +28,7 @@ export default function InstallBanner() {
     return () => clearTimeout(timer)
   }, [])
 
-  if (!ready || !mode || pathname.startsWith('/about')) return null
+  if (!ready || !mode || pathname.startsWith('/about') || isAcucarPalette()) return null
 
   return (
     <div

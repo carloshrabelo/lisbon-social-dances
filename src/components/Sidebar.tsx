@@ -4,6 +4,7 @@ import { Logo } from './Logo'
 import { useNavItems } from './navItems'
 import { useI18n } from '../i18n/useI18n'
 import { track } from '../analytics/track'
+import { navViewTransition } from '../lib/embedded'
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand'
 
@@ -22,7 +23,7 @@ export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; 
       <div className="flex h-36 shrink-0 items-center px-2">
         <Link
           {...track('nav.link', '/')}
-          viewTransition
+          viewTransition={navViewTransition()}
           to="/"
           aria-label={APP_FULL_NAME}
           title={APP_FULL_NAME}
@@ -43,7 +44,7 @@ export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; 
               <li key={to}>
                 <NavLink
                   {...track('nav.link', to)}
-                  viewTransition
+                  viewTransition={navViewTransition()}
                   to={to}
                   end={to === '/'}
                   className={({ isActive }) =>

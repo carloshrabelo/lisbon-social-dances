@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/useI18n'
 import { track } from '../analytics/track'
 import { isFeatureEnabled } from '../lib/featureFlags'
 import { buttonClassName } from './ui/buttonStyles'
+import { navViewTransition } from '../lib/embedded'
 
 /**
  * Nome do app, sempre, seguido do nome da página atual (handle.title), quando a rota tem um. Com a flag
@@ -28,7 +29,7 @@ export default function Header() {
         <h1 className="flex min-w-0 flex-1 items-center gap-2 font-bold">
           <Link
             {...track('nav.link', '/')}
-            viewTransition
+            viewTransition={navViewTransition()}
             to="/"
             className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >

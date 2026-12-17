@@ -2,6 +2,7 @@ import { NavLink } from 'react-router'
 import { useNavItems } from './navItems'
 import { useI18n } from '../i18n/useI18n'
 import { track } from '../analytics/track'
+import { navViewTransition } from '../lib/embedded'
 
 /** Barra inferior até 1279px. A partir de `xl`, a navegação fica na Sidebar. */
 export default function BottomNav() {
@@ -17,7 +18,7 @@ export default function BottomNav() {
           <li key={to} className={`flex-1 ${mobileOnly ? 'md:hidden' : ''}`}>
             <NavLink
               {...track('nav.link', to)}
-              viewTransition
+              viewTransition={navViewTransition()}
               to={to}
               end={to === '/'}
               className={({ isActive }) =>

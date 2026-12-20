@@ -6044,6 +6044,22 @@
     ],
     "eventCount": 2
   },
+  "name:cécile descloux": {
+    "name": "Cécile Descloux",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua Sabino de Sousa 29A"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2027-01-24",
+    "sources": [
+      "tangolx"
+    ],
+    "eventCount": 1
+  },
   "name:chanks": {
     "name": "Chanks",
     "role": "dj",
@@ -6858,16 +6874,17 @@
       "Av. da Liberdade 157",
       "R. dos Fanqueiros 286",
       "Sociedade Recreativa Musical de Carcavelos R. Júlio Moreira 5",
-      "Largo das Fontaínhas 19"
+      "Largo das Fontaínhas 19",
+      "Salão Nobre do Hospital Júlio de Matos"
     ],
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-01-04",
+    "lastSeen": "2027-01-06",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 8
+    "eventCount": 9
   },
   "name:fi": {
     "name": "Fi",

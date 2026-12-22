@@ -2227,11 +2227,11 @@
       "Merengue",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-12-19",
+    "lastSeen": "2026-12-26",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 100
+    "eventCount": 101
   },
   "djkayy": {
     "role": "dj",
@@ -5319,11 +5319,11 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-03-14",
+    "lastSeen": "2027-03-21",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 63
+    "eventCount": 64
   },
   "name:alexa": {
     "name": "Alexa",
@@ -5637,11 +5637,11 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-11-21",
+    "lastSeen": "2026-12-26",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 57
+    "eventCount": 58
   },
   "name:bárbara contumélias": {
     "name": "Bárbara Contumélias",
@@ -7328,11 +7328,11 @@
       "Semba",
       "Afro"
     ],
-    "lastSeen": "2026-08-29",
+    "lastSeen": "2026-12-26",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 5
+    "eventCount": 6
   },
   "name:hugo leite": {
     "name": "Hugo Leite",
@@ -13131,6 +13131,24 @@
       "Forró"
     ],
     "lastSeen": "2026-06-04",
+    "sources": [
+      "pasdedeux"
+    ],
+    "eventCount": 1
+  },
+  "smup.parede": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/smup.parede/"
+    },
+    "venues": [
+      "Sociedade Musical União Paredense"
+    ],
+    "genres": [
+      "Blues",
+      "Swing"
+    ],
+    "lastSeen": "2026-12-23",
     "sources": [
       "pasdedeux"
     ],

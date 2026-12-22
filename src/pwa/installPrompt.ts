@@ -14,6 +14,8 @@ type InstallState = {
   installed: boolean
   /** Quando o aviso de instalação foi dispensado (ms); 0 = nunca. Salvo no aparelho. */
   dismissedAt: number
+  /** Chegou pelo link de instalação (?install): o aviso aparece na hora, mesmo se já dispensado. Só em memória. */
+  requested: boolean
 }
 
 /** Depois de dispensado, o aviso só volta depois deste tempo. */
@@ -26,13 +28,37 @@ const isStandalone = () =>
 export const isIOS = () =>
   /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
+const isAndroid = () => /android/i.test(navigator.userAgent)
+
+/**
+ * Navegador interno de outro app (Instagram, Facebook, etc.), que não instala PWA: WebView do Android ("; wv)")
+ * ou do iOS (sem "Safari/" no user agent; Safari, Chrome e Firefox do iOS têm).
+ */
+const isInAppBrowser = () =>
+  /instagram|fban|fbav|fb_iab|; wv\)/i.test(navigator.userAgent) || (isIOS() && !/safari\//i.test(navigator.userAgent))
+
+/**
+ * Link de instalação, para mandar a alguém: qualquer página com ?install. O parâmetro sai da URL antes de o
+ * router subir, para links copiados não o levarem; no navegador interno ele fica, porque "Abrir no navegador"
+ * usa a URL atual.
+ */
+function readInstallRequest() {
+  const url = new URL(window.location.href)
+  if (!url.searchParams.has('install')) return false
+  if (!isInAppBrowser()) {
+    url.searchParams.delete('install')
+    window.history.replaceState(window.history.state, '', url)
+  }
+  return true
+}
+
 /**
  * O navegador dispara `beforeinstallprompt` uma vez, logo ao abrir o app. A página Info carrega
  * depois (rota lazy) e perderia o evento; por isso ele é capturado aqui, assim que o app inicia
  * (importado em main.tsx), e guardado até alguém usar. Só `dismissedAt` é salvo, em texto puro.
  */
 const useInstallStore = create<InstallState>()(
-  persist((): InstallState => ({ prompt: null, installed: isStandalone(), dismissedAt: 0 }), {
+  persist((): InstallState => ({ prompt: null, installed: isStandalone(), dismissedAt: 0, requested: readInstallRequest() }), {
     name: 'install-prompt-dismissed',
     partialize: ({ dismissedAt }) => ({ dismissedAt }),
     storage: legacyStorage<{ dismissedAt: number }>({
@@ -80,6 +106,7 @@ export async function promptInstall() {
   const { outcome } = await prompt.userChoice
   useInstallStore.setState((state) => ({
     prompt: null,
+    requested: false,
     installed: outcome === 'accepted' || state.installed,
     // Recusou no diálogo do navegador: conta como dispensado.
     dismissedAt: outcome === 'dismissed' ? Date.now() : state.dismissedAt,
@@ -88,7 +115,7 @@ export async function promptInstall() {
 
 /** "Agora não" no aviso: some por DISMISS_FOR_MS (o card em Info continua). */
 export function dismissInstallBanner() {
-  useInstallStore.setState({ dismissedAt: Date.now() })
+  useInstallStore.setState({ dismissedAt: Date.now(), requested: false })
 }
 
 export function useInstallPrompt() {
@@ -97,17 +124,25 @@ export function useInstallPrompt() {
   return { prompt, installed }
 }
 
+/** A pessoa chegou pelo link de instalação (?install) e ainda não respondeu ao aviso. */
+export const useInstallRequested = () => useInstallStore((state) => state.requested)
+
 /**
  * Como oferecer a instalação no aviso: com o convite do navegador ('prompt'), com instruções no
  * iOS ('ios'), ou nada (já instalado, dispensado há pouco, ou navegador sem instalação, como
- * Firefox desktop).
+ * Firefox desktop). Só pelo link de instalação (?install): abrir em outro navegador ('in-app') e o
+ * menu do navegador no Android ('menu'), enquanto o convite não chega (na primeira visita, o Chrome
+ * só o libera depois de um toque e uns 30 s na página).
  */
-export function useInstallBanner(): 'prompt' | 'ios' | null {
+export function useInstallBanner(): 'prompt' | 'ios' | 'in-app' | 'menu' | null {
   const prompt = useInstallStore((state) => state.prompt)
   const installed = useInstallStore((state) => state.installed)
   const dismissedAt = useInstallStore((state) => state.dismissedAt)
+  const requested = useInstallRequested()
   const [openedAt] = useState(Date.now)
-  if (installed || openedAt - dismissedAt < DISMISS_FOR_MS) return null
+  if (installed || (!requested && openedAt - dismissedAt < DISMISS_FOR_MS)) return null
   if (prompt) return 'prompt'
-  return isIOS() ? 'ios' : null
+  if (requested && isInAppBrowser()) return 'in-app'
+  if (isIOS()) return 'ios'
+  return requested && isAndroid() ? 'menu' : null
 }

@@ -91,7 +91,7 @@ Rationale for each choice, limitations and recommendations: [`Stack.MD`](Stack.M
   | Install prompt dismissed | `src/pwa/installPrompt.ts` | `install-prompt-dismissed` | timestamp as text |
 
   In memory only: event selection and hover (`eventFocusStore`), the user's location and the focused day shared between list and map (`focusedDayStore`).
-- **In the URL**: genre filter (`?genres=`), feed start (`?date=`), map day (`?day=`) and open event (`/event/<slug>/`).
+- **In the URL**: genre filter (`?genres=`), feed start (`?date=`), map day (`?day=`) and open event (`/event/<slug>/`). `?install` is the install link: it shows the install banner right away.
 
 ## Running locally
 

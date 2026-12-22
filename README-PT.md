@@ -91,7 +91,7 @@ Análise de cada escolha, limitações e recomendações: [`Stack.MD`](Stack.MD)
   | Aviso de instalação dispensado | `src/pwa/installPrompt.ts` | `install-prompt-dismissed` | timestamp em texto |
 
   Só em memória: seleção e hover de eventos (`eventFocusStore`), localização do usuário e dia em foco compartilhado entre agenda e mapa (`focusedDayStore`).
-- **Na URL**: filtro de gêneros (`?genres=`), início do feed (`?date=`), dia do mapa (`?day=`) e evento aberto (`/event/<slug>/`).
+- **Na URL**: filtro de gêneros (`?genres=`), início do feed (`?date=`), dia do mapa (`?day=`) e evento aberto (`/event/<slug>/`). `?install` é o link de instalação: mostra o aviso de instalar o app na hora.
 
 ## Como rodar
 

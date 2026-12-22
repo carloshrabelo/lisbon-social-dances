@@ -213,7 +213,14 @@ export const pt = {
     view: 'Ver',
     ok: 'Ok',
   },
-  pwa: { offlineReady: 'App pronto para funcionar offline.', close: 'Fechar', notNow: 'Agora não', gotIt: 'Entendi' },
+  pwa: {
+    offlineReady: 'App pronto para funcionar offline.',
+    close: 'Fechar',
+    notNow: 'Agora não',
+    gotIt: 'Entendi',
+    installInApp: 'Este navegador não instala apps. No menu dele, toque em abrir no navegador (Chrome ou Safari) para continuar.',
+    installMenu: 'No menu do navegador (⋮), toque em “Instalar app” ou “Adicionar à tela inicial”.',
+  },
   schools: { soon: 'Em breve', text: 'A lista de escolas de dança ainda está sendo preparada.' },
   errors: {
     title: 'Algo deu errado',

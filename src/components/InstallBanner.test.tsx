@@ -5,8 +5,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setLocaleMode } from '../i18n/locale'
 import InstallBanner from './InstallBanner'
 
+const install = vi.hoisted(() => ({ requested: false }))
+
 // Navegador que permite instalar (iPhone: caminho pelo Compartilhar).
-vi.mock('../pwa/installPrompt', () => ({ useInstallBanner: () => 'ios', promptInstall: vi.fn(), dismissInstallBanner: vi.fn() }))
+vi.mock('../pwa/installPrompt', () => ({
+  useInstallBanner: () => 'ios',
+  useInstallRequested: () => install.requested,
+  promptInstall: vi.fn(),
+  dismissInstallBanner: vi.fn(),
+}))
 
 const renderAfterDelay = (path = '/') => {
   render(
@@ -27,12 +34,23 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
   vi.useRealTimers()
+  install.requested = false
   delete document.documentElement.dataset.palette
 })
 
 describe('InstallBanner', () => {
   it('aparece depois da espera', () => {
     renderAfterDelay()
+    expect(banner()).not.toBeNull()
+  })
+
+  it('pelo link de instalação, aparece sem espera e também em Sobre', () => {
+    install.requested = true
+    render(
+      <MemoryRouter initialEntries={['/about']}>
+        <InstallBanner />
+      </MemoryRouter>,
+    )
     expect(banner()).not.toBeNull()
   })
 

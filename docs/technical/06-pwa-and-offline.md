@@ -32,6 +32,19 @@ flowchart TB
   apagar os dados por falta de espaço ou por falta de uso (no iOS, 7 dias). O navegador decide sem perguntar
   (`src/pwa/installPrompt.ts`).
 
+## Link de instalação
+
+`/?install` (ou qualquer página com `?install`) mostra o aviso de instalação na hora, mesmo se já dispensado. O
+navegador sempre exige a confirmação da pessoa; não existe instalação automática.
+
+| Onde abre | O que aparece |
+|---|---|
+| Chrome/Edge com o convite liberado | Botão "Instalar app" |
+| Android sem o convite ainda | Caminho pelo menu do navegador; vira botão quando o convite chega |
+| iPhone/iPad | Compartilhar → Adicionar à Tela de Início |
+| Navegador interno (Instagram, Facebook) | Pedido para abrir no Chrome ou Safari |
+| Desktop sem convite (ex.: Firefox), app já instalado ou tema externo | Nada |
+
 ## Atualização
 
 ```mermaid

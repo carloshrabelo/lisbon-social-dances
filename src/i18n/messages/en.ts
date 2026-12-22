@@ -208,7 +208,14 @@ export const en: Messages = {
     view: 'View',
     ok: 'Ok',
   },
-  pwa: { offlineReady: 'App ready to work offline.', close: 'Close', notNow: 'Not now', gotIt: 'Got it' },
+  pwa: {
+    offlineReady: 'App ready to work offline.',
+    close: 'Close',
+    notNow: 'Not now',
+    gotIt: 'Got it',
+    installInApp: 'This browser can’t install apps. In its menu, tap open in browser (Chrome or Safari) to continue.',
+    installMenu: 'In the browser menu (⋮), tap “Install app” or “Add to Home screen”.',
+  },
   schools: { soon: 'Coming soon', text: 'The list of dance schools is still being prepared.' },
   errors: {
     title: 'Something went wrong',

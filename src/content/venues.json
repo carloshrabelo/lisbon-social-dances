@@ -419,6 +419,11 @@
     "lat": 40.597309,
     "lng": -8.503995
   },
+  "Palácio Valenças, R. Visc. de Monserrate 60, 2710-631 Sintra, Portugal": {
+    "name": "Palácio Valenças",
+    "lat": 38.796314,
+    "lng": -9.389165
+  },
   "Porto, Porto, Portugal": {
     "name": "Porto",
     "lat": 41.150219,
@@ -459,6 +464,11 @@
     "lat": 38.715546,
     "lng": -9.129319
   },
+  "R. da Voz do Operário 9, R. da Voz do Operário 9, 1100-310 Lisboa, Portugal": {
+    "name": "R. da Voz do Operário 9",
+    "lat": 38.708775,
+    "lng": -9.138215
+  },
   "R. dos Fanqueiros 286, 1100-213 Lisboa, Portugal": {
     "name": "R. dos Fanqueiros 286",
     "lat": 38.711731,
@@ -478,6 +488,11 @@
     "name": "R. Flores do Lima 8",
     "lat": 38.748133,
     "lng": -9.145282
+  },
+  "R. Josefa Maria 4B, R. Josefa Maria 4B, 1170-195 Lisboa, Portugal": {
+    "name": "R. Josefa Maria 4B",
+    "lat": 38.708775,
+    "lng": -9.138215
   },
   "R. Padre Reis Lima, 1400-399 Lisboa, Portugal": {
     "name": "R. Padre Reis Lima",

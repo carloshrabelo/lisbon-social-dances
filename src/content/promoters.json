@@ -620,7 +620,7 @@
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 18
+    "eventCount": 19
   },
   "bachata.lis": {
     "role": "promoter",
@@ -1952,7 +1952,7 @@
       "Swing",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-12-19",
+    "lastSeen": "2027-01-09",
     "sources": [
       "pasdedeux"
     ],
@@ -2305,7 +2305,8 @@
       "Bar Havana",
       "Havana Soul",
       "Bar Hawaii",
-      "Fly Club"
+      "Fly Club",
+      "Split Sky Club"
     ],
     "genres": [
       "Kizomba",
@@ -2317,11 +2318,11 @@
       "Urban Kiz",
       "Afro"
     ],
-    "lastSeen": "2026-12-06",
+    "lastSeen": "2027-01-09",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 38
+    "eventCount": 39
   },
   "djmorenovinil": {
     "role": "dj",
@@ -12527,11 +12528,11 @@
       "Salsa Cubana",
       "Afro"
     ],
-    "lastSeen": "2026-12-19",
+    "lastSeen": "2026-12-27",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 106
+    "eventCount": 107
   },
   "regional_clandestino": {
     "role": "other",
@@ -12617,7 +12618,7 @@
       "Salsa Cubana",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-12-19",
+    "lastSeen": "2027-01-09",
     "sources": [
       "pasdedeux"
     ],
@@ -13070,9 +13071,10 @@
     "genres": [
       "Bachata",
       "Kizomba",
-      "Salsa"
+      "Salsa",
+      "Afro"
     ],
-    "lastSeen": "2026-12-19",
+    "lastSeen": "2027-01-09",
     "sources": [
       "pasdedeux"
     ],
@@ -13835,11 +13837,11 @@
       "Tango",
       "Forró"
     ],
-    "lastSeen": "2026-12-13",
+    "lastSeen": "2026-12-27",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 55
+    "eventCount": 56
   },
   "uniaosetubalense": {
     "role": "other",

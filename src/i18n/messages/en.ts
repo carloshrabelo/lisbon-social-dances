@@ -25,6 +25,8 @@ export const en: Messages = {
     otherDate: 'Other date',
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
+    previousYear: 'Previous year',
+    nextYear: 'Next year',
     previousYears: 'Previous years',
     nextYears: 'Next years',
     chooseMonth: 'Choose the month and year',

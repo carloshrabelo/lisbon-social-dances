@@ -99,6 +99,10 @@ export type DatePickerProps = FieldOwnProps & {
   presetsLabel?: string
   previousMonthLabel?: string
   nextMonthLabel?: string
+  previousYearLabel?: string
+  nextYearLabel?: string
+  previousYearsLabel?: string
+  nextYearsLabel?: string
   className?: string
   id?: string
 }
@@ -175,6 +179,10 @@ export function DatePicker({
   presetsLabel = 'Shortcuts',
   previousMonthLabel,
   nextMonthLabel,
+  previousYearLabel,
+  nextYearLabel,
+  previousYearsLabel,
+  nextYearsLabel,
   className,
   id,
 }: DatePickerProps) {
@@ -387,6 +395,10 @@ export function DatePicker({
           rangeEndMessage={rangeEndMessage}
           previousMonthLabel={previousMonthLabel}
           nextMonthLabel={nextMonthLabel}
+          previousYearLabel={previousYearLabel}
+          nextYearLabel={nextYearLabel}
+          previousYearsLabel={previousYearsLabel}
+          nextYearsLabel={nextYearsLabel}
         />
         {actions && actions.length > 0 && (
           <div className="grid grid-cols-2 gap-2">

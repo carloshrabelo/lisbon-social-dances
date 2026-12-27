@@ -50,6 +50,10 @@ export type CalendarProps = {
   rangeEndMessage?: string
   previousMonthLabel?: string
   nextMonthLabel?: string
+  /** Names of the arrows in the month grid, which move by a year. */
+  previousYearLabel?: string
+  nextYearLabel?: string
+  /** Names of the arrows in the year grid, which move by a page of years. */
   previousYearsLabel?: string
   nextYearsLabel?: string
   /** Name of the month-and-year button in the header, which switches to the month and year grids. */
@@ -86,6 +90,8 @@ export function Calendar({
   rangeEndMessage = 'Choose an end date.',
   previousMonthLabel = 'Previous month',
   nextMonthLabel = 'Next month',
+  previousYearLabel = 'Previous year',
+  nextYearLabel = 'Next year',
   previousYearsLabel = 'Previous years',
   nextYearsLabel = 'Next years',
   chooseMonthLabel = 'Choose the month and year',
@@ -225,7 +231,7 @@ export function Calendar({
     <div className="flex h-10 items-center justify-between gap-1">
       {index === 0 ? (
         <IconButton
-          label={view === 'years' ? previousYearsLabel : view === 'months' ? 'Previous year' : previousMonthLabel}
+          label={view === 'years' ? previousYearsLabel : view === 'months' ? previousYearLabel : previousMonthLabel}
           size="small"
           variant="ghost"
           icon={<CaretLeftIcon className="size-5" />}
@@ -256,7 +262,7 @@ export function Calendar({
       )}
       {index === months.length - 1 || view !== 'days' ? (
         <IconButton
-          label={view === 'years' ? nextYearsLabel : view === 'months' ? 'Next year' : nextMonthLabel}
+          label={view === 'years' ? nextYearsLabel : view === 'months' ? nextYearLabel : nextMonthLabel}
           size="small"
           variant="ghost"
           icon={<CaretRightIcon className="size-5" />}

@@ -39,6 +39,8 @@ export function CalendarPicker({ value, today, onSelect }: Props) {
         firstWeekday={1}
         previousMonthLabel={t.dates.previousMonth}
         nextMonthLabel={t.dates.nextMonth}
+        previousYearLabel={t.dates.previousYear}
+        nextYearLabel={t.dates.nextYear}
         previousYearsLabel={t.dates.previousYears}
         nextYearsLabel={t.dates.nextYears}
         chooseMonthLabel={t.dates.chooseMonth}

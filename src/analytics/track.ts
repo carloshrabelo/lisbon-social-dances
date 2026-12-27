@@ -70,7 +70,6 @@ export type TrackId =
   | 'pwa.install-dismiss'
   | 'pwa.offline-close'
   | 'about.link' // value: URL
-  | 'about.style' // value: slug da página de estilo
 
 /** Atributos de rastreamento para espalhar num elemento: `<button {...track('filters.open')}>`. */
 export function track(id: TrackId, value?: string | number) {

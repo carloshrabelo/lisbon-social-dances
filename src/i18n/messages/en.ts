@@ -202,8 +202,8 @@ export const en: Messages = {
     genreTitle: (heading) => `${heading}: parties, socials and festivals — Lisbon Dance`,
     genreDescription: (name) =>
       `${name.charAt(0).toUpperCase()}${name.slice(1)} events in Lisbon: parties, socials and festivals, with times, venues, prices and a map. Updated daily.`,
+    /** Título da lista de links para as páginas de estilo no HTML pré-renderizado. */
     styles: 'Styles',
-    stylesHint: 'The events of each style, with the filter already on.',
     upcoming: 'Upcoming events',
     noUpcoming: 'No events of this style in the coming days.',
   },

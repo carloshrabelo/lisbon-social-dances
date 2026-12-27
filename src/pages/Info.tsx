@@ -11,7 +11,6 @@ import { useOnline } from '../lib/useOnline'
 import { useDocumentHead } from '../seo/useDocumentHead'
 import { usePageSeo } from '../seo/usePageSeo'
 import { track } from '../analytics/track'
-import { StylesList } from '../features/genres/StylesList'
 
 /** Rota "/about": o que é, de onde vêm os eventos, preferências e instalar. */
 export default function Info() {
@@ -80,9 +79,6 @@ export default function Info() {
           ))}
         </ul>
       </Card>
-
-      {/* Links para as páginas de estilo (/bachata/…), no idioma ativo. */}
-      <StylesList />
 
       {/* Rótulo em cima e botões sempre embaixo, ocupando a largura (não mudam de lugar). */}
       <Card className="space-y-4">

@@ -213,9 +213,8 @@ export const pt = {
     genreTitle: (heading: string) => `${heading}: festas, práticas e festivais — Lisbon Dance`,
     genreDescription: (name: string) =>
       `Agenda de ${name} em Lisboa: festas, práticas e festivais, com horário, local, preço e mapa. Atualizada todos os dias.`,
-    /** Lista de links para as páginas de estilo (Sobre e páginas estáticas). */
+    /** Título da lista de links para as páginas de estilo no HTML pré-renderizado. */
     styles: 'Estilos',
-    stylesHint: 'A agenda de cada estilo, com o filtro já marcado.',
     upcoming: 'Próximos eventos',
     noUpcoming: 'Nenhum evento deste estilo na agenda dos próximos dias.',
   },

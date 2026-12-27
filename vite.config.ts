@@ -67,6 +67,8 @@ export default defineConfig({
   base,
   // Vitest: os testes de ponta a ponta (e2e/) são do Playwright (`pnpm e2e`); .cache tem os worktrees do visual:diff.
   test: { exclude: ['**/node_modules/**', 'e2e/**', '.cache/**'] },
+  // Manifesto dos chunks: o prerender (scripts/prerender.ts) põe no HTML de cada página o modulepreload do código dela.
+  build: { manifest: true },
   define: {
     __APP_VERSION__: JSON.stringify(appVersion),
     __APP_BUILD_TIME__: JSON.stringify(new Date().toISOString()),

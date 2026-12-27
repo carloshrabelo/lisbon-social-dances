@@ -1,6 +1,6 @@
 import { IconContext } from '@phosphor-icons/react'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
+import { PersistQueryClientProvider, persistQueryClientSave } from '@tanstack/react-query-persist-client'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router'
@@ -42,16 +42,38 @@ if (import.meta.env.DEV && !__PWA_IN_DEV__ && 'serviceWorker' in navigator) {
   })
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    {/* Ícones do Phosphor no peso Duotone em todo o app (escolhido em /lab/icons). */}
-    <IconContext.Provider value={{ weight: 'duotone' }}>
-      <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
-        <RouterProvider router={router} />
-        {/* Não renderiza nada no build de produção. */}
-        {/* Só com ?devtools na URL: o botão flutuante cobria o header nos prints e testes visuais. */}
-        {SHOW_DEVTOOLS && <ReactQueryDevtools buttonPosition="bottom-left" />}
-      </PersistQueryClientProvider>
-    </IconContext.Provider>
-  </StrictMode>,
-)
+/**
+ * Monta o app quando a primeira página já pode aparecer (o código da rota e os loaders prontos). Até lá fica o
+ * retrato do app que veio no HTML (scripts/snapshot.ts): montar antes trocaria esse retrato por uma tela vazia.
+ */
+function whenRouterReady(start: () => void) {
+  if (router.state.initialized) return start()
+  const unsubscribe = router.subscribe((state) => {
+    if (!state.initialized) return
+    unsubscribe()
+    start()
+  })
+}
+
+const mount = () =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      {/* Ícones do Phosphor no peso Duotone em todo o app (escolhido em /lab/icons). */}
+      <IconContext.Provider value={{ weight: 'duotone' }}>
+        {/* O app monta com a primeira janela já carregada (whenRouterReady): o persister só grava em mudanças
+            depois de restaurar, então grava uma vez aqui para o aparelho ter os eventos desde a primeira visita. */}
+        <PersistQueryClientProvider
+          client={queryClient}
+          persistOptions={persistOptions}
+          onSuccess={() => void persistQueryClientSave({ queryClient, ...persistOptions })}
+        >
+          <RouterProvider router={router} />
+          {/* Não renderiza nada no build de produção. */}
+          {/* Só com ?devtools na URL: o botão flutuante cobria o header nos prints e testes visuais. */}
+          {SHOW_DEVTOOLS && <ReactQueryDevtools buttonPosition="bottom-left" />}
+        </PersistQueryClientProvider>
+      </IconContext.Provider>
+    </StrictMode>,
+  )
+
+whenRouterReady(mount)

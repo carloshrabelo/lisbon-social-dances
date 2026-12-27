@@ -1,6 +1,6 @@
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
-import { IconButton } from '../../components/ui/Button'
+import { IconButton } from '../../puniui/components/ui/button'
 import { addDays, type IsoDate } from '../../lib/dates'
 import { formatDayHeading, formatDayOfMonth, formatMonthYear, formatWeekdayShort } from '../events/format'
 import { useI18n } from '../../i18n/useI18n'

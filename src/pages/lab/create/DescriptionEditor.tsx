@@ -10,7 +10,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import { buttonClassName } from '../../../components/ui/buttonStyles'
 import {
   CHIP_ATTR,
   chipifyDescription,
@@ -39,13 +38,14 @@ import { type PersonPrefix, splitNamed } from './personPrefix'
 import { MapPinIcon, XIcon } from '@phosphor-icons/react'
 import { PeopleList, PrefixPicker } from './PeopleList'
 import { MD_QUERY, useMediaQuery } from '../../../hooks/useMediaQuery'
-import { IconButton } from '../../../components/ui/Button'
+import { buttonVariants, IconButton } from '../../../puniui/components/ui/button'
 import { KNOWN_VENUES, searchVenues } from './venueSearch'
 import { FormatToolbar } from './FormatToolbar'
 import { StyleChoices } from './StyleChoices'
 import { type InlineFormat, type LineFormat, MARKER, toggleInline, toggleLines } from './whatsappFormat'
 import { PriceForm } from './PriceTag'
 import { matchingGroups } from './styleTags'
+import { cn } from '../../../puniui/lib/utils'
 
 /** O que o formulário pode pedir ao editor: tirar um estilo, o preço que não cabe no título, trocar o texto. */
 export type DescriptionEditorHandle = {
@@ -716,7 +716,7 @@ function ChipEditor({
   }, [onClose, onScrollOutside])
 
   const removeButton = (
-    <button type="button" onClick={onRemove} className={buttonClassName('ghost', 'h-9 px-3 text-xs')}>
+    <button type="button" onClick={onRemove} className={cn(buttonVariants({ variant: 'ghost' }), 'h-9 px-3 text-xs')}>
       Remover
     </button>
   )
@@ -780,7 +780,7 @@ function ChipEditor({
                 type="button"
                 onClick={onUnlink}
                 title="Não é o local: tira o 📍 da linha e o texto fica como está"
-                className={buttonClassName('ghost', 'h-9 px-3 text-xs')}
+                className={cn(buttonVariants({ variant: 'ghost' }), 'h-9 px-3 text-xs')}
               >
                 Desvincular
               </button>
@@ -904,7 +904,7 @@ function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSav
       )}
       <div className="flex justify-end gap-2">
         {removeButton}
-        <button type="button" onClick={() => onSave(typed)} className={buttonClassName('primary', 'h-9 px-3 text-xs')}>
+        <button type="button" onClick={() => onSave(typed)} className={cn(buttonVariants(), 'h-9 px-3 text-xs')}>
           Salvar
         </button>
       </div>
@@ -945,7 +945,7 @@ function TextEditor({
       </label>
       <div className="flex justify-end gap-2">
         {removeButton}
-        <button type="button" onClick={() => onSave(value)} className={buttonClassName('primary', 'h-9 px-3 text-xs')}>
+        <button type="button" onClick={() => onSave(value)} className={cn(buttonVariants(), 'h-9 px-3 text-xs')}>
           Salvar
         </button>
       </div>

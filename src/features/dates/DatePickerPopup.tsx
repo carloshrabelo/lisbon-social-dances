@@ -1,5 +1,5 @@
 import { type RefObject, useEffect } from 'react'
-import { BottomSheet } from '../../components/ui/BottomSheet'
+import { BottomSheet } from '../../puniui/components/ui/bottom-sheet'
 import { useMediaQuery, XL_QUERY } from '../../hooks/useMediaQuery'
 import { useI18n } from '../../i18n/useI18n'
 import { agendaToday, type IsoDate } from '../../lib/dates'

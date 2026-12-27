@@ -1,4 +1,4 @@
-import { Skeleton } from '../../components/ui/Skeleton'
+import { Skeleton } from '../../puniui/components/ui/skeleton'
 import type { Venue } from '../../domain/event'
 import { distanceKm, formatDistance } from './distance'
 import { useGeocodedVenue } from './useGeocodedEvents'
@@ -12,7 +12,7 @@ export function EventDistance({ venue: original }: { venue?: Venue }) {
   // Só busca coordenadas de local desconhecido quando a distância vai aparecer.
   const venue = useGeocodedVenue(original, location.status === 'granted')
   if (venue?.lat === undefined || venue.lng === undefined) return null
-  if (location.status === 'pending') return <Skeleton rounded="rounded-full" className="h-4 w-12" />
+  if (location.status === 'pending') return <Skeleton className="h-4 w-12 rounded-full" />
   if (location.status !== 'granted') return null
 
   const km = distanceKm(location.coords, { lat: venue.lat, lng: venue.lng })

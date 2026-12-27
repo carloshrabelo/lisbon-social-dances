@@ -1,7 +1,8 @@
-import { ToggleChip } from '../../components/ui/Chip'
+import { ToggleChip } from '../../puniui/components/ui/chip'
 import { coveringUmbrella, type GenreFilterValue } from '../../domain/genreFilter'
 import type { Genre } from '../../domain/genres'
 import { track } from '../../analytics/track'
+import { genreChipProps } from '../../components/ui/genreColors'
 
 /**
  * Estilo de um conjunto no filtro. Com o conjunto marcado, aparece marcado e continua clicável:
@@ -20,7 +21,7 @@ export function MemberChip({
   return (
     <ToggleChip
       {...track('filters.genre', genre)}
-      genre={genre}
+      {...genreChipProps(genre)}
       pressed={!!coveringUmbrella(genre, selected) || selected.includes(genre)}
       onClick={() => onToggle(genre)}
     />

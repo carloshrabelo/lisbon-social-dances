@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { BellRingingIcon } from '@phosphor-icons/react'
 import { useMemo } from 'react'
-import { Button } from '../../components/ui/Button'
+import { Button } from '../../puniui/components/ui/button'
 import { type IsoDate, lisbonDate } from '../../lib/dates'
 import { eventsInfiniteQueryOptions, flattenEvents } from '../../api/queries'
 import type { Locale } from '../../i18n/locale'

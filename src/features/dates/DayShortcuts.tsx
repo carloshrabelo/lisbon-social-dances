@@ -4,9 +4,10 @@ import { addDays, agendaToday, type IsoDate, todayIso } from '../../lib/dates'
 import { useNow } from '../../hooks/useNow'
 import { formatShortDay } from '../events/format'
 import { useI18n } from '../../i18n/useI18n'
-import { TOOL, TOOL_ACTIVE, TOOL_IDLE } from '../../components/ui/buttonStyles'
 import { DatePickerPopup } from './DatePickerPopup'
 import { track } from '../../analytics/track'
+import { buttonVariants } from '../../puniui/components/ui/button'
+import { cn } from '../../puniui/lib/utils'
 
 type Props = {
   today: IsoDate
@@ -16,7 +17,11 @@ type Props = {
 
 // Mesmo estilo dos botões de ferramenta (calendário e filtro): borda de 2px e base de 4px que afunda.
 // flex-1 + shrink-0: ocupam a linha quando cabem; quando não cabem, a linha rola para o lado.
-const ITEM = `inline-flex h-11 flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 px-3 xl:px-1 text-sm font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${TOOL}`
+// Ativo (aria-pressed) ou com o calendário aberto (aria-expanded), o botão fica roxo.
+const ITEM = cn(
+  buttonVariants({ variant: 'tool' }),
+  'h-11 flex-1 shrink-0 gap-1.5 px-3 text-sm font-bold tracking-normal whitespace-nowrap normal-case xl:px-1',
+)
 
 const FADE = 16
 
@@ -100,7 +105,7 @@ export function DayShortcuts({ today, activeDay, onSelect }: Props) {
             type="button"
             aria-pressed={day === activeDay}
             onClick={() => onSelect(day)}
-            className={`${ITEM} ${day === activeDay ? TOOL_ACTIVE : TOOL_IDLE}`}
+            className={ITEM}
           >
             {label}
           </button>
@@ -114,7 +119,7 @@ export function DayShortcuts({ today, activeDay, onSelect }: Props) {
           // O nome acessível começa pelo texto visível (WCAG 2.5.3: quem usa comando de voz fala o que vê).
           aria-label={showDate ? `${formatShortDay(activeDay, locale)} (${t.dates.otherDate})` : undefined}
           onClick={() => setPickerOpen((open) => !open)}
-          className={`${ITEM} tabular-nums xl:col-span-full ${isCustom ? TOOL_ACTIVE : TOOL_IDLE}`}
+          className={cn(ITEM, 'tabular-nums xl:col-span-full')}
         >
           <CalendarDotsIcon className="size-5 shrink-0" aria-hidden="true" />
           {showDate ? formatShortDay(activeDay, locale) : t.dates.otherDate}

@@ -1,4 +1,4 @@
-import { Chip } from '../../components/ui/Chip'
+import { Chip } from '../../puniui/components/ui/chip'
 import type { DanceEvent } from '../../domain/event'
 import { useI18n } from '../../i18n/useI18n'
 import { useClassBefore } from './useClassBefore'
@@ -13,7 +13,7 @@ export function ClassChip({ event }: { event: DanceEvent }) {
   if (!hint) return null
   return (
     <span title={hint.snippet} className="rounded-xl outline-2 outline-offset-2 outline-amber-400 outline-dashed">
-      <Chip label={`🎓 ${t.event.classBefore}`} colors="bg-primary/10 text-primary-ink" />
+      <Chip colorClassName="bg-primary/10 text-primary-ink">{`🎓 ${t.event.classBefore}`}</Chip>
     </span>
   )
 }

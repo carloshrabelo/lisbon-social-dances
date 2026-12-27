@@ -1,12 +1,12 @@
 import { memo } from 'react'
 import { CalendarPlusIcon, ClockIcon, MapPinIcon, TicketIcon } from '@phosphor-icons/react'
-import { Card } from '../../components/ui/Card'
-import { Chip } from '../../components/ui/Chip'
+import { Card } from '../../puniui/components/ui/card'
+import { Chip } from '../../puniui/components/ui/chip'
 import { ClassChip } from './ClassChip'
 import { useClassBefore } from './useClassBefore'
-import { OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
-import { Skeleton } from '../../components/ui/Skeleton'
-import { Tooltip } from '../../components/ui/Tooltip'
+import { genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
+import { Skeleton } from '../../puniui/components/ui/skeleton'
+import { Tooltip } from '../../puniui/components/ui/tooltip'
 import type { DanceEvent } from '../../domain/event'
 import { visibleGenres } from '../../domain/genres'
 import { EventDistance } from '../location/EventDistance'
@@ -160,8 +160,8 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
         <div className="flex min-w-0 flex-1 flex-wrap gap-2">
           {event.status ? <EventStatusBadge status={event.status} /> : timing === 'ended' && <EventStatusBadge status="ended" />}
           {event.genres.length > 0
-            ? visibleGenres(event.genres).map((genre) => <Chip key={genre} genre={genre} />)
-            : event.rawTag && <Chip label={event.rawTag} colors={OTHER_COLOR_CLASSES} />}
+            ? visibleGenres(event.genres).map((genre) => <Chip key={genre} {...genreChipProps(genre)} />)
+            : event.rawTag && <Chip colorClassName={OTHER_COLOR_CLASSES}>{event.rawTag}</Chip>}
           {clampTitle && <ClassChip event={event} />}
         </div>
         <EventDistance venue={event.venue} />
@@ -179,7 +179,7 @@ export function EventCardSkeleton({ className = '' }: { className?: string }) {
     <Card data-card-skeleton className={`flex flex-col gap-3 ${className}`}>
       <div className="flex h-7 items-center justify-between gap-4">
         <Skeleton className="h-6 w-3/4" />
-        <Skeleton rounded="rounded-md" className="size-5 shrink-0" />
+        <Skeleton className="size-5 shrink-0 rounded-md" />
       </div>
       <div className="space-y-1.5">
         {/* A linha do local tem a altura da do card: a linha do texto (15px no celular, 14px a partir de sm) ou o ícone com mt-px. */}
@@ -194,14 +194,14 @@ export function EventCardSkeleton({ className = '' }: { className?: string }) {
           </div>
           <div className="flex items-center gap-2 text-muted-foreground">
             <TicketIcon className="size-5 shrink-0" aria-hidden="true" />
-            <Skeleton rounded="rounded-xl" className="h-7 w-16" />
+            <Skeleton className="h-7 w-16 rounded-xl" />
           </div>
         </div>
       </div>
       <div className="flex gap-2">
-        <Skeleton rounded="rounded-xl" className="h-7 w-16" />
-        <Skeleton rounded="rounded-xl" className="h-7 w-20" />
-        <Skeleton rounded="rounded-xl" className="h-7 w-14" />
+        <Skeleton className="h-7 w-16 rounded-xl" />
+        <Skeleton className="h-7 w-20 rounded-xl" />
+        <Skeleton className="h-7 w-14 rounded-xl" />
       </div>
     </Card>
   )

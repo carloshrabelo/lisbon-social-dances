@@ -1,10 +1,9 @@
 import { CaretRightIcon, MapPinIcon } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { Card } from '../../../components/ui/Card'
-import { Highlight } from '../../../components/ui/Highlight'
-import { Segmented } from '../../../components/ui/Segmented'
-import { buttonClassName } from '../../../components/ui/buttonStyles'
+import { Card } from '../../../puniui/components/ui/card'
+import { Highlight } from '../../../puniui/components/ui/highlight'
+import { Segmented } from '../../../puniui/components/ui/segmented'
 import { VENUE_DIRECTORY } from '../../../domain/venueDirectory'
 import { createSearch } from '../../../lib/search'
 import { charDiff, type DiffPart } from '../../../lib/text'
@@ -15,6 +14,8 @@ import { useCalendarPreference } from '../components/useCalendarPreference'
 import { matchesSources } from '../../../domain/eventLists'
 import { VenueDrawer } from './VenueDrawer'
 import { DUPLICATES, eventCount, mapsLink, MISSING, missingInfo, type Place, PLACE_BY_KEY, PLACES } from './venueData'
+import { buttonVariants } from '../../../puniui/components/ui/button'
+import { cn } from '../../../puniui/lib/utils'
 
 const ALL_SOURCES = PLACES.map((place) => place.sources)
 const code = 'rounded bg-muted px-1'
@@ -208,7 +209,11 @@ function DuplicateSide({
         </a>{' '}
         · {eventCount(location)} eventos
       </p>
-      <button type="button" onClick={() => onOpen(location)} className={buttonClassName('ghost', 'mt-auto h-10 self-start px-3 text-sm')}>
+      <button
+        type="button"
+        onClick={() => onOpen(location)}
+        className={cn(buttonVariants({ variant: 'ghost' }), 'mt-auto h-10 self-start px-3 text-sm')}
+      >
         Ver detalhes
       </button>
     </div>

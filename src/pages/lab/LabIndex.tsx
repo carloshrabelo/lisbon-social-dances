@@ -18,7 +18,7 @@ import {
 } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Card } from '../../components/ui/Card'
+import { Card } from '../../puniui/components/ui/card'
 import { FeatureFlagsPanel } from './FeatureFlagsPanel'
 import { type LabCount, useLabCounts } from './labCounts'
 import { LAB_SECTIONS, LAB_TOOLS, type LabSectionId, type LabToolPath } from './registry'

@@ -1,14 +1,14 @@
 import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
 import { useI18n } from '../i18n/useI18n'
 import { useTheme } from '../theme/useTheme'
-import { Segmented } from './ui/Segmented'
+import { TrackedSegmented } from './TrackedSegmented'
 
 /** Seletor Claro / Escuro / Sistema. */
 export default function ThemeToggle({ className = '' }: { className?: string }) {
   const { mode, setMode } = useTheme()
   const { t } = useI18n()
   return (
-    <Segmented
+    <TrackedSegmented
       label={t.info.theme}
       trackId="settings.theme"
       value={mode}

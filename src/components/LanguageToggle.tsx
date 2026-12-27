@@ -1,7 +1,7 @@
 import { TranslateIcon } from '@phosphor-icons/react'
 import { setLocaleMode, useLocaleState } from '../i18n/locale'
 import { useI18n } from '../i18n/useI18n'
-import { Segmented } from './ui/Segmented'
+import { TrackedSegmented } from './TrackedSegmented'
 
 /** Bandeira do idioma (pt-BR e en-US: as variantes dos textos do app), decorativa. */
 function Flag({ emoji }: { emoji: string }) {
@@ -17,7 +17,7 @@ export default function LanguageToggle({ className = '' }: { className?: string 
   const { mode } = useLocaleState()
   const { t } = useI18n()
   return (
-    <Segmented
+    <TrackedSegmented
       label={t.info.language}
       trackId="settings.language"
       value={mode}

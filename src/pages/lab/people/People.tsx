@@ -4,9 +4,9 @@ import { useDrawerParams } from '../components/useDrawerParams'
 import { SourceFilter } from '../components/SourceFilter'
 import { useCalendarPreference } from '../components/useCalendarPreference'
 import { matchesSources } from '../../../domain/eventLists'
-import { Card } from '../../../components/ui/Card'
-import { Chip } from '../../../components/ui/Chip'
-import { Highlight } from '../../../components/ui/Highlight'
+import { Card } from '../../../puniui/components/ui/card'
+import { Chip } from '../../../puniui/components/ui/chip'
+import { Highlight } from '../../../puniui/components/ui/highlight'
 import { isNamedKey, type PromoterEntry, rankedRoles, rolesOf } from '../../../domain/promoterDirectory'
 import { DIRECTORY, DUPLICATES, matchesNetworks, type NetworkOption } from './peopleData'
 import { NetworkMenu } from './NetworkMenu'
@@ -15,12 +15,14 @@ import type { Role } from '../../../domain/promoters'
 import { createSearch, hasMatch } from '../../../lib/search'
 import { BackToLab, BELOW_LAB_BAR } from '../components/BackToLab'
 import { PersonDrawer, SocialIcons, SocialLinks } from './PersonDrawer'
-import { buttonClassName } from '../../../components/ui/buttonStyles'
 import { charDiff, type DiffPart } from '../../../lib/text'
 import { isGenre } from '../../../domain/genres'
 import { Avatar } from './personParts'
 import { ROLE_GROUP_ORDER, ROLE_GROUP_TITLE } from './roleLabels'
 import { RoleTag } from './roles'
+import { buttonVariants } from '../../../puniui/components/ui/button'
+import { cn } from '../../../puniui/lib/utils'
+import { genreChipProps } from '../../../components/ui/genreColors'
 
 const BY_HANDLE = new Map(DIRECTORY)
 const ALL_SOURCES = DIRECTORY.map(([, entry]) => entry.sources)
@@ -264,7 +266,11 @@ function DuplicateSide({
         </div>
       </div>
       <SocialLinks entry={entry} />
-      <button type="button" onClick={() => onOpen(handle)} className={buttonClassName('ghost', 'mt-auto h-9 w-full text-xs')}>
+      <button
+        type="button"
+        onClick={() => onOpen(handle)}
+        className={cn(buttonVariants({ variant: 'ghost' }), 'mt-auto h-9 w-full text-xs')}
+      >
         Ver detalhes
       </button>
     </div>
@@ -328,7 +334,7 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
                   key={genre}
                   className={hasMatch(genre, query) ? 'rounded-xl ring-2 ring-amber-400 ring-offset-1 ring-offset-card' : ''}
                 >
-                  <Chip genre={genre} />
+                  <Chip {...genreChipProps(genre)} />
                 </span>
               ))}
             </div>

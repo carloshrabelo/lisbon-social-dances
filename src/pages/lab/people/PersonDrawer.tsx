@@ -1,4 +1,4 @@
-import { Chip } from '../../../components/ui/Chip'
+import { Chip } from '../../../puniui/components/ui/chip'
 import {
   eventsOf,
   isNamedKey,
@@ -16,6 +16,7 @@ import { SOCIAL } from './socials'
 import { DrawerSection, SideDrawer } from '../components/SideDrawer'
 import { StoredEvents } from '../components/StoredEvents'
 import { SourcesSection } from '../components/SourceFilter'
+import { genreChipProps } from '../../../components/ui/genreColors'
 
 /** Grafia antiga: "@perfil", ou o nome citado sem @ ("name:ornelas" → "ornelas (sem @)"). */
 const aliasLabel = (alias: string) => (isNamedKey(alias) ? `${alias.slice(5)} (sem @)` : `@${alias}`)
@@ -90,7 +91,9 @@ export function PersonDrawer({
       <DrawerSection title="Estilos">
         {entry.genres.length > 0 ? (
           <div className="flex flex-wrap gap-1">
-            {entry.genres.map((genre) => (isGenre(genre) ? <Chip key={genre} genre={genre} /> : <span key={genre}>{genre}</span>))}
+            {entry.genres.map((genre) =>
+              isGenre(genre) ? <Chip key={genre} {...genreChipProps(genre)} /> : <span key={genre}>{genre}</span>,
+            )}
           </div>
         ) : (
           <p className="text-sm text-muted-foreground">—</p>

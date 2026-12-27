@@ -3,16 +3,15 @@ import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { Logo } from '../../../components/Logo'
 import LanguageToggle from '../../../components/LanguageToggle'
 import ThemeToggle from '../../../components/ThemeToggle'
-import { Button, IconButton } from '../../../components/ui/Button'
-import { buttonClassName, TOOL, TOOL_ACTIVE, TOOL_IDLE } from '../../../components/ui/buttonStyles'
-import { Card } from '../../../components/ui/Card'
-import { Chip, ToggleChip } from '../../../components/ui/Chip'
-import { OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
-import { Highlight } from '../../../components/ui/Highlight'
-import { Segmented } from '../../../components/ui/Segmented'
-import { Skeleton } from '../../../components/ui/Skeleton'
-import { Switch } from '../../../components/ui/Switch'
-import { Tooltip } from '../../../components/ui/Tooltip'
+import { Button, buttonVariants, IconButton, iconButtonVariants } from '../../../puniui/components/ui/button'
+import { Card } from '../../../puniui/components/ui/card'
+import { Chip, ToggleChip } from '../../../puniui/components/ui/chip'
+import { genreChipProps, OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
+import { Highlight } from '../../../puniui/components/ui/highlight'
+import { Segmented } from '../../../puniui/components/ui/segmented'
+import { Skeleton } from '../../../puniui/components/ui/skeleton'
+import { Switch } from '../../../puniui/components/ui/switch'
+import { Tooltip } from '../../../puniui/components/ui/tooltip'
 import type { DanceEvent } from '../../../domain/event'
 import { GENRES } from '../../../domain/genres'
 import { EventCard, EventCardSkeleton } from '../../../features/events/EventCard'
@@ -28,6 +27,7 @@ import { DrawerSection } from '../components/SideDrawer'
 import { ToggleGroup } from '../components/ToggleGroup'
 import { useI18n } from '../../../i18n/useI18n'
 import { FEATURE_FLAG_SURFACE } from '../../../lib/featureFlags'
+import { cn } from '../../../puniui/lib/utils'
 
 // Cores do tema (variáveis de src/index.css): as duas paletas lado a lado, cada uma num trecho com a própria classe (light ou dark).
 const TOKENS = [
@@ -198,13 +198,15 @@ export default function UiKit() {
             <Button>Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="ghost">Ghost</Button>
-            <Button variant="internal">Internal (flag)</Button>
+            <Button color="warning" className="border-dashed">
+              Internal (flag)
+            </Button>
           </Story>
           <Story name="Desabilitado" code="<Button disabled>Disabled</Button>">
             <Button disabled>Disabled</Button>
           </Story>
-          <Story name="Link com cara de botão" code={"<a className={buttonClassName('secondary')}>"}>
-            <a href="#button" className={buttonClassName('secondary')}>
+          <Story name="Link com cara de botão" code={"<a className={buttonVariants({ variant: 'secondary' })}>"}>
+            <a href="#button" className={buttonVariants({ variant: 'secondary' })}>
               Link como botão
             </a>
           </Story>
@@ -213,7 +215,7 @@ export default function UiKit() {
         <Doc
           id="icon-button"
           name="IconButton"
-          path="components/ui/Button.tsx · buttonStyles.ts"
+          path="puniui/components/ui/button.tsx"
           description="Só ícone, 44 × 44, com o nome no label (lido e no tooltip nativo)."
         >
           <Story name="Variantes" code={'<IconButton label="Compartilhar" icon={<ShareNetworkIcon />} />'}>
@@ -221,17 +223,14 @@ export default function UiKit() {
             <IconButton label="Favorito" variant="secondary" icon={<HeartIcon className="size-5" />} />
             <IconButton label="Ajustes" variant="primary" icon={<GearIcon className="size-5" />} />
           </Story>
-          <Story name="Ferramenta (ao lado da faixa de dias)" code={'className={`${TOOL} ${TOOL_ACTIVE}`}'}>
-            <button
-              type="button"
-              className={`inline-flex size-14 items-center justify-center ${TOOL} ${TOOL_IDLE}`}
-              aria-label="Calendário"
-            >
+          <Story name="Ferramenta (ao lado da faixa de dias)" code={"className={iconButtonVariants({ variant: 'tool' })} aria-expanded"}>
+            <button type="button" className={cn(iconButtonVariants({ variant: 'tool' }), 'size-14')} aria-label="Calendário">
               <CalendarBlankIcon className="size-6" aria-hidden="true" />
             </button>
             <button
               type="button"
-              className={`inline-flex size-14 items-center justify-center ${TOOL} ${TOOL_ACTIVE}`}
+              aria-expanded
+              className={cn(iconButtonVariants({ variant: 'tool' }), 'size-14')}
               aria-label="Filtros (aberto)"
             >
               <FunnelIcon className="size-6" aria-hidden="true" />
@@ -242,27 +241,29 @@ export default function UiKit() {
         <Doc
           id="chip"
           name="Chip · ToggleChip"
-          path="components/ui/Chip.tsx · genreColors.ts"
+          path="puniui/components/ui/chip.tsx · components/ui/genreColors.ts"
           description="Estilos na cor de cada um. Chip só mostra (28 px); ToggleChip liga e desliga (32 px)."
         >
-          <Story name="Chip: estilos" code={'<Chip genre="Salsa" />'}>
+          <Story name="Chip: estilos" code={'<Chip {...genreChipProps("Salsa")} />'}>
             {GENRES.map((genre) => (
-              <Chip key={genre} genre={genre} />
+              <Chip key={genre} {...genreChipProps(genre)} />
             ))}
-            <Chip label="Fora da lista" colors={OTHER_COLOR_CLASSES} />
-            <Chip label="Neutro" />
+            <Chip colorClassName={OTHER_COLOR_CLASSES}>Fora da lista</Chip>
+            <Chip>Neutro</Chip>
           </Story>
-          <Story name="ToggleChip: filtro" code={'<ToggleChip genre="Salsa" pressed={on} onClick={toggle} />'}>
+          <Story name="ToggleChip: filtro" code={'<ToggleChip {...genreChipProps("Salsa")} pressed={on} onClick={toggle} />'}>
             {(['Salsa', 'Bachata', 'Kizomba'] as const).map((genre) => (
               <ToggleChip
                 key={genre}
-                genre={genre}
+                {...genreChipProps(genre)}
                 pressed={pressed.includes(genre)}
                 onClick={() => setPressed((list) => (list.includes(genre) ? list.filter((g) => g !== genre) : [...list, genre]))}
               />
             ))}
-            <ToggleChip label="Latinas" variant="group" pressed genre="Latinas" />
-            <ToggleChip label="Desabilitado" pressed={false} disabled />
+            <ToggleChip {...genreChipProps('Latinas')} variant="group" pressed />
+            <ToggleChip pressed={false} disabled>
+              Desabilitado
+            </ToggleChip>
           </Story>
         </Doc>
 
@@ -450,7 +451,7 @@ export default function UiKit() {
             <Card className="w-full max-w-sm space-y-2">
               <Skeleton className="h-6 w-2/3" />
               <Skeleton className="h-4 w-1/2" />
-              <Skeleton rounded="rounded-xl" className="h-7 w-20" />
+              <Skeleton className="h-7 w-20 rounded-xl" />
             </Card>
           </Story>
         </Doc>

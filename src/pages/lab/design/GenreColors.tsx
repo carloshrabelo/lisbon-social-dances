@@ -1,6 +1,6 @@
 import { WarningIcon } from '@phosphor-icons/react'
 import type { CSSProperties } from 'react'
-import { Card } from '../../../components/ui/Card'
+import { Card } from '../../../puniui/components/ui/card'
 import { BackToLab, BELOW_LAB_BAR } from '../components/BackToLab'
 import { autoFg, contrast, distance, hsl } from './colorMath'
 import { ALL_GENRES, FAMILIES, GOOGLE, type Palette, PALETTES, type Swatch } from './genrePalettes'

@@ -1,7 +1,8 @@
 import { FunnelIcon } from '@phosphor-icons/react'
-import { TOOL, TOOL_ACTIVE, TOOL_IDLE } from '../../components/ui/buttonStyles'
 import { useI18n } from '../../i18n/useI18n'
 import { track } from '../../analytics/track'
+import { iconButtonVariants } from '../../puniui/components/ui/button'
+import { cn } from '../../puniui/lib/utils'
 
 type Props = {
   open: boolean
@@ -26,9 +27,8 @@ export function GenreFilterButton({ open, onToggle, controls, activeCount }: Pro
       aria-label={label}
       title={label}
       onClick={onToggle}
-      className={`relative inline-flex size-14 shrink-0 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${TOOL} ${
-        open ? TOOL_ACTIVE : TOOL_IDLE
-      }`}
+      // Aberto (aria-expanded), o botão de ferramenta fica roxo.
+      className={cn(iconButtonVariants({ variant: 'tool' }), 'size-14')}
     >
       <FunnelIcon className="size-6" aria-hidden="true" />
       {activeCount > 0 && (

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createSearch, matchRanges } from './search'
+import { matchRanges } from '../puniui/lib/match-ranges'
+import { createSearch } from './search'
 
 type Item = { handle: string; name?: string; venues?: string[] }
 

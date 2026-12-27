@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
-import { Card } from '../../components/ui/Card'
-import { Switch } from '../../components/ui/Switch'
+import { Card } from '../../puniui/components/ui/card'
+import { Switch } from '../../puniui/components/ui/switch'
 import { FEATURE_FLAGS, type FeatureFlag, isFeatureEnabled, setFeatureEnabled } from '../../lib/featureFlags'
 
 /** Switches das feature flags (src/lib/featureFlags.ts), no topo do /lab. Valem só neste aparelho. */

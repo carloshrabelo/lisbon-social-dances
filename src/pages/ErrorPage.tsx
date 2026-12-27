@@ -1,6 +1,6 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router'
 import { WarningCircleIcon } from '@phosphor-icons/react'
-import { Button } from '../components/ui/Button'
+import { Button } from '../puniui/components/ui/button'
 import { useI18n } from '../i18n/useI18n'
 
 export default function ErrorPage() {

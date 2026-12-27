@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { CalendarDotsIcon } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { IconButton } from '../../components/ui/Button'
+import { IconButton } from '../../puniui/components/ui/button'
 import { WINDOW_DAYS } from '../../api/config'
 import { addDays, type IsoDate } from '../../lib/dates'
 import { eventsInfiniteQueryOptions } from '../../api/queries'

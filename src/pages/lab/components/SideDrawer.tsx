@@ -1,7 +1,7 @@
 import { XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
-import { IconButton } from '../../../components/ui/Button'
-import { useModalTransition } from '../../../components/ui/useModalTransition'
+import { IconButton } from '../../../puniui/components/ui/button'
+import { useModalTransition } from '../../../puniui/hooks/use-modal-transition'
 
 /**
  * Drawer que entra pela direita (detalhes de uma pessoa ou de um local no Lab). `heading` recebe o id do

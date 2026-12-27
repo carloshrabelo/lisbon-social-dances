@@ -1,5 +1,5 @@
 import { ArrowsClockwiseIcon, GpsFixIcon } from '@phosphor-icons/react'
-import { Button } from '../../components/ui/Button'
+import { Button } from '../../puniui/components/ui/button'
 import { requestLocation, useUserLocation } from './userLocation'
 import { useI18n } from '../../i18n/useI18n'
 import { track } from '../../analytics/track'

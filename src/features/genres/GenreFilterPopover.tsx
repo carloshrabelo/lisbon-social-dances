@@ -1,7 +1,7 @@
 import { FunnelXIcon, XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useRef } from 'react'
-import { ToggleChip } from '../../components/ui/Chip'
-import { OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
+import { ToggleChip } from '../../puniui/components/ui/chip'
+import { genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
 import { FILTER_VALUES, type GenreFilterValue, groupState, OTHER_GENRES, umbrellaState } from '../../domain/genreFilter'
 import { GENRE_GROUPS } from '../../domain/genres'
 import { useI18n } from '../../i18n/useI18n'
@@ -134,7 +134,9 @@ export function GenreFilterPopover({ id, onClose }: Props) {
                 <ToggleChip
                   key={value}
                   // "Outros" não é um gênero: cor própria (areia), fora das famílias.
-                  {...(value === OTHER_GENRES ? { label: genreLabel(value, t), colors: OTHER_COLOR_CLASSES } : { genre: value })}
+                  {...(value === OTHER_GENRES
+                    ? { children: genreLabel(value, t), colorClassName: OTHER_COLOR_CLASSES }
+                    : genreChipProps(value))}
                   {...track('filters.genre', value)}
                   pressed={selected.includes(value)}
                   onClick={() => toggle(value)}

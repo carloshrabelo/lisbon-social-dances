@@ -1,6 +1,6 @@
 import { CircleNotchIcon } from '@phosphor-icons/react'
-import { Card } from '../../components/ui/Card'
-import { Skeleton } from '../../components/ui/Skeleton'
+import { Card } from '../../puniui/components/ui/card'
+import { Skeleton } from '../../puniui/components/ui/skeleton'
 
 /** Barra de progresso da verificação de ortografia (textos × línguas já verificados). */
 export function SpellingProgress({ done, total }: { done: number; total: number }) {
@@ -85,7 +85,7 @@ export function ReviewCardSkeleton() {
         <Skeleton className="h-4 w-4/5" />
         <Skeleton className="h-4 w-2/3" />
       </div>
-      <Skeleton className="h-11 w-52" rounded="rounded-lg" />
+      <Skeleton className="h-11 w-52 rounded-lg" />
     </Card>
   )
 }

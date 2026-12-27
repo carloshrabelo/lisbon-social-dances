@@ -1,5 +1,5 @@
 import { ArrowSquareOutIcon } from '@phosphor-icons/react'
-import { Card } from '../../components/ui/Card'
+import { Card } from '../../puniui/components/ui/card'
 import { CALENDARS } from '../../domain/calendarSources'
 import type { DanceEvent } from '../../domain/event'
 import { when } from './review'

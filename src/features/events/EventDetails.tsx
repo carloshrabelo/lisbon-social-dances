@@ -12,10 +12,10 @@ import {
 } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { Chip } from '../../components/ui/Chip'
+import { Chip } from '../../puniui/components/ui/chip'
 import { ClassChip } from './ClassChip'
-import { OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
-import { Skeleton } from '../../components/ui/Skeleton'
+import { genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
+import { Skeleton } from '../../puniui/components/ui/skeleton'
 import { lisbonDate } from '../../lib/dates'
 import type { DanceEvent } from '../../domain/event'
 import { visibleGenres } from '../../domain/genres'
@@ -29,14 +29,14 @@ import { CalendarDownloadIcon } from '../../components/icons/CalendarDownloadIco
 import { NoPriceChips, PriceChips } from '../price/PriceChips'
 import { ShareButton } from './ShareButton'
 import { useI18n } from '../../i18n/useI18n'
-import { Button } from '../../components/ui/Button'
-import { buttonClassName } from '../../components/ui/buttonStyles'
+import { Button, buttonVariants } from '../../puniui/components/ui/button'
 import { slugify } from '../../domain/slug'
 import { eventUrl } from '../../seo/useDocumentHead'
 import { untrackEvent, useIsTracked, trackEvent } from '../tracking/trackedEvents'
 import { downloadIcs, googleCalendarUrl } from './calendarLinks'
 import { track } from '../../analytics/track'
 import { FEATURE_FLAG_SURFACE, isFeatureEnabled } from '../../lib/featureFlags'
+import { cn } from '../../puniui/lib/utils'
 
 /**
  * Conteúdo dos detalhes: usado no painel da coluna do mapa (`xl+`) e no drawer (abaixo de `xl`), que
@@ -78,8 +78,8 @@ export function EventDetails({
         <div className="flex flex-wrap gap-2">
           {event.status && <EventStatusBadge status={event.status} />}
           {event.genres.length > 0
-            ? visibleGenres(event.genres).map((genre) => <Chip key={genre} genre={genre} />)
-            : event.rawTag && <Chip label={event.rawTag} colors={OTHER_COLOR_CLASSES} />}
+            ? visibleGenres(event.genres).map((genre) => <Chip key={genre} {...genreChipProps(genre)} />)
+            : event.rawTag && <Chip colorClassName={OTHER_COLOR_CLASSES}>{event.rawTag}</Chip>}
           <ClassChip event={event} />
         </div>
       </div>
@@ -123,7 +123,7 @@ export function EventDetails({
               {...track('event.open-in-maps', event.slug)}
               href={directions.href}
               {...(directions.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className={buttonClassName('secondary', 'h-9 shrink-0 px-3 text-xs')}
+              className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 shrink-0 px-3 text-xs')}
             >
               <NavigationArrowIcon className="size-4" aria-hidden="true" />
               {t.event.openInMaps}
@@ -145,7 +145,7 @@ export function EventDetails({
           <Link
             {...track('event.edit', event.slug)}
             to={`/edit/${encodeURIComponent(event.id)}`}
-            className={buttonClassName('secondary', 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
+            className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
           >
             <PencilSimpleIcon className="size-4 shrink-0" aria-hidden="true" />
             {t.event.edit}
@@ -154,7 +154,7 @@ export function EventDetails({
             {...track('event.duplicate', event.slug)}
             to="/new"
             state={{ duplicateOf: event }}
-            className={buttonClassName('secondary', 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
+            className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
           >
             <CopyIcon className="size-4 shrink-0" aria-hidden="true" />
             {t.event.duplicate}
@@ -165,8 +165,8 @@ export function EventDetails({
               href={event.calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonClassName(
-                'secondary',
+              className={cn(
+                buttonVariants({ variant: 'secondary' }),
                 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap text-[#1a73e8]! dark:text-[#8ab4f8]!',
               )}
             >
@@ -251,7 +251,7 @@ function ActionsBar({ event }: { event: DanceEvent }) {
               trackEvent(event)
               setOpen(false)
             }}
-            className={buttonClassName('primary', 'w-full')}
+            className={cn(buttonVariants(), 'w-full')}
           >
             <CalendarPlusIcon className="size-5" aria-hidden="true" />
             {t.tracking.googleCalendar}
@@ -331,23 +331,23 @@ export function EventDetailsSkeleton() {
     <div aria-busy="true" className="flex flex-1 flex-col gap-4">
       <span className="sr-only">{t.event.loading}</span>
       <div className="flex gap-2">
-        <Skeleton rounded="rounded-xl" className="h-7 w-16" />
-        <Skeleton rounded="rounded-xl" className="h-7 w-20" />
+        <Skeleton className="h-7 w-16 rounded-xl" />
+        <Skeleton className="h-7 w-20 rounded-xl" />
       </div>
 
       <div className="space-y-2">
         <SkeletonRow lines={['w-32', 'w-24']} />
         <SkeletonRow lines={['w-3/4', 'w-1/2']} />
         <div className="flex gap-2">
-          <Skeleton rounded="rounded-full" className="size-5 shrink-0 self-center" />
-          <Skeleton rounded="rounded-xl" className="h-7 w-24" />
+          <Skeleton className="size-5 shrink-0 self-center rounded-full" />
+          <Skeleton className="h-7 w-24 rounded-xl" />
         </div>
       </div>
 
       {/* Divisor com "Abrir no mapa" (h-9), com o mesmo -mt-3/py-2 da linha real. */}
       <div className="-mt-3 flex items-center gap-3 py-2">
         <hr aria-hidden="true" className="h-0 flex-1 border-0 border-t-2 border-border" />
-        <Skeleton rounded="rounded-2xl" className="h-9 w-36" />
+        <Skeleton className="h-9 w-36 rounded-2xl" />
       </div>
 
       <div className="space-y-2">
@@ -359,8 +359,8 @@ export function EventDetailsSkeleton() {
 
       <div className="sticky bottom-0 -mx-4 mt-auto border-t-2 border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="flex gap-2">
-          <Skeleton rounded="rounded-2xl" className="h-11 flex-1" />
-          <Skeleton rounded="rounded-2xl" className="size-11" />
+          <Skeleton className="h-11 flex-1 rounded-2xl" />
+          <Skeleton className="size-11 rounded-2xl" />
         </div>
       </div>
     </div>
@@ -371,7 +371,7 @@ export function EventDetailsSkeleton() {
 function SkeletonRow({ lines }: { lines: [string, string] }) {
   return (
     <div className="flex gap-2">
-      <Skeleton rounded="rounded-full" className="size-5 shrink-0" />
+      <Skeleton className="size-5 shrink-0 rounded-full" />
       <div className="min-w-0 flex-1 space-y-1 py-0.5">
         {lines.map((width) => (
           <Skeleton key={width} className={`h-4 ${width}`} />

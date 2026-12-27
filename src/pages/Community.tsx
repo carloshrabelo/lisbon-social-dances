@@ -12,7 +12,7 @@ import {
   WhatsappLogoIcon,
 } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
-import { Card } from '../components/ui/Card'
+import { Card } from '../puniui/components/ui/card'
 import {
   type CommunityLink,
   googleCalendarUrl,
@@ -26,10 +26,11 @@ import {
   WHATSAPP_GROUPS,
 } from '../content/community'
 import { useI18n } from '../i18n/useI18n'
-import { buttonClassName } from '../components/ui/buttonStyles'
 import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
 import { track } from '../analytics/track'
 import { copyText } from '../lib/clipboard'
+import { buttonVariants } from '../puniui/components/ui/button'
+import { cn } from '../puniui/lib/utils'
 
 const LINK_ROW =
   'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
@@ -94,7 +95,7 @@ export default function Community() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${t.community.subscribeGoogle} (Android): ${name}`}
-                  className={buttonClassName('secondary', 'h-9 px-2 text-xs')}
+                  className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 px-2 text-xs')}
                 >
                   <AndroidLogoIcon className="size-4" aria-hidden="true" />
                   {t.community.subscribeGoogle}
@@ -103,7 +104,7 @@ export default function Community() {
                   {...track('community.subscribe-apple', id)}
                   href={webcalUrl(id)}
                   aria-label={`${t.community.subscribeApple}: ${name}`}
-                  className={buttonClassName('secondary', 'h-9 px-2 text-xs')}
+                  className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 px-2 text-xs')}
                 >
                   <AppleLogoIcon className="size-4" aria-hidden="true" />
                   {t.community.subscribeApple}
@@ -166,7 +167,7 @@ function CopyButton({ text, label, trackValue }: { text: string; label: string; 
           setTimeout(() => setCopied(false), 2000)
         })
       }
-      className={buttonClassName('ghost', 'h-9 px-2 text-xs')}
+      className={cn(buttonVariants({ variant: 'ghost' }), 'h-9 px-2 text-xs')}
     >
       {copied ? <CheckIcon className="size-4 text-primary-ink" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
       {copied ? t.community.copied : t.community.copyShort}

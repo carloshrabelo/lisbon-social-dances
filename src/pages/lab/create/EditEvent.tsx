@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router'
 import { fetchEventById } from '../../../api/googleCalendar'
-import { Card } from '../../../components/ui/Card'
+import { Card } from '../../../puniui/components/ui/card'
 import { toDanceEvent } from '../../../domain/event'
 import { BackToLab } from '../components/BackToLab'
 import { EventForm } from './NewEvent'

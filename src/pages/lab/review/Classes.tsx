@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Card } from '../../../components/ui/Card'
+import { Card } from '../../../puniui/components/ui/card'
 import { type ClassCertainty, classHint, type ClassHint } from '../../../domain/classes'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'

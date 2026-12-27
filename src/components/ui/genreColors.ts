@@ -1,4 +1,4 @@
-import type { Genre } from '../../domain/genres'
+import { GENRE_EMOJI, type Genre } from '../../domain/genres'
 
 /**
  * Cor de cada estilo: classes literais para o Tailwind encontrar no build (fundo + texto). Os valores
@@ -39,3 +39,8 @@ export function genreColorClasses(genre?: Genre): string {
 
 /** Cor do chip "Outros" no filtro (eventos sem estilo da lista): areia, fora das famílias. */
 export const OTHER_COLOR_CLASSES = 'bg-genre-other text-genre-other-fg'
+
+/** Props do Chip/ToggleChip da PuniUI para um estilo: bandeira do conjunto (decorativa), nome e cor do estilo. */
+export function genreChipProps(genre: Genre) {
+  return { icon: GENRE_EMOJI[genre], colorClassName: genreColorClasses(genre), children: genre }
+}

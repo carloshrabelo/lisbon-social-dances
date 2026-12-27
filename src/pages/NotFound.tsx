@@ -1,8 +1,8 @@
 import { CompassIcon } from '@phosphor-icons/react'
 import { Link } from 'react-router'
-import { buttonClassName } from '../components/ui/buttonStyles'
 import { useI18n } from '../i18n/useI18n'
 import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
+import { buttonVariants } from '../puniui/components/ui/button'
 
 export default function NotFound() {
   const { t } = useI18n()
@@ -13,10 +13,10 @@ export default function NotFound() {
       <h2 className="text-2xl font-bold">{t.routes.notFound}</h2>
       <p className="max-w-sm text-muted-foreground">{t.errors.notFoundHint}</p>
       <div className="flex flex-wrap justify-center gap-3">
-        <Link viewTransition to="/" className={buttonClassName('primary')}>
+        <Link viewTransition to="/" className={buttonVariants()}>
           {t.errors.backHome}
         </Link>
-        <Link viewTransition to="/community" className={buttonClassName('secondary')}>
+        <Link viewTransition to="/community" className={buttonVariants({ variant: 'secondary' })}>
           {t.nav.community}
         </Link>
       </div>

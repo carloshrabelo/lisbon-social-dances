@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Card } from '../../../components/ui/Card'
-import { Segmented } from '../../../components/ui/Segmented'
+import { Card } from '../../../puniui/components/ui/card'
+import { Segmented } from '../../../puniui/components/ui/segmented'
 import type { DanceEvent } from '../../../domain/event'
 import type { Genre } from '../../../domain/genres'
 import { EventCard } from '../../../features/events/EventCard'

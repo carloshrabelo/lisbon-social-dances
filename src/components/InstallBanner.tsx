@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { useI18n } from '../i18n/useI18n'
 import { dismissInstallBanner, promptInstall, useInstallBanner, useInstallRequested } from '../pwa/installPrompt'
-import { Button } from './ui/Button'
+import { Button } from '../puniui/components/ui/button'
 import { track } from '../analytics/track'
 import { isAcucarPalette } from '../theme/palette'
 

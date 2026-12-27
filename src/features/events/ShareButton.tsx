@@ -1,6 +1,6 @@
 import { CheckIcon, ShareFatIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
-import { Button } from '../../components/ui/Button'
+import { Button } from '../../puniui/components/ui/button'
 import type { DanceEvent } from '../../domain/event'
 import { useI18n } from '../../i18n/useI18n'
 import { eventUrl } from '../../seo/useDocumentHead'

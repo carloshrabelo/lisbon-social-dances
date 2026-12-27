@@ -95,7 +95,7 @@ describe('renderGenrePage / renderStaticPage', () => {
   it('página de estilo: h1, introdução, só os eventos do estilo e links para os outros estilos', () => {
     const html = renderGenrePage(template, samba, [event, salsa], site, 'pt')
     expect(html).toContain('<title>Dançar samba em Lisboa: festas, práticas e festivais — Lisbon Dance</title>')
-    expect(html).toContain('<h1 class="text-2xl font-semibold">Dançar samba em Lisboa</h1>')
+    expect(html).toContain('<h1 data-seo-shown class="text-2xl font-semibold">Dançar samba em Lisboa</h1>')
     expect(html).toContain(`<link rel="canonical" href="${site}samba/" />`)
     expect(html).toContain(`<a href="${site}event/${event.slug}/">`)
     expect(html).not.toContain('Noite de salsa')
@@ -106,7 +106,7 @@ describe('renderGenrePage / renderStaticPage', () => {
   it('em inglês, com links em inglês; sem evento, o aviso', () => {
     const html = renderGenrePage(template, genrePageBySlug('zouk')!, [], site, 'en')
     expect(html).toContain('<html lang="en-US">')
-    expect(html).toContain('<h1 class="text-2xl font-semibold">Zouk in Lisbon</h1>')
+    expect(html).toContain('<h1 data-seo-shown class="text-2xl font-semibold">Zouk in Lisbon</h1>')
     expect(html).toContain(`<link rel="alternate" hreflang="pt-BR" href="${site}zouk/" />`)
     expect(html).toContain(`<a href="${site}en/bachata/">Bachata in Lisbon</a>`)
     expect(html).toContain('No events of this style in the coming days.')

@@ -80,12 +80,19 @@ export function renderEventPage(template: string, event: DanceEvent, siteUrl: st
 }
 
 /** Agenda: próximos eventos como links (o buscador chega às páginas de cada um) e a lista dos estilos. */
+/**
+ * Marca o que o app já mostra na tela (o nome no header, o <h1> e a introdução da página de estilo): com o retrato
+ * do app no HTML (scripts/snapshot.ts), esses trechos saem do bloco para leitores de tela e buscadores, que fica só
+ * com a lista de eventos e os links dos estilos.
+ */
+const SHOWN = 'data-seo-shown'
+
 export function renderHomePage(template: string, events: readonly DanceEvent[], siteUrl: string, lang: PageLang = 'pt'): string {
   const t = MESSAGES[LOCALE_OF[lang]]
   const upcoming = events.slice(0, LIST_SIZE)
   const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
-  <h1 class="text-2xl font-semibold">${APP_FULL_NAME}</h1>
-  <p>${escapeHtml(t.seo.homeDescription)}</p>
+  <h1 ${SHOWN} class="text-2xl font-semibold">${APP_FULL_NAME}</h1>
+  <p ${SHOWN}>${escapeHtml(t.seo.homeDescription)}</p>
 ${eventList(upcoming, siteUrl, lang)}
 ${stylesNav(siteUrl, lang)}
 </main>`
@@ -104,9 +111,9 @@ export function renderGenrePage(
   const { heading, intro } = genrePageTexts(lang, page.slug)
   const upcoming = events.filter((event) => matchesGenres(event.genres, [page.filter])).slice(0, LIST_SIZE)
   const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
-  <p><a href="${pageUrl(siteUrl, '', lang)}">${APP_FULL_NAME}</a></p>
-  <h1 class="text-2xl font-semibold">${escapeHtml(heading)}</h1>
-  <p>${escapeHtml(intro)}</p>
+  <p ${SHOWN}><a href="${pageUrl(siteUrl, '', lang)}">${APP_FULL_NAME}</a></p>
+  <h1 ${SHOWN} class="text-2xl font-semibold">${escapeHtml(heading)}</h1>
+  <p ${SHOWN}>${escapeHtml(intro)}</p>
   <h2 class="text-lg font-semibold">${escapeHtml(t.seo.upcoming)}</h2>
 ${upcoming.length > 0 ? eventList(upcoming, siteUrl, lang) : `  <p>${escapeHtml(t.seo.noUpcoming)}</p>`}
 ${stylesNav(siteUrl, lang, page.slug)}
@@ -132,9 +139,9 @@ export function renderStaticPage(template: string, path: StaticPagePath, siteUrl
   const { title, description, heading } = STATIC_PAGES[path](MESSAGES[LOCALE_OF[lang]])
   const head: PageHead = { title, description, canonical: pageUrl(siteUrl, path, lang), alternates: alternatesOf(siteUrl, path), lang }
   const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
-  <p><a href="${pageUrl(siteUrl, '', lang)}">${APP_FULL_NAME}</a></p>
-  <h1 class="text-2xl font-semibold">${escapeHtml(heading)}</h1>
-  <p>${escapeHtml(description)}</p>
+  <p ${SHOWN}><a href="${pageUrl(siteUrl, '', lang)}">${APP_FULL_NAME}</a></p>
+  <h1 ${SHOWN} class="text-2xl font-semibold">${escapeHtml(heading)}</h1>
+  <p ${SHOWN}>${escapeHtml(description)}</p>
 ${stylesNav(siteUrl, lang)}
 </main>`
   return withBody(withHead(template, head, { noindex: path === 'schools/' }), body)

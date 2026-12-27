@@ -1,5 +1,7 @@
 import type { FieldIssue } from './review'
 import { Select } from '../../puniui/components/ui/select'
+import { TrackArea } from '../../components/TrackArea'
+import { track } from '../../analytics/track'
 
 /** Opção "Não corrigir" (o Select da PuniUI não tem valor vazio escolhível). */
 const NO_FIX = '__nao-corrigir__'
@@ -40,20 +42,22 @@ export function IssueRow({
       </span>
       <span aria-hidden="true">→</span>
       {issue.suggestions.length > 1 || issue.kind === 'spelling' ? (
-        <Select
-          label={`Correção de ${issue.word}`}
-          hideLabel
-          size="small"
-          value={value ?? NO_FIX}
-          onChange={(next) => onChange(next === NO_FIX ? null : next)}
-          options={[
-            ...issue.suggestions.map((suggestion) => ({ value: suggestion, label: `${prefix}${suggestion}` })),
-            { value: NO_FIX, label: 'Não corrigir' },
-          ]}
-          searchLabel="Buscar"
-          noOptionsText="Nenhuma sugestão"
-          className="w-auto min-w-40"
-        />
+        <TrackArea id="review.fix">
+          <Select
+            label={`Correção de ${issue.word}`}
+            hideLabel
+            size="small"
+            value={value ?? NO_FIX}
+            onChange={(next) => onChange(next === NO_FIX ? null : next)}
+            options={[
+              ...issue.suggestions.map((suggestion) => ({ value: suggestion, label: `${prefix}${suggestion}` })),
+              { value: NO_FIX, label: 'Não corrigir' },
+            ]}
+            searchLabel="Buscar"
+            noOptionsText="Nenhuma sugestão"
+            className="w-auto min-w-40"
+          />
+        </TrackArea>
       ) : (
         <span className="font-medium">
           {prefix}
@@ -61,7 +65,12 @@ export function IssueRow({
         </span>
       )}
       {onIgnore && (
-        <button type="button" onClick={onIgnore} className="cursor-pointer text-xs text-muted-foreground hover:underline">
+        <button
+          {...track('review.ignore')}
+          type="button"
+          onClick={onIgnore}
+          className="cursor-pointer text-xs text-muted-foreground hover:underline"
+        >
           Ignorar “{issue.word}” sempre
         </button>
       )}

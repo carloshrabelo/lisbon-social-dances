@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from 'react'
 import { useDismiss } from '../components/useDismiss'
 import { COUNTS, type NetworkOption, OPTIONS } from './peopleData'
 import { SOCIAL } from './socials'
+import { track } from '../../../analytics/track'
 
 /** Botão "Redes" ao lado do ordenar: abre a lista de redes com a contagem de cada uma, várias marcadas ao mesmo tempo. */
 export function NetworkMenu({ selected, onChange }: { selected: readonly NetworkOption[]; onChange: (next: NetworkOption[]) => void }) {
@@ -24,6 +25,7 @@ export function NetworkMenu({ selected, onChange }: { selected: readonly Network
   return (
     <div ref={box} className="relative rounded-2xl border-2 border-b-4 border-border bg-card p-1">
       <button
+        {...track('people.networks')}
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -51,6 +53,7 @@ export function NetworkMenu({ selected, onChange }: { selected: readonly Network
             return (
               <button
                 key={option}
+                {...track('people.network', option)}
                 type="button"
                 role="menuitemcheckbox"
                 aria-checked={checked}
@@ -68,6 +71,7 @@ export function NetworkMenu({ selected, onChange }: { selected: readonly Network
           })}
           {selected.length > 0 && (
             <button
+              {...track('people.networks-clear')}
               type="button"
               role="menuitem"
               onClick={() => onChange([])}

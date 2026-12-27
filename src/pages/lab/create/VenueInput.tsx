@@ -1,6 +1,7 @@
 import { MapPinIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, useId, useState } from 'react'
 import { KNOWN_VENUES, searchVenues } from './venueSearch'
+import { track } from '../../../analytics/track'
 
 type Props = {
   /** Id do campo (para o <label>). */
@@ -85,6 +86,7 @@ export function VenueInput({ id, value, onChange, describedBy }: Props) {
           {options.map((venue, index) => (
             <li
               key={venue}
+              {...track('new.venue-option')}
               id={`${listId}-${index}`}
               role="option"
               aria-selected={index === active}

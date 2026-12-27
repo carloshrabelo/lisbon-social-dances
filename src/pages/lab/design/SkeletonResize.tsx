@@ -4,7 +4,6 @@ import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { flushSync } from 'react-dom'
 import { Button } from '../../../puniui/components/ui/button'
 import { Card } from '../../../puniui/components/ui/card'
-import { Segmented } from '../../../puniui/components/ui/segmented'
 import { Switch } from '../../../puniui/components/ui/switch'
 import { shiftMockEvents } from '../../../api/mockDates'
 import { itemsInWindow } from '../../../api/eventsCache'
@@ -13,6 +12,9 @@ import type { GCalEvent } from '../../../domain/gcal'
 import { addDays, lisbonMidnight, todayIso } from '../../../lib/dates'
 import { EventCard, EventCardSkeleton } from '../../../features/events/EventCard'
 import { Select } from '../../../puniui/components/ui/select'
+import { TrackedSegmented } from '../../../components/TrackedSegmented'
+import { track } from '../../../analytics/track'
+import { TrackArea } from '../../../components/TrackArea'
 
 // Protótipo: o skeleton do card fica na tela e se ajusta ao tamanho do conteúdo que chega, em vez de
 // ser trocado de uma vez. Três cards de alturas diferentes chegam juntos, depois de um carregamento.
@@ -140,7 +142,8 @@ export default function SkeletonResize() {
         {!supportsViewTransitions && ' Este navegador não tem View Transitions: essa opção troca direto.'}
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        <Segmented
+        <TrackedSegmented
+          trackId="design.option"
           label="Como o skeleton vira o card"
           className="flex flex-1"
           options={[
@@ -152,6 +155,7 @@ export default function SkeletonResize() {
           onChange={setTechnique}
         />
         <Button
+          {...track('design.replay')}
           variant="secondary"
           onClick={() => setRun((value) => value + 1)}
           startIcon={<ArrowCounterClockwiseIcon className="size-5" aria-hidden="true" />}
@@ -160,15 +164,18 @@ export default function SkeletonResize() {
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Select
-          label="Curva da animação"
-          hideLabel
-          value={easingId}
-          onChange={setEasingId}
-          className="w-auto min-w-56"
-          options={EASINGS.map((item) => ({ value: item.id, label: `Curva: ${item.label}` }))}
-        />
-        <Segmented
+        <TrackArea id="design.option" value="easing">
+          <Select
+            label="Curva da animação"
+            hideLabel
+            value={easingId}
+            onChange={setEasingId}
+            className="w-auto min-w-56"
+            options={EASINGS.map((item) => ({ value: item.id, label: `Curva: ${item.label}` }))}
+          />
+        </TrackArea>
+        <TrackedSegmented
+          trackId="design.option"
           label="Duração"
           options={DURATIONS.map((value) => ({ value: String(value), label: `${value}ms` }))}
           value={String(duration)}
@@ -176,10 +183,14 @@ export default function SkeletonResize() {
         />
       </div>
       <details className="text-sm">
-        <summary className="cursor-pointer font-semibold">CSS da animação</summary>
+        <summary {...track('design.option', 'css')} className="cursor-pointer font-semibold">
+          CSS da animação
+        </summary>
         <pre className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 text-xs">{techniqueCss(technique, easing, duration)}</pre>
       </details>
-      <Switch checked={slow} onChange={setSlow} label={`Câmera lenta (${SLOW_FACTOR}x mais devagar)`} />
+      <TrackArea id="design.option" value="slow">
+        <Switch checked={slow} onChange={setSlow} label={`Câmera lenta (${SLOW_FACTOR}x mais devagar)`} />
+      </TrackArea>
 
       {query.isError ? (
         <Card>Não deu para carregar o mock.</Card>

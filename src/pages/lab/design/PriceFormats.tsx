@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { Card } from '../../../puniui/components/ui/card'
-import { Segmented } from '../../../puniui/components/ui/segmented'
 import type { DanceEvent } from '../../../domain/event'
 import type { Genre } from '../../../domain/genres'
 import { EventCard } from '../../../features/events/EventCard'
@@ -13,6 +12,8 @@ import { PRICE_CHIP_VARIANTS } from './chipVariants'
 import { PRICE_FORMATS, type PriceFormatId } from './formatOptions'
 import { PriceFormat } from './PriceFormat'
 import { Select } from '../../../puniui/components/ui/select'
+import { TrackedSegmented } from '../../../components/TrackedSegmented'
+import { TrackArea } from '../../../components/TrackArea'
 
 /** Preços com qualificação por valor (sócios, alunos, bebida, porta, horário…), para as variações de chips. */
 const CHIP_SAMPLES = [
@@ -142,7 +143,8 @@ export default function PriceFormats() {
           lida do texto do calendário sem descartar nada (src/domain/price/labeledPrice.ts). Evento sem preço mostra “Ver descrição |
           Consultar organizador”.
         </p>
-        <Segmented
+        <TrackedSegmented
+          trackId="design.option"
           label="Idioma"
           options={[
             { value: 'pt-BR', label: 'Português' },
@@ -160,22 +162,24 @@ export default function PriceFormats() {
           separador em texto no lugar real.
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <Select
-            label="Formato do preço no card"
-            hideLabel
-            value={display}
-            onChange={setDisplay}
-            searchLabel="Buscar formato"
-            noOptionsText="Nenhum formato"
-            className="w-auto min-w-64"
-            options={[
-              ...PRICE_CHIP_VARIANTS.map((item) => ({
-                value: `chip:${item.id}` as DisplayId,
-                label: `Chips · ${item.label}${item.id === 'auto' ? ' (app)' : ''}`,
-              })),
-              ...PRICE_FORMATS.map((item) => ({ value: `text:${item.id}` as DisplayId, label: `Texto · ${item.label}` })),
-            ]}
-          />
+          <TrackArea id="design.option" value="price-display">
+            <Select
+              label="Formato do preço no card"
+              hideLabel
+              value={display}
+              onChange={setDisplay}
+              searchLabel="Buscar formato"
+              noOptionsText="Nenhum formato"
+              className="w-auto min-w-64"
+              options={[
+                ...PRICE_CHIP_VARIANTS.map((item) => ({
+                  value: `chip:${item.id}` as DisplayId,
+                  label: `Chips · ${item.label}${item.id === 'auto' ? ' (app)' : ''}`,
+                })),
+                ...PRICE_FORMATS.map((item) => ({ value: `text:${item.id}` as DisplayId, label: `Texto · ${item.label}` })),
+              ]}
+            />
+          </TrackArea>
           <span className="text-sm text-muted-foreground">{displayHint}</span>
         </div>
         <LocaleOverride value={locale}>
@@ -194,7 +198,8 @@ export default function PriceFormats() {
         <p className="text-sm text-muted-foreground">
           A coluna “Rótulo no chip + grupo” é a usada no app; as outras ficam para comparar (src/features/price/PriceChips.tsx).
         </p>
-        <Segmented
+        <TrackedSegmented
+          trackId="design.option"
           label="Preços"
           className="flex w-full max-w-md"
           options={[

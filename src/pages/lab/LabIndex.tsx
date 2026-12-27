@@ -22,6 +22,7 @@ import { Card } from '../../puniui/components/ui/card'
 import { FeatureFlagsPanel } from './FeatureFlagsPanel'
 import { type LabCount, useLabCounts } from './labCounts'
 import { LAB_SECTIONS, LAB_TOOLS, type LabSectionId, type LabToolPath } from './registry'
+import { track } from '../../analytics/track'
 
 /** Ícone do card de cada ferramenta (fora do registry para não pôr os ícones no bundle das rotas). */
 const ICONS: Record<LabToolPath, Icon> = {
@@ -117,6 +118,7 @@ function ToolCard({ path, title, description, counts }: { path: LabToolPath; tit
         <div className="min-w-0 flex-1 space-y-1">
           <h3 className="font-semibold">
             <Link
+              {...track('lab.tool', path)}
               to={path}
               className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-primary"
             >
@@ -150,7 +152,7 @@ function CountText({ count }: { count: LabCount }) {
   )
   const color = pending ? 'text-amber-700 dark:text-amber-300' : 'text-muted-foreground'
   return count.to ? (
-    <Link to={count.to} className={`relative z-10 underline-offset-2 hover:underline ${color}`}>
+    <Link {...track('lab.tool', count.to)} to={count.to} className={`relative z-10 underline-offset-2 hover:underline ${color}`}>
       {text}
     </Link>
   ) : (

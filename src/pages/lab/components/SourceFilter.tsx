@@ -2,6 +2,8 @@ import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../../../domai
 import { CalendarBar } from './CalendarBar'
 import { DrawerSection } from './SideDrawer'
 import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
+import { TrackArea } from '../../../components/TrackArea'
+import { textOf } from '../../../lib/trackLabels'
 
 /** Nome curto de cada calendário nos filtros. */
 const SHORT: Record<CalendarSource, string> = { pasdedeux: 'Pas de Deux', tangolx: 'Tango', tradicionais: 'Tradicionais' }
@@ -23,21 +25,26 @@ export function SourceFilter({
 }) {
   return (
     <CalendarBar count={selected.length}>
-      <ToggleGroup
-        label="Calendários"
-        hideLabel
-        framed={false}
-        className="[&_button]:px-2 [&_button]:whitespace-nowrap sm:[&_button]:px-3"
-        options={CALENDAR_SOURCES.map((source) => ({
-          value: source,
-          label: `${SHORT[source]} (${all.filter((sources) => sources?.includes(source)).length})`,
-        }))}
-        selected={selected}
-        onChange={onChange}
-      />
+      <TrackArea id="lab.calendars" selector="button" value={sourceOfLabel}>
+        <ToggleGroup
+          label="Calendários"
+          hideLabel
+          framed={false}
+          className="[&_button]:px-2 [&_button]:whitespace-nowrap sm:[&_button]:px-3"
+          options={CALENDAR_SOURCES.map((source) => ({
+            value: source,
+            label: `${SHORT[source]} (${all.filter((sources) => sources?.includes(source)).length})`,
+          }))}
+          selected={selected}
+          onChange={onChange}
+        />
+      </TrackArea>
     </CalendarBar>
   )
 }
+
+/** O calendário de um botão do filtro, pelo começo do rótulo ("Pas de Deux (12)"). */
+const sourceOfLabel = (element: HTMLElement) => CALENDAR_SOURCES.find((source) => textOf(element).startsWith(SHORT[source]))
 
 /** No drawer: em que calendários aparece e quem cuida de cada um. */
 export function SourcesSection({ sources }: { sources: readonly CalendarSource[] | undefined }) {

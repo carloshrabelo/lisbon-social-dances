@@ -7,6 +7,7 @@ import { Skeleton } from '../../../puniui/components/ui/skeleton'
 import { useModalTransition } from '../../../puniui/hooks/use-modal-transition'
 import { type DanceEvent, toDanceEvent } from '../../../domain/event'
 import { EventDetails, EventDetailsSkeleton } from '../../../features/events/EventDetails'
+import { track } from '../../../analytics/track'
 
 /**
  * Segundo drawer, por cima do da pessoa: os detalhes de um evento dela. Com o evento já carregado (período
@@ -53,6 +54,7 @@ export function EventDrawer({ id, loaded, onClose }: { id: string; loaded?: Danc
       <div className="flex h-full flex-col overflow-y-auto border-l-2 border-border bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-xl">
         <header className="sticky top-0 z-10 flex min-h-14 items-center gap-2 border-b-2 border-border bg-header px-2 py-1 text-header-fg">
           <IconButton
+            {...track('lab.details-close')}
             label="Voltar"
             icon={<CaretLeftIcon className="size-6" aria-hidden="true" weight="bold" />}
             onClick={requestClose}

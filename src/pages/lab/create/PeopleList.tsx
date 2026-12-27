@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { ROLE_GROUP_ORDER, ROLE_GROUP_TITLE, ROLE_LABEL } from '../people/roleLabels'
 import { PERSON_PREFIXES, type PersonPrefix } from './personPrefix'
 import type { Person } from './mentions'
+import { track } from '../../../analytics/track'
 
 /** Rola só a lista (não a página) para o item ficar à vista, abaixo do título fixo do grupo. */
 function keepInView(item: HTMLElement | null) {
@@ -58,6 +59,7 @@ export function PeopleList({
           {members.map(({ person, index }) => (
             <div
               key={person.handle}
+              {...track('new.person-option')}
               id={`${id}-${index}`}
               ref={index === active ? keepInView : undefined}
               role="option"
@@ -109,6 +111,7 @@ export function PrefixPicker({
       {PERSON_PREFIXES.filter((prefix) => !inline || !prefix.lineStart).map((prefix) => (
         <button
           key={prefix.id}
+          {...track('new.person-prefix', prefix.id)}
           type="button"
           role="radio"
           aria-checked={prefix.id === value.id}

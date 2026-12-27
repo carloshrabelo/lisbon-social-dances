@@ -3,9 +3,10 @@ import type { IconWeight } from '@phosphor-icons/react'
 import { createContext, createElement, type ReactNode, use, useState } from 'react'
 import { Button } from '../../../puniui/components/ui/button'
 import { Card } from '../../../puniui/components/ui/card'
-import { Segmented } from '../../../puniui/components/ui/segmented'
 import { currentIndex, type Group, type GroupId, GROUPS, type IconComponent, SECTIONS } from './iconGroups'
 import { copyText } from '../../../lib/clipboard'
+import { TrackedSegmented } from '../../../components/TrackedSegmented'
+import { track } from '../../../analytics/track'
 
 /** Peso dos ícones do Phosphor na página (o escolhido foi o Duotone). */
 const WeightContext = createContext<IconWeight>('duotone')
@@ -76,6 +77,7 @@ export default function Icons() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold">Prévia</h2>
                 <Button
+                  {...track('design.copy', 'icons')}
                   onClick={() => void copy()}
                   startIcon={
                     copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />
@@ -84,7 +86,7 @@ export default function Icons() {
                   {copied ? 'Copiado' : 'Copiar escolha'}
                 </Button>
               </div>
-              <Segmented label="Peso" options={WEIGHTS} value={weight} onChange={setWeight} />
+              <TrackedSegmented trackId="design.option" label="Peso" options={WEIGHTS} value={weight} onChange={setWeight} />
               <Sample icon={(id) => chosen(id).icon} />
             </Card>
           </aside>
@@ -277,6 +279,7 @@ function IconChoices({
     <Card className="p-0">
       <h4>
         <button
+          {...track('design.section')}
           type="button"
           aria-expanded={open}
           aria-controls={id}
@@ -303,6 +306,7 @@ function IconChoices({
             return (
               <button
                 key={option.name}
+                {...track('design.icon', option.name)}
                 type="button"
                 aria-pressed={index === value}
                 onClick={() => onChange(index)}

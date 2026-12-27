@@ -47,6 +47,7 @@ import { type InlineFormat, type LineFormat, MARKER, toggleInline, toggleLines }
 import { PriceForm } from './PriceTag'
 import { matchingGroups } from './styleTags'
 import { cn } from '../../../puniui/lib/utils'
+import { track } from '../../../analytics/track'
 
 /** O que o formulário pode pedir ao editor: tirar um estilo, o preço que não cabe no título, trocar o texto. */
 export type DescriptionEditorHandle = {
@@ -717,7 +718,12 @@ function ChipEditor({
   }, [onClose, onScrollOutside])
 
   const removeButton = (
-    <button type="button" onClick={onRemove} className={cn(buttonVariants({ variant: 'ghost' }), 'h-9 px-3 text-xs')}>
+    <button
+      {...track('new.chip-remove')}
+      type="button"
+      onClick={onRemove}
+      className={cn(buttonVariants({ variant: 'ghost' }), 'h-9 px-3 text-xs')}
+    >
       Remover
     </button>
   )
@@ -758,7 +764,12 @@ function ChipEditor({
       {fullscreen && (
         <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 border-b-2 border-border bg-card px-4 py-1">
           <h2 className="flex-1 text-lg font-bold">Editar {kind}</h2>
-          <IconButton label="Fechar" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={onClose} />
+          <IconButton
+            {...track('new.chip-close')}
+            label="Fechar"
+            icon={<XIcon className="size-5" aria-hidden="true" />}
+            onClick={onClose}
+          />
         </div>
       )}
       {editing.kind === 'profile' || editing.kind === 'person' ? (
@@ -778,6 +789,7 @@ function ChipEditor({
           removeButton={
             <>
               <button
+                {...track('new.venue-unlink')}
                 type="button"
                 onClick={onUnlink}
                 title="Não é o local: tira o 📍 da linha e o texto fica como está"
@@ -888,6 +900,7 @@ function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSav
           {options.map((venue, index) => (
             <li
               key={venue}
+              {...track('new.venue-option')}
               id={`${listId}-${index}`}
               role="option"
               aria-selected={index === active}
@@ -905,7 +918,12 @@ function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSav
       )}
       <div className="flex justify-end gap-2">
         {removeButton}
-        <button type="button" onClick={() => onSave(typed)} className={cn(buttonVariants(), 'h-9 px-3 text-xs')}>
+        <button
+          {...track('new.chip-save')}
+          type="button"
+          onClick={() => onSave(typed)}
+          className={cn(buttonVariants(), 'h-9 px-3 text-xs')}
+        >
           Salvar
         </button>
       </div>
@@ -946,7 +964,12 @@ function TextEditor({
       </label>
       <div className="flex justify-end gap-2">
         {removeButton}
-        <button type="button" onClick={() => onSave(value)} className={cn(buttonVariants(), 'h-9 px-3 text-xs')}>
+        <button
+          {...track('new.chip-save')}
+          type="button"
+          onClick={() => onSave(value)}
+          className={cn(buttonVariants(), 'h-9 px-3 text-xs')}
+        >
           Salvar
         </button>
       </div>

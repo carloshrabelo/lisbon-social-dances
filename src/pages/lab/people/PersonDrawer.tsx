@@ -17,6 +17,7 @@ import { DrawerSection, SideDrawer } from '../components/SideDrawer'
 import { StoredEvents } from '../components/StoredEvents'
 import { SourcesSection } from '../components/SourceFilter'
 import { genreChipProps } from '../../../components/ui/genreColors'
+import { track } from '../../../analytics/track'
 
 /** Grafia antiga: "@perfil", ou o nome citado sem @ ("name:ornelas" → "ornelas (sem @)"). */
 const aliasLabel = (alias: string) => (isNamedKey(alias) ? `${alias.slice(5)} (sem @)` : `@${alias}`)
@@ -168,6 +169,7 @@ export function SocialLinks({ entry }: { entry: PromoterEntry }) {
       {SOCIAL_KINDS.filter((kind) => entry.socials[kind]).map((kind) => (
         <li key={kind}>
           <a
+            {...track('people.social', kind)}
             href={entry.socials[kind]}
             target="_blank"
             rel="noreferrer"

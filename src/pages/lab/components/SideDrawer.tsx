@@ -2,6 +2,7 @@ import { XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { IconButton } from '../../../puniui/components/ui/button'
 import { useModalTransition } from '../../../puniui/hooks/use-modal-transition'
+import { track } from '../../../analytics/track'
 
 /**
  * Drawer que entra pela direita (detalhes de uma pessoa ou de um local no Lab). `heading` recebe o id do
@@ -47,7 +48,12 @@ export function SideDrawer({
         <header className="sticky top-0 z-10 flex items-start gap-3 border-b-2 border-border bg-card p-4">
           {aside}
           <div className="min-w-0 flex-1 space-y-1 pt-1">{heading(headingId)}</div>
-          <IconButton label="Fechar" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={requestClose} />
+          <IconButton
+            {...track('lab.details-close')}
+            label="Fechar"
+            icon={<XIcon className="size-5" aria-hidden="true" />}
+            onClick={requestClose}
+          />
         </header>
         <div className="space-y-5 p-4">{children}</div>
       </div>

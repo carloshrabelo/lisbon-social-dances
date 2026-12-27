@@ -56,6 +56,7 @@ import { Tooltip } from '../../../puniui/components/ui/tooltip'
 import { cn } from '../../../puniui/lib/utils'
 import { InfoLine } from '../components/EventDetailsAside'
 import { DrawerSection } from '../components/SideDrawer'
+import { track } from '../../../analytics/track'
 
 /** Documentação da PuniUI (Storybook publicado). */
 const PUNIUI_DOCS = 'https://carloshrabelo.dev/puniui/'
@@ -160,7 +161,13 @@ export default function UiKit() {
           <h2 className="font-display text-3xl font-semibold">UI Kit</h2>
           <p className="text-muted-foreground">
             Os componentes vêm da{' '}
-            <a href={PUNIUI_DOCS} target="_blank" rel="noopener noreferrer" className="font-bold text-primary-ink hover:underline">
+            <a
+              {...track('design.docs', 'puniui')}
+              href={PUNIUI_DOCS}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-primary-ink hover:underline"
+            >
               PuniUI
             </a>
             , copiados sem alterações em <code className="text-sm">src/puniui</code> (ver{' '}
@@ -181,6 +188,7 @@ export default function UiKit() {
                 {items.map(({ id, name }) => (
                   <li key={id}>
                     <a
+                      {...track('design.section', id)}
                       href={`#${id}`}
                       className="block rounded-lg px-2 py-1 font-semibold text-foreground hover:bg-muted hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-primary"
                     >
@@ -907,6 +915,7 @@ function Doc({
           </h3>
           {docs && (
             <a
+              {...track('design.docs', id)}
               href={docsUrl(docs)}
               target="_blank"
               rel="noopener noreferrer"
@@ -933,7 +942,11 @@ function Story({ name, code, children }: { name: string; code?: string; children
   return (
     <figure className="rounded-2xl border-2 border-border bg-card">
       <figcaption className="border-b-2 border-border px-4 py-2 text-xs font-bold text-muted-foreground">{name}</figcaption>
-      <div className="flex flex-wrap items-center gap-3 bg-background last:rounded-b-[14px] [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6">
+      {/* Exemplos de componentes, não ações do app: fora do rastreamento (o teste de rastreamento pula data-track-skip). */}
+      <div
+        data-track-skip=""
+        className="flex flex-wrap items-center gap-3 bg-background last:rounded-b-[14px] [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6"
+      >
         {children}
       </div>
       {code && (

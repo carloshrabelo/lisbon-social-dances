@@ -7,6 +7,7 @@ import { eventPath } from '../events/useSelectedEvent'
 import { IssueRow } from './IssueRow'
 import { corrected, type FieldIssue, type Reviewed, type ValueOf, when } from './review'
 import { copyText } from '../../lib/clipboard'
+import { track } from '../../analytics/track'
 
 const LINK = 'font-medium text-primary-ink hover:underline'
 
@@ -56,7 +57,7 @@ export function ReviewCard({ group, issues, chosenValue, onChoose, onIgnore }: P
     <Card className="space-y-3">
       <div className="space-y-1">
         <h3 className="font-semibold">
-          <Link to={eventPath(first.slug)} className="hover:underline">
+          <Link {...track('lab.event-page', first.slug)} to={eventPath(first.slug)} className="hover:underline">
             {first.title}
           </Link>
         </h3>
@@ -64,6 +65,7 @@ export function ReviewCard({ group, issues, chosenValue, onChoose, onIgnore }: P
           {group.events.map((event) => (
             <li key={event.id}>
               <a
+                {...track('lab.event-google', event.slug)}
                 href={event.calendarUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -97,13 +99,13 @@ export function ReviewCard({ group, issues, chosenValue, onChoose, onIgnore }: P
 
       <div className="flex flex-wrap gap-2">
         {fixed.title?.changed && (
-          <Button variant="secondary" onClick={() => void copyField('title')}>
+          <Button {...track('review.copy-title', first.slug)} variant="secondary" onClick={() => void copyField('title')}>
             {icon('title')}
             Copiar título corrigido
           </Button>
         )}
         {fixed.description?.changed && (
-          <Button variant="secondary" onClick={() => void copyField('description')}>
+          <Button {...track('review.copy-description', first.slug)} variant="secondary" onClick={() => void copyField('description')}>
             {icon('description')}
             Copiar descrição corrigida
           </Button>
@@ -111,7 +113,9 @@ export function ReviewCard({ group, issues, chosenValue, onChoose, onIgnore }: P
       </div>
       {fixed.description?.changed && (
         <details className="text-sm">
-          <summary className="cursor-pointer text-muted-foreground">Ver descrição corrigida</summary>
+          <summary {...track('review.show-description', first.slug)} className="cursor-pointer text-muted-foreground">
+            Ver descrição corrigida
+          </summary>
           <p className="mt-2 rounded-lg bg-muted p-3 whitespace-pre-line">{fixed.description.text}</p>
         </details>
       )}

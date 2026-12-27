@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { Card } from '../../../puniui/components/ui/card'
-import { Segmented } from '../../../puniui/components/ui/segmented'
 import { lisbonDate } from '../../../lib/dates'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
@@ -9,6 +8,8 @@ import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
 import { useReviewSources } from './reviewSources'
+import { track } from '../../../analytics/track'
+import { TrackedSegmented } from '../../../components/TrackedSegmented'
 
 type Row = { event: DanceEvent; summary: string; hint?: string }
 
@@ -66,7 +67,8 @@ export default function NoPrice() {
               `${events.length} eventos · ${rows.length} sem preço · ${withHint} com valor na descrição`
             )}
           </p>
-          <Segmented
+          <TrackedSegmented
+            trackId="lab.filter"
             soft
             className="[&_[role=radio]]:flex-auto"
             label="Mostrar"
@@ -112,6 +114,7 @@ export default function NoPrice() {
                       <td className="px-4 py-2 break-words">
                         {/* A linha inteira abre os detalhes (o botão se estica sobre ela). */}
                         <button
+                          {...track('lab.event-select', event.slug)}
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelectedId(isSelected ? null : event.id)}

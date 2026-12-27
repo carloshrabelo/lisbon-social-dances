@@ -40,6 +40,8 @@ import { DatePicker } from '../../../puniui/components/ui/date/date-picker'
 import { Select } from '../../../puniui/components/ui/select'
 import { TimeField } from '../../../puniui/components/ui/time-field'
 import { formatShortDate } from '../../../puniui/lib/dates'
+import { track } from '../../../analytics/track'
+import { TrackArea } from '../../../components/TrackArea'
 
 const STORAGE_KEY = 'lab.newEvent.draft'
 /** Calendário escolhido, guardado à parte do rascunho: vale para os próximos eventos (e depois de "Limpar"). */
@@ -266,6 +268,7 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
                       {DESCRIPTION_SAMPLES.map((sample) => (
                         <button
                           key={sample.name}
+                          {...track('new.sample', sample.name)}
                           type="button"
                           title={sample.text}
                           onClick={() => applySample(sample.text)}
@@ -293,13 +296,14 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
                           Preenchido pela descrição:{' '}
                           <b className="text-foreground">{filled.keys.map((key) => FIELD_LABEL[key]).join(', ')}</b>.
                         </span>
-                        <button type="button" onClick={undoFill} className={LINK_BUTTON}>
+                        <button {...track('new.undo-fill')} type="button" onClick={undoFill} className={LINK_BUTTON}>
                           <ArrowCounterClockwiseIcon className="size-3.5" aria-hidden="true" />
                           Desfazer
                         </button>
                       </>
                     ) : null}
                     <button
+                      {...track('new.fill')}
                       type="button"
                       disabled={!draft.description.trim()}
                       onClick={() => fillFrom(draft.description, true)}
@@ -356,52 +360,66 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <DatePicker
-              label="Data"
-              required
-              trigger="button"
-              value={draft.date || null}
-              onChange={(value) => set('date', value)}
-              locale="pt-BR"
-              dateFormat={formatShortDate}
-              calendarButtonLabel="Escolher data"
-              invalidDateMessage="Data inválida."
-              previousMonthLabel="Mês anterior"
-              nextMonthLabel="Próximo mês"
-            />
-            <TimeField
-              label="Início"
-              required={!draft.allDay}
-              disabled={draft.allDay}
-              value={draft.startTime || null}
-              onChange={(value) => set('startTime', value ?? '')}
-              locale="pt-BR"
-              {...TIME_TEXTS}
-            />
-            <TimeField
-              label="Fim"
-              helperText={!draft.allDay && draft.endTime && draft.endTime <= draft.startTime ? 'Termina no dia seguinte.' : undefined}
-              disabled={draft.allDay}
-              value={draft.endTime || null}
-              onChange={(value) => set('endTime', value ?? '')}
-              locale="pt-BR"
-              {...TIME_TEXTS}
-            />
+            <TrackArea id="new.date">
+              <DatePicker
+                label="Data"
+                required
+                trigger="button"
+                value={draft.date || null}
+                onChange={(value) => set('date', value)}
+                locale="pt-BR"
+                dateFormat={formatShortDate}
+                calendarButtonLabel="Escolher data"
+                invalidDateMessage="Data inválida."
+                previousMonthLabel="Mês anterior"
+                nextMonthLabel="Próximo mês"
+              />
+            </TrackArea>
+            <TrackArea id="new.start-time">
+              <TimeField
+                label="Início"
+                required={!draft.allDay}
+                disabled={draft.allDay}
+                value={draft.startTime || null}
+                onChange={(value) => set('startTime', value ?? '')}
+                locale="pt-BR"
+                {...TIME_TEXTS}
+              />
+            </TrackArea>
+            <TrackArea id="new.end-time">
+              <TimeField
+                label="Fim"
+                helperText={!draft.allDay && draft.endTime && draft.endTime <= draft.startTime ? 'Termina no dia seguinte.' : undefined}
+                disabled={draft.allDay}
+                value={draft.endTime || null}
+                onChange={(value) => set('endTime', value ?? '')}
+                locale="pt-BR"
+                {...TIME_TEXTS}
+              />
+            </TrackArea>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Checkbox label="Dia inteiro" checked={draft.allDay} onChange={(checked) => set('allDay', checked)} className="min-h-11" />
-            <Select
-              label="Situação"
-              value={draft.status || CONFIRMED}
-              onChange={(value) => set('status', value === CONFIRMED ? '' : value)}
-              size="small"
-              className="w-auto min-w-40"
-              options={[
-                { value: CONFIRMED, label: 'Confirmado' },
-                { value: 'cancelled', label: 'Cancelado' },
-                { value: 'postponed', label: 'Adiado' },
-              ]}
+            <Checkbox
+              {...track('new.all-day')}
+              label="Dia inteiro"
+              checked={draft.allDay}
+              onChange={(checked) => set('allDay', checked)}
+              className="min-h-11"
             />
+            <TrackArea id="new.status">
+              <Select
+                label="Situação"
+                value={draft.status || CONFIRMED}
+                onChange={(value) => set('status', value === CONFIRMED ? '' : value)}
+                size="small"
+                className="w-auto min-w-40"
+                options={[
+                  { value: CONFIRMED, label: 'Confirmado' },
+                  { value: 'cancelled', label: 'Cancelado' },
+                  { value: 'postponed', label: 'Adiado' },
+                ]}
+              />
+            </TrackArea>
           </div>
 
           <Field
@@ -417,24 +435,26 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
             {(id) => <VenueInput id={id} value={draft.location} onChange={(value) => set('location', value)} />}
           </Field>
 
-          <Select
-            label="Calendário"
-            helperText={
-              edit
-                ? 'O calendário onde o evento está: para mudar, use "Mudar para…" no Google Agenda.'
-                : 'Pré-seleciona o calendário no Google Agenda (só para quem pode editá-lo).'
-            }
-            disabled={!!edit}
-            value={draft.calendar || MY_CALENDAR}
-            onChange={(value) => set('calendar', value === MY_CALENDAR ? '' : value)}
-            options={[
-              { value: MY_CALENDAR, label: 'O meu (padrão)' },
-              ...CALENDAR_SOURCES.map((source) => ({
-                value: source,
-                label: `${CALENDARS[source].label} (${CALENDARS[source].calendarId})`,
-              })),
-            ]}
-          />
+          <TrackArea id="new.calendar">
+            <Select
+              label="Calendário"
+              helperText={
+                edit
+                  ? 'O calendário onde o evento está: para mudar, use "Mudar para…" no Google Agenda.'
+                  : 'Pré-seleciona o calendário no Google Agenda (só para quem pode editá-lo).'
+              }
+              disabled={!!edit}
+              value={draft.calendar || MY_CALENDAR}
+              onChange={(value) => set('calendar', value === MY_CALENDAR ? '' : value)}
+              options={[
+                { value: MY_CALENDAR, label: 'O meu (padrão)' },
+                ...CALENDAR_SOURCES.map((source) => ({
+                  value: source,
+                  label: `${CALENDARS[source].label} (${CALENDARS[source].calendarId})`,
+                })),
+              ]}
+            />
+          </TrackArea>
 
           {/* Limpar à esquerda; à direita, Copiar tudo e a ação principal (Criar no Google Agenda) por último. Sem
               espaço numa linha, o que quebra fica à direita (justify-end). Presa embaixo enquanto o formulário rola:
@@ -443,6 +463,7 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
           {/* No celular, só os ícones (o texto fica para o leitor de tela e no title): tudo numa linha. */}
           <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex justify-end gap-2 rounded-b-2xl border-t border-border bg-card p-4 sm:flex-wrap xl:bottom-0">
             <Button
+              {...track('new.clear')}
               variant="ghost"
               onClick={clear}
               className="mr-auto"
@@ -458,6 +479,7 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
               <span className="max-sm:sr-only">{edit ? 'Desfazer alterações' : 'Limpar'}</span>
             </Button>
             <Button
+              {...track('new.copy-all')}
               variant="secondary"
               onClick={() => void copyAll()}
               title={copied ? 'Copiado!' : 'Copiar tudo'}
@@ -466,6 +488,7 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
               <span className="max-sm:sr-only">{copied ? 'Copiado!' : 'Copiar tudo'}</span>
             </Button>
             <Button
+              {...track('new.submit')}
               type="submit"
               disabled={!canSubmit}
               title={edit ? 'Copia a descrição e abre o evento no Google Agenda' : 'Criar no Google Agenda'}
@@ -522,6 +545,7 @@ function CopyTitle({ text }: { text: string }) {
   const [copied, setCopied] = useState(false)
   return (
     <button
+      {...track('new.copy-title')}
       type="button"
       disabled={!text}
       onClick={() =>

@@ -11,6 +11,9 @@ import { lisbonDate } from '../../../lib/dates'
 import { htmlToText } from '../../../lib/text'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
 import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
+import { track } from '../../../analytics/track'
+import { TrackArea } from '../../../components/TrackArea'
+import { byLabel } from '../../../lib/trackLabels'
 
 type Kind = 'missing' | 'description' | 'unknown'
 type Row = { event: DanceEvent; kind: Kind; summary: string; hint?: string }
@@ -31,6 +34,8 @@ const KIND_LABEL: Record<Kind, string> = {
   description: 'Local da descrição',
   unknown: 'Sem coordenadas',
 }
+
+const KIND_OPTIONS = (Object.keys(KIND_LABEL) as Kind[]).map((value) => ({ value, label: KIND_LABEL[value] }))
 
 const mapsSearch = (text: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(text)}`
 const osmPin = (lat: number, lng: number) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`
@@ -101,7 +106,13 @@ export default function NoVenue() {
         <span className="block">{location}</span>
         <span className="block text-xs text-muted-foreground">
           {venue?.lat !== undefined && venue.lng !== undefined ? (
-            <a href={osmPin(venue.lat, venue.lng)} target="_blank" rel="noreferrer" className="text-primary-ink hover:underline">
+            <a
+              {...track('review.open-osm', row.event.slug)}
+              href={osmPin(venue.lat, venue.lng)}
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary-ink hover:underline"
+            >
               {saved ? 'No venues.json: ver o pino' : 'Busca automática: ver o pino'}
             </a>
           ) : geocoded.pending > 0 ? (
@@ -110,7 +121,13 @@ export default function NoVenue() {
             'Busca automática: não achou'
           )}
           {' · '}
-          <a href={mapsSearch(location)} target="_blank" rel="noreferrer" className="text-primary-ink hover:underline">
+          <a
+            {...track('review.search-maps', row.event.slug)}
+            href={mapsSearch(location)}
+            target="_blank"
+            rel="noreferrer"
+            className="text-primary-ink hover:underline"
+          >
             Google Maps
           </a>
         </span>
@@ -144,19 +161,17 @@ export default function NoVenue() {
             )}
           </p>
           {/* Vários ao mesmo tempo, no visual do Segmented (como o "Verificar" da aba Texto). */}
-          <ToggleGroup
-            label="Mostrar"
-            hideLabel
-            className="w-max max-w-full"
-            options={[
-              { value: 'missing', label: KIND_LABEL.missing },
-              { value: 'description', label: KIND_LABEL.description },
-              { value: 'unknown', label: KIND_LABEL.unknown },
-            ]}
-            selected={kinds}
-            onChange={setKinds}
-            allLabel="Todos"
-          />
+          <TrackArea id="lab.filter" selector="button" value={byLabel(KIND_OPTIONS, { Todos: 'all' })}>
+            <ToggleGroup
+              label="Mostrar"
+              hideLabel
+              className="w-max max-w-full"
+              options={KIND_OPTIONS}
+              selected={kinds}
+              onChange={setKinds}
+              allLabel="Todos"
+            />
+          </TrackArea>
         </Card>
 
         {query.isLoading ? (
@@ -194,6 +209,7 @@ export default function NoVenue() {
                         {/* A linha inteira abre os detalhes (o botão se estica sobre ela); os links da
                             coluna de local ficam por cima (relative z-[1]). */}
                         <button
+                          {...track('lab.event-select', event.slug)}
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelectedId(isSelected ? null : event.id)}

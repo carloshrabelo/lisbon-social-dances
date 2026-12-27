@@ -8,6 +8,7 @@ import { priceRows } from './priceRows'
 import { DateRangeField } from '../../../features/range/DateRangeField'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { copyText } from '../../../lib/clipboard'
+import { track } from '../../../analytics/track'
 
 /**
  * Sugestões de texto para evento sem preço identificado; o app usa o grupo "Ver descrição | Consultar
@@ -70,10 +71,20 @@ export default function Prices() {
               : `${query.data.length} eventos · ${withPrice} com preço · ${rows.length} preços distintos · ${untranslated} sem tradução`}
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" disabled={rows.length === 0} onClick={() => void copy('list', asList())}>
+          <Button
+            {...track('prices.copy', 'list')}
+            variant="secondary"
+            disabled={rows.length === 0}
+            onClick={() => void copy('list', asList())}
+          >
             {copied === 'list' ? 'Copiado!' : 'Copiar lista'}
           </Button>
-          <Button variant="secondary" disabled={rows.length === 0} onClick={() => void copy('json', asJson())}>
+          <Button
+            {...track('prices.copy', 'json')}
+            variant="secondary"
+            disabled={rows.length === 0}
+            onClick={() => void copy('json', asJson())}
+          >
             {copied === 'json' ? 'Copiado!' : 'Copiar JSON (dicionário)'}
           </Button>
         </div>
@@ -143,7 +154,7 @@ function NoPriceTerms({ total, withPrice }: { total?: number; withPrice: number 
         <h2 className="text-lg font-semibold">Sem preço identificado</h2>
         <p className="text-sm text-muted-foreground">
           {total === undefined ? 'Carregando…' : `${total - withPrice} eventos do período sem preço no título nem na descrição`} (lista em{' '}
-          <Link to="/review/no-price" className="font-medium text-primary-ink hover:underline">
+          <Link {...track('lab.tool', '/review/no-price')} to="/review/no-price" className="font-medium text-primary-ink hover:underline">
             /review/no-price
           </Link>
           ). O app mostra o primeiro (o grupo); as outras sugestões ficam para comparar:

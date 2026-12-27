@@ -1,6 +1,7 @@
 import { CalendarBlankIcon, CaretDownIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { readJson, writeJson } from '../../../lib/storage'
+import { track } from '../../../analytics/track'
 
 /** Chave no localStorage: oculta numa página, oculta nas outras (Revisão, Locais, Pessoas). */
 const KEY = 'lab:calendar-bar-hidden'
@@ -22,6 +23,7 @@ export function CalendarBar({ count, children }: { count: number; children: Reac
     return (
       <div className="pointer-events-none sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 h-0 xl:bottom-6">
         <button
+          {...track('lab.calendars', 'show')}
           type="button"
           onClick={() => toggle(false)}
           aria-label={`Mostrar calendários (${count} marcados)`}
@@ -43,6 +45,7 @@ export function CalendarBar({ count, children }: { count: number; children: Reac
     <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 -mb-4 flex items-center gap-2 border-t border-border bg-card/95 px-4 py-2 backdrop-blur md:-mx-6 md:px-6 xl:bottom-0 xl:-mx-8 xl:-mb-8 xl:px-8">
       <div className="min-w-0 flex-1">{children}</div>
       <button
+        {...track('lab.calendars', 'hide')}
         type="button"
         onClick={() => toggle(true)}
         aria-label="Ocultar calendários"

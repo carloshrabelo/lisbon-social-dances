@@ -38,7 +38,8 @@ function resolve(mode: ThemeMode): 'light' | 'dark' {
 
 function apply(mode: ThemeMode) {
   const theme = resolve(mode)
-  document.documentElement.dataset.theme = theme
+  // Classe `dark` no <html>, como na PuniUI (src/index.css).
+  document.documentElement.classList.toggle('dark', theme === 'dark')
   // Cor da barra do navegador/PWA: a do header (`--header`), na paleta atual (src/theme/palette.ts; mesmos valores no
   // script inline do index.html e no manifest em vite.config.ts).
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor(theme))

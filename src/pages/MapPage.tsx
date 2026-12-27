@@ -154,7 +154,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
   return (
     // Ocupa a tela entre o header e a barra inferior.
     <div className="fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] bottom-[calc(4rem+env(safe-area-inset-bottom))] flex flex-col">
-      <div className="bg-bg px-4 py-2 md:px-6">
+      <div className="bg-background px-4 py-2 md:px-6">
         <WeekStrip
           startDate={startDate}
           activeDay={day}
@@ -185,8 +185,8 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
         )}
       </div>
 
-      <section aria-label={t.map.label} className="relative isolate min-h-0 flex-1 bg-genre-neutral">
-        <Suspense fallback={<div aria-hidden="true" className="h-full w-full animate-pulse bg-genre-neutral" />}>
+      <section aria-label={t.map.label} className="relative isolate min-h-0 flex-1 bg-neutral">
+        <Suspense fallback={<div aria-hidden="true" className="h-full w-full animate-pulse bg-neutral" />}>
           <EventsMap
             events={mapEvents}
             onOpenEvent={showCard}
@@ -202,7 +202,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
           <p
             aria-hidden="true"
             style={{ bottom: carouselHeight + 4 }}
-            className="absolute left-4 z-[1000] rounded-xl border-2 border-border bg-surface px-2 py-0.5 text-xs font-bold tabular-nums md:left-6"
+            className="absolute left-4 z-[1000] rounded-xl border-2 border-border bg-card px-2 py-0.5 text-xs font-bold tabular-nums md:left-6"
           >
             {Math.max(1, events.findIndex((event) => event.slug === active) + 1)} / {events.length}
           </p>
@@ -224,14 +224,14 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
           {events.length === 0 ? (
             <li>
               {isError ? (
-                <Card role="alert" className="flex flex-col items-center gap-2 text-center text-sm text-fg-muted">
+                <Card role="alert" className="flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
                   {t.feed.loadError}
                   <Button variant="secondary" onClick={() => void refetch()}>
                     {t.feed.retry}
                   </Button>
                 </Card>
               ) : (
-                <Card role="status" className="text-center text-sm text-fg-muted">
+                <Card role="status" className="text-center text-sm text-muted-foreground">
                   {isPending ? t.map.loading : t.map.none}
                 </Card>
               )}
@@ -244,7 +244,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
                   key={event.id}
                   data-slug={event.slug}
                   className={`grid snap-center rounded-2xl transition-opacity ${
-                    event.slug === active ? 'ring-2 ring-brand' : 'opacity-85'
+                    event.slug === active ? 'ring-2 ring-primary' : 'opacity-85'
                   }`}
                 >
                   <EventCard event={event} onOpen={openEvent} clampTitle />

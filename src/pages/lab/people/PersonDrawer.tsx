@@ -52,8 +52,8 @@ export function PersonDrawer({
           <h2 id={id} tabIndex={-1} className="text-xl leading-tight font-bold break-words outline-none">
             {named ? entry.name : (entry.name ?? `@${handle}`)}
           </h2>
-          <p className="text-sm text-fg-muted">{named ? 'Citado só pelo nome, sem @' : entry.name ? `@${handle}` : ''}</p>
-          {entry.djName && <p className="text-sm text-fg-muted">Como DJ: {entry.djName}</p>}
+          <p className="text-sm text-muted-foreground">{named ? 'Citado só pelo nome, sem @' : entry.name ? `@${handle}` : ''}</p>
+          {entry.djName && <p className="text-sm text-muted-foreground">Como DJ: {entry.djName}</p>}
           <div className="flex flex-wrap gap-1">
             {rankedRoles(entry).map((role) => (
               <RoleTag key={role} role={role} />
@@ -68,9 +68,9 @@ export function PersonDrawer({
         {socials.length > 0 ? (
           <SocialLinks entry={entry} />
         ) : (
-          <p className="text-sm text-fg-muted">
-            Nenhuma rede. Para ligar a um perfil, ponha <code className="rounded bg-surface-muted px-1">"{handle}"</code> em{' '}
-            <code className="rounded bg-surface-muted px-1">aliases</code> do perfil no promoters.json.
+          <p className="text-sm text-muted-foreground">
+            Nenhuma rede. Para ligar a um perfil, ponha <code className="rounded bg-muted px-1">"{handle}"</code> em{' '}
+            <code className="rounded bg-muted px-1">aliases</code> do perfil no promoters.json.
           </p>
         )}
       </DrawerSection>
@@ -93,7 +93,7 @@ export function PersonDrawer({
             {entry.genres.map((genre) => (isGenre(genre) ? <Chip key={genre} genre={genre} /> : <span key={genre}>{genre}</span>))}
           </div>
         ) : (
-          <p className="text-sm text-fg-muted">—</p>
+          <p className="text-sm text-muted-foreground">—</p>
         )}
       </DrawerSection>
 
@@ -105,7 +105,7 @@ export function PersonDrawer({
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-fg-muted">—</p>
+          <p className="text-sm text-muted-foreground">—</p>
         )}
       </DrawerSection>
 
@@ -148,7 +148,7 @@ function PersonEvents({
       pick={(events) => eventsOf(handle, entry, events)}
       note={
         <>
-          Todos os já vistos pelo <code className="rounded bg-surface-muted px-1">promoters:update</code>.
+          Todos os já vistos pelo <code className="rounded bg-muted px-1">promoters:update</code>.
         </>
       }
       opened={opened}
@@ -168,11 +168,11 @@ export function SocialLinks({ entry }: { entry: PromoterEntry }) {
             href={entry.socials[kind]}
             target="_blank"
             rel="noreferrer"
-            className="flex min-h-11 items-center gap-2 rounded-lg px-2 font-medium text-brand hover:bg-surface-muted"
+            className="flex min-h-11 items-center gap-2 rounded-lg px-2 font-medium text-primary-ink hover:bg-muted"
           >
             {SOCIAL[kind].icon}
             <span>{SOCIAL[kind].label}</span>
-            <span className="min-w-0 truncate text-xs font-normal text-fg-muted">
+            <span className="min-w-0 truncate text-xs font-normal text-muted-foreground">
               {entry.socials[kind]?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
             </span>
           </a>
@@ -198,7 +198,7 @@ export function SocialIcons({ entry }: { entry: PromoterEntry }) {
         <span
           key={kind}
           title={entry.socials[kind] ? SOCIAL[kind].label : `${SOCIAL[kind].label}: não identificado`}
-          className={entry.socials[kind] ? 'text-brand' : 'text-fg-muted opacity-30'}
+          className={entry.socials[kind] ? 'text-primary-ink' : 'text-muted-foreground opacity-30'}
         >
           {SOCIAL[kind].icon}
         </span>

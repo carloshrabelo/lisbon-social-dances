@@ -68,19 +68,19 @@ export function GenreFilterPopover({ id, onClose }: Props) {
       ref={ref}
       id={id}
       aria-labelledby={`${id}-title`}
-      className="absolute top-full right-6 left-8 z-20 mt-2 space-y-3 rounded-2xl border-2 border-b-4 border-border bg-surface p-4 shadow-lg"
+      className="absolute top-full right-6 left-8 z-20 mt-2 space-y-3 rounded-2xl border-2 border-b-4 border-border bg-card p-4 shadow-lg"
     >
       <div className="flex items-center gap-2">
         <h2 id={`${id}-title`} className="flex-1 text-sm font-semibold">
           {t.filters.title}
-          {selected.length > 0 && <span className="font-normal text-fg-muted"> · {t.filters.active(selected.length)}</span>}
+          {selected.length > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(selected.length)}</span>}
         </h2>
         {selected.length > 0 && (
           <button
             type="button"
             {...track('filters.clear')}
             onClick={clear}
-            className="-my-2 inline-flex h-11 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-brand hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand"
+            className="-my-2 inline-flex h-11 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-primary-ink hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
           >
             <FunnelXIcon className="size-4" aria-hidden="true" />
             {t.filters.clear}
@@ -92,7 +92,7 @@ export function GenreFilterPopover({ id, onClose }: Props) {
           onClick={onClose}
           aria-label={t.filters.close}
           title={t.filters.close}
-          className="-my-2 -mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-fg-muted hover:bg-surface-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
+          className="-my-2 -mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
         >
           <XIcon className="size-5" aria-hidden="true" />
         </button>

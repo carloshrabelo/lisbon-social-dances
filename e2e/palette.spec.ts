@@ -31,7 +31,7 @@ test('no iframe, ?external_theme=acucar liga o tema, sai da URL e fica no claro'
   await page.emulateMedia({ colorScheme: 'dark' })
   const frame = await openEmbedded(page, '/?external_theme=acucar&genres=salsa', 'article')
   expect(await palette(frame)).toBe('acucar')
-  await expect(frame.locator(':root')).toHaveAttribute('data-theme', 'light')
+  await expect(frame.locator(':root')).not.toHaveClass(/\bdark\b/)
   // O parâmetro sai; os outros ficam.
   expect(await appFrame(page).evaluate(() => location.search)).toBe('?genres=salsa')
 
@@ -58,7 +58,7 @@ test('aberto direto (fora do iframe), o parâmetro é ignorado e vale o tema da 
   await page.emulateMedia({ colorScheme: 'dark' })
   await openAgenda(page, '/?external_theme=acucar')
   await expect(page.locator(':root')).not.toHaveAttribute('data-palette', /./)
-  await expect(page.locator(':root')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator(':root')).toHaveClass(/\bdark\b/)
   await expect(page.getByRole('group', { name: 'Atalhos de dia' }).filter({ visible: true })).toHaveCount(1)
   await expect(page.getByRole('button', { name: 'Exportar' })).toBeVisible()
   await expect(page).not.toHaveURL(/external_theme/)

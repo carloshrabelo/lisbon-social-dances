@@ -28,7 +28,7 @@ function FlagSwitch({ flag }: { flag: FeatureFlag }) {
   return (
     // A linha toda liga e desliga (o clique no próprio switch já é tratado por ele).
     <li
-      className="flex cursor-pointer items-center gap-3 px-4 py-3 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-surface-muted"
+      className="flex cursor-pointer items-center gap-3 px-4 py-3 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-muted"
       onClick={(event) => {
         if (!(event.target as HTMLElement).closest('[role="switch"]')) toggle(!enabled)
       }}
@@ -37,7 +37,7 @@ function FlagSwitch({ flag }: { flag: FeatureFlag }) {
         <p id={labelId} className="font-mono font-semibold">
           ff:{flag}
         </p>
-        <p id={descriptionId} className="text-sm text-fg-muted">
+        <p id={descriptionId} className="text-sm text-muted-foreground">
           {FEATURE_FLAGS[flag]}
         </p>
       </div>

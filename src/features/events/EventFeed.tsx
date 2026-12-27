@@ -169,7 +169,7 @@ function EventFeedContent({
     <div className="space-y-6" aria-busy={isFetchingNextPage}>
       {days.length === 0 && !hasNextPage && (
         <div className="flex flex-col items-center gap-3 py-12 text-center">
-          <CalendarXIcon className="size-16 text-brand/70" aria-hidden="true" />
+          <CalendarXIcon className="size-16 text-primary-ink/70" aria-hidden="true" />
           <p className="max-w-sm font-bold">{genres.length > 0 ? t.feed.emptyForGenres(genreNames) : t.feed.emptyFromDate}</p>
         </div>
       )}
@@ -183,7 +183,7 @@ function EventFeedContent({
               <h2
                 id={`day-${day}`}
                 data-day={day}
-                className={`sticky top-[calc(3.5rem+env(safe-area-inset-top)+var(--feed-sticky-height,0px))] z-[4] col-span-full -mx-1 bg-bg px-1 py-1 text-base font-bold text-fg ${index > 0 ? 'mt-3' : ''}`}
+                className={`sticky top-[calc(3.5rem+env(safe-area-inset-top)+var(--feed-sticky-height,0px))] z-[4] col-span-full -mx-1 bg-background px-1 py-1 text-base font-bold text-foreground ${index > 0 ? 'mt-3' : ''}`}
               >
                 {dayLabel(day, today, t, locale)}
               </h2>
@@ -203,14 +203,14 @@ function EventFeedContent({
 
       {isFetchNextPageError ? (
         <div className="flex flex-col items-center gap-2 text-center">
-          <p className="text-sm text-fg-muted">{t.feed.loadMoreError}</p>
+          <p className="text-sm text-muted-foreground">{t.feed.loadMoreError}</p>
           <Button variant="secondary" onClick={() => void fetchNextPage()}>
             {t.feed.retry}
           </Button>
         </div>
       ) : paused && !isFetchingNextPage ? (
         <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
-          <MagnifyingGlassIcon className="size-14 text-brand/70" aria-hidden="true" />
+          <MagnifyingGlassIcon className="size-14 text-primary-ink/70" aria-hidden="true" />
           <p className="max-w-sm font-bold">
             {(days.length === 0 ? t.feed.pausedNone : t.feed.pausedNoOther)(
               genreNames,
@@ -228,7 +228,7 @@ function EventFeedContent({
           </div>
         )
       ) : (
-        days.length > 0 && <p className="text-center text-sm text-fg-muted">{t.feed.noMore}</p>
+        days.length > 0 && <p className="text-center text-sm text-muted-foreground">{t.feed.noMore}</p>
       )}
     </div>
   )
@@ -292,7 +292,7 @@ function FeedError({ onRetry }: { onRetry: () => void }) {
   const { t } = useI18n()
   return (
     <div role="alert" className="flex flex-col items-center gap-3 py-12 text-center">
-      <WarningCircleIcon className="size-16 text-brand/70" aria-hidden="true" />
+      <WarningCircleIcon className="size-16 text-primary-ink/70" aria-hidden="true" />
       <p className="font-bold">{t.feed.loadError}</p>
       <Button onClick={onRetry}>{t.feed.retry}</Button>
     </div>

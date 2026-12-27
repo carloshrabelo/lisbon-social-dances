@@ -39,12 +39,12 @@ export function SideDrawer({
       onClick={(event) => {
         if (event.target === event.currentTarget) requestClose()
       }}
-      className={`fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-transparent p-0 text-fg transition-transform duration-300 ease-out backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-300 ${
+      className={`fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md bg-transparent p-0 text-foreground transition-transform duration-300 ease-out backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-300 ${
         visible ? 'translate-x-0 backdrop:opacity-100' : 'translate-x-full backdrop:opacity-0'
       }`}
     >
-      <div className="flex h-full flex-col overflow-y-auto border-l-2 border-border bg-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-xl">
-        <header className="sticky top-0 z-10 flex items-start gap-3 border-b-2 border-border bg-surface p-4">
+      <div className="flex h-full flex-col overflow-y-auto border-l-2 border-border bg-card pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-xl">
+        <header className="sticky top-0 z-10 flex items-start gap-3 border-b-2 border-border bg-card p-4">
           {aside}
           <div className="min-w-0 flex-1 space-y-1 pt-1">{heading(headingId)}</div>
           <IconButton label="Fechar" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={requestClose} />
@@ -58,7 +58,7 @@ export function SideDrawer({
 export function DrawerSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-1.5">
-      <h3 className="text-xs font-bold tracking-wide text-fg-muted uppercase">{title}</h3>
+      <h3 className="text-xs font-bold tracking-wide text-muted-foreground uppercase">{title}</h3>
       {children}
     </section>
   )

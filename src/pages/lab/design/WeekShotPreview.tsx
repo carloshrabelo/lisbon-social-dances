@@ -71,12 +71,12 @@ export default function WeekShotPreview() {
       <Card className="space-y-4">
         <div className="flex flex-wrap items-end gap-4">
           <label className="space-y-1 text-sm">
-            <span className="block font-bold text-fg-muted">Dia</span>
+            <span className="block font-bold text-muted-foreground">Dia</span>
             <input
               type="date"
               value={start}
               onChange={(event) => isIsoDate(event.target.value) && setStart(event.target.value)}
-              className="h-11 rounded-xl border-2 border-border bg-surface px-3"
+              className="h-11 rounded-xl border-2 border-border bg-card px-3"
             />
           </label>
           <Segmented
@@ -109,7 +109,7 @@ export default function WeekShotPreview() {
               Baixar PNG
             </Button>
           )}
-          <span className="text-sm text-fg-muted" aria-live="polite">
+          <span className="text-sm text-muted-foreground" aria-live="polite">
             {loading ? 'Gerando…' : preview.kind === 'error' ? `Erro: ${preview.message}` : 'Gera de novo a cada mudança.'}
           </span>
         </div>

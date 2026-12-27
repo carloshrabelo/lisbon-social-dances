@@ -25,7 +25,7 @@ function range(min: number, max: number, locale: Locale): string {
 }
 
 function Note({ parts, locale }: { parts: PriceParts; locale: Locale }) {
-  return parts.note ? <span className="text-fg-muted"> {inline(parts.note, locale)}</span> : null
+  return parts.note ? <span className="text-muted-foreground"> {inline(parts.note, locale)}</span> : null
 }
 
 /** Um preço do calendário (texto cru) no formato escolhido. */
@@ -76,9 +76,9 @@ export function PriceFormat({ price, format, locale }: { price: string; format: 
         <span title={options.join(' · ')}>
           <span className="font-medium">{options[0]}</span>
           {parts.kind === 'range' ? (
-            <span className="text-fg-muted"> – {options.at(-1)}</span>
+            <span className="text-muted-foreground"> – {options.at(-1)}</span>
           ) : (
-            <span className="ml-1 rounded bg-surface-muted px-1 text-xs text-fg-muted">+{options.length - 1}</span>
+            <span className="ml-1 rounded bg-muted px-1 text-xs text-muted-foreground">+{options.length - 1}</span>
           )}
           <Note parts={parts} locale={locale} />
         </span>
@@ -89,7 +89,7 @@ export function PriceFormat({ price, format, locale }: { price: string; format: 
           {options.map((option) => (
             <span key={option}>{option}</span>
           ))}
-          {parts.note && <span className="text-xs text-fg-muted">{inline(parts.note, locale)}</span>}
+          {parts.note && <span className="text-xs text-muted-foreground">{inline(parts.note, locale)}</span>}
         </span>
       )
   }

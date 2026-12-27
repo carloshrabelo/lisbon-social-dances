@@ -31,7 +31,7 @@ function DateField({ label, value, onChange }: { label: string; value: IsoDate; 
   const close = useCallback(() => setOpen(false), [])
   return (
     <div ref={containerRef} className="relative flex flex-col gap-1">
-      <span id={labelId} className="text-fg-muted">
+      <span id={labelId} className="text-muted-foreground">
         {label}
       </span>
       <button
@@ -40,9 +40,9 @@ function DateField({ label, value, onChange }: { label: string; value: IsoDate; 
         aria-expanded={open}
         aria-describedby={labelId}
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-3 tabular-nums hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand"
+        className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3 tabular-nums hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
       >
-        <CalendarBlankIcon className="size-5 text-fg-muted" aria-hidden="true" />
+        <CalendarBlankIcon className="size-5 text-muted-foreground" aria-hidden="true" />
         <span>
           <span className="sr-only">{label}: </span>
           {`${formatShortDay(value, locale)}/${value.slice(0, 4)}`}

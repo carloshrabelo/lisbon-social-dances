@@ -339,7 +339,7 @@ function FitControl({ position, label, ...fit }: FitProps & { position: L.Contro
         map.stop()
         fitAll(map, fit, true)
       }}
-      className="flex size-9 cursor-pointer items-center justify-center bg-surface text-fg hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+      className="flex size-9 cursor-pointer items-center justify-center bg-card text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
     >
       <ScanIcon className="size-5" aria-hidden="true" />
     </button>,
@@ -377,7 +377,7 @@ function OutsideControl({ position, ...fit }: FitProps & { position: L.ControlPo
         map.stop()
         fitAll(map, fit, true)
       }}
-      className="inline-flex h-9 cursor-pointer items-center rounded-xl border-2 border-b-4 border-border bg-surface px-3 text-xs font-bold text-fg hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand"
+      className="inline-flex h-9 cursor-pointer items-center rounded-xl border-2 border-b-4 border-border bg-card px-3 text-xs font-bold text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
     >
       {t.map.outside(outside)}
     </button>,
@@ -430,7 +430,7 @@ function clusterIcon(total: number, state: keyof typeof PIN_STYLE): L.DivIcon {
     iconSize: [40, 40],
     iconAnchor: [20, 20],
     html: withPulse(
-      `<span class="relative flex size-10 items-center justify-center rounded-full border-[3px] border-white bg-brand text-sm font-bold text-brand-fg shadow-lg">${total}</span>`,
+      `<span class="relative flex size-10 items-center justify-center rounded-full border-[3px] border-white bg-primary text-sm font-bold text-primary-foreground shadow-lg">${total}</span>`,
       state !== 'normal',
     ),
   })

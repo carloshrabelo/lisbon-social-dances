@@ -29,8 +29,8 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
   const pillRef = useRef<HTMLSpanElement>(null)
   const selectedIndex = options.findIndex((option) => option.value === value)
   const strong = (option?: Option<T>) => !soft || !!option?.primary
-  const bgOf = (option?: Option<T>) => (strong(option) ? 'bg-brand' : 'bg-brand/15')
-  const textOf = (option?: Option<T>) => (strong(option) ? 'text-brand-fg' : 'text-brand')
+  const bgOf = (option?: Option<T>) => (strong(option) ? 'bg-primary' : 'bg-primary/15')
+  const textOf = (option?: Option<T>) => (strong(option) ? 'text-primary-foreground' : 'text-primary-ink')
 
   // O fundo da marcada é um só, que desliza até a nova ao trocar (medido no DOM, e de novo quando o grupo muda de
   // tamanho). Na primeira vez vai direto, sem animação.
@@ -64,7 +64,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
       ref={groupRef}
       role="radiogroup"
       aria-label={label}
-      className={`relative inline-flex gap-1 rounded-2xl border-2 border-b-4 border-border bg-surface p-1 ${className}`}
+      className={`relative inline-flex gap-1 rounded-2xl border-2 border-b-4 border-border bg-card p-1 ${className}`}
     >
       <span
         ref={pillRef}
@@ -80,10 +80,10 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
           lang={option.lang}
           aria-checked={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`relative inline-flex h-10 min-w-20 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold whitespace-nowrap transition duration-300 focus-visible:outline-2 focus-visible:outline-brand ${
+          className={`relative inline-flex h-10 min-w-20 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold whitespace-nowrap transition duration-300 focus-visible:outline-2 focus-visible:outline-primary ${
             value === option.value
               ? textOf(option)
-              : `hover:bg-surface-muted ${option.primary ? 'text-brand' : 'text-fg-muted hover:text-fg'}`
+              : `hover:bg-muted ${option.primary ? 'text-primary-ink' : 'text-muted-foreground hover:text-foreground'}`
           }`}
         >
           {option.icon}

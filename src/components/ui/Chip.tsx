@@ -61,12 +61,12 @@ export function ToggleChip({ genre, label, pressed, variant = 'genre', colors, c
   // Selecionada, a borda fica transparente (e não some): as duas têm o mesmo tamanho.
   const state = pressed
     ? `border border-transparent ${colors ?? colorOf(genre)} ${genre || colors ? DEPTH : DEPTH_NEUTRAL}`
-    : `border border-border bg-surface text-fg-muted hover:text-fg ${DEPTH_NEUTRAL}`
+    : `border border-border bg-card text-muted-foreground hover:text-foreground ${DEPTH_NEUTRAL}`
   return (
     <button
       type="button"
       aria-pressed={pressed}
-      className={`${BASE} h-8 cursor-pointer transition disabled:cursor-not-allowed ${PRESS} disabled:active:translate-y-0 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${shape} ${state} ${className}`}
+      className={`${BASE} h-8 cursor-pointer transition disabled:cursor-not-allowed ${PRESS} disabled:active:translate-y-0 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${shape} ${state} ${className}`}
       {...props}
     >
       <ChipLabel genre={genre} label={label} />

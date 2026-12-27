@@ -574,7 +574,7 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
   return (
     <div className="relative">
       {/* Uma caixa só: a barra presa no alto e o texto embaixo; o contorno de foco vale para as duas. */}
-      <div className="rounded-lg border border-border bg-surface focus-within:outline-2 focus-within:outline-brand">
+      <div className="rounded-lg border border-border bg-card focus-within:outline-2 focus-within:outline-primary">
         <FormatToolbar
           onInline={formatInline}
           onLines={formatLines}
@@ -624,7 +624,7 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
             className="min-h-36 w-full overflow-y-auto rounded-b-lg px-3 py-2 leading-7 break-words whitespace-pre-wrap outline-none md:max-h-96"
           />
           {empty && (
-            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-3 text-fg-muted/70">
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-3 text-muted-foreground/70">
               Aula de Salsa às 21h, depois festa com Bachata e Kizomba…
             </span>
           )}
@@ -647,14 +647,14 @@ export function DescriptionEditor({ id, initialValue, onChange, describedBy, tit
           people={mention.people}
           active={mention.active}
           onPick={acceptMention}
-          className="fixed z-50 w-96 max-w-[calc(100vw-16px)] rounded-xl border-2 border-border bg-surface shadow-md"
+          className="fixed z-50 w-96 max-w-[calc(100vw-16px)] rounded-xl border-2 border-border bg-card shadow-md"
           style={{ left: mention.left, top: mention.top }}
         />
       )}
       {dropCaret && (
         <span
           aria-hidden="true"
-          className="pointer-events-none fixed z-40 w-0.5 rounded bg-brand"
+          className="pointer-events-none fixed z-40 w-0.5 rounded bg-primary"
           style={{ left: dropCaret.left - 1, top: dropCaret.top, height: dropCaret.height }}
         />
       )}
@@ -738,8 +738,8 @@ function ChipEditor({
       // O do preço não rola inteiro: só a lista de formatos (uma rolagem só). Os outros rolam por dentro.
       className={
         fullscreen
-          ? 'fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-surface px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]'
-          : `fixed z-50 flex flex-col gap-2 rounded-xl border-2 border-border bg-surface p-3 shadow-md ${editing.kind === 'price' ? 'overflow-hidden' : 'overflow-y-auto'}`
+          ? 'fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-card px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]'
+          : `fixed z-50 flex flex-col gap-2 rounded-xl border-2 border-border bg-card p-3 shadow-md ${editing.kind === 'price' ? 'overflow-hidden' : 'overflow-y-auto'}`
       }
       // Nunca maior que o espaço até a borda da janela.
       style={
@@ -755,7 +755,7 @@ function ChipEditor({
       }
     >
       {fullscreen && (
-        <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 border-b-2 border-border bg-surface px-4 py-1">
+        <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 border-b-2 border-border bg-card px-4 py-1">
           <h2 className="flex-1 text-lg font-bold">Editar {kind}</h2>
           <IconButton label="Fechar" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={onClose} />
         </div>
@@ -809,7 +809,7 @@ function StyleEditor({ current, onSave, removeButton }: { current: string; onSav
   const groups = matchingGroups(query)
   return (
     <>
-      <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">
+      <label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
         Trocar estilo
         <input
           // oxlint-disable-next-line jsx-a11y/no-autofocus -- o balão abre pelo clique no chip: o foco vai para o campo
@@ -823,7 +823,7 @@ function StyleEditor({ current, onSave, removeButton }: { current: string; onSav
             if (first) onSave(first)
           }}
           placeholder="Filtrar estilos"
-          className="h-9 rounded-lg border border-border bg-surface px-2 text-sm font-normal text-fg"
+          className="h-9 rounded-lg border border-border bg-card px-2 text-sm font-normal text-foreground"
         />
       </label>
       <StyleChoices groups={groups} current={current} onPick={onSave} />
@@ -846,11 +846,11 @@ function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSav
   const options = value === initial ? KNOWN_VENUES : searchVenues(typed)
   return (
     <>
-      <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">
+      <label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
         Trocar local
         <span className="relative">
           <MapPinIcon
-            className={`pointer-events-none absolute top-2 left-2 size-5 ${known ? 'text-brand' : 'text-fg-muted'}`}
+            className={`pointer-events-none absolute top-2 left-2 size-5 ${known ? 'text-primary-ink' : 'text-muted-foreground'}`}
             aria-hidden="true"
           />
           <input
@@ -875,11 +875,11 @@ function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSav
               else return
               event.preventDefault()
             }}
-            className="h-9 w-full rounded-lg border border-border bg-surface pr-2 pl-9 text-sm font-normal text-fg"
+            className="h-9 w-full rounded-lg border border-border bg-card pr-2 pl-9 text-sm font-normal text-foreground"
           />
         </span>
       </label>
-      <p className="text-xs text-fg-muted">
+      <p className="text-xs text-muted-foreground">
         {known ? 'Local conhecido: aparece no mapa.' : 'Local novo: sem coordenadas até entrar em src/content/venues.json.'}
       </p>
       {options.length > 0 && (
@@ -894,9 +894,9 @@ function VenueEditor({ initial, onSave, removeButton }: { initial: string; onSav
                 event.preventDefault()
                 onSave(venue)
               }}
-              className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm aria-selected:bg-brand/15"
+              className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm aria-selected:bg-primary/15"
             >
-              <MapPinIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+              <MapPinIcon className="size-4 shrink-0 text-primary-ink" aria-hidden="true" />
               <span className="truncate">{venue}</span>
             </li>
           ))}
@@ -927,7 +927,7 @@ function TextEditor({
   const [value, setValue] = useState(initial)
   return (
     <>
-      <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">
+      <label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
         Editar {kind}
         <input
           // oxlint-disable-next-line jsx-a11y/no-autofocus -- o balão abre pelo clique no chip: o foco vai para o campo
@@ -940,7 +940,7 @@ function TextEditor({
             event.preventDefault()
             onSave(value)
           }}
-          className="h-9 rounded-lg border border-border bg-surface px-2 text-sm font-normal text-fg"
+          className="h-9 rounded-lg border border-border bg-card px-2 text-sm font-normal text-foreground"
         />
       </label>
       <div className="flex justify-end gap-2">
@@ -1015,7 +1015,7 @@ function PersonEditor({
     )
   return (
     <>
-      <label className="flex flex-col gap-1 text-xs font-semibold text-fg-muted">
+      <label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
         Editar pessoa
         <input
           // oxlint-disable-next-line jsx-a11y/no-autofocus -- o balão abre pelo clique no chip: o foco vai para o campo
@@ -1043,14 +1043,14 @@ function PersonEditor({
             event.preventDefault()
           }}
           placeholder={named ? 'Nome ou @perfil' : '@perfil'}
-          className="h-9 rounded-lg border border-border bg-surface px-2 text-sm font-normal text-fg"
+          className="h-9 rounded-lg border border-border bg-card px-2 text-sm font-normal text-foreground"
         />
       </label>
       <PrefixPicker value={prefix} onChange={choosePrefix} inline />
       {people.length > 0 ? (
         <PeopleList id={listId} people={people} active={current} onPick={pick} className="-mx-3" />
       ) : (
-        <p className="text-xs text-fg-muted">Ninguém com esse nome nos eventos: Enter usa o que foi digitado.</p>
+        <p className="text-xs text-muted-foreground">Ninguém com esse nome nos eventos: Enter usa o que foi digitado.</p>
       )}
       <div className="flex justify-end">{removeButton}</div>
     </>

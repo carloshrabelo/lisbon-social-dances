@@ -7,7 +7,7 @@ import type { Genre } from '../../domain/genres'
  * par com a Bachata), American em azuis, Salão em roxo e Tradicionais em verde-floresta.
  */
 const COLOR_CLASSES: Record<Genre | 'neutral', string> = {
-  neutral: 'bg-genre-neutral text-genre-neutral-fg',
+  neutral: 'bg-neutral text-neutral-foreground',
   Latinas: 'bg-genre-latinas text-genre-latinas-fg',
   Salsa: 'bg-genre-salsa text-genre-salsa-fg',
   'Salsa Cubana': 'bg-genre-salsa-cubana text-genre-salsa-cubana-fg',

@@ -151,7 +151,7 @@ function composite(Base: Icon, Badge: Icon): IconComponent {
       createElement(Base, { className: 'size-full', weight }),
       createElement(
         'span',
-        { className: 'absolute -right-0.5 -bottom-0.5 inline-flex size-[55%] items-center justify-center rounded-full bg-surface' },
+        { className: 'absolute -right-0.5 -bottom-0.5 inline-flex size-[55%] items-center justify-center rounded-full bg-card' },
         createElement(Badge, { className: 'size-full', weight: 'bold' }),
       ),
     )

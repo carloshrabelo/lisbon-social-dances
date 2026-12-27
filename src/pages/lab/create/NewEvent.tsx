@@ -56,9 +56,9 @@ const isSavedEdit = (value: unknown): value is SavedEdit =>
   typeof value === 'object' && value !== null && 'id' in value && 'draft' in value && isDraft(value.draft)
 
 const LINK_BUTTON =
-  'inline-flex cursor-pointer items-center gap-1 rounded font-semibold text-brand hover:underline disabled:cursor-default disabled:opacity-40 disabled:hover:no-underline focus-visible:outline-2 focus-visible:outline-brand'
+  'inline-flex cursor-pointer items-center gap-1 rounded font-semibold text-primary-ink hover:underline disabled:cursor-default disabled:opacity-40 disabled:hover:no-underline focus-visible:outline-2 focus-visible:outline-primary'
 
-const INPUT = 'h-11 w-full rounded-lg border border-border bg-surface px-3'
+const INPUT = 'h-11 w-full rounded-lg border border-border bg-card px-3'
 
 /** Criar evento (/new). */
 export default function NewEvent() {
@@ -227,9 +227,9 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
         >
           <div>
             <h2 className="text-lg font-semibold">{edit ? 'Editar evento' : 'Novo evento'}</h2>
-            <p className="text-sm text-fg-muted">
-              O título vai para o calendário como <code className="rounded bg-surface-muted px-1">Tag • Nome • Preço</code>, o formato que o
-              app lê. Estilos e preço que não cabem no título vão para a descrição.
+            <p className="text-sm text-muted-foreground">
+              O título vai para o calendário como <code className="rounded bg-muted px-1">Tag • Nome • Preço</code>, o formato que o app lê.
+              Estilos e preço que não cabem no título vão para a descrição.
             </p>
           </div>
           {edit && <EditLimits copied={descriptionCopied} />}
@@ -249,14 +249,14 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
                   {/* Exemplos recomeçam o formulário: só criando. */}
                   {!edit && (
                     <div className="flex flex-wrap items-center gap-1.5 pb-1 text-xs">
-                      <span className="text-fg-muted">Exemplos:</span>
+                      <span className="text-muted-foreground">Exemplos:</span>
                       {DESCRIPTION_SAMPLES.map((sample) => (
                         <button
                           key={sample.name}
                           type="button"
                           title={sample.text}
                           onClick={() => applySample(sample.text)}
-                          className="cursor-pointer rounded-lg border border-dashed border-border px-2 py-1 font-semibold text-fg-muted hover:border-fg-muted/40 hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
+                          className="cursor-pointer rounded-lg border border-dashed border-border px-2 py-1 font-semibold text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
                         >
                           {sample.name}
                         </button>
@@ -276,8 +276,9 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
                   <div className="flex flex-wrap items-center gap-2 pt-1.5 text-xs" aria-live="polite">
                     {filled ? (
                       <>
-                        <span className="text-fg-muted">
-                          Preenchido pela descrição: <b className="text-fg">{filled.keys.map((key) => FIELD_LABEL[key]).join(', ')}</b>.
+                        <span className="text-muted-foreground">
+                          Preenchido pela descrição:{' '}
+                          <b className="text-foreground">{filled.keys.map((key) => FIELD_LABEL[key]).join(', ')}</b>.
                         </span>
                         <button type="button" onClick={undoFill} className={LINK_BUTTON}>
                           <ArrowCounterClockwiseIcon className="size-3.5" aria-hidden="true" />
@@ -386,7 +387,7 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
               <select
                 value={draft.status}
                 onChange={(e) => set('status', e.target.value as EventDraft['status'])}
-                className="h-11 rounded-lg border border-border bg-surface px-2"
+                className="h-11 rounded-lg border border-border bg-card px-2"
               >
                 <option value="">Confirmado</option>
                 <option value="cancelled">Cancelado</option>
@@ -439,7 +440,7 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
               acima da barra de navegação (h-16) até `xl`, no fim da janela depois. Ocupa a largura do card (-mx-4)
               com o fundo dele, para os campos passarem por baixo. */}
           {/* No celular, só os ícones (o texto fica para o leitor de tela e no title): tudo numa linha. */}
-          <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex justify-end gap-2 rounded-b-2xl border-t border-border bg-surface p-4 sm:flex-wrap xl:bottom-0">
+          <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex justify-end gap-2 rounded-b-2xl border-t border-border bg-card p-4 sm:flex-wrap xl:bottom-0">
             <Button variant="ghost" onClick={clear} className="mr-auto" title={edit ? 'Desfazer alterações' : 'Limpar'}>
               {edit ? (
                 <ArrowCounterClockwiseIcon className="size-5" aria-hidden="true" />
@@ -464,15 +465,15 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
         </Card>
 
         <aside className="space-y-3 lg:sticky lg:top-4" aria-label="Prévia">
-          <h2 className="text-sm font-semibold tracking-wide text-fg-muted uppercase">Prévia no app</h2>
+          <h2 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Prévia no app</h2>
           {event ? (
             <EventCard event={event} onOpen={() => undefined} />
           ) : (
-            <Card className="text-sm text-fg-muted">Preencha a data e a hora para ver o card.</Card>
+            <Card className="text-sm text-muted-foreground">Preencha a data e a hora para ver o card.</Card>
           )}
           <Card className="space-y-1 text-sm">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-fg-muted">Título no calendário</p>
+              <p className="text-muted-foreground">Título no calendário</p>
               {edit && <CopyTitle text={draftSummary(draft)} />}
             </div>
             <code className="block break-words">{draftSummary(draft) || '—'}</code>
@@ -489,16 +490,16 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
  */
 function EditLimits({ copied }: { copied: boolean }) {
   return (
-    <div role="note" className="flex gap-2 rounded-lg border border-brand/30 bg-brand/5 p-3 text-sm">
-      <InfoIcon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+    <div role="note" className="flex gap-2 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+      <InfoIcon className="mt-0.5 size-5 shrink-0 text-primary-ink" aria-hidden="true" />
       <div className="space-y-1">
         <p className="font-semibold">O Google Agenda não aceita alterações por link</p>
-        <p className="text-fg-muted">
+        <p className="text-muted-foreground">
           Só a criação de um evento abre preenchida. Para editar, "Editar no Google Agenda" copia a descrição e abre o evento lá: clique em
           editar (o lápis), cole a descrição e troque à mão o que mudou (título, data, horário e local). O título já no formato está na
           prévia, com o botão de copiar.
         </p>
-        {copied && <p className="font-semibold text-brand">Descrição copiada: é só colar no Google Agenda.</p>}
+        {copied && <p className="font-semibold text-primary-ink">Descrição copiada: é só colar no Google Agenda.</p>}
       </div>
     </div>
   )
@@ -529,7 +530,10 @@ function CopyTitle({ text }: { text: string }) {
 function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   return (
     <div className="flex gap-2.5">
-      <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-brand text-xs font-bold text-brand-fg">
+      <span
+        aria-hidden="true"
+        className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground"
+      >
         {number}
       </span>
       <div>
@@ -537,7 +541,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
           <span className="sr-only">{number}. </span>
           {title}
         </h3>
-        <p className="text-xs text-fg-muted">{children}</p>
+        <p className="text-xs text-muted-foreground">{children}</p>
       </div>
     </div>
   )
@@ -551,7 +555,11 @@ function Field({ label, hint, error, children }: { label: string; hint?: string;
         {label}
       </label>
       {children(id)}
-      {error ? <p className="text-xs text-red-700 dark:text-red-400">{error}</p> : hint && <p className="text-xs text-fg-muted">{hint}</p>}
+      {error ? (
+        <p className="text-xs text-red-700 dark:text-red-400">{error}</p>
+      ) : (
+        hint && <p className="text-xs text-muted-foreground">{hint}</p>
+      )}
     </div>
   )
 }

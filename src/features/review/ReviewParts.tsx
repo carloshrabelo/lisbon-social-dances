@@ -7,7 +7,7 @@ export function SpellingProgress({ done, total }: { done: number; total: number 
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
   return (
     <div className="space-y-1">
-      <div className="flex justify-between text-xs text-fg-muted">
+      <div className="flex justify-between text-xs text-muted-foreground">
         <span>Verificando ortografia (a API gratuita tem limite por minuto)</span>
         <span className="tabular-nums">{percent}%</span>
       </div>
@@ -18,9 +18,9 @@ export function SpellingProgress({ done, total }: { done: number; total: number 
         aria-valuemax={total}
         aria-valuenow={done}
         aria-valuetext={`${done} de ${total}`}
-        className="h-2 overflow-hidden rounded-full bg-surface-muted"
+        className="h-2 overflow-hidden rounded-full bg-muted"
       >
-        <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${percent}%` }} />
       </div>
     </div>
   )
@@ -30,7 +30,7 @@ export function SpellingProgress({ done, total }: { done: number; total: number 
 export function Loading({ label = 'Carregando eventos…' }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <CircleNotchIcon weight="bold" className="size-4 animate-spin text-brand motion-reduce:animate-none" aria-hidden="true" />
+      <CircleNotchIcon weight="bold" className="size-4 animate-spin text-primary-ink motion-reduce:animate-none" aria-hidden="true" />
       {label}
     </span>
   )
@@ -41,7 +41,7 @@ export function TableSkeleton({ columns, rows = 6 }: { columns: readonly string[
   return (
     <Card className="overflow-x-auto p-0" aria-hidden="true">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-border text-fg-muted">
+        <thead className="border-b border-border text-muted-foreground">
           <tr>
             {columns.map((column) => (
               <th key={column} scope="col" className="px-4 py-2 font-medium">

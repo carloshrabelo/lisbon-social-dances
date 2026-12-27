@@ -29,7 +29,7 @@ import { ToggleGroup } from '../components/ToggleGroup'
 import { useI18n } from '../../../i18n/useI18n'
 import { FEATURE_FLAG_SURFACE } from '../../../lib/featureFlags'
 
-// Cores do tema (variáveis de src/index.css): as duas paletas lado a lado, cada uma num trecho com o próprio data-theme.
+// Cores do tema (variáveis de src/index.css): as duas paletas lado a lado, cada uma num trecho com a própria classe (light ou dark).
 const TOKENS = [
   ['bg', 'Fundo da página'],
   ['surface', 'Cards e painéis'],
@@ -123,7 +123,7 @@ export default function UiKit() {
       <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-border pb-5 lg:col-span-2">
         <div className="max-w-2xl space-y-2">
           <h1 className="font-display text-3xl font-semibold">UI Kit</h1>
-          <p className="text-fg-muted">
+          <p className="text-muted-foreground">
             Os componentes do app, cada um com as variações e os estados, o import e um exemplo de uso. Seguem o tema escolhido ao lado; as
             cores mostram os dois.
           </p>
@@ -136,13 +136,13 @@ export default function UiKit() {
         <nav aria-label="Componentes" className="space-y-4 text-sm">
           {NAV.map(({ group, items }) => (
             <div key={group} className="space-y-1">
-              <p className="px-2 text-xs font-bold tracking-wide text-fg-muted uppercase">{group}</p>
+              <p className="px-2 text-xs font-bold tracking-wide text-muted-foreground uppercase">{group}</p>
               <ul className="flex flex-wrap gap-1 lg:block">
                 {items.map(({ id, name }) => (
                   <li key={id}>
                     <a
                       href={`#${id}`}
-                      className="block rounded-lg px-2 py-1 font-semibold text-fg hover:bg-surface-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+                      className="block rounded-lg px-2 py-1 font-semibold text-foreground hover:bg-muted hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-primary"
                     >
                       {name}
                     </a>
@@ -177,14 +177,14 @@ export default function UiKit() {
             <div className="space-y-2">
               <p className="font-display text-2xl font-semibold">Título da página · text-2xl</p>
               <p className="font-display text-lg font-semibold">Título do card · text-lg</p>
-              <p className="text-sm font-bold text-fg-muted uppercase">Rótulo de seção · text-sm bold</p>
+              <p className="text-sm font-bold text-muted-foreground uppercase">Rótulo de seção · text-sm bold</p>
               <p>Texto corrido · text-base</p>
-              <p className="text-sm text-fg-muted">Texto secundário · text-sm text-fg-muted</p>
+              <p className="text-sm text-muted-foreground">Texto secundário · text-sm text-muted-foreground</p>
               <p className="text-xs">Texto pequeno · text-xs</p>
             </div>
           </Story>
           <Story name="Logo" code="<Logo size={48} />">
-            <Logo size={48} /> <span className="text-sm text-fg-muted">64 a 256 px (WebP)</span>
+            <Logo size={48} /> <span className="text-sm text-muted-foreground">64 a 256 px (WebP)</span>
           </Story>
         </Doc>
 
@@ -408,7 +408,7 @@ export default function UiKit() {
           description="Escolher uma data (o popup do botão de calendário da agenda). Deslize para trocar de mês."
         >
           <Story name="Mês" code="<CalendarPicker value={day} today={today} onSelect={setDay} />">
-            <div className="w-72 rounded-2xl border-2 border-border bg-surface p-3">
+            <div className="w-72 rounded-2xl border-2 border-border bg-card p-3">
               <CalendarPicker value={pickedDay} today={TODAY} onSelect={setPickedDay} />
             </div>
           </Story>
@@ -425,7 +425,7 @@ export default function UiKit() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               aria-label="Busca"
-              className="h-11 rounded-xl border-2 border-border bg-surface px-3 text-sm"
+              className="h-11 rounded-xl border-2 border-border bg-card px-3 text-sm"
             />
             <span>
               <Highlight text="Noite de Bachata e Salsa no Miradouro" query={query} />
@@ -484,7 +484,7 @@ export default function UiKit() {
           description="Barra presa no topo das páginas do Lab. inline: só o link (na barra das abas da Revisão)."
         >
           <Story name="inline" code="<BackToLab inline />">
-            <div className="flex h-11 w-full items-center rounded-xl border-2 border-border bg-bg px-4">
+            <div className="flex h-11 w-full items-center rounded-xl border-2 border-border bg-background px-4">
               <BackToLab inline />
             </div>
           </Story>
@@ -497,7 +497,7 @@ export default function UiKit() {
           description="Rodapé preso embaixo com os calendários; a seta oculta e vira um FAB com a contagem."
         >
           <Story name="Conteúdo do rodapé" code={'<CalendarBar count={n}><ToggleGroup framed={false} … /></CalendarBar>'}>
-            <div className="w-full rounded-xl border-2 border-border bg-surface/95 px-4 py-2">
+            <div className="w-full rounded-xl border-2 border-border bg-card/95 px-4 py-2">
               <ToggleGroup
                 label="Calendários"
                 framed={false}
@@ -565,7 +565,7 @@ function Palette({ theme }: { theme: 'light' | 'dark' }) {
     setValues(Object.fromEntries(TOKENS.map(([token]) => [token, style.getPropertyValue(`--${token}`).trim()])))
   }, [])
   return (
-    <div ref={ref} data-theme={theme} className="space-y-3 rounded-2xl border-2 border-border bg-bg p-4 text-fg">
+    <div ref={ref} className={`${theme} space-y-3 rounded-2xl border-2 border-border bg-background p-4 text-foreground`}>
       <h3 className="flex items-center gap-2 text-sm font-bold">
         {theme === 'light' ? <SunIcon className="size-5" aria-hidden="true" /> : <MoonIcon className="size-5" aria-hidden="true" />}
         {theme === 'light' ? 'Claro' : 'Escuro'}
@@ -576,7 +576,8 @@ function Palette({ theme }: { theme: 'light' | 'dark' }) {
             <span className="size-9 shrink-0 rounded-xl border-2 border-border" style={{ background: `var(--${token})` }} />
             <span className="min-w-0 text-xs">
               <code className="block text-sm font-bold">--{token}</code>
-              <code className="text-fg-muted uppercase">{values[token]}</code> <span className="text-fg-muted">· {use}</span>
+              <code className="text-muted-foreground uppercase">{values[token]}</code>{' '}
+              <span className="text-muted-foreground">· {use}</span>
             </span>
           </li>
         ))}
@@ -657,12 +658,12 @@ function Doc({
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 space-y-4">
       <header className="space-y-1.5 border-b-2 border-border pb-3">
-        <p className="text-xs font-bold tracking-wide text-brand uppercase">{groupOf(id)}</p>
+        <p className="text-xs font-bold tracking-wide text-primary-ink uppercase">{groupOf(id)}</p>
         <h2 id={`${id}-title`} className="font-display text-2xl font-semibold">
           {name}
         </h2>
-        <p className="text-sm text-fg-muted">{description}</p>
-        <code className="inline-block rounded-md bg-surface-muted px-2 py-0.5 text-xs text-fg-muted">{path}</code>
+        <p className="text-sm text-muted-foreground">{description}</p>
+        <code className="inline-block rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">{path}</code>
       </header>
       {children}
     </section>
@@ -675,13 +676,13 @@ function Doc({
  */
 function Story({ name, code, children }: { name: string; code?: string; children: ReactNode }) {
   return (
-    <figure className="rounded-2xl border-2 border-border bg-surface">
-      <figcaption className="border-b-2 border-border px-4 py-2 text-xs font-bold text-fg-muted">{name}</figcaption>
-      <div className="flex flex-wrap items-center gap-3 bg-bg last:rounded-b-[14px] [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6">
+    <figure className="rounded-2xl border-2 border-border bg-card">
+      <figcaption className="border-b-2 border-border px-4 py-2 text-xs font-bold text-muted-foreground">{name}</figcaption>
+      <div className="flex flex-wrap items-center gap-3 bg-background last:rounded-b-[14px] [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6">
         {children}
       </div>
       {code && (
-        <pre className="overflow-x-auto border-t-2 border-border px-4 py-2.5 text-xs text-fg-muted">
+        <pre className="overflow-x-auto border-t-2 border-border px-4 py-2.5 text-xs text-muted-foreground">
           <code>{code}</code>
         </pre>
       )}

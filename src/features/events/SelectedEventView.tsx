@@ -32,7 +32,7 @@ function DetailsBody({ event, reveal }: { event: MaybeEvent; reveal: boolean }) 
   if (event === undefined) return <EventDetailsSkeleton />
   if (event === null) {
     return (
-      <div className="flex flex-col items-center gap-2 py-12 text-center text-fg-muted">
+      <div className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
         <CalendarXIcon className="size-12" aria-hidden="true" />
         <p className="text-sm">{t.event.notFound}</p>
       </div>
@@ -109,7 +109,7 @@ export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-
       }}
     >
       {/* -top-4 e -mt-4/pt-4: gruda na borda do card, cobrindo o padding (por onde o texto apareceria). */}
-      <div ref={headerRef} className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-2 bg-surface px-4 pt-4 pb-2">
+      <div ref={headerRef} className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-2 bg-card px-4 pt-4 pb-2">
         <HeaderTitle event={event} reveal={reveal} id={headingId} className="pt-1.5 text-xl" />
         <IconButton
           {...track('event.close')}
@@ -146,7 +146,7 @@ export function EventDetailsDrawer({ startDate, slug, onClose }: ViewProps) {
         cancelEvent.preventDefault()
         requestClose()
       }}
-      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg p-0 text-fg transition-transform duration-300 ease-out backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-300 ${
+      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-background p-0 text-foreground transition-transform duration-300 ease-out backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-300 ${
         visible ? 'translate-x-0 backdrop:opacity-100' : 'translate-x-full backdrop:opacity-0'
       }`}
     >

@@ -47,12 +47,12 @@ export function SourcesSection({ sources }: { sources: readonly CalendarSource[]
         <ul className="space-y-0.5 text-sm">
           {sources.map((source) => (
             <li key={source}>
-              {CALENDARS[source].label} <span className="text-fg-muted">· {CALENDARS[source].owner}</span>
+              {CALENDARS[source].label} <span className="text-muted-foreground">· {CALENDARS[source].owner}</span>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-fg-muted">—</p>
+        <p className="text-sm text-muted-foreground">—</p>
       )}
     </DrawerSection>
   )

@@ -92,16 +92,16 @@ export default function NoVenue() {
   const selected = rows.find((row) => row.event.id === selectedId)
 
   function placeCell(row: Row) {
-    if (row.kind === 'missing') return row.hint ? <span className="text-fg-muted">{row.hint}</span> : '—'
+    if (row.kind === 'missing') return row.hint ? <span className="text-muted-foreground">{row.hint}</span> : '—'
     const saved = row.event.venue?.lat !== undefined ? row.event.venue : undefined
     const venue = saved ?? coordsById.get(row.event.id)
     const location = row.event.venue?.location ?? ''
     return (
       <>
         <span className="block">{location}</span>
-        <span className="block text-xs text-fg-muted">
+        <span className="block text-xs text-muted-foreground">
           {venue?.lat !== undefined && venue.lng !== undefined ? (
-            <a href={osmPin(venue.lat, venue.lng)} target="_blank" rel="noreferrer" className="text-brand hover:underline">
+            <a href={osmPin(venue.lat, venue.lng)} target="_blank" rel="noreferrer" className="text-primary-ink hover:underline">
               {saved ? 'No venues.json: ver o pino' : 'Busca automática: ver o pino'}
             </a>
           ) : geocoded.pending > 0 ? (
@@ -110,7 +110,7 @@ export default function NoVenue() {
             'Busca automática: não achou'
           )}
           {' · '}
-          <a href={mapsSearch(location)} target="_blank" rel="noreferrer" className="text-brand hover:underline">
+          <a href={mapsSearch(location)} target="_blank" rel="noreferrer" className="text-primary-ink hover:underline">
             Google Maps
           </a>
         </span>
@@ -123,16 +123,16 @@ export default function NoVenue() {
       <section className="min-w-0 flex-1 space-y-4">
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">Eventos sem local</h2>
-          <p className="text-sm text-fg-muted">
+          <p className="text-sm text-muted-foreground">
             <strong>Sem local:</strong> o calendário não tem o campo “local”. O evento fica fora do mapa e sem JSON-LD válido (o Google
             exige o local); a correção é no calendário. <strong>Local da descrição:</strong> o calendário não tem o campo “local”, e o app
             usa a linha do 📍 da descrição (ou o “Where:” do tango); confira se é mesmo o local e preencha o campo no calendário.{' '}
             <strong>Sem coordenadas:</strong> tem local, mas fora do venues.json, sem coordenadas salvas; o app busca no navegador e pode
-            errar. A correção é em <code className="rounded bg-surface-muted px-1">src/content/venues.json</code> (ou{' '}
-            <code className="rounded bg-surface-muted px-1">pnpm venues:check --fix</code>).
+            errar. A correção é em <code className="rounded bg-muted px-1">src/content/venues.json</code> (ou{' '}
+            <code className="rounded bg-muted px-1">pnpm venues:check --fix</code>).
           </p>
           <RangeFields {...range} />
-          <p className="text-sm text-fg-muted" aria-live="polite">
+          <p className="text-sm text-muted-foreground" aria-live="polite">
             {query.isLoading ? (
               <Loading />
             ) : query.isPending ? (
@@ -164,7 +164,7 @@ export default function NoVenue() {
         ) : visible.length > 0 ? (
           <Card className="overflow-x-auto p-0">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-border text-fg-muted">
+              <thead className="border-b border-border text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-2 font-medium">
                     Quando
@@ -184,11 +184,11 @@ export default function NoVenue() {
                   return (
                     <tr
                       key={event.id}
-                      className={`relative border-b border-border align-top last:border-0 ${isSelected ? 'bg-brand/10' : 'hover:bg-surface-muted'}`}
+                      className={`relative border-b border-border align-top last:border-0 ${isSelected ? 'bg-primary/10' : 'hover:bg-muted'}`}
                     >
                       <td className="px-4 py-2 whitespace-nowrap tabular-nums">
                         {formatDayHeading(lisbonDate(event.start), 'pt-BR')}
-                        <span className="block text-fg-muted">{formatTimeRange(event, 'pt-BR')}</span>
+                        <span className="block text-muted-foreground">{formatTimeRange(event, 'pt-BR')}</span>
                       </td>
                       <td className="px-4 py-2 break-words">
                         {/* A linha inteira abre os detalhes (o botão se estica sobre ela); os links da
@@ -197,11 +197,11 @@ export default function NoVenue() {
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelectedId(isSelected ? null : event.id)}
-                          className="cursor-pointer text-left font-medium outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand"
+                          className="cursor-pointer text-left font-medium outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary"
                         >
                           {summary}
                         </button>
-                        {!single && <span className="block text-xs text-fg-muted">{KIND_LABEL[kind]}</span>}
+                        {!single && <span className="block text-xs text-muted-foreground">{KIND_LABEL[kind]}</span>}
                       </td>
                       <td className="relative z-[1] px-4 py-2 break-words">{placeCell(row)}</td>
                     </tr>
@@ -211,7 +211,7 @@ export default function NoVenue() {
             </table>
           </Card>
         ) : (
-          !query.isPending && <Card className="text-center text-sm text-fg-muted">Nenhum evento nesta lista no período. 🎉</Card>
+          !query.isPending && <Card className="text-center text-sm text-muted-foreground">Nenhum evento nesta lista no período. 🎉</Card>
         )}
       </section>
       <EventDetailsAside

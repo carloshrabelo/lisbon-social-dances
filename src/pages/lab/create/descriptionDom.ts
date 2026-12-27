@@ -27,11 +27,11 @@ const CHIP_CLASS =
 
 /** Cor e rótulo de cada tipo de chip (o estilo usa a cor do estilo e não tem rótulo). */
 const KIND: Record<Exclude<TokenKind, 'style'>, { className: string; label: string }> = {
-  price: { className: 'bg-surface-muted text-fg ring-1 ring-border whitespace-nowrap', label: 'Preço' },
-  profile: { className: 'bg-brand/15 text-brand whitespace-nowrap', label: 'Perfil' },
-  person: { className: 'bg-brand/15 text-brand whitespace-nowrap', label: 'Pessoa' },
+  price: { className: 'bg-muted text-foreground ring-1 ring-border whitespace-nowrap', label: 'Preço' },
+  profile: { className: 'bg-primary/15 text-primary-ink whitespace-nowrap', label: 'Perfil' },
+  person: { className: 'bg-primary/15 text-primary-ink whitespace-nowrap', label: 'Pessoa' },
   // O local é longo (nome, rua, código postal): quebra a linha em vez de alargar o campo.
-  venue: { className: 'bg-surface-muted text-fg ring-1 ring-border', label: 'Local' },
+  venue: { className: 'bg-muted text-foreground ring-1 ring-border', label: 'Local' },
 }
 
 /** Chip de um trecho identificado: `text` como está no texto ("salsa"), `tag` a grafia da sugestão ("Salsa") ou o @. */
@@ -339,9 +339,9 @@ const FORMAT_CLASS: Record<InlineFormat, string> = {
   italic: 'italic',
   strike: 'line-through',
   mono: 'font-mono text-[0.92em]',
-  code: 'font-mono text-[0.92em] rounded bg-surface-muted px-0.5',
+  code: 'font-mono text-[0.92em] rounded bg-muted px-0.5',
 }
-const MARKER_CLASS = 'text-fg-muted/60'
+const MARKER_CLASS = 'text-muted-foreground/60'
 
 /** Pedaços do texto do editor em ordem: textos fora dos chips, os chips (pelo texto deles) e as quebras <br>. */
 function units(root: HTMLElement): { node: Node; length: number; text: string }[] {

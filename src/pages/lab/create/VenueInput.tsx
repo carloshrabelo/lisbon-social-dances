@@ -52,7 +52,7 @@ export function VenueInput({ id, value, onChange, describedBy }: Props) {
   return (
     <div className="relative">
       <MapPinIcon
-        className={`pointer-events-none absolute top-3 left-3 size-5 ${known ? 'text-brand' : 'text-fg-muted'}`}
+        className={`pointer-events-none absolute top-3 left-3 size-5 ${known ? 'text-primary-ink' : 'text-muted-foreground'}`}
         aria-hidden="true"
       />
       <input
@@ -73,14 +73,14 @@ export function VenueInput({ id, value, onChange, describedBy }: Props) {
         onKeyDown={onKey}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        className="h-11 w-full rounded-lg border border-border bg-surface pr-3 pl-10"
+        className="h-11 w-full rounded-lg border border-border bg-card pr-3 pl-10"
       />
       {listVisible && (
         <ul
           id={listId}
           role="listbox"
           aria-label="Locais conhecidos"
-          className="absolute top-full left-0 z-30 mt-1 max-h-72 w-full overflow-y-auto rounded-xl border-2 border-border bg-surface p-1 shadow-md"
+          className="absolute top-full left-0 z-30 mt-1 max-h-72 w-full overflow-y-auto rounded-xl border-2 border-border bg-card p-1 shadow-md"
         >
           {options.map((venue, index) => (
             <li
@@ -92,9 +92,9 @@ export function VenueInput({ id, value, onChange, describedBy }: Props) {
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => pick(venue)}
               onMouseEnter={() => setActive(index)}
-              className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm aria-selected:bg-surface-muted"
+              className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm aria-selected:bg-muted"
             >
-              <MapPinIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+              <MapPinIcon className="size-4 shrink-0 text-primary-ink" aria-hidden="true" />
               <span className="truncate">{venue}</span>
             </li>
           ))}

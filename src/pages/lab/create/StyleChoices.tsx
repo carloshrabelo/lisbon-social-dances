@@ -19,7 +19,7 @@ export function StyleChoices({ groups, onPick, current, keepFocus, blocked }: Pr
     <div className="max-h-72 space-y-2 overflow-y-auto">
       {groups.map((group) => (
         <div key={group.label}>
-          <p className="mb-1 text-xs font-semibold tracking-wide text-fg-muted uppercase">
+          <p className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
             {group.emoji && <span aria-hidden="true">{group.emoji} </span>}
             {group.label}
           </p>
@@ -36,7 +36,7 @@ export function StyleChoices({ groups, onPick, current, keepFocus, blocked }: Pr
                   disabled={!!reason}
                   title={reason}
                   onClick={() => onPick(tag)}
-                  className={`cursor-pointer rounded-lg disabled:cursor-not-allowed disabled:opacity-35 px-2 py-1 text-xs font-bold aria-pressed:ring-2 aria-pressed:ring-brand aria-pressed:ring-offset-1 ${
+                  className={`cursor-pointer rounded-lg disabled:cursor-not-allowed disabled:opacity-35 px-2 py-1 text-xs font-bold aria-pressed:ring-2 aria-pressed:ring-primary aria-pressed:ring-offset-1 ${
                     genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES
                   }`}
                 >
@@ -47,7 +47,7 @@ export function StyleChoices({ groups, onPick, current, keepFocus, blocked }: Pr
           </div>
         </div>
       ))}
-      {groups.length === 0 && <p className="text-xs text-fg-muted">Nenhum estilo com esse nome.</p>}
+      {groups.length === 0 && <p className="text-xs text-muted-foreground">Nenhum estilo com esse nome.</p>}
     </div>
   )
 }

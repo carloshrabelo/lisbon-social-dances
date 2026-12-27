@@ -33,7 +33,7 @@ export function BottomSheet({ id, label, onClose, children, footer }: Props) {
       onClick={(event) => {
         if (event.target === event.currentTarget) requestClose()
       }}
-      className={`fixed inset-x-0 top-auto bottom-0 m-0 flex max-h-[85dvh] w-full max-w-none flex-col rounded-t-2xl bg-surface p-0 pb-[env(safe-area-inset-bottom)] text-fg shadow-xl transition-transform duration-300 ease-out backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-300 md:mx-auto md:max-w-2xl ${
+      className={`fixed inset-x-0 top-auto bottom-0 m-0 flex max-h-[85dvh] w-full max-w-none flex-col rounded-t-2xl bg-card p-0 pb-[env(safe-area-inset-bottom)] text-foreground shadow-xl transition-transform duration-300 ease-out backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-300 md:mx-auto md:max-w-2xl ${
         visible ? 'translate-y-0 backdrop:opacity-100' : 'translate-y-full backdrop:opacity-0'
       }`}
     >

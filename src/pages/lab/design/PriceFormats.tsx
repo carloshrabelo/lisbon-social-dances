@@ -138,7 +138,7 @@ export default function PriceFormats() {
       <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Formato de preços</h2>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           O app mostra o preço em <strong>chips com rótulo</strong> (variação “Rótulo no chip + grupo”): cada valor com a sua qualificação,
           lida do texto do calendário sem descartar nada (src/domain/price/labeledPrice.ts). Evento sem preço mostra “Ver descrição |
           Consultar organizador”.
@@ -156,7 +156,7 @@ export default function PriceFormats() {
 
       <Card className="space-y-3">
         <h3 className="font-semibold">No card do evento (como no app)</h3>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           O mesmo card da agenda, com eventos de exemplo, no idioma escolhido acima. Troque o formato para ver cada variação de chips ou
           separador em texto no lugar real.
         </p>
@@ -165,7 +165,7 @@ export default function PriceFormats() {
             value={display}
             onChange={(e) => setDisplay(e.target.value as DisplayId)}
             aria-label="Formato do preço no card"
-            className="h-11 rounded-lg border-2 border-border bg-surface px-3 text-sm font-semibold"
+            className="h-11 rounded-lg border-2 border-border bg-card px-3 text-sm font-semibold"
           >
             <optgroup label="Chips">
               {PRICE_CHIP_VARIANTS.map((item) => (
@@ -183,7 +183,7 @@ export default function PriceFormats() {
               ))}
             </optgroup>
           </select>
-          <span className="text-sm text-fg-muted">{displayHint}</span>
+          <span className="text-sm text-muted-foreground">{displayHint}</span>
         </div>
         <LocaleOverride value={locale}>
           <PriceDisplayOverride value={display === 'chip:auto' ? null : renderPrice}>
@@ -198,7 +198,7 @@ export default function PriceFormats() {
 
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Variações de chips</h2>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           A coluna “Rótulo no chip + grupo” é a usada no app; as outras ficam para comparar (src/features/price/PriceChips.tsx).
         </p>
         <Segmented
@@ -217,7 +217,7 @@ export default function PriceFormats() {
 
       <Card className="space-y-2">
         <h2 className="text-lg font-semibold">Antes dos chips: formatos em texto</h2>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           Histórico: as opções comparadas antes de o app passar a usar chips. O texto do calendário é padronizado
           (src/domain/price/translatePrice.ts) e separado em partes (src/domain/price/priceParts.ts); preço de um valor só aparece igual em
           todos.
@@ -225,9 +225,9 @@ export default function PriceFormats() {
       </Card>
       <Card className="overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-border text-fg-muted">
+          <thead className="border-b border-border text-muted-foreground">
             <tr>
-              <th scope="col" className="sticky left-0 bg-surface px-4 py-2 font-medium">
+              <th scope="col" className="sticky left-0 bg-card px-4 py-2 font-medium">
                 No calendário
               </th>
               {PRICE_FORMATS.map((item) => (
@@ -257,7 +257,7 @@ export default function PriceFormats() {
 
 function PriceHeader({ price, count }: { price: string; count?: number }) {
   return (
-    <th scope="row" className="sticky left-0 min-w-56 bg-surface px-4 py-2 align-top font-mono text-xs font-normal text-fg-muted">
+    <th scope="row" className="sticky left-0 min-w-56 bg-card px-4 py-2 align-top font-mono text-xs font-normal text-muted-foreground">
       {price}
       {count !== undefined && <span className="block font-sans">{count === 1 ? '1 evento' : `${count} eventos`}</span>}
     </th>
@@ -270,16 +270,16 @@ function ChipTable({ prices, locale }: { prices: { price: string; count?: number
   return (
     <Card className="overflow-x-auto p-0">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-border text-fg-muted">
+        <thead className="border-b border-border text-muted-foreground">
           <tr>
-            <th scope="col" className="sticky left-0 bg-surface px-4 py-2 font-medium">
+            <th scope="col" className="sticky left-0 bg-card px-4 py-2 font-medium">
               No calendário
             </th>
             {PRICE_CHIP_VARIANTS.map((item) => (
               <th
                 key={item.id}
                 scope="col"
-                className={`px-4 py-2 font-medium whitespace-nowrap ${item.id === 'auto' ? 'text-brand' : ''}`}
+                className={`px-4 py-2 font-medium whitespace-nowrap ${item.id === 'auto' ? 'text-primary-ink' : ''}`}
                 title={item.hint}
               >
                 {item.label}
@@ -293,14 +293,14 @@ function ChipTable({ prices, locale }: { prices: { price: string; count?: number
             <tr key={price} className="border-b border-border last:border-0">
               <PriceHeader price={price} count={count} />
               {PRICE_CHIP_VARIANTS.map((item) => (
-                <td key={item.id} className={`px-4 py-2 align-top ${item.id === 'auto' ? 'bg-brand/5' : ''}`}>
+                <td key={item.id} className={`px-4 py-2 align-top ${item.id === 'auto' ? 'bg-primary/5' : ''}`}>
                   <PriceChips price={price} variant={item.id} locale={locale} />
                 </td>
               ))}
             </tr>
           ))}
           <tr>
-            <th scope="row" className="sticky left-0 min-w-56 bg-surface px-4 py-2 align-top text-xs font-normal text-fg-muted">
+            <th scope="row" className="sticky left-0 min-w-56 bg-card px-4 py-2 align-top text-xs font-normal text-muted-foreground">
               (sem preço, com descrição)
             </th>
             <td colSpan={PRICE_CHIP_VARIANTS.length} className="px-4 py-2 align-top">
@@ -327,11 +327,11 @@ function RealChipTable({ locale }: { locale: Locale }) {
     return [...counts].map(([price, count]) => ({ price, count })).sort((a, b) => b.count - a.count || a.price.localeCompare(b.price))
   }, [query.data])
 
-  if (query.isPending) return <Card className="text-sm text-fg-muted">Carregando eventos…</Card>
-  if (query.isError) return <Card className="text-sm text-fg-muted">Erro: {query.error.message}</Card>
+  if (query.isPending) return <Card className="text-sm text-muted-foreground">Carregando eventos…</Card>
+  if (query.isError) return <Card className="text-sm text-muted-foreground">Erro: {query.error.message}</Card>
   return (
     <>
-      <p className="px-1 text-sm text-fg-muted">
+      <p className="px-1 text-sm text-muted-foreground">
         {prices.length} preços distintos em {query.data.length} eventos dos próximos 180 dias (período e tradução em /lab/prices).
       </p>
       <ChipTable prices={prices} locale={locale} />

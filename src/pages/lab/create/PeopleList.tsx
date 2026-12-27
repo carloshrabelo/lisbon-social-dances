@@ -51,7 +51,7 @@ export function PeopleList({
           <div
             id={`${id}-${role}`}
             data-group-title=""
-            className="sticky top-0 bg-surface px-3 pt-2 pb-1 text-[0.7rem] font-semibold tracking-wide text-fg-muted uppercase"
+            className="sticky top-0 bg-card px-3 pt-2 pb-1 text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase"
           >
             {ROLE_GROUP_TITLE[role]}
           </div>
@@ -67,9 +67,9 @@ export function PeopleList({
                 event.preventDefault()
                 onPick(person)
               }}
-              className="flex cursor-pointer items-baseline gap-2 px-3 py-1.5 text-sm aria-selected:bg-brand/15"
+              className="flex cursor-pointer items-baseline gap-2 px-3 py-1.5 text-sm aria-selected:bg-primary/15"
             >
-              <span className="flex min-w-0 items-center gap-1 self-center font-semibold text-brand">
+              <span className="flex min-w-0 items-center gap-1 self-center font-semibold text-primary-ink">
                 {person.social === 'instagram' ? (
                   <InstagramLogoIcon weight="bold" className="size-4 shrink-0" aria-label="Instagram" />
                 ) : person.social === 'facebook' ? (
@@ -79,7 +79,7 @@ export function PeopleList({
               </span>
               {person.name && <span className="truncate">{person.name}</span>}
               {person.genres.length > 0 && (
-                <span className="ml-auto shrink-0 text-xs text-fg-muted">{person.genres.slice(0, 2).join(' · ')}</span>
+                <span className="ml-auto shrink-0 text-xs text-muted-foreground">{person.genres.slice(0, 2).join(' · ')}</span>
               )}
             </div>
           ))}
@@ -105,7 +105,7 @@ export function PrefixPicker({
 }) {
   return (
     <div role="radiogroup" aria-label="Prefixo" className="flex flex-wrap items-center gap-1 text-xs">
-      <span className="mr-0.5 font-semibold text-fg-muted">Prefixo:</span>
+      <span className="mr-0.5 font-semibold text-muted-foreground">Prefixo:</span>
       {PERSON_PREFIXES.filter((prefix) => !inline || !prefix.lineStart).map((prefix) => (
         <button
           key={prefix.id}
@@ -118,7 +118,9 @@ export function PrefixPicker({
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onChange(prefix)}
           className={`cursor-pointer rounded-lg border px-2 py-1 font-semibold ${
-            prefix.id === value.id ? 'border-brand bg-brand/15 text-brand' : 'border-border text-fg-muted hover:text-fg'
+            prefix.id === value.id
+              ? 'border-primary bg-primary/15 text-primary-ink'
+              : 'border-border text-muted-foreground hover:text-foreground'
           }`}
         >
           {prefix.label}

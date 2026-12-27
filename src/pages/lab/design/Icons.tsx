@@ -52,13 +52,13 @@ export default function Icons() {
           <div className="order-2 space-y-4 lg:order-1">
             <Card className="space-y-1">
               <h2 className="text-lg font-semibold">Ícones (Phosphor)</h2>
-              <p className="text-sm text-fg-muted">
+              <p className="text-sm text-muted-foreground">
                 Opções parecidas para cada ícone do app. A primeira de cada grupo é o equivalente do ícone usado antes.
               </p>
             </Card>
             {SECTIONS.map((section) => (
               <div key={section} className="space-y-2">
-                <h3 className="pt-2 text-sm font-semibold text-fg-muted">{section}</h3>
+                <h3 className="pt-2 text-sm font-semibold text-muted-foreground">{section}</h3>
                 {GROUPS.filter((group) => group.section === section).map((group) => (
                   <IconChoices
                     key={group.id}
@@ -118,16 +118,16 @@ function Sample({ icon }: { icon: (id: GroupId) => IconComponent }) {
     { label: 'Comunidade', Icon: Community },
     { label: 'Sobre', Icon: About },
   ]
-  const action = 'inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-medium'
+  const action = 'inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium'
 
   return (
     <div className="space-y-4">
       <Preview title="Barra inferior (celular)">
-        <ul className="flex h-16 rounded-lg border border-border bg-surface">
+        <ul className="flex h-16 rounded-lg border border-border bg-card">
           {nav.map(({ label, Icon, active }) => (
             <li
               key={label}
-              className={`flex flex-1 flex-col items-center justify-center gap-1 text-xs font-medium ${active ? 'text-brand' : 'text-fg-muted'}`}
+              className={`flex flex-1 flex-col items-center justify-center gap-1 text-xs font-medium ${active ? 'text-primary-ink' : 'text-muted-foreground'}`}
             >
               <Glyph icon={Icon} className="size-6" />
               {label}
@@ -137,7 +137,7 @@ function Sample({ icon }: { icon: (id: GroupId) => IconComponent }) {
       </Preview>
 
       <Preview title="Menu lateral (computador)">
-        <div className="space-y-2 rounded-lg bg-surface-muted p-2">
+        <div className="space-y-2 rounded-lg bg-muted p-2">
           <ul className="space-y-1">
             {nav
               .filter(({ label }) => label !== 'Explorar')
@@ -145,7 +145,7 @@ function Sample({ icon }: { icon: (id: GroupId) => IconComponent }) {
                 <li
                   key={label}
                   className={`flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium ${
-                    active ? 'bg-surface text-brand shadow-sm dark:shadow-none' : 'text-fg-muted'
+                    active ? 'bg-card text-primary-ink shadow-sm dark:shadow-none' : 'text-muted-foreground'
                   }`}
                 >
                   <Glyph icon={Icon} className="size-5" />
@@ -162,20 +162,20 @@ function Sample({ icon }: { icon: (id: GroupId) => IconComponent }) {
 
       <Preview title="Faixa de dias, filtro e mapa">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex h-14 w-11 items-center justify-center rounded-lg border border-border bg-surface">
+          <span className="inline-flex h-14 w-11 items-center justify-center rounded-lg border border-border bg-card">
             <Glyph icon={DatePicker} className="size-6" />
           </span>
-          <span className="inline-flex h-14 items-center rounded-lg bg-surface px-3 text-sm text-fg-muted">18 · 19 · 20 · 21</span>
-          <span className="inline-flex h-14 w-11 items-center justify-center rounded-lg border border-border bg-surface">
+          <span className="inline-flex h-14 items-center rounded-lg bg-card px-3 text-sm text-muted-foreground">18 · 19 · 20 · 21</span>
+          <span className="inline-flex h-14 w-11 items-center justify-center rounded-lg border border-border bg-card">
             <Glyph icon={Filter} className="size-6" />
           </span>
-          <span className="relative inline-flex h-14 w-11 items-center justify-center rounded-lg border border-brand bg-brand text-brand-fg">
+          <span className="relative inline-flex h-14 w-11 items-center justify-center rounded-lg border border-primary bg-primary text-primary-foreground">
             <Glyph icon={Filter} className="size-6" />
             <span className="absolute -top-1 -right-1 inline-flex size-5 items-center justify-center rounded-full bg-genre-red text-xs font-semibold text-genre-red-fg">
               2
             </span>
           </span>
-          <span className="inline-flex h-11 items-center gap-1 px-2 text-sm font-medium text-brand">
+          <span className="inline-flex h-11 items-center gap-1 px-2 text-sm font-medium text-primary-ink">
             <Glyph icon={Clear} className="size-4" />
             Limpar
           </span>
@@ -186,16 +186,16 @@ function Sample({ icon }: { icon: (id: GroupId) => IconComponent }) {
       </Preview>
 
       <Preview title="Card do evento">
-        <div className="space-y-1.5 rounded-xl bg-surface p-4 shadow-sm">
+        <div className="space-y-1.5 rounded-xl bg-card p-4 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <span className="text-lg font-semibold">Milonga de Mis Amores</span>
-            <Glyph icon={AddCalendar} className="size-5 shrink-0 text-fg-muted" />
+            <Glyph icon={AddCalendar} className="size-5 shrink-0 text-muted-foreground" />
           </div>
-          <span className="flex items-center gap-2 text-sm text-fg-muted">
+          <span className="flex items-center gap-2 text-sm text-muted-foreground">
             <Glyph icon={Place} className="size-4" />
             Rua das Escolas Gerais
           </span>
-          <span className="flex items-center gap-4 text-sm text-fg-muted">
+          <span className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <Glyph icon={Time} className="size-4" />
               20:00 – 23:00
@@ -209,7 +209,7 @@ function Sample({ icon }: { icon: (id: GroupId) => IconComponent }) {
             <span className="inline-flex h-7 items-center rounded-full bg-genre-magenta px-3 text-xs font-medium text-genre-magenta-fg">
               Tango
             </span>
-            <Glyph icon={Open} className="size-5 text-fg-muted" />
+            <Glyph icon={Open} className="size-5 text-muted-foreground" />
           </div>
         </div>
       </Preview>
@@ -250,7 +250,7 @@ function Glyph({ icon, className }: { icon: IconComponent; className: string }) 
 function Preview({ title, className = '', children }: { title: string; className?: string; children: ReactNode }) {
   return (
     <figure className={`space-y-2 ${className}`} aria-hidden="true">
-      <figcaption className="text-xs font-medium text-fg-muted">{title}</figcaption>
+      <figcaption className="text-xs font-medium text-muted-foreground">{title}</figcaption>
       {children}
     </figure>
   )
@@ -279,17 +279,20 @@ function IconChoices({
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+          className="flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
         >
           <span>
             <span className="block font-semibold">{group.title}</span>
-            <span className="block text-xs text-fg-muted">{group.where}</span>
+            <span className="block text-xs text-muted-foreground">{group.where}</span>
           </span>
           <span className="ml-auto inline-flex items-center gap-2 text-sm">
             <Glyph icon={chosen.icon} className="size-5" />
             <span className="font-mono text-xs">{chosen.name}</span>
           </span>
-          <CaretDownIcon className={`size-5 shrink-0 text-fg-muted transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+          <CaretDownIcon
+            className={`size-5 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`}
+            aria-hidden="true"
+          />
         </button>
       </h4>
       {open && (
@@ -301,19 +304,19 @@ function IconChoices({
                 type="button"
                 aria-pressed={index === value}
                 onClick={() => onChange(index)}
-                className={`relative flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-                  index === value ? 'border-brand bg-brand/10' : 'border-border bg-surface hover:bg-surface-muted'
+                className={`relative flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  index === value ? 'border-primary bg-primary/10' : 'border-border bg-card hover:bg-muted'
                 }`}
               >
                 {option.current && (
-                  <span className="absolute top-2 right-2 rounded bg-surface-muted px-1.5 text-[10px] font-medium text-fg-muted">
+                  <span className="absolute top-2 right-2 rounded bg-muted px-1.5 text-[10px] font-medium text-muted-foreground">
                     atual
                   </span>
                 )}
                 <Glyph icon={option.icon} className="size-7 shrink-0" />
                 <span>
                   <span className="font-mono text-xs font-semibold">{option.name}</span>
-                  {option.note && <span className="mt-0.5 block text-xs text-fg-muted">{option.note}</span>}
+                  {option.note && <span className="mt-0.5 block text-xs text-muted-foreground">{option.note}</span>}
                 </span>
               </button>
             )

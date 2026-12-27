@@ -13,7 +13,7 @@ export function ClassChip({ event }: { event: DanceEvent }) {
   if (!hint) return null
   return (
     <span title={hint.snippet} className="rounded-xl outline-2 outline-offset-2 outline-amber-400 outline-dashed">
-      <Chip label={`🎓 ${t.event.classBefore}`} colors="bg-brand/10 text-brand" />
+      <Chip label={`🎓 ${t.event.classBefore}`} colors="bg-primary/10 text-primary-ink" />
     </span>
   )
 }

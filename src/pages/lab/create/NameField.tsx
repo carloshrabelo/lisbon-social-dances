@@ -47,7 +47,7 @@ export function NameField({ id, name, onName, tag, styles, onPick, blocked, onRe
 
   return (
     <div ref={box} className="relative">
-      <div className="flex h-11 w-full items-center gap-1.5 rounded-lg border border-border bg-surface pr-3 pl-1.5 focus-within:outline-2 focus-within:outline-brand">
+      <div className="flex h-11 w-full items-center gap-1.5 rounded-lg border border-border bg-card pr-3 pl-1.5 focus-within:outline-2 focus-within:outline-primary">
         <button
           type="button"
           aria-haspopup="dialog"
@@ -60,10 +60,10 @@ export function NameField({ id, name, onName, tag, styles, onPick, blocked, onRe
                 : 'Escolher o estilo que vai na frente do nome (a tag do título)'
           }
           onClick={() => setOpen((current) => !current)}
-          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2 text-xs font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-brand ${
+          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2 text-xs font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-primary ${
             tag
               ? `shadow-[inset_0_-3px_0_rgb(0_0_0/0.22)] ${genre ? genreColorClasses(genre) : OTHER_COLOR_CLASSES}`
-              : 'border border-dashed border-border text-fg-muted hover:text-fg'
+              : 'border border-dashed border-border text-muted-foreground hover:text-foreground'
           }`}
         >
           {locked && <LockSimpleIcon weight="bold" className="size-3.5" aria-label="presa pelo nome" />}
@@ -76,7 +76,7 @@ export function NameField({ id, name, onName, tag, styles, onPick, blocked, onRe
           <CaretDownIcon weight="bold" className="size-3 opacity-70" aria-hidden="true" />
         </button>
         {tag && (
-          <span aria-hidden="true" className="text-fg-muted">
+          <span aria-hidden="true" className="text-muted-foreground">
             •
           </span>
         )}
@@ -93,10 +93,10 @@ export function NameField({ id, name, onName, tag, styles, onPick, blocked, onRe
         <div
           role="dialog"
           aria-label="Estilo do título"
-          className="absolute top-full left-0 z-30 mt-1 w-full max-w-md space-y-2 rounded-xl border-2 border-border bg-surface p-3 shadow-md"
+          className="absolute top-full left-0 z-30 mt-1 w-full max-w-md space-y-2 rounded-xl border-2 border-border bg-card p-3 shadow-md"
         >
           {inTitle.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs text-fg-muted">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
               No título:
               {inTitle.map((style) => {
                 const [own] = tagGenres(style.tag)
@@ -142,10 +142,10 @@ export function NameField({ id, name, onName, tag, styles, onPick, blocked, onRe
             }}
             placeholder="Filtrar estilos"
             aria-label="Filtrar estilos"
-            className="h-9 w-full rounded-lg border border-border bg-surface px-2 text-sm"
+            className="h-9 w-full rounded-lg border border-border bg-card px-2 text-sm"
           />
           <StyleChoices groups={groups} onPick={pick} blocked={blocked} />
-          <p className="text-xs text-fg-muted">
+          <p className="text-xs text-muted-foreground">
             {locked
               ? 'O estilo escrito no nome fica na tag (cadeado): para trocar, edite o nome. Aqui, só os que formam tag com ele.'
               : 'Um estilo (ou uma combinação, como Latinas) vai na frente do nome; escolher outro que não combina troca a tag.'}

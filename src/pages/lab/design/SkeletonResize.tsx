@@ -133,7 +133,7 @@ export default function SkeletonResize() {
     <div className="mx-auto max-w-3xl space-y-4">
       <style>{viewTransitionCss(easing, duration)}</style>
       <BackToLab />
-      <p className="text-sm text-fg-muted">
+      <p className="text-sm text-muted-foreground">
         Três skeletons viram cards do mock, de alturas diferentes, e mais três eventos entram na lista depois do carregamento.{' '}
         <strong>Troca direta</strong>: como o app faz hoje, a altura pula. <strong>Mede a altura</strong>: o mesmo contêiner cresce ou
         diminui até o tamanho do card (ResizeObserver + <code>transition: height</code>). <strong>View Transition</strong>: o navegador
@@ -162,7 +162,7 @@ export default function SkeletonResize() {
           value={easingId}
           onChange={(change) => setEasingId(change.target.value as EasingId)}
           aria-label="Curva da animação"
-          className="h-11 rounded-lg border-2 border-border bg-surface px-3 text-sm font-semibold"
+          className="h-11 rounded-lg border-2 border-border bg-card px-3 text-sm font-semibold"
         >
           {EASINGS.map((item) => (
             <option key={item.id} value={item.id}>
@@ -179,7 +179,7 @@ export default function SkeletonResize() {
       </div>
       <details className="text-sm">
         <summary className="cursor-pointer font-semibold">CSS da animação</summary>
-        <pre className="mt-2 overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs">{techniqueCss(technique, easing, duration)}</pre>
+        <pre className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 text-xs">{techniqueCss(technique, easing, duration)}</pre>
       </details>
       <Switch checked={slow} onChange={setSlow} label={`Câmera lenta (${SLOW_FACTOR}x mais devagar)`} />
 

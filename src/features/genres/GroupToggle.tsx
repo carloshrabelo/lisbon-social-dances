@@ -29,11 +29,11 @@ export function GroupToggle({ genre, label, pressed, onClick, title, id }: Props
       aria-pressed={pressed}
       onClick={onClick}
       title={title}
-      className="-mx-1 inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-1 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="-mx-1 inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-1 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <span
         aria-hidden="true"
-        className={`inline-flex size-5 items-center justify-center rounded-md border-2 ${pressed ? 'border-brand bg-brand text-brand-fg' : 'border-border bg-surface'}`}
+        className={`inline-flex size-5 items-center justify-center rounded-md border-2 ${pressed ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}
       >
         {checked && <CheckIcon weight="bold" className="size-3.5" />}
         {pressed === 'mixed' && <MinusIcon weight="bold" className="size-3.5" />}

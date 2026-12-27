@@ -32,7 +32,7 @@ import { track } from '../analytics/track'
 import { copyText } from '../lib/clipboard'
 
 const LINK_ROW =
-  'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+  'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
 /**
  * Rota "/community": o que está em https://pasdedeux.pt/outros.html (outros calendários, grupos do
@@ -44,14 +44,14 @@ export default function Community() {
 
   return (
     <section className="mx-auto max-w-2xl space-y-4">
-      <p className="text-sm text-fg-muted">
+      <p className="text-sm text-muted-foreground">
         {t.community.intro}{' '}
         <a
           {...track('community.link', 'https://pasdedeux.pt/outros.html')}
           href="https://pasdedeux.pt/outros.html"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-brand hover:underline"
+          className="font-medium text-primary-ink hover:underline"
         >
           pasdedeux.pt
         </a>
@@ -65,7 +65,7 @@ export default function Community() {
 
       <Card className="space-y-3">
         <SectionTitle icon={CalendarPlusIcon}>{t.community.subscribe}</SectionTitle>
-        <p className="text-sm text-fg-muted">{t.community.subscribeHint}</p>
+        <p className="text-sm text-muted-foreground">{t.community.subscribeHint}</p>
         <ul className="divide-y divide-border">
           {PASDEDEUX_CALENDARS.map(({ name, id }) => (
             // Nome (com link para ver o calendário no Google Agenda) em cima e as assinaturas embaixo: no
@@ -81,7 +81,7 @@ export default function Community() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${t.community.openGoogle}: ${name}`}
-                  className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-brand underline-offset-2 hover:underline sm:min-h-0"
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-primary-ink underline-offset-2 hover:underline sm:min-h-0"
                 >
                   {t.community.viewCalendar}
                   <ArrowSquareOutIcon className="size-3.5" aria-hidden="true" />
@@ -121,7 +121,7 @@ export default function Community() {
 function SectionTitle({ icon: Icon, children }: { icon: Icon; children: ReactNode }) {
   return (
     <h2 className="flex items-center gap-2 text-base font-bold">
-      <Icon className="size-6 text-brand" aria-hidden="true" />
+      <Icon className="size-6 text-primary-ink" aria-hidden="true" />
       {children}
     </h2>
   )
@@ -138,9 +138,9 @@ function LinkSection({ title, icon, links, columns = false }: { title: string; i
             <a {...track('community.link', url)} href={url} target="_blank" rel="noopener noreferrer" className={LINK_ROW}>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold">{name}</span>
-                {detail && <span className="block truncate text-xs text-fg-muted">{detail}</span>}
+                {detail && <span className="block truncate text-xs text-muted-foreground">{detail}</span>}
               </span>
-              <ArrowSquareOutIcon className="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
+              <ArrowSquareOutIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </a>
           </li>
         ))}
@@ -168,7 +168,7 @@ function CopyButton({ text, label, trackValue }: { text: string; label: string; 
       }
       className={buttonClassName('ghost', 'h-9 px-2 text-xs')}
     >
-      {copied ? <CheckIcon className="size-4 text-brand" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
+      {copied ? <CheckIcon className="size-4 text-primary-ink" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
       {copied ? t.community.copied : t.community.copyShort}
     </button>
   )

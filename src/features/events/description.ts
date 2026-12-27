@@ -263,7 +263,7 @@ function replaceSpans(node: Text, spans: { start: number; end: number }[], make:
 }
 
 /** Destaque de quem é citado pelo nome: o roxo dos @, em negrito, na altura da linha. */
-const PERSON_TAG = 'rounded-md bg-brand/15 px-1 py-px font-semibold text-(--brand-ink) whitespace-nowrap'
+const PERSON_TAG = 'rounded-md bg-primary/15 px-1 py-px font-semibold text-(--primary-ink) whitespace-nowrap'
 
 /**
  * Nome → perfil de quem foi ligado a um perfil no diretório ("name:tanya" nos `aliases` de

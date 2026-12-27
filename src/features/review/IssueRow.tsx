@@ -25,14 +25,14 @@ export function IssueRow({
   const prefix = issue.kind === 'alias' ? '@' : ''
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span className="rounded bg-surface-muted px-1.5 text-xs text-fg-muted">
+      <span className="rounded bg-muted px-1.5 text-xs text-muted-foreground">
         {issue.kind === 'alias' ? 'perfil' : 'ortografia'}
         {issue.field === 'title' ? ' · título' : ''}
       </span>
       <span className="min-w-0 break-words">
-        <span className="text-fg-muted">{before}</span>
+        <span className="text-muted-foreground">{before}</span>
         <s className="text-red-600 dark:text-red-400">{issue.word}</s>
-        <span className="text-fg-muted">{after}</span>
+        <span className="text-muted-foreground">{after}</span>
       </span>
       <span aria-hidden="true">→</span>
       {issue.suggestions.length > 1 || issue.kind === 'spelling' ? (
@@ -40,7 +40,7 @@ export function IssueRow({
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value || null)}
           aria-label={`Correção de ${issue.word}`}
-          className="h-9 rounded-lg border border-border bg-surface px-2 font-medium"
+          className="h-9 rounded-lg border border-border bg-card px-2 font-medium"
         >
           {issue.suggestions.map((suggestion) => (
             <option key={suggestion} value={suggestion}>
@@ -57,7 +57,7 @@ export function IssueRow({
         </span>
       )}
       {onIgnore && (
-        <button type="button" onClick={onIgnore} className="cursor-pointer text-xs text-fg-muted hover:underline">
+        <button type="button" onClick={onIgnore} className="cursor-pointer text-xs text-muted-foreground hover:underline">
           Ignorar “{issue.word}” sempre
         </button>
       )}

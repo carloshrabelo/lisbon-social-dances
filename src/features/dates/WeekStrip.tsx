@@ -177,7 +177,7 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
           lado: 2 + 4 de borda, 4 + 4 de padding e 42px de dia. A moldura fica por fora e a rolagem por
           dentro, para o degradê das bordas não apagar a borda. Sem scroll-snap: o snap puxava a faixa
           para o início do item e tirava o dia ativo do centro. */}
-      <div className="min-w-0 flex-1 rounded-2xl border-2 border-b-4 border-border bg-surface px-1.5 py-1">
+      <div className="min-w-0 flex-1 rounded-2xl border-2 border-b-4 border-border bg-card px-1.5 py-1">
         <ul
           ref={stripRef}
           aria-label={t.dates.days}
@@ -188,7 +188,7 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
           <span
             ref={pillRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-10.5 rounded-xl bg-brand opacity-0 transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
+            className="pointer-events-none absolute top-0 left-0 h-10.5 rounded-xl bg-primary opacity-0 transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
           />
           {days.map((day) => {
             const active = day === activeDay
@@ -199,13 +199,15 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => onSelect(day)}
-                  className={`relative flex h-10.5 w-full min-w-11 cursor-pointer flex-col items-center justify-center rounded-xl tabular-nums transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
-                    active ? 'text-brand-fg' : 'text-fg hover:bg-surface-muted'
+                  className={`relative flex h-10.5 w-full min-w-11 cursor-pointer flex-col items-center justify-center rounded-xl tabular-nums transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${
+                    active ? 'text-primary-foreground' : 'text-foreground hover:bg-muted'
                   }`}
                 >
                   <span className="text-sm leading-tight font-bold">{formatDayOfMonth(day, locale)}</span>
                   {/* O espaço separa "20" de "Sex" no nome lido (não aparece: é texto solto num flex). */}{' '}
-                  <span className={`text-[13px] leading-tight ${active ? '' : 'text-fg-muted'}`}>{formatWeekdayShort(day, locale)}</span>
+                  <span className={`text-[13px] leading-tight ${active ? '' : 'text-muted-foreground'}`}>
+                    {formatWeekdayShort(day, locale)}
+                  </span>
                   {/* Nome acessível = o texto visível ("20 Sex") + a data completa, só para leitor de tela
                       (WCAG 2.5.3: sem aria-label, o nome não diverge do que aparece). */}
                   <span className="sr-only">, {formatDayHeading(day, locale)}</span>

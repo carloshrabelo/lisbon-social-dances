@@ -17,7 +17,7 @@ function LiveIcon({ className }: { className?: string }) {
 
 const STATUS = {
   live: { icon: LiveIcon, classes: 'bg-genre-green text-genre-green-fg' },
-  ended: { icon: CheckCircleIcon, classes: 'bg-genre-neutral text-genre-neutral-fg' },
+  ended: { icon: CheckCircleIcon, classes: 'bg-neutral text-neutral-foreground' },
   cancelled: { icon: XCircleIcon, classes: 'bg-genre-red text-genre-red-fg' },
   postponed: { icon: ClockCountdownIcon, classes: 'bg-genre-yellow text-genre-yellow-fg' },
 } as const

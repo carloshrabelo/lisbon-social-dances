@@ -98,13 +98,13 @@ export default function TextReview() {
     <section className="max-w-5xl space-y-4">
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Revisão do texto dos eventos</h2>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           Erros de ortografia (LanguageTool, em português de Portugal e do Brasil, inglês e espanhol: só conta a palavra que todos marcam) e
           perfis do Instagram escritos errado, e eventos com o mesmo nome no mesmo dia (cadastrados duas vezes). Eventos que se repetem com
           o mesmo texto aparecem uma vez só.
         </p>
         <RangeFields {...range} />
-        <p className="text-sm text-fg-muted" aria-live="polite">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
           {status ?? <Loading />}
         </p>
         {checkingSpelling && <SpellingProgress done={spelling.progress} total={spelling.total} />}

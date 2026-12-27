@@ -38,7 +38,7 @@ export function Avatar({ handle, entry, size = 'md' }: { handle: string; entry: 
     <span
       aria-hidden="true"
       className={`inline-flex ${SIZE[size]} shrink-0 items-center justify-center rounded-full font-semibold ${
-        genre ? genreColorClasses(genre) : 'bg-surface-muted text-fg-muted'
+        genre ? genreColorClasses(genre) : 'bg-muted text-muted-foreground'
       }`}
     >
       {initials(handle, entry.name)}

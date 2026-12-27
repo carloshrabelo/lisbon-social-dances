@@ -26,7 +26,7 @@ export function GenreFilterButton({ open, onToggle, controls, activeCount }: Pro
       aria-label={label}
       title={label}
       onClick={onToggle}
-      className={`relative inline-flex size-14 shrink-0 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${TOOL} ${
+      className={`relative inline-flex size-14 shrink-0 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${TOOL} ${
         open ? TOOL_ACTIVE : TOOL_IDLE
       }`}
     >
@@ -34,7 +34,7 @@ export function GenreFilterButton({ open, onToggle, controls, activeCount }: Pro
       {activeCount > 0 && (
         <span
           aria-hidden="true"
-          className="absolute -top-1 -right-1 inline-flex size-5 items-center justify-center rounded-full bg-badge text-xs font-semibold text-badge-fg tabular-nums"
+          className="absolute -top-1 -right-1 inline-flex size-5 items-center justify-center rounded-full bg-badge text-xs font-semibold text-badge-foreground tabular-nums"
         >
           {activeCount}
         </span>

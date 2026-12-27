@@ -42,17 +42,17 @@ export function MapPanel({ startDate, day, genres, onOpenEvent, className = 'h-f
     // Moldura dos cards (borda de 2px, base de 4px), sem sombra.
     <section
       aria-label={t.map.label}
-      className={`relative isolate min-h-0 overflow-hidden rounded-2xl border-2 border-b-4 border-border bg-genre-neutral ${className}`}
+      className={`relative isolate min-h-0 overflow-hidden rounded-2xl border-2 border-b-4 border-border bg-neutral ${className}`}
     >
       {/* Resumo por cima do mapa (Leaflet usa z-index até 1000 dentro do próprio contexto).
           Com um evento aberto: nome, dia e horário dele; senão, o dia ativo e quantos eventos tem. */}
-      <div className="absolute inset-x-2 top-2 z-[1000] rounded-xl border-2 border-border bg-surface/95 px-4 py-2 text-sm backdrop-blur">
+      <div className="absolute inset-x-2 top-2 z-[1000] rounded-xl border-2 border-border bg-card/95 px-4 py-2 text-sm backdrop-blur">
         {selected ? (
           <>
             <p className="truncate font-semibold" title={selected.title}>
               {selected.title}
             </p>
-            <p className="text-fg-muted tabular-nums" aria-live="polite">
+            <p className="text-muted-foreground tabular-nums" aria-live="polite">
               {formatDayHeading(lisbonDate(selected.start), locale)} · {formatTimeRange(selected, locale)}
               {resolvedSelected?.venue?.lat === undefined && ` · ${locating > 0 ? t.map.locating : t.map.noLocation}`}
             </p>
@@ -60,7 +60,7 @@ export function MapPanel({ startDate, day, genres, onOpenEvent, className = 'h-f
         ) : (
           <>
             <p className="font-semibold">{formatDayHeading(day, locale)}</p>
-            <p className="text-fg-muted" aria-live="polite">
+            <p className="text-muted-foreground" aria-live="polite">
               {isPending
                 ? t.map.loading
                 : events.length === 0
@@ -73,7 +73,7 @@ export function MapPanel({ startDate, day, genres, onOpenEvent, className = 'h-f
         )}
       </div>
 
-      <Suspense fallback={<div aria-hidden="true" className="h-full w-full animate-pulse bg-genre-neutral" />}>
+      <Suspense fallback={<div aria-hidden="true" className="h-full w-full animate-pulse bg-neutral" />}>
         <EventsMap events={mapEvents} onOpenEvent={onOpenEvent} />
       </Suspense>
     </section>

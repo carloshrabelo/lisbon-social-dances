@@ -15,7 +15,7 @@ const ROLE_ICON: Record<Role, Icon> = {
 export function RoleTag({ role }: { role: Role }) {
   const RoleIcon = ROLE_ICON[role]
   return (
-    <span className="inline-flex items-center gap-1 rounded bg-surface-muted px-1.5 py-0.5 text-xs font-medium text-fg-muted">
+    <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
       <RoleIcon className="size-3.5" weight="bold" aria-hidden="true" />
       {ROLE_LABEL[role]}
     </span>

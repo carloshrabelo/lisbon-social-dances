@@ -46,11 +46,11 @@ export function EventDrawer({ id, loaded, onClose }: { id: string; loaded?: Danc
         click.stopPropagation()
         if (click.target === click.currentTarget) requestClose()
       }}
-      className={`fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xl bg-transparent p-0 text-fg transition-transform duration-300 ease-out backdrop:bg-black/30 backdrop:transition-opacity backdrop:duration-300 ${
+      className={`fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xl bg-transparent p-0 text-foreground transition-transform duration-300 ease-out backdrop:bg-black/30 backdrop:transition-opacity backdrop:duration-300 ${
         visible ? 'translate-x-0 backdrop:opacity-100' : 'translate-x-full backdrop:opacity-0'
       }`}
     >
-      <div className="flex h-full flex-col overflow-y-auto border-l-2 border-border bg-bg pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-xl">
+      <div className="flex h-full flex-col overflow-y-auto border-l-2 border-border bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-xl">
         <header className="sticky top-0 z-10 flex min-h-14 items-center gap-2 border-b-2 border-border bg-header px-2 py-1 text-header-fg">
           <IconButton
             label="Voltar"
@@ -66,7 +66,7 @@ export function EventDrawer({ id, loaded, onClose }: { id: string; loaded?: Danc
           {event === undefined ? (
             <EventDetailsSkeleton />
           ) : event === null ? (
-            <div className="flex flex-col items-center gap-2 py-12 text-center text-fg-muted">
+            <div className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
               <CalendarXIcon className="size-12" aria-hidden="true" />
               <p className="text-sm">
                 {query.isError ? `Erro ao buscar o evento: ${query.error.message}` : 'Não está mais no calendário (apagado ou cancelado).'}

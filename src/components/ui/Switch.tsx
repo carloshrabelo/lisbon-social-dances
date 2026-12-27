@@ -22,7 +22,7 @@ export function Switch({ checked, onChange, label, labelledBy, describedBy }: Pr
       aria-describedby={describedBy}
       onClick={() => onChange(!checked)}
       className={`relative h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors ${FOCUS} ${
-        checked ? 'border-brand bg-brand' : 'border-border bg-surface-muted'
+        checked ? 'border-primary bg-primary' : 'border-border bg-muted'
       }`}
     >
       <span

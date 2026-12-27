@@ -160,9 +160,9 @@ export function WeekShotButton({ start, genres }: { start: IsoDate; genres: read
                 type="button"
                 {...track('export.shot', shot)}
                 onClick={() => void make(shot)}
-                className="group inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-border bg-surface py-2 pr-4 pl-3 text-sm font-bold whitespace-nowrap text-fg shadow-lg transition hover:-translate-x-0.5 hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-border bg-card py-2 pr-4 pl-3 text-sm font-bold whitespace-nowrap text-foreground shadow-lg transition hover:-translate-x-0.5 hover:border-primary hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <Icon weight="bold" className="size-5 shrink-0 text-brand transition group-hover:scale-110" aria-hidden="true" />
+                <Icon weight="bold" className="size-5 shrink-0 text-primary-ink transition group-hover:scale-110" aria-hidden="true" />
                 {text}
               </button>
             </li>
@@ -171,7 +171,7 @@ export function WeekShotButton({ start, genres }: { start: IsoDate; genres: read
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className={`relative rounded-xl border-2 border-border bg-surface px-3 py-1.5 text-sm font-bold whitespace-nowrap text-fg shadow-lg transition duration-200 motion-reduce:transition-none after:absolute after:top-1/2 after:-right-[7px] after:size-3 after:-translate-y-1/2 after:rotate-45 after:border-t-2 after:border-r-2 after:border-border after:bg-surface ${
+            className={`relative rounded-xl border-2 border-border bg-card px-3 py-1.5 text-sm font-bold whitespace-nowrap text-foreground shadow-lg transition duration-200 motion-reduce:transition-none after:absolute after:top-1/2 after:-right-[7px] after:size-3 after:-translate-y-1/2 after:rotate-45 after:border-t-2 after:border-r-2 after:border-border after:bg-card ${
               open ? 'translate-x-2 opacity-0' : 'translate-x-0 opacity-100'
             }`}
           >
@@ -186,7 +186,7 @@ export function WeekShotButton({ start, genres }: { start: IsoDate; genres: read
             aria-expanded={open}
             aria-controls="week-shot-menu"
             title={label}
-            className={`pointer-events-auto relative inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--brand-shadow)] bg-brand text-brand-fg shadow-[0_4px_0_var(--brand-shadow),0_8px_20px_rgb(0_0_0/0.25)] transition duration-200 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0.5 active:scale-95 disabled:cursor-wait ${
+            className={`pointer-events-auto relative inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--primary-shadow)] bg-primary text-primary-foreground shadow-[0_4px_0_var(--primary-shadow),0_8px_20px_rgb(0_0_0/0.25)] transition duration-200 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:translate-y-0.5 active:scale-95 disabled:cursor-wait ${
               open ? 'scale-95' : ''
             }`}
           >

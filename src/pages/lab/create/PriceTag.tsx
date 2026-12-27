@@ -88,8 +88,10 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
           aria-expanded={open}
           aria-controls={popoverId}
           onClick={() => setOpen((current) => !current)}
-          className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-            value ? 'border-border bg-surface hover:border-fg-muted/40' : 'border-dashed border-border text-fg-muted hover:text-fg'
+          className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            value
+              ? 'border-border bg-card hover:border-muted-foreground/40'
+              : 'border-dashed border-border text-muted-foreground hover:text-foreground'
           }`}
         >
           <TicketIcon className="size-5 shrink-0" aria-hidden="true" />
@@ -100,11 +102,11 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
                 <PriceChips price={value} variant="auto" locale="pt-BR" />
               </span>
               {shown?.source !== 'title' && (
-                <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-xs font-medium text-fg-muted">
+                <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                   {shown?.source === 'description' ? 'da descrição' : 'no nome'}
                 </span>
               )}
-              <PencilSimpleIcon className="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
+              <PencilSimpleIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </>
           ) : (
             <>
@@ -117,7 +119,7 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
           <button
             type="button"
             onClick={onMoveFromName}
-            className="cursor-pointer rounded-lg px-2 py-1 text-sm font-semibold text-brand hover:bg-surface-muted"
+            className="cursor-pointer rounded-lg px-2 py-1 text-sm font-semibold text-primary-ink hover:bg-muted"
           >
             Mover para o preço
           </button>
@@ -128,12 +130,12 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
             onClick={() => onChange('')}
             aria-label="Tirar o preço"
             title="Tirar o preço"
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-xl text-fg-muted hover:bg-surface-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
           >
             <XIcon className="size-5" aria-hidden="true" />
           </button>
         )}
-        {value && <code className="text-xs text-fg-muted">{value}</code>}
+        {value && <code className="text-xs text-muted-foreground">{value}</code>}
       </div>
       <CheckLine check={check} className="mt-1" />
       {open && (
@@ -142,7 +144,7 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
           initial={value}
           withTag={withTag}
           onPick={pick}
-          className="absolute top-full left-0 z-30 mt-2 w-[min(28rem,calc(100vw-2rem))] rounded-2xl border-2 border-b-4 border-border bg-surface p-3 shadow-md"
+          className="absolute top-full left-0 z-30 mt-2 w-[min(28rem,calc(100vw-2rem))] rounded-2xl border-2 border-b-4 border-border bg-card p-3 shadow-md"
         />
       )}
     </div>
@@ -215,9 +217,9 @@ export function PriceForm({
             if (typed && !blocked) onPick(typed)
           }}
           placeholder="10 · 10 15 · 10€ ou 15€ · Gratuito"
-          className="h-11 w-full rounded-lg border border-border bg-surface px-3"
+          className="h-11 w-full rounded-lg border border-border bg-card px-3"
         />
-        <p className="text-xs text-fg-muted">
+        <p className="text-xs text-muted-foreground">
           Digite os valores para preencher os formatos abaixo, ou escreva o preço (Enter usa o que foi digitado).
         </p>
         {typed && (
@@ -227,7 +229,7 @@ export function PriceForm({
               type="button"
               disabled={blocked}
               onClick={() => onPick(typed)}
-              className="cursor-pointer rounded-lg px-2 py-1 text-sm font-semibold text-brand hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
+              className="cursor-pointer rounded-lg px-2 py-1 text-sm font-semibold text-primary-ink hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
             >
               {inDescription || fits || blocked ? `Usar “${typed}”` : `Pôr “${typed}” na descrição`}
             </button>
@@ -235,18 +237,18 @@ export function PriceForm({
         )}
       </div>
       <div className={fill ? 'flex min-h-0 flex-1 flex-col' : ''}>
-        <p className="mb-1 text-xs font-semibold tracking-wide text-fg-muted uppercase">Formatos que o app entende</p>
+        <p className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Formatos que o app entende</p>
         <ul className={`divide-y divide-border overflow-y-auto ${fill ? 'min-h-0 flex-1' : 'max-h-72'}`}>
           {suggestions.map((suggestion) => (
             <li key={suggestion.price}>
               <button
                 type="button"
                 onClick={() => onPick(suggestion.price)}
-                className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-2 py-2 text-left hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand"
+                className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-2 py-2 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <span className="min-w-0">
                   <span className="block text-sm font-medium">{suggestion.label}</span>
-                  <code className="block text-xs text-fg-muted">{suggestion.price}</code>
+                  <code className="block text-xs text-muted-foreground">{suggestion.price}</code>
                 </span>
                 <span aria-hidden="true">
                   <PriceChips price={suggestion.price} variant="auto" locale="pt-BR" />
@@ -261,7 +263,7 @@ export function PriceForm({
 }
 
 const CHECK_STYLE = {
-  ok: { Icon: CheckCircleIcon, className: 'text-fg-muted' },
+  ok: { Icon: CheckCircleIcon, className: 'text-muted-foreground' },
   warning: { Icon: WarningIcon, className: 'text-amber-700 dark:text-amber-400' },
   error: { Icon: XCircleIcon, className: 'text-red-700 dark:text-red-400' },
 } as const

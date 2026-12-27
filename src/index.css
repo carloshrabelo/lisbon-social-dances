@@ -1,20 +1,20 @@
 @import 'tailwindcss';
-
-/* Tema escuro controlado por <html data-theme="dark">, definido em index.html e useTheme. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Tema e componentes da PuniUI: cópias sem alterações em src/puniui (ver src/puniui/PUNIUI.md). */
+@import './puniui/styles/theme.css';
 
 /*
- * Tokens semânticos. As cores reais ficam nas variáveis abaixo e trocam com o tema;
- * as utilities (bg-surface, text-fg-muted, bg-genre-salsa…) apontam para elas.
+ * Tema escuro pela classe `dark` no <html> (index.html e src/theme/useTheme.ts), como na PuniUI. A classe `light`
+ * marca um trecho no tema claro dentro do escuro (as duas paletas lado a lado no /lab/ui-kit): ali as utilities
+ * `dark:` deixam de valer.
+ */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
+
+/*
+ * Os tokens do tema (fundo, texto, roxo, bordas…) vêm da PuniUI, com os nomes do shadcn/ui (bg-background,
+ * text-muted-foreground, bg-primary…). Aqui ficam só os do app: barra do topo, pulso do mapa e as cores dos estilos.
  * Contraste de texto verificado em AA (≥ 4.5) nos dois temas.
  */
-/* Nunito no texto, Fredoka nos títulos (arquivos em src/fonts.css). */
 @theme {
-  --font-sans: 'Nunito Variable', 'Nunito', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fredoka Variable', 'Fredoka', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
-  /* Troca de mês no calendário (botões, teclado ou deslize): o mês novo entra pelo lado certo. */
-  --animate-month-next: month-next 200ms ease-out;
-  --animate-month-previous: month-previous 200ms ease-out;
   /* Dias e cards do feed entram aos poucos (ao carregar as próximas semanas). */
   --animate-fade-in: fade-in 250ms ease-out;
   /* Mola (passa do ponto, volta e assenta), amostrada com linear(): os cards que chegam crescem com ela (GrowIn). */
@@ -48,22 +48,9 @@
 }
 
 @theme inline {
-  --color-accent: var(--accent);
-  --color-badge: var(--badge);
-  --color-badge-fg: var(--badge-fg);
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-muted: var(--surface-muted);
-  --color-border: var(--border);
-  --color-fg: var(--fg);
-  --color-fg-muted: var(--fg-muted);
-  --color-brand: var(--brand);
-  --color-brand-fg: var(--brand-fg);
   --color-header: var(--header);
   --color-header-fg: var(--header-fg);
 
-  --color-genre-neutral: var(--genre-neutral);
-  --color-genre-neutral-fg: var(--genre-neutral-fg);
   /* Cores dos estilos (paleta "Versão final", /lab/genre-colors). Um token por estilo; os que mudam no
      tema escuro apontam para --genre-<estilo> (definido nos dois temas, abaixo). */
   /* Latinas: vermelho fechado, o tom das filhas (Salsa, Salsa Cubana, Merengue) */
@@ -149,32 +136,13 @@
 }
 
 @layer base {
-  /* [data-theme='light']: um trecho no tema claro dentro do escuro (as duas paletas lado a lado no /lab/ui-kit). */
   :root,
-  [data-theme='light'] {
+  .light {
     color-scheme: light;
-    /* Paleta do Duolingo: Polar, Swan, Eel, Wolf, Feather Green, Macaw. */
-    --bg: #f7f7f7;
-    --surface: #ffffff;
-    --surface-muted: #f7f7f7;
-    --border: #e5e5e5;
-    --fg: #4b4b4b;
-    --fg-muted: #6f6f6f; /* Wolf (#777) um tom mais escuro: 4,69:1 (AA) */
-    /* Cores da logo: roxo do anel (principal), ciano das letras "Lisbon" (apoio) e rosa do brilho
-       (contador). Roxo com texto branco: 6,2:1 (AA). */
-    --brand: #6d3fd9;
-    --brand-fg: #ffffff;
-    --brand-shadow: #4e2aa6;
-    --brand-ink: #6d3fd9; /* textos e links: 5,8:1 sobre o fundo */
-    --pulse: #6d3fd9; /* pulso do pino no mapa */
-    --accent: #0b7f9e; /* ciano da logo um tom mais escuro para texto: 4,6:1 */
-    --badge: #e04fd6; /* rosa da logo, com texto marinho da logo: 5:1 */
-    --badge-fg: #141450;
     --header: #ffffff;
     --header-fg: #4b4b4b;
+    --pulse: #6d3fd9; /* pulso do pino no mapa */
 
-    --genre-neutral: #e2e8f0;
-    --genre-neutral-fg: #334155;
     --genre-salsa-cubana: #7a1630;
     --genre-afro: #2a2118;
     --genre-kizomba: #0d0d0d;
@@ -183,29 +151,36 @@
     --genre-salao: #5b2a86;
   }
 
-  [data-theme='dark'] {
+  /* Um trecho claro dentro do escuro precisa dos valores claros da PuniUI (os de :root em theme.css). */
+  .dark .light {
+    --background: #f7f7f7;
+    --foreground: #4b4b4b;
+    --card: #ffffff;
+    --card-foreground: #4b4b4b;
+    --popover: #ffffff;
+    --popover-foreground: #4b4b4b;
+    --secondary: #ffffff;
+    --secondary-foreground: #0b7f9e;
+    --muted: #f7f7f7;
+    --muted-foreground: #696969;
+    --accent: #f7f7f7;
+    --accent-foreground: #4b4b4b;
+    --border: #e5e5e5;
+    --input: #e5e5e5;
+    --ring: #6d3fd9;
+    --primary-ink: #6d3fd9;
+    --neutral: #e2e8f0;
+    --neutral-foreground: #334155;
+  }
+
+  .dark {
     color-scheme: dark;
-    --bg: #131f24;
-    --surface: #202f36;
-    --surface-muted: #1a2a31;
-    --border: #37464f;
-    --fg: #f1f7fb;
-    --fg-muted: #9db3bf;
-    --brand: #6d3fd9;
-    --brand-fg: #ffffff;
-    --brand-shadow: #4e2aa6;
-    --brand-ink: #c98af5; /* lilás: o roxo como texto no escuro fica em 2,7:1; este, 5,5:1 */
-    --pulse: #c98af5; /* pulso do pino no mapa: o roxo some sobre o mapa escuro; o lilás aparece */
-    --accent: #4dd4f5; /* ciano da logo: 7,9:1 */
-    --badge: #e04fd6;
-    --badge-fg: #141450;
     --header: #131f24;
     --header-fg: #f1f7fb;
+    --pulse: #c98af5; /* pulso do pino no mapa: o roxo some sobre o mapa escuro; o lilás aparece */
 
     /* Cores escuras demais sobre o fundo azul-marinho ficam um tom mais claras (o preto do Afro vira
        chumbo, mantendo o texto amarelo). */
-    --genre-neutral: #3a3e66;
-    --genre-neutral-fg: #e2e4ff;
     --genre-salsa-cubana: #a3324f;
     --genre-afro: #5c4a35;
     --genre-kizomba: #000000;
@@ -222,22 +197,30 @@
    * vivo fica no pulso do mapa. Os estilos mantêm as cores de sempre.
    */
   [data-palette='acucar'],
-  [data-palette='acucar'] [data-theme='light'] {
+  [data-palette='acucar'] .light {
     --font-display: 'Anton', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
-    --bg: #fbf8f5;
-    --surface: #ffffff;
-    --surface-muted: #f6f1ec;
+    --background: #fbf8f5;
+    --card: #ffffff;
+    --popover: #ffffff;
+    --secondary: #ffffff;
+    --muted: #f6f1ec;
+    --accent: #f6f1ec;
     --border: #eadfd6;
-    --fg: #262626;
-    --fg-muted: #6b5f5c; /* 5,8:1 */
-    --brand: #b33a0a;
-    --brand-fg: #ffffff;
-    --brand-shadow: #842a06;
-    --brand-ink: #b33a0a;
+    --input: #eadfd6;
+    --foreground: #262626;
+    --card-foreground: #262626;
+    --popover-foreground: #262626;
+    --accent-foreground: #262626;
+    --muted-foreground: #6b5f5c; /* 5,8:1 */
+    --primary: #b33a0a;
+    --primary-foreground: #ffffff;
+    --primary-shadow: #842a06;
+    --primary-ink: #b33a0a;
+    --ring: #b33a0a;
     --pulse: #ff6f00;
-    --accent: #c2185b; /* rosa-magenta das etiquetas, escurecido para texto: 5,5:1 */
+    --secondary-foreground: #c2185b; /* rosa-magenta das etiquetas, escurecido para texto: 5,5:1 */
     --badge: #f3227b; /* rosa das etiquetas, com texto quase preto: 4,9:1 */
-    --badge-fg: #1a0a14;
+    --badge-foreground: #1a0a14;
     --header: #ffffff;
     --header-fg: #262626;
   }
@@ -250,48 +233,28 @@
     text-transform: uppercase;
     letter-spacing: 0.01em;
   }
-
-  /* Títulos na fonte "gordinha" (no Duolingo, Feather Bold). */
-  h1,
-  h2,
-  h3 {
+  /* A fonte de títulos da PuniUI é fixa nas utilities (font-display); na paleta Açúcar, a do tema vale também nelas. */
+  [data-palette='acucar'] .font-display {
     font-family: var(--font-display);
   }
 
   html {
     /* Fundo do "canvas" na cor da barra inferior: no app instalado (viewport-fit=cover), a faixa abaixo do
        conteúdo, junto da barra do sistema (indicador de início do iPhone), mostrava o branco padrão do
-       navegador nos dois temas. O tema está no próprio <html> (data-theme), então a cor acompanha. */
-    background-color: var(--surface);
+       navegador nos dois temas. O tema está no próprio <html> (classe dark), então a cor acompanha. */
+    background-color: var(--card);
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-bg font-sans font-semibold text-fg antialiased;
     overscroll-behavior: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 }
 
 /* Mapa no tema escuro: inverte só os tiles (pinos e controles mantêm as cores). */
 .map-dark .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
-}
-
-/* Textos e links "brand" num tom próprio para texto (--brand-ink). Fora de camada: vence a utility
-   text-brand do Tailwind. */
-.text-brand {
-  color: var(--brand-ink);
 }
 
 /* Controles do Leaflet (zoom e enquadrar) no padrão dos botões: borda de 2px, base de 4px, cantos
@@ -302,7 +265,7 @@
   border: 2px solid var(--border);
   border-bottom-width: 4px;
   border-radius: 0.75rem;
-  background: var(--surface);
+  background: var(--card);
   box-shadow: none;
 }
 .leaflet-container .leaflet-control.leaflet-bar a {
@@ -311,15 +274,15 @@
   line-height: 36px;
   border-radius: 0;
   border-bottom-color: var(--border);
-  background: var(--surface);
-  color: var(--fg);
+  background: var(--card);
+  color: var(--foreground);
 }
 .leaflet-container .leaflet-control.leaflet-bar a:hover {
-  background: var(--surface-muted);
+  background: var(--muted);
 }
 .leaflet-container .leaflet-control.leaflet-bar a.leaflet-disabled {
-  background: var(--surface-muted);
-  color: var(--fg-muted);
+  background: var(--muted);
+  color: var(--muted-foreground);
   opacity: 0.6;
 }
 
@@ -329,11 +292,11 @@
 .leaflet-container .leaflet-control.leaflet-control-attribution {
   border-top-left-radius: 0.5rem;
   /* Opaco: com transparência, o mapa por baixo clareava o fundo e o link caía para 3,7:1 no escuro. */
-  background: var(--surface);
-  color: var(--fg-muted);
+  background: var(--card);
+  color: var(--muted-foreground);
 }
 .leaflet-container .leaflet-control.leaflet-control-attribution a {
-  color: var(--brand-ink);
+  color: var(--primary-ink);
 }
 
 /* Pulso do pino selecionado ou em hover no mapa, como o leaflet-icon-pulse
@@ -374,27 +337,13 @@
 /* Título do grupo ao chegar pelo atalho (/lab/people): um fundo roxo que some. */
 @keyframes anchor-flash {
   from {
-    background-color: color-mix(in oklab, var(--color-brand) 25%, transparent);
+    background-color: color-mix(in oklab, var(--color-primary) 25%, transparent);
   }
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes month-next {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-}
-
-@keyframes month-previous {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
   }
 }
 

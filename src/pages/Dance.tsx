@@ -97,7 +97,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
             filtros, absoluto, não muda o espaçamento dos outros ao abrir. */}
         <div
           ref={stickyRef}
-          className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 flex flex-col gap-2 bg-bg px-4 py-2 md:-mx-6 md:px-6 xl:-mr-6 xl:-ml-8 xl:pr-6 xl:pl-8"
+          className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 flex flex-col gap-2 bg-background px-4 py-2 md:-mx-6 md:px-6 xl:-mr-6 xl:-ml-8 xl:pr-6 xl:pl-8"
         >
           {shortcuts && <div className="xl:hidden">{shortcuts}</div>}
           <WeekStrip

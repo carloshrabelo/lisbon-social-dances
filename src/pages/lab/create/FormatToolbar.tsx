@@ -134,7 +134,7 @@ const EMOJIS: { group: string; items: [emoji: string, name: string][] }[] = [
 ]
 
 const TOOL =
-  'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition hover:bg-surface-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-brand'
+  'inline-flex h-9 min-w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary'
 
 /** Não tira o foco (nem a seleção) da descrição ao clicar num botão. */
 const keepSelection = (event: { preventDefault: () => void }) => event.preventDefault()
@@ -149,7 +149,7 @@ export function FormatToolbar({ onInline, onLines, onEmoji, onStyle, onPerson, o
     <div
       role="toolbar"
       aria-label="Formatação (WhatsApp)"
-      className="relative flex flex-wrap items-center gap-0.5 rounded-t-lg border-b border-border bg-surface-muted/50 px-1 py-0.5"
+      className="relative flex flex-wrap items-center gap-0.5 rounded-t-lg border-b border-border bg-muted/50 px-1 py-0.5"
     >
       {INLINE.map(({ format, Icon, label }) => (
         <button
@@ -193,7 +193,7 @@ export function FormatToolbar({ onInline, onLines, onEmoji, onStyle, onPerson, o
           <div className="max-h-72 overflow-y-auto">
             {EMOJIS.map(({ group, items }) => (
               <section key={group} aria-label={group} className="pb-1">
-                <h3 className="px-1 pb-1 text-xs font-semibold tracking-wide text-fg-muted uppercase">{group}</h3>
+                <h3 className="px-1 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{group}</h3>
                 <div className="grid grid-cols-8 gap-0.5">
                   {items.map(([emoji, name]) => (
                     <button
@@ -203,7 +203,7 @@ export function FormatToolbar({ onInline, onLines, onEmoji, onStyle, onPerson, o
                       aria-label={name}
                       onMouseDown={keepSelection}
                       onClick={() => onEmoji(emoji)}
-                      className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-xl hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand"
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-xl hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
                     >
                       {emoji}
                     </button>
@@ -247,7 +247,7 @@ function Popover({
         aria-expanded={open}
         onMouseDown={keepSelection}
         onClick={() => setOpen((current) => !current)}
-        className={`${TOOL} gap-1 px-2 ${open ? 'bg-surface-muted text-brand' : ''}`}
+        className={`${TOOL} gap-1 px-2 ${open ? 'bg-muted text-primary-ink' : ''}`}
       >
         {icon}
         {showLabel && <span className="text-sm font-semibold max-sm:sr-only">{label}</span>}
@@ -256,7 +256,7 @@ function Popover({
         <div
           role="dialog"
           aria-label={label}
-          className="absolute inset-x-0 top-full z-40 rounded-b-lg border-y border-border bg-surface p-2 shadow-md"
+          className="absolute inset-x-0 top-full z-40 rounded-b-lg border-y border-border bg-card p-2 shadow-md"
         >
           {children(close)}
         </div>
@@ -284,7 +284,7 @@ function StylesPanel({ onPick }: { onPick: (tag: string) => void }) {
         }}
         placeholder="Filtrar estilos"
         aria-label="Filtrar estilos"
-        className="h-9 w-full rounded-lg border border-border bg-surface px-2 text-sm"
+        className="h-9 w-full rounded-lg border border-border bg-card px-2 text-sm"
       />
       <StyleChoices groups={groups} onPick={onPick} />
     </div>
@@ -324,7 +324,7 @@ function SearchField({
       }}
       placeholder={label}
       aria-label={label}
-      className="h-9 w-full rounded-lg border border-border bg-surface px-2 text-sm"
+      className="h-9 w-full rounded-lg border border-border bg-card px-2 text-sm"
     />
   )
 }
@@ -355,7 +355,7 @@ function PeoplePanel({ onPick }: { onPick: (person: Person, prefix: PersonPrefix
       {people.length > 0 ? (
         <PeopleList id="toolbar-people" people={people} active={active} onPick={pick} className="-mx-2" />
       ) : (
-        <p className="text-xs text-fg-muted">Ninguém com esse nome. Digite o @ direto na descrição.</p>
+        <p className="text-xs text-muted-foreground">Ninguém com esse nome. Digite o @ direto na descrição.</p>
       )}
     </div>
   )
@@ -388,14 +388,14 @@ function VenuePanel({ onPick }: { onPick: (venue: string) => void }) {
               event.preventDefault()
               onPick(venue)
             }}
-            className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm aria-selected:bg-brand/15"
+            className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm aria-selected:bg-primary/15"
           >
-            <MapPinIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+            <MapPinIcon className="size-4 shrink-0 text-primary-ink" aria-hidden="true" />
             <span className="truncate">{venue}</span>
           </li>
         ))}
         {venues.length === 0 && query.trim() && (
-          <li className="px-3 py-1.5 text-xs text-fg-muted">Nenhum local conhecido. Enter usa “{query.trim()}” como local novo.</li>
+          <li className="px-3 py-1.5 text-xs text-muted-foreground">Nenhum local conhecido. Enter usa “{query.trim()}” como local novo.</li>
         )}
       </ul>
     </div>

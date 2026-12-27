@@ -184,8 +184,8 @@ function PaletteSection({ palette }: { palette: Palette }) {
               <li key={genre} className="flex items-center gap-2">
                 <span aria-hidden="true" className="size-4 shrink-0 rounded border border-border" style={{ backgroundColor: swatch.bg }} />
                 <span>
-                  <strong>{genre}</strong> <code className="text-xs text-fg-muted">{swatch.bg}</code>
-                  {swatch.why && <span className="text-fg-muted"> · {swatch.why}</span>}
+                  <strong>{genre}</strong> <code className="text-xs text-muted-foreground">{swatch.bg}</code>
+                  {swatch.why && <span className="text-muted-foreground"> · {swatch.why}</span>}
                 </span>
               </li>
             )
@@ -195,7 +195,7 @@ function PaletteSection({ palette }: { palette: Palette }) {
       {(issues.length > 0 || palette.notes) && (
         <Card className="space-y-2">
           <h3 className="flex items-center gap-2 font-bold">
-            <WarningIcon className="size-5 text-brand" aria-hidden="true" />O que não funciona no app
+            <WarningIcon className="size-5 text-primary-ink" aria-hidden="true" />O que não funciona no app
           </h3>
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {issues.map((issue) => (
@@ -206,7 +206,7 @@ function PaletteSection({ palette }: { palette: Palette }) {
             ))}
           </ul>
           {issues.length > 0 && (
-            <p className="text-xs text-fg-muted">
+            <p className="text-xs text-muted-foreground">
               Os primeiros itens são calculados pela página (contraste WCAG, saturação e distância entre cores).
             </p>
           )}
@@ -265,13 +265,13 @@ export default function GenreColors() {
           com rolagem para o lado (quebrando em linhas, cobria um terço da tela). */}
       <nav
         aria-label="Paletas"
-        className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-1 flex gap-2 overflow-x-auto bg-bg px-1 py-2 text-sm whitespace-nowrap md:flex-wrap md:overflow-visible`}
+        className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-1 flex gap-2 overflow-x-auto bg-background px-1 py-2 text-sm whitespace-nowrap md:flex-wrap md:overflow-visible`}
       >
         {PALETTES.map((palette) => (
           <a
             key={palette.id}
             href={`#${palette.id}`}
-            className="shrink-0 rounded-xl border-2 border-border bg-surface px-3 py-1 font-bold text-brand hover:bg-surface-muted"
+            className="shrink-0 rounded-xl border-2 border-border bg-card px-3 py-1 font-bold text-primary-ink hover:bg-muted"
           >
             {palette.name.replace(/ \(.*\)$/, '')}
           </a>
@@ -290,7 +290,7 @@ export default function GenreColors() {
               <Card className="h-full space-y-1">
                 <h3 className="font-bold">{family.umbrella ?? family.name}</h3>
                 <p>{family.genres.join(', ')}</p>
-                {family.note && <p className="text-fg-muted">{family.note}</p>}
+                {family.note && <p className="text-muted-foreground">{family.note}</p>}
               </Card>
             </li>
           ))}
@@ -313,7 +313,7 @@ export default function GenreColors() {
         <h2 className="text-xl font-bold">Lado a lado</h2>
         <div className="overflow-x-auto rounded-2xl border-2 border-border">
           <table className="w-full text-left text-sm">
-            <thead className="bg-surface-muted">
+            <thead className="bg-muted">
               <tr>
                 <th scope="col" className="p-2">
                   Estilo

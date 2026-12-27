@@ -15,7 +15,7 @@ function Amount({ value, uncertain }: { value: string; uncertain?: string }) {
       {value}
       {uncertain && (
         <>
-          <QuestionIcon className="size-3.5 text-fg-muted" aria-hidden="true" />
+          <QuestionIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
           <span className="sr-only"> ({uncertain})</span>
         </>
       )}
@@ -31,7 +31,7 @@ function Joined({ items }: { items: Item[] }) {
         // gap-1: num flex, o espaço no começo do rótulo some ("8€bebida incluída").
         <span key={value + label} className="flex items-center gap-1 px-2 whitespace-nowrap">
           <Amount value={value} uncertain={uncertain} />
-          {label && <span className="text-fg-muted">{label}</span>}
+          {label && <span className="text-muted-foreground">{label}</span>}
         </span>
       ))}
     </span>
@@ -52,7 +52,7 @@ const CHIP =
 export function PriceChips({ price, variant, locale }: { price: string; variant: PriceChipVariant; locale: Locale }) {
   const { items, extras } = priceItems(price, locale)
 
-  const trailing = extras.length > 0 && <span className="text-[13px] text-fg-muted">{extras.join(' · ')}</span>
+  const trailing = extras.length > 0 && <span className="text-[13px] text-muted-foreground">{extras.join(' · ')}</span>
 
   if (variant === 'segmented') {
     return (
@@ -73,7 +73,7 @@ export function PriceChips({ price, variant, locale }: { price: string; variant:
           ) : (
             <span key={group[0].value + group[0].label} className={CHIP}>
               <Amount value={group[0].value} uncertain={group[0].uncertain} />
-              {group[0].label && <span className="text-fg-muted">{group[0].label}</span>}
+              {group[0].label && <span className="text-muted-foreground">{group[0].label}</span>}
             </span>
           ),
         )}
@@ -97,7 +97,7 @@ export function PriceChips({ price, variant, locale }: { price: string; variant:
             return (
               <span key={key} className={CHIP}>
                 <Amount value={value} uncertain={uncertain} />
-                {label && <span className="text-fg-muted">{label}</span>}
+                {label && <span className="text-muted-foreground">{label}</span>}
               </span>
             )
           case 'stacked':
@@ -107,7 +107,7 @@ export function PriceChips({ price, variant, locale }: { price: string; variant:
                 className="inline-flex flex-col items-center rounded-lg border border-border px-2 py-0.5 text-xs leading-tight tabular-nums"
               >
                 <Amount value={value} uncertain={uncertain} />
-                {label && <span className="text-[10px] text-fg-muted">{label}</span>}
+                {label && <span className="text-[10px] text-muted-foreground">{label}</span>}
               </span>
             )
           case 'icon':
@@ -115,18 +115,18 @@ export function PriceChips({ price, variant, locale }: { price: string; variant:
               <span key={key} className={CHIP} title={label}>
                 <Amount value={value} uncertain={uncertain} />
                 {Icon ? (
-                  <Icon className="size-3.5 text-fg-muted" aria-hidden="true" />
+                  <Icon className="size-3.5 text-muted-foreground" aria-hidden="true" />
                 ) : (
-                  label && <span className="text-fg-muted">{label}</span>
+                  label && <span className="text-muted-foreground">{label}</span>
                 )}
                 {Icon && label && <span className="sr-only">{label}</span>}
               </span>
             )
           case 'primary':
             return (
-              <span key={key} className={`${CHIP} ${index === 0 ? 'border-brand bg-brand text-brand-fg' : ''}`}>
+              <span key={key} className={`${CHIP} ${index === 0 ? 'border-primary bg-primary text-primary-foreground' : ''}`}>
                 <Amount value={value} uncertain={uncertain} />
-                {label && <span className={index === 0 ? 'opacity-80' : 'text-fg-muted'}>{label}</span>}
+                {label && <span className={index === 0 ? 'opacity-80' : 'text-muted-foreground'}>{label}</span>}
               </span>
             )
         }
@@ -150,7 +150,7 @@ export function NoPriceChips({ hasDescription }: { hasDescription: boolean }) {
   const { t } = useI18n()
   const parts = [hasDescription ? t.event.seeDescription : undefined, t.event.askOrganizer].filter((part): part is string => !!part)
   return (
-    <span className="inline-flex h-7 items-stretch divide-x-2 divide-dashed divide-border overflow-hidden rounded-xl border-2 border-dashed border-border text-[13px] font-semibold text-fg">
+    <span className="inline-flex h-7 items-stretch divide-x-2 divide-dashed divide-border overflow-hidden rounded-xl border-2 border-dashed border-border text-[13px] font-semibold text-foreground">
       {parts.map((part) => (
         <span key={part} className="flex items-center px-2 whitespace-nowrap">
           {part}

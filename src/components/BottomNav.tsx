@@ -11,7 +11,7 @@ export default function BottomNav() {
   return (
     <nav
       aria-label={t.nav.main}
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur xl:hidden"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur xl:hidden"
     >
       <ul className="mx-auto flex h-16 max-w-3xl">
         {navItems.map(({ to, label, icon: Icon, mobileOnly, internal }) => (
@@ -22,8 +22,12 @@ export default function BottomNav() {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex h-full flex-col items-center justify-center gap-0.5 text-xs font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
-                  internal ? 'text-amber-800 dark:text-amber-300' : isActive ? 'text-brand' : 'text-fg-muted hover:text-fg'
+                `flex h-full flex-col items-center justify-center gap-0.5 text-xs font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${
+                  internal
+                    ? 'text-amber-800 dark:text-amber-300'
+                    : isActive
+                      ? 'text-primary-ink'
+                      : 'text-muted-foreground hover:text-foreground'
                 }`
               }
             >

@@ -86,7 +86,8 @@
           document.documentElement.dataset.palette = 'acucar'
           dark = false
         }
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        // Tema escuro pela classe `dark`, como na PuniUI (src/index.css).
+        document.documentElement.classList.toggle('dark', dark)
         document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#131f24' : '#ffffff')
       })()
     </script>

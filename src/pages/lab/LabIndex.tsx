@@ -41,7 +41,7 @@ const ICONS: Record<LabToolPath, Icon> = {
 /** Ícone do título de cada seção. */
 const SECTION_ICONS: Record<LabSectionId, Icon> = { calendar: WrenchIcon, design: PaletteIcon }
 
-const code = 'rounded bg-surface-muted px-1'
+const code = 'rounded bg-muted px-1'
 
 /**
  * Índice do laboratório (/lab, público mas sem link no app): as ferramentas de registry.ts por seção, em grade.
@@ -71,8 +71,8 @@ export default function LabIndex() {
       ))}
       <Section icon={GearIcon} title="Configuração" description="Acesso ao Lab e a atualização dos dados.">
         <div className="space-y-6">
-          <section className="space-y-2 text-sm text-fg-muted">
-            <h3 className="text-base font-semibold text-fg">Acesso</h3>
+          <section className="space-y-2 text-sm text-muted-foreground">
+            <h3 className="text-base font-semibold text-foreground">Acesso</h3>
             <p>
               Aberto para quem tem o link e fora dos buscadores. O item “Lab” do menu só aparece com{' '}
               <code className={code}>VITE_TEST_PAGES=true</code> no <code className={code}>.env.local</code> ou para quem já está numa
@@ -80,8 +80,8 @@ export default function LabIndex() {
               dele.
             </p>
           </section>
-          <section className="space-y-2 text-sm text-fg-muted">
-            <h3 className="text-base font-semibold text-fg">Atualização dos dados</h3>
+          <section className="space-y-2 text-sm text-muted-foreground">
+            <h3 className="text-base font-semibold text-foreground">Atualização dos dados</h3>
             <p>
               Todo dia às 05:00 UTC a Action “Update data” roda <code className={code}>pnpm venues:check 90 --fix</code> e{' '}
               <code className={code}>pnpm promoters:update</code> e grava <code className={code}>src/content/</code>. À mão:
@@ -113,17 +113,17 @@ function ToolCard({ path, title, description, counts }: { path: LabToolPath; tit
   return (
     <li>
       <Card className="relative flex h-full items-start gap-3 transition-shadow hover:shadow-md">
-        <Icon className="mt-0.5 size-6 shrink-0 text-brand" aria-hidden="true" />
+        <Icon className="mt-0.5 size-6 shrink-0 text-primary-ink" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-1">
           <h3 className="font-semibold">
             <Link
               to={path}
-              className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-brand"
+              className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-primary"
             >
               {title}
             </Link>
           </h3>
-          <p className="text-sm text-fg-muted">{description}</p>
+          <p className="text-sm text-muted-foreground">{description}</p>
           {counts && (
             <ul className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-sm">
               {counts.map((count) => (
@@ -134,7 +134,7 @@ function ToolCard({ path, title, description, counts }: { path: LabToolPath; tit
             </ul>
           )}
         </div>
-        <CaretRightIcon className="mt-0.5 size-5 shrink-0 text-fg-muted" aria-hidden="true" />
+        <CaretRightIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
       </Card>
     </li>
   )
@@ -148,7 +148,7 @@ function CountText({ count }: { count: LabCount }) {
       <span className="font-semibold tabular-nums">{count.value ?? '…'}</span> {count.label}
     </>
   )
-  const color = pending ? 'text-amber-700 dark:text-amber-300' : 'text-fg-muted'
+  const color = pending ? 'text-amber-700 dark:text-amber-300' : 'text-muted-foreground'
   return count.to ? (
     <Link to={count.to} className={`relative z-10 underline-offset-2 hover:underline ${color}`}>
       {text}
@@ -163,10 +163,10 @@ function Section({ icon: Icon, title, description, children }: { icon: Icon; tit
   return (
     <section className="space-y-3">
       <div className="flex items-start gap-2">
-        <Icon className="mt-0.5 size-6 shrink-0 text-brand" weight="duotone" aria-hidden="true" />
+        <Icon className="mt-0.5 size-6 shrink-0 text-primary-ink" weight="duotone" aria-hidden="true" />
         <div>
           <h2 className="text-lg font-semibold">{title}</h2>
-          <p className="text-sm text-fg-muted">{description}</p>
+          <p className="text-sm text-muted-foreground">{description}</p>
         </div>
       </div>
       {children}

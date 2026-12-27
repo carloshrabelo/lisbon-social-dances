@@ -139,7 +139,7 @@ export function CalendarPicker({ value, today, onSelect }: Props) {
         }}
       >
         {weekdays.map((day) => (
-          <span key={day} aria-hidden="true" className="py-1 text-center text-xs font-bold text-fg-muted">
+          <span key={day} aria-hidden="true" className="py-1 text-center text-xs font-bold text-muted-foreground">
             {formatWeekdayShort(day, locale)}
           </span>
         ))}
@@ -157,9 +157,13 @@ export function CalendarPicker({ value, today, onSelect }: Props) {
               aria-current={day === today ? 'date' : undefined}
               aria-label={formatDayHeading(day, locale)}
               onClick={() => onSelect(day)}
-              className={`relative flex h-9 cursor-pointer items-center justify-center rounded-xl text-sm font-bold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand ${
-                selected ? 'bg-brand text-brand-fg' : outside ? 'text-fg-muted/60 hover:bg-surface-muted' : 'text-fg hover:bg-surface-muted'
-              } ${day === today && !selected ? 'border-2 border-brand/50' : ''}`}
+              className={`relative flex h-9 cursor-pointer items-center justify-center rounded-xl text-sm font-bold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
+                selected
+                  ? 'bg-primary text-primary-foreground'
+                  : outside
+                    ? 'text-muted-foreground/60 hover:bg-muted'
+                    : 'text-foreground hover:bg-muted'
+              } ${day === today && !selected ? 'border-2 border-primary/50' : ''}`}
             >
               {formatDayOfMonth(day, locale)}
             </button>

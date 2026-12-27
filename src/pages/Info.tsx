@@ -52,22 +52,22 @@ export default function Info() {
         <h2 className="text-lg font-bold">{t.info.about}</h2>
         <p className="text-[15px]">{t.info.aboutText}</p>
         {/* Agradecimento a quem mantém a lista dos eventos (pasdedeux.pt). */}
-        <p className="flex gap-3 rounded-2xl border-2 border-brand/30 bg-brand/5 p-3 text-sm">
-          <HeartIcon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+        <p className="flex gap-3 rounded-2xl border-2 border-primary/30 bg-primary/5 p-3 text-sm">
+          <HeartIcon className="mt-0.5 size-5 shrink-0 text-primary-ink" aria-hidden="true" />
           <span>
             {t.info.thanks[0]} <ExternalLink href="https://www.instagram.com/ateterca/">@ateterca</ExternalLink> {t.info.thanks[1]}
           </span>
         </p>
-        <h3 className="pt-1 text-sm font-bold text-fg-muted">{t.info.sources}</h3>
+        <h3 className="pt-1 text-sm font-bold text-muted-foreground">{t.info.sources}</h3>
         <ul className="space-y-2">
           {sources.map(({ label, link, by }) => (
             <li key={label} className="flex gap-3">
-              <CalendarDotsIcon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+              <CalendarDotsIcon className="mt-0.5 size-5 shrink-0 text-primary-ink" aria-hidden="true" />
               <span className="text-sm">
                 <span className="block font-bold">{label}</span>
                 {link}
                 {by && (
-                  <span className="text-fg-muted">
+                  <span className="text-muted-foreground">
                     {' '}
                     · {t.info.maintainedBy} {by}
                   </span>
@@ -98,13 +98,13 @@ export default function Info() {
 
       <Card className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-bold">
-          <ShieldCheckIcon className="size-6 shrink-0 text-brand" aria-hidden="true" />
+          <ShieldCheckIcon className="size-6 shrink-0 text-primary-ink" aria-hidden="true" />
           {t.info.privacy}
         </h2>
         <p className="text-sm">{t.info.privacyText}</p>
       </Card>
 
-      <p className="text-center text-xs text-fg-muted tabular-nums">
+      <p className="text-center text-xs text-muted-foreground tabular-nums">
         {t.info.developedBy} <ExternalLink href="https://carloshrabelo.dev/">carloshrabelo.dev</ExternalLink> · {t.info.version}{' '}
         {__APP_VERSION__} · {formatDateTime(new Date(__APP_BUILD_TIME__), locale)}
       </p>
@@ -119,7 +119,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-bold text-brand underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="font-bold text-primary-ink underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {children}
     </a>

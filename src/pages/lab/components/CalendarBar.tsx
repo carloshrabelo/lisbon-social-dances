@@ -26,12 +26,12 @@ export function CalendarBar({ count, children }: { count: number; children: Reac
           onClick={() => toggle(false)}
           aria-label={`Mostrar calendários (${count} marcados)`}
           title="Mostrar calendários"
-          className="pointer-events-auto absolute right-0 bottom-0 inline-flex size-14 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--brand-shadow)] bg-brand text-brand-fg shadow-[0_4px_0_var(--brand-shadow),0_8px_20px_rgb(0_0_0/0.25)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0.5"
+          className="pointer-events-auto absolute right-0 bottom-0 inline-flex size-14 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--primary-shadow)] bg-primary text-primary-foreground shadow-[0_4px_0_var(--primary-shadow),0_8px_20px_rgb(0_0_0/0.25)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:translate-y-0.5"
         >
           <CalendarBlankIcon weight="bold" className="size-7" aria-hidden="true" />
           <span
             aria-hidden="true"
-            className="absolute -top-1 -right-1 inline-flex size-6 items-center justify-center rounded-full border-2 border-surface bg-badge text-xs font-extrabold text-badge-fg"
+            className="absolute -top-1 -right-1 inline-flex size-6 items-center justify-center rounded-full border-2 border-card bg-badge text-xs font-extrabold text-badge-foreground"
           >
             {count}
           </span>
@@ -40,14 +40,14 @@ export function CalendarBar({ count, children }: { count: number; children: Reac
     )
 
   return (
-    <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 -mb-4 flex items-center gap-2 border-t border-border bg-surface/95 px-4 py-2 backdrop-blur md:-mx-6 md:px-6 xl:bottom-0 xl:-mx-8 xl:-mb-8 xl:px-8">
+    <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 -mb-4 flex items-center gap-2 border-t border-border bg-card/95 px-4 py-2 backdrop-blur md:-mx-6 md:px-6 xl:bottom-0 xl:-mx-8 xl:-mb-8 xl:px-8">
       <div className="min-w-0 flex-1">{children}</div>
       <button
         type="button"
         onClick={() => toggle(true)}
         aria-label="Ocultar calendários"
         title="Ocultar calendários"
-        className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-fg-muted hover:bg-surface-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-brand"
+        className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
       >
         <CaretDownIcon weight="bold" className="size-5" aria-hidden="true" />
       </button>

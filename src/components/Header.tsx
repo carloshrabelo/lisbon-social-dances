@@ -31,7 +31,7 @@ export default function Header() {
             {...track('nav.link', '/')}
             viewTransition={navViewTransition()}
             to="/"
-            className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Logo size={52} className="size-13 shrink-0 xl:hidden" />
             {/* Nome em cima e "with Pas de Deux" embaixo, menor e mais leve (mesma cor: o contraste

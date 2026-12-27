@@ -32,17 +32,17 @@ export function GenreFilter({ plain = false, boxed = false }: { plain?: boolean;
     // "plain": sem o card (dentro do drawer, que já tem fundo e bordas).
     <Container plain={plain}>
       <div className="flex items-center gap-2">
-        <FunnelIcon className="size-5 text-fg-muted" aria-hidden="true" />
+        <FunnelIcon className="size-5 text-muted-foreground" aria-hidden="true" />
         <h2 id="genre-filter-title" className="flex-1 text-sm font-semibold">
           {t.filters.title}
-          {selected.length > 0 && <span className="font-normal text-fg-muted"> · {t.filters.active(selected.length)}</span>}
+          {selected.length > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(selected.length)}</span>}
         </h2>
         {selected.length > 0 && (
           <button
             type="button"
             {...track('filters.clear')}
             onClick={clear}
-            className="-my-2 -mr-2 inline-flex h-11 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-brand hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand"
+            className="-my-2 -mr-2 inline-flex h-11 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-primary-ink hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
           >
             <FunnelXIcon className="size-4" aria-hidden="true" />
             {t.filters.clear}
@@ -142,7 +142,7 @@ function PlainBlock({ label, labelledBy, children }: BlockProps) {
  * (fora dos botões de dentro) marca ou desmarca a família; pelo teclado, a caixa de seleção do título faz o mesmo.
  */
 function FamilyBox({ label, labelledBy, pressed, onToggle, children }: BlockProps) {
-  const tone = pressed === true ? 'border-brand bg-brand/5' : pressed === 'mixed' ? 'border-brand/50' : 'border-border'
+  const tone = pressed === true ? 'border-primary bg-primary/5' : pressed === 'mixed' ? 'border-primary/50' : 'border-border'
   return (
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atalho do mouse; o teclado usa o GroupToggle
     <div
@@ -152,7 +152,7 @@ function FamilyBox({ label, labelledBy, pressed, onToggle, children }: BlockProp
       onClick={(event) => {
         if (!(event.target as HTMLElement).closest('button')) onToggle()
       }}
-      className={`cursor-pointer space-y-2 rounded-2xl border-2 border-b-4 p-3 transition-colors hover:bg-surface-muted ${tone}`}
+      className={`cursor-pointer space-y-2 rounded-2xl border-2 border-b-4 p-3 transition-colors hover:bg-muted ${tone}`}
     >
       {children}
     </div>

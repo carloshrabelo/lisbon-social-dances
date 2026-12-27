@@ -17,7 +17,7 @@ export function EventDistance({ venue: original }: { venue?: Venue }) {
 
   const km = distanceKm(location.coords, { lat: venue.lat, lng: venue.lng })
   return (
-    <span className="shrink-0 text-xs font-medium whitespace-nowrap text-fg-muted tabular-nums">
+    <span className="shrink-0 text-xs font-medium whitespace-nowrap text-muted-foreground tabular-nums">
       <span className="sr-only">{t.event.distance}: </span>
       {formatDistance(km, locale)}
     </span>

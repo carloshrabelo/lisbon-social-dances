@@ -16,7 +16,7 @@ type Props = {
 
 // Mesmo estilo dos botões de ferramenta (calendário e filtro): borda de 2px e base de 4px que afunda.
 // flex-1 + shrink-0: ocupam a linha quando cabem; quando não cabem, a linha rola para o lado.
-const ITEM = `inline-flex h-11 flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 px-3 xl:px-1 text-sm font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${TOOL}`
+const ITEM = `inline-flex h-11 flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 px-3 xl:px-1 text-sm font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${TOOL}`
 
 const FADE = 16
 

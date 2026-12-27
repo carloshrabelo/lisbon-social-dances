@@ -50,7 +50,7 @@ export function DatePickerPopup({ value, onSelect, onClose, containerRef, popove
       <div
         role="dialog"
         aria-label={t.dates.pickDate}
-        className={`absolute top-full left-0 z-20 mt-2 rounded-2xl border-2 border-b-4 border-border bg-surface p-3 shadow-md ${popoverClassName}`}
+        className={`absolute top-full left-0 z-20 mt-2 rounded-2xl border-2 border-b-4 border-border bg-card p-3 shadow-md ${popoverClassName}`}
       >
         {picker}
       </div>

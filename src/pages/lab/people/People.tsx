@@ -100,23 +100,22 @@ export default function People() {
       <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Pessoas</h2>
-        <p className="text-sm text-fg-muted">
-          Quem é citado nos eventos: <code className="rounded bg-surface-muted px-1">src/content/promoters.json</code>, atualizado todo dia
-          pela Action <em>Update data</em> (ou <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code>). À mão:{' '}
-          <code className="rounded bg-surface-muted px-1">name</code>, <code className="rounded bg-surface-muted px-1">djName</code> (nome
-          de DJ, se for outro), <code className="rounded bg-surface-muted px-1">role</code>,{' '}
-          <code className="rounded bg-surface-muted px-1">otherRoles</code>, redes,{' '}
-          <code className="rounded bg-surface-muted px-1">notLinks</code> (links que não são da pessoa),{' '}
-          <code className="rounded bg-surface-muted px-1">aliases</code> e <code className="rounded bg-surface-muted px-1">photo</code>{' '}
-          (caminho em <code className="rounded bg-surface-muted px-1">public/</code> ou URL); o script não apaga nem sobrescreve.{' '}
-          {DIRECTORY.length} pessoas, {withPhoto} com foto. Clique numa pessoa para ver os detalhes.
+        <p className="text-sm text-muted-foreground">
+          Quem é citado nos eventos: <code className="rounded bg-muted px-1">src/content/promoters.json</code>, atualizado todo dia pela
+          Action <em>Update data</em> (ou <code className="rounded bg-muted px-1">pnpm promoters:update</code>). À mão:{' '}
+          <code className="rounded bg-muted px-1">name</code>, <code className="rounded bg-muted px-1">djName</code> (nome de DJ, se for
+          outro), <code className="rounded bg-muted px-1">role</code>, <code className="rounded bg-muted px-1">otherRoles</code>, redes,{' '}
+          <code className="rounded bg-muted px-1">notLinks</code> (links que não são da pessoa),{' '}
+          <code className="rounded bg-muted px-1">aliases</code> e <code className="rounded bg-muted px-1">photo</code> (caminho em{' '}
+          <code className="rounded bg-muted px-1">public/</code> ou URL); o script não apaga nem sobrescreve. {DIRECTORY.length} pessoas,{' '}
+          {withPhoto} com foto. Clique numa pessoa para ver os detalhes.
         </p>
       </Card>
 
       {/* Busca, filtro e atalhos ficam presos abaixo do header ao rolar. */}
       <div
         ref={toolbar}
-        className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-4 space-y-3 border-b-2 border-border bg-bg px-4 py-3 md:-mx-6 md:px-6`}
+        className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-4 space-y-3 border-b-2 border-border bg-background px-4 py-3 md:-mx-6 md:px-6`}
       >
         <input
           type="search"
@@ -124,12 +123,12 @@ export default function People() {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar @, nome, estilo ou local"
           aria-label="Buscar @, nome, estilo ou local"
-          className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm"
+          className="h-11 w-full rounded-lg border border-border bg-card px-3 text-sm"
         />
         <div className="flex items-center gap-3">
           <NetworkMenu selected={networks} onChange={setNetworks} />
           <SortMenu value={sort} onChange={setSort} disabled={!!term} />
-          {networks.length > 0 && <span className="text-sm text-fg-muted">{visible.length} pessoas</span>}
+          {networks.length > 0 && <span className="text-sm text-muted-foreground">{visible.length} pessoas</span>}
         </div>
         <nav aria-label="Grupos" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {groups.map(({ role, people }) => (
@@ -137,7 +136,7 @@ export default function People() {
               key={role}
               href={`#grupo-${role}`}
               onClick={(event) => jumpTo(event, role)}
-              className="font-medium text-brand hover:underline"
+              className="font-medium text-primary-ink hover:underline"
             >
               {ROLE_GROUP_TITLE[role]} ({people.length})
             </a>
@@ -154,7 +153,7 @@ export default function People() {
             id={`grupo-${role}-title`}
             className={`-mx-2 rounded-lg px-2 text-lg font-semibold ${flash?.role === role ? 'motion-safe:animate-[anchor-flash_1.2s_ease-out]' : ''}`}
           >
-            {ROLE_GROUP_TITLE[role]} <span className="text-sm font-normal text-fg-muted">({people.length})</span>
+            {ROLE_GROUP_TITLE[role]} <span className="text-sm font-normal text-muted-foreground">({people.length})</span>
           </h3>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {people.map(([handle, entry]) => (
@@ -165,7 +164,7 @@ export default function People() {
           </ul>
         </section>
       ))}
-      {groups.length === 0 && <p className="text-sm text-fg-muted">Ninguém com esses filtros.</p>}
+      {groups.length === 0 && <p className="text-sm text-muted-foreground">Ninguém com esses filtros.</p>}
 
       <SourceFilter all={ALL_SOURCES} selected={sources} onChange={setSources} />
 
@@ -193,12 +192,12 @@ function Duplicates({ onOpen }: { onOpen: (handle: string) => void }) {
     <details open className="group rounded-2xl border-2 border-b-4 border-amber-400/70 bg-amber-400/10 p-4">
       <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
         <CaretRightIcon weight="bold" className="size-4 transition group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
-        Possíveis duplicados <span className="text-sm font-normal text-fg-muted">({DUPLICATES.length})</span>
+        Possíveis duplicados <span className="text-sm font-normal text-muted-foreground">({DUPLICATES.length})</span>
       </summary>
-      <p className="mt-2 text-sm text-fg-muted">
+      <p className="mt-2 text-sm text-muted-foreground">
         Grafias quase iguais, provavelmente erro de digitação no calendário. Se forem o mesmo perfil, acrescente a errada em{' '}
-        <code className="rounded bg-surface-muted px-1">aliases</code> do perfil certo: no próximo{' '}
-        <code className="rounded bg-surface-muted px-1">pnpm promoters:update</code> as duas viram uma.
+        <code className="rounded bg-muted px-1">aliases</code> do perfil certo: no próximo{' '}
+        <code className="rounded bg-muted px-1">pnpm promoters:update</code> as duas viram uma.
       </p>
       <ul className="mt-3 space-y-3">
         {DUPLICATES.map(([a, b]) => {
@@ -255,7 +254,7 @@ function DuplicateSide({
             )}
           </p>
           {entry.name && <p className="truncate text-sm">{entry.name}</p>}
-          <div className="flex flex-wrap items-center gap-1 text-xs text-fg-muted">
+          <div className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
             {rankedRoles(entry).map((role) => (
               <RoleTag key={role} role={role} />
             ))}
@@ -281,13 +280,13 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      className="block h-full w-full cursor-pointer rounded-2xl text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:hover:translate-y-0"
+      className="block h-full w-full cursor-pointer rounded-2xl text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:hover:translate-y-0"
     >
-      <Card className="flex h-full items-start gap-3 hover:border-brand">
+      <Card className="flex h-full items-start gap-3 hover:border-primary">
         <Avatar handle={handle} entry={entry} />
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex items-center gap-2">
-            <p className={`min-w-0 truncate font-semibold ${named ? '' : 'text-brand'}`}>
+            <p className={`min-w-0 truncate font-semibold ${named ? '' : 'text-primary-ink'}`}>
               {named ? (
                 <Highlight text={entry.name ?? ''} query={query} />
               ) : (
@@ -299,7 +298,7 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
             {/* Quantos eventos a pessoa tem (eventCount, do promoters:update). */}
             <span
               title={`${entry.eventCount ?? 0} ${entry.eventCount === 1 ? 'evento' : 'eventos'}`}
-              className="ml-auto shrink-0 rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand tabular-nums"
+              className="ml-auto shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary-ink tabular-nums"
             >
               {entry.eventCount ?? 0}
               <span className="sr-only"> {entry.eventCount === 1 ? 'evento' : 'eventos'}</span>
@@ -317,7 +316,7 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
             ))}
           </div>
           {entry.venues[0] && (
-            <p className="truncate text-xs text-fg-muted">
+            <p className="truncate text-xs text-muted-foreground">
               <Highlight text={entry.venues.slice(0, 2).join(' · ')} query={query} />
             </p>
           )}
@@ -327,7 +326,7 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
                 // Estilo que combina com a busca: contorno âmbar no chip.
                 <span
                   key={genre}
-                  className={hasMatch(genre, query) ? 'rounded-xl ring-2 ring-amber-400 ring-offset-1 ring-offset-surface' : ''}
+                  className={hasMatch(genre, query) ? 'rounded-xl ring-2 ring-amber-400 ring-offset-1 ring-offset-card' : ''}
                 >
                   <Chip genre={genre} />
                 </span>
@@ -357,7 +356,7 @@ function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value
   )
   const label = disabled ? 'Ordem da busca' : `Ordenar: ${SORT_LABEL[value]}`
   return (
-    <div ref={box} className="relative rounded-2xl border-2 border-b-4 border-border bg-surface p-1">
+    <div ref={box} className="relative rounded-2xl border-2 border-b-4 border-border bg-card p-1">
       <button
         type="button"
         aria-haspopup="menu"
@@ -366,7 +365,7 @@ function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value
         title={label}
         disabled={disabled}
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-fg-muted transition hover:bg-surface-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent"
+        className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent"
       >
         <SortAscendingIcon weight="bold" className="size-5" aria-hidden="true" />
         <span className="max-sm:sr-only">{disabled ? 'Busca' : SORT_LABEL[value]}</span>
@@ -375,7 +374,7 @@ function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value
         <div
           role="menu"
           aria-label="Ordenar"
-          className="absolute top-full right-0 z-20 mt-2 min-w-40 rounded-xl border-2 border-border bg-surface p-1 shadow-md"
+          className="absolute top-full right-0 z-20 mt-2 min-w-40 rounded-xl border-2 border-border bg-card p-1 shadow-md"
         >
           {(Object.keys(SORT_LABEL) as Sort[]).map((option) => (
             <button
@@ -388,7 +387,7 @@ function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value
                 setOpen(false)
               }}
               className={`flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-sm font-bold ${
-                option === value ? 'bg-brand/15 text-brand' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'
+                option === value ? 'bg-primary/15 text-primary-ink' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
               <CheckIcon weight="bold" className={`size-4 ${option === value ? '' : 'invisible'}`} aria-hidden="true" />

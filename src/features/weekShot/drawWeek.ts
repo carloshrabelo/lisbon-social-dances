@@ -206,7 +206,7 @@ const TAG_H = 30
  */
 function drawTag(ctx: CanvasRenderingContext2D, tag: string, x: number, top: number, maxWidth: number) {
   const colors = parseGenres(tag).map((genre) => classColors(genreColorClasses(genre)))
-  if (colors.length === 0) colors.push(classColors('bg-genre-neutral text-genre-neutral-fg'))
+  if (colors.length === 0) colors.push(classColors('bg-neutral text-neutral-foreground'))
   // Texto: o do estilo quando todos usam o mesmo; senão, branco (sobre as cores fortes do degradê).
   const fg = colors.every((color) => color.fg === colors[0].fg) ? colors[0].fg : '#ffffff'
   const pad = 10
@@ -263,9 +263,9 @@ function layout(
   /** Faixas das linhas alternadas: a medição anota (`draw` falso) e o desenho pinta antes do conteúdo. */
   stripes: { top: number; bottom: number; last: boolean }[],
 ): number {
-  const page = classColors('bg-bg text-fg')
-  const muted = classColors('text-fg-muted').fg
-  const brand = classColors('text-brand bg-brand/10')
+  const page = classColors('bg-background text-foreground')
+  const muted = classColors('text-muted-foreground').fg
+  const brand = classColors('text-primary-ink bg-primary/10')
   const line = classColors('border-border bg-border').bg
   const colors: PieceColors = { fg: page.fg, muted, border: line }
   const text = (value: string, x: number, y: number, font: string, color: string | CanvasGradient) => {
@@ -491,10 +491,10 @@ export async function drawWeek(days: readonly WeekDay[], texts: WeekShotTexts, l
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas sem contexto 2D')
   const icons: Icons = {
-    clock: await iconImage(ClockIcon, classColors('text-fg').fg),
-    pin: await iconImage(MapPinIcon, classColors('text-fg-muted').fg),
-    ticket: await iconImage(TicketIcon, classColors('text-fg-muted').fg),
-    instagram: await iconImage(InstagramLogoIcon, classColors('text-fg-muted').fg),
+    clock: await iconImage(ClockIcon, classColors('text-foreground').fg),
+    pin: await iconImage(MapPinIcon, classColors('text-muted-foreground').fg),
+    ticket: await iconImage(TicketIcon, classColors('text-muted-foreground').fg),
+    instagram: await iconImage(InstagramLogoIcon, classColors('text-muted-foreground').fg),
     logo: await loadImage(logoUrl),
   }
   const stripes: { top: number; bottom: number; last: boolean }[] = []

@@ -9,9 +9,9 @@ export default function NotFound() {
   useDocumentHead({ title: t.seo.notFoundTitle, description: t.errors.notFound, canonical: siteUrl(), noindex: true })
   return (
     <section className="flex flex-col items-center gap-4 py-12 text-center">
-      <CompassIcon className="size-16 text-brand" aria-hidden="true" />
+      <CompassIcon className="size-16 text-primary-ink" aria-hidden="true" />
       <h2 className="text-2xl font-bold">{t.routes.notFound}</h2>
-      <p className="max-w-sm text-fg-muted">{t.errors.notFoundHint}</p>
+      <p className="max-w-sm text-muted-foreground">{t.errors.notFoundHint}</p>
       <div className="flex flex-wrap justify-center gap-3">
         <Link viewTransition to="/" className={buttonClassName('primary')}>
           {t.errors.backHome}

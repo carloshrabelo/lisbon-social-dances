@@ -8,7 +8,7 @@ import { IssueRow } from './IssueRow'
 import { corrected, type FieldIssue, type Reviewed, type ValueOf, when } from './review'
 import { copyText } from '../../lib/clipboard'
 
-const LINK = 'font-medium text-brand hover:underline'
+const LINK = 'font-medium text-primary-ink hover:underline'
 
 /** Copia o texto; com `html`, também em HTML (cola com a formatação no Google Agenda). */
 async function copy(text: string, html?: string) {
@@ -76,7 +76,9 @@ export function ReviewCard({ group, issues, chosenValue, onChoose, onIgnore }: P
           ))}
         </ul>
         {group.events.length > 1 && (
-          <p className="text-xs text-fg-muted">Links do Google Agenda. Se for um evento recorrente, corrija em “este e os seguintes”.</p>
+          <p className="text-xs text-muted-foreground">
+            Links do Google Agenda. Se for um evento recorrente, corrija em “este e os seguintes”.
+          </p>
         )}
       </div>
 
@@ -109,8 +111,8 @@ export function ReviewCard({ group, issues, chosenValue, onChoose, onIgnore }: P
       </div>
       {fixed.description?.changed && (
         <details className="text-sm">
-          <summary className="cursor-pointer text-fg-muted">Ver descrição corrigida</summary>
-          <p className="mt-2 rounded-lg bg-surface-muted p-3 whitespace-pre-line">{fixed.description.text}</p>
+          <summary className="cursor-pointer text-muted-foreground">Ver descrição corrigida</summary>
+          <p className="mt-2 rounded-lg bg-muted p-3 whitespace-pre-line">{fixed.description.text}</p>
         </details>
       )}
     </Card>

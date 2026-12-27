@@ -37,19 +37,19 @@ export default function InstallBanner() {
     <div
       role="dialog"
       aria-labelledby="install-banner-title"
-      className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 flex flex-col gap-3 rounded-2xl border-2 border-b-4 border-border bg-surface p-4 text-sm text-fg shadow-lg xl:inset-x-auto xl:right-6 xl:bottom-6 xl:max-w-sm"
+      className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 flex flex-col gap-3 rounded-2xl border-2 border-b-4 border-border bg-card p-4 text-sm text-foreground shadow-lg xl:inset-x-auto xl:right-6 xl:bottom-6 xl:max-w-sm"
     >
       <div className="flex items-start gap-3">
-        <DeviceMobileIcon className="size-6 shrink-0 text-brand" aria-hidden="true" />
+        <DeviceMobileIcon className="size-6 shrink-0 text-primary-ink" aria-hidden="true" />
         <div className="min-w-0 space-y-1">
           <p id="install-banner-title" className="font-bold">
             {t.info.install}
           </p>
-          {mode === 'prompt' && <p className="text-fg-muted">{t.info.installHint}</p>}
-          {mode === 'in-app' && <p className="text-fg-muted">{t.pwa.installInApp}</p>}
-          {mode === 'menu' && <p className="text-fg-muted">{t.pwa.installMenu}</p>}
+          {mode === 'prompt' && <p className="text-muted-foreground">{t.info.installHint}</p>}
+          {mode === 'in-app' && <p className="text-muted-foreground">{t.pwa.installInApp}</p>}
+          {mode === 'menu' && <p className="text-muted-foreground">{t.pwa.installMenu}</p>}
           {mode === 'ios' && (
-            <p className="text-fg-muted">
+            <p className="text-muted-foreground">
               {t.info.installIos[0]} <ExportIcon className="inline size-4 align-text-bottom" aria-hidden="true" />{' '}
               <strong>{t.info.installIos[1]}</strong> {t.info.installIos[2]} <strong>{t.info.installIos[3]}</strong>.
             </p>

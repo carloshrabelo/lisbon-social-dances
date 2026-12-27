@@ -25,7 +25,7 @@ export default function EditEvent() {
   return (
     <section className="mx-auto max-w-6xl space-y-4">
       <BackToLab />
-      <Card className="text-sm text-fg-muted">
+      <Card className="text-sm text-muted-foreground">
         {query.isPending
           ? 'Carregando o evento…'
           : query.isError

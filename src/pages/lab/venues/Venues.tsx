@@ -17,7 +17,7 @@ import { VenueDrawer } from './VenueDrawer'
 import { DUPLICATES, eventCount, mapsLink, MISSING, missingInfo, type Place, PLACE_BY_KEY, PLACES } from './venueData'
 
 const ALL_SOURCES = PLACES.map((place) => place.sources)
-const code = 'rounded bg-surface-muted px-1'
+const code = 'rounded bg-muted px-1'
 
 const searchPlaces = createSearch(PLACES, {
   fields: {
@@ -54,26 +54,26 @@ export default function Venues() {
       <BackToLab />
       <Card className="space-y-1">
         <h2 className="text-lg font-semibold">Locais</h2>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           Os locais conhecidos: <code className={code}>src/content/venues.json</code>, com nome e pino, um por texto de local do calendário
           (o <code className={code}>pnpm venues:check</code> acrescenta os novos todo dia). À mão: <code className={code}>name</code> e{' '}
           <code className={code}>sameAs</code> (outra grafia do mesmo lugar: a chave da principal). {PLACES.length} lugares, {spellings}{' '}
           grafias. Locais que ainda não estão no arquivo:{' '}
-          <Link to="/review/no-venue" className="font-medium text-brand hover:underline">
+          <Link to="/review/no-venue" className="font-medium text-primary-ink hover:underline">
             revisão de locais
           </Link>
           .
         </p>
       </Card>
 
-      <div className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-4 space-y-3 border-b-2 border-border bg-bg px-4 py-3 md:-mx-6 md:px-6`}>
+      <div className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-4 space-y-3 border-b-2 border-border bg-background px-4 py-3 md:-mx-6 md:px-6`}>
         <input
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar nome ou endereço"
           aria-label="Buscar nome ou endereço"
-          className="h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm"
+          className="h-11 w-full rounded-lg border border-border bg-card px-3 text-sm"
         />
         <Segmented
           soft
@@ -97,7 +97,7 @@ export default function Venues() {
           </li>
         ))}
       </ul>
-      {visible.length === 0 && <p className="text-sm text-fg-muted">Nenhum local.</p>}
+      {visible.length === 0 && <p className="text-sm text-muted-foreground">Nenhum local.</p>}
 
       <SourceFilter all={ALL_SOURCES} selected={sources} onChange={setSources} />
 
@@ -119,14 +119,14 @@ function PlaceCard({ place, query, onOpen }: { place: Place; query: string; onOp
   const missing = missingInfo(place)
   return (
     <button type="button" onClick={onOpen} aria-haspopup="dialog" className="block h-full w-full cursor-pointer text-left">
-      <Card className="flex h-full items-start gap-3 hover:border-brand">
-        <MapPinIcon className="mt-0.5 size-5 shrink-0 text-brand" weight="fill" aria-hidden="true" />
+      <Card className="flex h-full items-start gap-3 hover:border-primary">
+        <MapPinIcon className="mt-0.5 size-5 shrink-0 text-primary-ink" weight="fill" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-0.5">
           <p className="font-semibold break-words">
             <Highlight text={place.entry.name} query={query} />
           </p>
-          <p className="truncate text-xs text-fg-muted">{place.key}</p>
-          <p className="text-xs text-fg-muted">
+          <p className="truncate text-xs text-muted-foreground">{place.key}</p>
+          <p className="text-xs text-muted-foreground">
             {place.events.length} eventos{place.spellings.length > 1 ? ` · ${place.spellings.length} grafias` : ''}
           </p>
           {missing.length > 0 && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">Falta: {missing.join(', ')}</p>}
@@ -142,9 +142,9 @@ function Duplicates({ onOpen }: { onOpen: (key: string) => void }) {
     <details open className="group rounded-2xl border-2 border-b-4 border-amber-400/70 bg-amber-400/10 p-4">
       <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
         <CaretRightIcon weight="bold" className="size-4 transition group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
-        Possíveis duplicados <span className="text-sm font-normal text-fg-muted">({DUPLICATES.length})</span>
+        Possíveis duplicados <span className="text-sm font-normal text-muted-foreground">({DUPLICATES.length})</span>
       </summary>
-      <p className="mt-2 text-sm text-fg-muted">
+      <p className="mt-2 text-sm text-muted-foreground">
         Mesmo nome ou pinos a menos de 25 m: o mesmo lugar escrito de outro jeito no calendário. Escolha a principal e, nas outras, ponha{' '}
         <code className={code}>"sameAs": "&lt;chave da principal&gt;"</code> no venues.json. O app passa a usar o nome e o pino dela, e aqui
         elas viram um lugar só. Lugares diferentes no mesmo prédio podem ficar como estão.
@@ -202,8 +202,8 @@ function DuplicateSide({
           ),
         )}
       </p>
-      <p className="text-xs text-fg-muted">
-        <a href={mapsLink(entry)} target="_blank" rel="noreferrer" className="text-brand tabular-nums hover:underline">
+      <p className="text-xs text-muted-foreground">
+        <a href={mapsLink(entry)} target="_blank" rel="noreferrer" className="text-primary-ink tabular-nums hover:underline">
           {entry.lat.toFixed(5)}, {entry.lng.toFixed(5)}
         </a>{' '}
         · {eventCount(location)} eventos

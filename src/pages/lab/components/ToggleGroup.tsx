@@ -3,7 +3,7 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 type Option<T extends string> = { value: T; label: string }
 
 /** "Todos" ligado: roxo cheio, a cor primária. */
-const ALL_ON = 'bg-brand text-brand-fg'
+const ALL_ON = 'bg-primary text-primary-foreground'
 
 /**
  * Grupo que liga e desliga (vários ao mesmo tempo), na moldura e nos botões do Segmented, com o ligado em roxo claro
@@ -106,10 +106,10 @@ export function ToggleGroup<T extends string>({
     key === 'all'
       ? pressed
         ? ALL_ON
-        : 'text-brand hover:bg-surface-muted'
+        : 'text-primary-ink hover:bg-muted'
       : pressed
-        ? `${animated ? '' : 'bg-brand/15'} text-brand`
-        : `text-fg-muted hover:text-fg ${animated ? '' : 'hover:bg-surface-muted'}`
+        ? `${animated ? '' : 'bg-primary/15'} text-primary-ink`
+        : `text-muted-foreground hover:text-foreground ${animated ? '' : 'hover:bg-muted'}`
   const button = (key: string, text: string, pressed: boolean, onClick: () => void) => (
     <button
       key={key}
@@ -117,7 +117,7 @@ export function ToggleGroup<T extends string>({
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`relative inline-flex h-10 min-w-20 flex-auto cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-bold whitespace-nowrap ${animated ? '' : 'transition'} focus-visible:outline-2 focus-visible:outline-brand ${tone(key, pressed)}`}
+      className={`relative inline-flex h-10 min-w-20 flex-auto cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-bold whitespace-nowrap ${animated ? '' : 'transition'} focus-visible:outline-2 focus-visible:outline-primary ${tone(key, pressed)}`}
     >
       {text}
     </button>
@@ -127,9 +127,9 @@ export function ToggleGroup<T extends string>({
       ref={groupRef}
       role="group"
       aria-labelledby={id}
-      className={`relative flex flex-wrap items-center gap-1 ${framed ? 'rounded-2xl border-2 border-b-4 border-border bg-surface p-1' : ''} ${className}`}
+      className={`relative flex flex-wrap items-center gap-1 ${framed ? 'rounded-2xl border-2 border-b-4 border-border bg-card p-1' : ''} ${className}`}
     >
-      <span id={id} className={hideLabel ? 'sr-only' : 'px-3 text-xs font-semibold tracking-wide text-fg-muted uppercase'}>
+      <span id={id} className={hideLabel ? 'sr-only' : 'px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase'}>
         {label}
       </span>
       {animated &&
@@ -138,7 +138,7 @@ export function ToggleGroup<T extends string>({
             key={option.value}
             data-pill={option.value}
             aria-hidden="true"
-            className="absolute top-0 left-0 rounded-xl bg-brand/15 opacity-0 transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none"
+            className="absolute top-0 left-0 rounded-xl bg-primary/15 opacity-0 transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none"
           />
         ))}
       {allLabel && button('all', allLabel, allOn, toggleAll)}

@@ -64,7 +64,7 @@ export default function Prices() {
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Preços dos eventos</h2>
         <RangeFields {...range} />
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           {query.isPending
             ? 'Carregando eventos…'
             : query.isError
@@ -86,7 +86,7 @@ export default function Prices() {
       {rows.length > 0 && (
         <Card className="p-0">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-border text-fg-muted">
+            <thead className="border-b border-border text-muted-foreground">
               <tr>
                 <th scope="col" className="px-4 py-2 font-medium">
                   Original
@@ -108,7 +108,7 @@ export default function Prices() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.price} className="border-b border-border last:border-0">
-                  <td className="px-4 py-2 break-words text-fg-muted">{row.price}</td>
+                  <td className="px-4 py-2 break-words text-muted-foreground">{row.price}</td>
                   <td className={`px-4 py-2 break-words ${row.pt !== row.price ? 'font-medium' : ''}`}>{row.pt}</td>
                   <td className="px-4 py-2 break-words">
                     {row.en}
@@ -143,9 +143,9 @@ function NoPriceTerms({ total, withPrice }: { total?: number; withPrice: number 
     <Card className="space-y-3">
       <div>
         <h2 className="text-lg font-semibold">Sem preço identificado</h2>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           {total === undefined ? 'Carregando…' : `${total - withPrice} eventos do período sem preço no título nem na descrição`} (lista em{' '}
-          <Link to="/review/no-price" className="font-medium text-brand hover:underline">
+          <Link to="/review/no-price" className="font-medium text-primary-ink hover:underline">
             /review/no-price
           </Link>
           ). O app mostra o primeiro (o grupo); as outras sugestões ficam para comparar:
@@ -159,7 +159,7 @@ function NoPriceTerms({ total, withPrice }: { total?: number; withPrice: number 
           >
             <TermChip text={term.pt} icon={term.icon} label="a confirmar" />
             <TermChip text={term.en} icon={term.icon} label="to be confirmed" />
-            <span className="text-fg-muted">{term.note}</span>
+            <span className="text-muted-foreground">{term.note}</span>
           </li>
         ))}
       </ul>
@@ -169,7 +169,7 @@ function NoPriceTerms({ total, withPrice }: { total?: number; withPrice: number 
 
 function TermChip({ text, icon, label }: { text: string; icon?: boolean; label: string }) {
   return (
-    <span className="flex items-center gap-2 text-fg-muted">
+    <span className="flex items-center gap-2 text-muted-foreground">
       <TicketIcon className="size-4 shrink-0" aria-hidden="true" />
       <span
         className="inline-flex w-fit items-center gap-1 rounded-full border border-dashed border-border px-2 py-0.5 text-xs whitespace-nowrap"

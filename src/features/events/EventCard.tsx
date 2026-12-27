@@ -25,7 +25,7 @@ import { downloadIcs, googleCalendarUrl } from './calendarLinks'
 import { track } from '../../analytics/track'
 
 const ICON_LINK =
-  'relative z-10 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-fg-muted hover:bg-surface-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+  'relative z-10 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
 type Props = {
   event: DanceEvent
@@ -60,8 +60,8 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
       onMouseLeave={unhover}
       onFocus={hover}
       onBlur={unhover}
-      className={`relative isolate flex flex-col gap-3 transition-colors hover:border-fg-muted/40 ${
-        selected || highlighted ? 'ring-2 ring-brand' : ''
+      className={`relative isolate flex flex-col gap-3 transition-colors hover:border-muted-foreground/40 ${
+        selected || highlighted ? 'ring-2 ring-primary' : ''
       } ${event.status === 'cancelled' ? 'opacity-75' : timing === 'ended' ? 'grayscale' : ''}`}
     >
       {/* Cabeçalho: o título usa a largura toda e só a 1ª linha desvia do botão do calendário (um
@@ -75,7 +75,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
             {...track('event.open', event.slug)}
             aria-current={selected || undefined}
             onClick={() => onOpen(event.slug)}
-            className={`block w-full cursor-pointer text-left outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand ${
+            className={`block w-full cursor-pointer text-left outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary ${
               event.status === 'cancelled' ? 'line-through decoration-2' : ''
             }`}
           >
@@ -134,14 +134,14 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
       <div className="space-y-1.5">
         {event.venue && (
           // Nome do local quebra em mais linhas quando é longo (sem reticências); o ícone fica na primeira.
-          <p className="flex items-start gap-2 text-[15px] text-fg-muted sm:text-sm">
+          <p className="flex items-start gap-2 text-[15px] text-muted-foreground sm:text-sm">
             <MapPinIcon className="mt-px size-5 shrink-0" aria-hidden="true" />
             <span className="min-w-0 break-words">{event.venue.name}</span>
           </p>
         )}
         {/* Horário e preço na mesma linha, o preço à direita; preço longo quebra para a linha de baixo
             (e fica à esquerda). */}
-        <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[15px] text-fg-muted sm:text-sm">
+        <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[15px] text-muted-foreground sm:text-sm">
           <span className="flex items-center gap-2 tabular-nums">
             <ClockIcon className="size-5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t.event.time}: </span>
@@ -183,16 +183,16 @@ export function EventCardSkeleton({ className = '' }: { className?: string }) {
       </div>
       <div className="space-y-1.5">
         {/* A linha do local tem a altura da do card: a linha do texto (15px no celular, 14px a partir de sm) ou o ícone com mt-px. */}
-        <div className="flex min-h-lh items-center gap-2 text-[15px] text-fg-muted sm:text-sm">
+        <div className="flex min-h-lh items-center gap-2 text-[15px] text-muted-foreground sm:text-sm">
           <MapPinIcon className="mt-px size-5 shrink-0" aria-hidden="true" />
           <Skeleton className="h-4 w-1/2" />
         </div>
         <div className="flex items-center justify-between gap-4">
-          <div className="flex flex-1 items-center gap-2 text-fg-muted">
+          <div className="flex flex-1 items-center gap-2 text-muted-foreground">
             <ClockIcon className="size-5 shrink-0" aria-hidden="true" />
             <Skeleton className="h-4 w-24" />
           </div>
-          <div className="flex items-center gap-2 text-fg-muted">
+          <div className="flex items-center gap-2 text-muted-foreground">
             <TicketIcon className="size-5 shrink-0" aria-hidden="true" />
             <Skeleton rounded="rounded-xl" className="h-7 w-16" />
           </div>

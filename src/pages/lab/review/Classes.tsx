@@ -14,7 +14,7 @@ import { useReviewSources } from './reviewSources'
 type Row = { event: DanceEvent; summary: string; hint: ClassHint }
 
 const CERTAINTY: Record<ClassCertainty, { label: string; className: string }> = {
-  yes: { label: 'Tem aula', className: 'bg-brand/10 text-brand' },
+  yes: { label: 'Tem aula', className: 'bg-primary/10 text-primary-ink' },
   maybe: { label: 'Talvez', className: 'bg-amber-400/20 text-amber-700 dark:text-amber-300' },
 }
 
@@ -49,7 +49,7 @@ export default function Classes() {
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">Eventos com aula ou workshop</h2>
           <RangeFields {...range} />
-          <p className="text-sm text-fg-muted" aria-live="polite">
+          <p className="text-sm text-muted-foreground" aria-live="polite">
             {query.isLoading ? (
               <Loading />
             ) : query.isPending ? (
@@ -81,7 +81,7 @@ export default function Classes() {
         {visible.length > 0 && (
           <Card className="overflow-x-auto p-0">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-border text-fg-muted">
+              <thead className="border-b border-border text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-2 font-medium">
                     Quando
@@ -101,11 +101,11 @@ export default function Classes() {
                   return (
                     <tr
                       key={event.id}
-                      className={`relative border-b border-border align-top last:border-0 ${isSelected ? 'bg-brand/10' : 'hover:bg-surface-muted'}`}
+                      className={`relative border-b border-border align-top last:border-0 ${isSelected ? 'bg-primary/10' : 'hover:bg-muted'}`}
                     >
                       <td className="px-4 py-2 whitespace-nowrap tabular-nums">
                         {formatDayHeading(lisbonDate(event.start), 'pt-BR')}
-                        <span className="block text-fg-muted">{formatTimeRange(event, 'pt-BR')}</span>
+                        <span className="block text-muted-foreground">{formatTimeRange(event, 'pt-BR')}</span>
                       </td>
                       <td className="px-4 py-2 break-words">
                         {/* A linha inteira abre os detalhes (o botão se estica sobre ela). */}
@@ -113,12 +113,12 @@ export default function Classes() {
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelectedId(isSelected ? null : event.id)}
-                          className="cursor-pointer text-left font-medium outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand"
+                          className="cursor-pointer text-left font-medium outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary"
                         >
                           {summary}
                         </button>
                       </td>
-                      <td className="px-4 py-2 break-words text-fg-muted">
+                      <td className="px-4 py-2 break-words text-muted-foreground">
                         <span className={`mr-2 inline-block rounded-md px-1.5 py-0.5 text-xs font-bold ${certainty.className}`}>
                           {certainty.label}
                         </span>

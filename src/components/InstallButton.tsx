@@ -36,7 +36,7 @@ export default function InstallButton() {
   if (isIOS()) {
     return (
       <InstallCard hint>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm text-muted-foreground">
           {t.info.installIos[0]} <strong>{t.info.installIos[1]}</strong> {t.info.installIos[2]} <strong>{t.info.installIos[3]}</strong>.
         </p>
       </InstallCard>
@@ -51,10 +51,10 @@ function InstallCard({ hint = false, children }: { hint?: boolean; children: Rea
   return (
     <Card className="space-y-2">
       <h2 className="flex items-center gap-2 text-sm font-bold">
-        <DeviceMobileIcon className="size-5 text-brand" aria-hidden="true" />
+        <DeviceMobileIcon className="size-5 text-primary-ink" aria-hidden="true" />
         {t.info.install}
       </h2>
-      {hint && <p className="text-sm text-fg-muted">{t.info.installHint}</p>}
+      {hint && <p className="text-sm text-muted-foreground">{t.info.installHint}</p>}
       {children}
     </Card>
   )

@@ -58,22 +58,24 @@ export function StoredEvents({
   return (
     <section className="space-y-1.5">
       <details className="group">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs font-bold tracking-wide text-fg-muted uppercase [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs font-bold tracking-wide text-muted-foreground uppercase [&::-webkit-details-marker]:hidden">
           <CaretRightIcon
             weight="bold"
             className="size-3.5 transition group-open:rotate-90 motion-reduce:transition-none"
             aria-hidden="true"
           />
           Eventos
-          {!pending && <span className="rounded-full bg-brand/15 px-2 py-0.5 text-brand tabular-nums normal-case">{events.length}</span>}
+          {!pending && (
+            <span className="rounded-full bg-primary/15 px-2 py-0.5 text-primary-ink tabular-nums normal-case">{events.length}</span>
+          )}
         </summary>
-        <p className="mb-2 text-xs text-fg-muted">
+        <p className="mb-2 text-xs text-muted-foreground">
           {note} Com dia, os de {DAYS_BEFORE} dias atrás a {DAYS_AFTER} à frente.
         </p>
         {pending && <Loading />}
-        {query.isError && <p className="text-sm text-fg-muted">Erro ao carregar os eventos recentes: {query.error.message}</p>}
+        {query.isError && <p className="text-sm text-muted-foreground">Erro ao carregar os eventos recentes: {query.error.message}</p>}
         {events.length === 0 && !pending ? (
-          <p className="text-sm text-fg-muted">Nenhum evento.</p>
+          <p className="text-sm text-muted-foreground">Nenhum evento.</p>
         ) : (
           <ul className="divide-y divide-border">
             {events.map(({ id, title, event }) => (
@@ -82,15 +84,15 @@ export function StoredEvents({
                   type="button"
                   onClick={() => onOpen(id)}
                   aria-haspopup="dialog"
-                  className="flex w-full cursor-pointer flex-col py-2 text-left hover:bg-surface-muted"
+                  className="flex w-full cursor-pointer flex-col py-2 text-left hover:bg-muted"
                 >
                   {event && (
-                    <span className="text-xs text-fg-muted tabular-nums">
+                    <span className="text-xs text-muted-foreground tabular-nums">
                       {formatDayHeading(lisbonDate(event.start), 'pt-BR')} · {formatTimeRange(event, 'pt-BR')}
                     </span>
                   )}
-                  <span className="font-medium text-brand">{title}</span>
-                  {event?.venue && <span className="text-xs text-fg-muted">{event.venue.name}</span>}
+                  <span className="font-medium text-primary-ink">{title}</span>
+                  {event?.venue && <span className="text-xs text-muted-foreground">{event.venue.name}</span>}
                 </button>
               </li>
             ))}

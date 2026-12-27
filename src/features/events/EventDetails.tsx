@@ -87,7 +87,7 @@ export function EventDetails({
       <dl className="space-y-2 text-sm">
         <Row icon={<ClockIcon className="size-5" aria-hidden="true" />} label={t.event.when}>
           <span className="block">{formatDayHeading(lisbonDate(event.start), locale)}</span>
-          <span className="block text-fg-muted tabular-nums">{formatTimeRange(event, locale)}</span>
+          <span className="block text-muted-foreground tabular-nums">{formatTimeRange(event, locale)}</span>
         </Row>
         {event.venue && (
           <Row icon={<MapPinIcon className="size-5" aria-hidden="true" />} label={t.event.where}>
@@ -95,7 +95,7 @@ export function EventDetails({
               <span className="min-w-0 break-words">{event.venue.name}</span>
               <EventDistance venue={event.venue} />
             </span>
-            {event.venue.address && <span className="block break-words text-fg-muted">{event.venue.address}</span>}
+            {event.venue.address && <span className="block break-words text-muted-foreground">{event.venue.address}</span>}
           </Row>
         )}
         {/* Chips do preço têm 28px: o ícone centraliza nessa primeira linha (e não na de texto, 20px). */}
@@ -111,12 +111,12 @@ export function EventDetails({
       {/* Divisor entre as informações e a descrição, com "Abrir no mapa" à direita, centralizado na linha.
           Fixo logo abaixo do header com o título (drawer ou painel) enquanto a descrição rola: a altura
           do header vem em --details-sticky-top (SelectedEventView), pois o título pode ter várias
-          linhas. Fundo igual ao de cada um (drawer bg-bg, painel bg-surface) e largura total
+          linhas. Fundo igual ao de cada um (drawer bg-background, painel bg-card) e largura total
           (-mx-4 px-4) para a descrição passar por baixo; embaixo, um degradê da mesma cor (24px) faz o
           texto sumir aos poucos em vez de cortar seco. -mt-3: o gap-4 + o py-2 davam 24px acima do botão;
           ficam 12px (a margem não muda a posição quando gruda, então o respiro sob o header continua). */}
       {(directions || html) && (
-        <div className="sticky top-[var(--details-sticky-top,0px)] z-[5] -mx-4 -mt-3 flex items-center gap-3 bg-bg px-4 py-2 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-linear-to-b after:from-bg after:to-transparent xl:bg-surface xl:after:from-surface">
+        <div className="sticky top-[var(--details-sticky-top,0px)] z-[5] -mx-4 -mt-3 flex items-center gap-3 bg-background px-4 py-2 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-linear-to-b after:from-background after:to-transparent xl:bg-card xl:after:from-card">
           <hr aria-hidden="true" className="h-0 flex-1 border-0 border-t-2 border-border" />
           {directions && (
             <a
@@ -182,14 +182,14 @@ export function EventDetails({
 
       {/* Acompanhar mudanças: aparece depois de adicionar à agenda. */}
       {tracked && (
-        <p className="flex flex-wrap items-center gap-x-2 text-sm text-fg-muted">
+        <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
           <BellRingingIcon className="size-4 shrink-0" aria-hidden="true" />
           {t.tracking.tracked}
           <button
             type="button"
             {...track('event.untrack', event.slug)}
             onClick={() => untrackEvent(event.id)}
-            className="min-h-11 cursor-pointer font-bold text-brand underline-offset-2 hover:underline"
+            className="min-h-11 cursor-pointer font-bold text-primary-ink underline-offset-2 hover:underline"
           >
             {t.tracking.stop}
           </button>
@@ -235,12 +235,12 @@ function ActionsBar({ event }: { event: DanceEvent }) {
   return (
     <div
       ref={barRef}
-      className="sticky bottom-0 z-10 -mx-4 mt-auto border-t-2 border-border bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+      className="sticky bottom-0 z-10 -mx-4 mt-auto border-t-2 border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
     >
       {open && (
         <div
           id={menuId}
-          className="absolute inset-x-4 bottom-full mb-2 grid gap-2 rounded-2xl border-2 border-b-4 border-border bg-surface p-2 shadow-md"
+          className="absolute inset-x-4 bottom-full mb-2 grid gap-2 rounded-2xl border-2 border-b-4 border-border bg-card p-2 shadow-md"
         >
           <a
             {...track('event.add-google', event.slug)}
@@ -295,7 +295,7 @@ function Description({ html }: { html: string }) {
   return (
     <section aria-label={t.event.description}>
       <div
-        className="text-[15px] [overflow-wrap:anywhere] text-fg [&_a]:text-(--brand-ink) [&_a]:underline"
+        className="text-[15px] [overflow-wrap:anywhere] text-foreground [&_a]:text-(--primary-ink) [&_a]:underline"
         // Sanitizado em renderDescription (DOMPurify).
         dangerouslySetInnerHTML={{ __html: html }}
       />
@@ -311,7 +311,7 @@ function Description({ html }: { html: string }) {
 function Row({ icon, label, line = 'h-5', children }: { icon: ReactNode; label: string; line?: 'h-5' | 'h-7'; children: ReactNode }) {
   return (
     <div className="flex gap-2">
-      <dt className={`flex shrink-0 items-center text-fg-muted ${line}`}>
+      <dt className={`flex shrink-0 items-center text-muted-foreground ${line}`}>
         {icon}
         <span className="sr-only">{label}</span>
       </dt>
@@ -357,7 +357,7 @@ export function EventDetailsSkeleton() {
         <Skeleton className="h-4 w-2/3" />
       </div>
 
-      <div className="sticky bottom-0 -mx-4 mt-auto border-t-2 border-border bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 -mx-4 mt-auto border-t-2 border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="flex gap-2">
           <Skeleton rounded="rounded-2xl" className="h-11 flex-1" />
           <Skeleton rounded="rounded-2xl" className="size-11" />

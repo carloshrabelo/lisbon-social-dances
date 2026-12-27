@@ -5,7 +5,7 @@ import { DrawerSection, SideDrawer } from '../components/SideDrawer'
 import { StoredEvents } from '../components/StoredEvents'
 import { SourcesSection } from '../components/SourceFilter'
 
-const code = 'rounded bg-surface-muted px-1'
+const code = 'rounded bg-muted px-1'
 
 /** Detalhes de um local (src/content/venues.json): mapa, grafias do calendário e eventos. */
 export function VenueDrawer({
@@ -27,7 +27,7 @@ export function VenueDrawer({
     <SideDrawer
       onClose={onClose}
       aside={
-        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand/15 text-brand">
+        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-primary/15 text-primary-ink">
           <MapPinIcon className="size-7" weight="fill" aria-hidden="true" />
         </span>
       }
@@ -36,7 +36,7 @@ export function VenueDrawer({
           <h2 id={id} tabIndex={-1} className="text-xl leading-tight font-bold break-words outline-none">
             {entry.name}
           </h2>
-          <p className="text-sm break-words text-fg-muted">{key}</p>
+          <p className="text-sm break-words text-muted-foreground">{key}</p>
           {missing.length > 0 && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">Falta: {missing.join(', ')}</p>}
         </>
       )}
@@ -44,7 +44,12 @@ export function VenueDrawer({
       <SourcesSection sources={place.sources} />
 
       <DrawerSection title="Mapa">
-        <a href={mapsLink(entry)} target="_blank" rel="noreferrer" className="text-sm font-medium text-brand tabular-nums hover:underline">
+        <a
+          href={mapsLink(entry)}
+          target="_blank"
+          rel="noreferrer"
+          className="text-sm font-medium text-primary-ink tabular-nums hover:underline"
+        >
           {entry.lat.toFixed(5)}, {entry.lng.toFixed(5)}
         </a>
       </DrawerSection>
@@ -54,12 +59,12 @@ export function VenueDrawer({
           {spellings.map((spelling) => (
             <li key={spelling}>
               {spelling}
-              {spelling === key && spellings.length > 1 && <span className="text-fg-muted"> (principal)</span>}
+              {spelling === key && spellings.length > 1 && <span className="text-muted-foreground"> (principal)</span>}
             </li>
           ))}
         </ul>
         {spellings.length > 1 && (
-          <p className="text-xs text-fg-muted">
+          <p className="text-xs text-muted-foreground">
             As outras têm <code className={code}>sameAs</code> apontando para a principal: o app usa o nome e o pino dela.
           </p>
         )}

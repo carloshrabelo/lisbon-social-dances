@@ -1,39 +1,25 @@
-import { CircleNotchIcon } from '@phosphor-icons/react'
 import { Card } from '../../puniui/components/ui/card'
+import { ProgressBar } from '../../puniui/components/ui/progress-bar'
+import { Spinner } from '../../puniui/components/ui/spinner'
 import { Skeleton } from '../../puniui/components/ui/skeleton'
 
-/** Barra de progresso da verificação de ortografia (textos × línguas já verificados). */
+/** Progresso da verificação de ortografia (textos × línguas já verificados): a ProgressBar da PuniUI. */
 export function SpellingProgress({ done, total }: { done: number; total: number }) {
-  const percent = total > 0 ? Math.round((done / total) * 100) : 0
   return (
-    <div className="space-y-1">
-      <div className="flex justify-between text-xs text-muted-foreground">
-        <span>Verificando ortografia (a API gratuita tem limite por minuto)</span>
-        <span className="tabular-nums">{percent}%</span>
-      </div>
-      <div
-        role="progressbar"
-        aria-label="Verificando ortografia"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={done}
-        aria-valuetext={`${done} de ${total}`}
-        className="h-2 overflow-hidden rounded-full bg-muted"
-      >
-        <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${percent}%` }} />
-      </div>
-    </div>
+    <ProgressBar
+      label="Verificando ortografia (a API gratuita tem limite por minuto)"
+      showLabel
+      showValue
+      value={done}
+      max={Math.max(total, 1)}
+      valueText={`${done} de ${total}`}
+    />
   )
 }
 
-/** Texto de carregamento com o indicador girando (parado com movimento reduzido). */
+/** Texto de carregamento com o indicador girando (o Spinner da PuniUI, parado com movimento reduzido). */
 export function Loading({ label = 'Carregando eventos…' }: { label?: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      <CircleNotchIcon weight="bold" className="size-4 animate-spin text-primary-ink motion-reduce:animate-none" aria-hidden="true" />
-      {label}
-    </span>
-  )
+  return <Spinner size="small" color="primary" label={label} />
 }
 
 /** Tabela carregando: o cabeçalho e linhas de barras nas medidas das tabelas das abas (Quando · Título · …). */

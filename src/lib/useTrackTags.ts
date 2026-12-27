@@ -6,7 +6,8 @@ export type TrackTag = (element: HTMLElement) => { id: TrackId; value?: string }
 
 /**
  * Marca com `data-track` (src/analytics/track.ts) os elementos clicáveis de um componente da PuniUI, que não
- * recebe esses atributos por props. Remarca quando o conteúdo muda (troca de mês, de opção…).
+ * recebe esses atributos por props. Remarca quando o conteúdo muda (troca de mês, de opção…) ou quando um elemento
+ * abre ou fecha (aria-expanded).
  */
 export function useTrackTags(ref: RefObject<HTMLElement | null>, selector: string, tag: TrackTag) {
   useLayoutEffect(() => {
@@ -24,7 +25,8 @@ export function useTrackTags(ref: RefObject<HTMLElement | null>, selector: strin
     }
     apply()
     const observer = new MutationObserver(apply)
-    observer.observe(root, { childList: true, subtree: true })
+    // Também quando um estado muda (aberto/fechado): o rastreamento pode depender dele.
+    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-expanded'] })
     return () => observer.disconnect()
   }, [ref, selector, tag])
 }

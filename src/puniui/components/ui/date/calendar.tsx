@@ -400,65 +400,68 @@ export function Calendar({
                     </span>
                   ))}
                 </div>
-                {weeks.map((week) => (
-                  <div key={week[0]} role="row" className="grid grid-cols-7 gap-y-0.5">
-                    {week.map((day) => {
-                      const outside = monthStart(day) !== month
-                      // With several months, days of the next and previous months are left blank.
-                      if (outside && monthsCount > 1) return <span key={day} role="gridcell" aria-hidden="true" />
-                      const disabled = isDisabled(day)
-                      const isEnd = day === bandFrom || day === bandTo
-                      const inBand = bandFrom !== undefined && bandTo !== undefined && day > bandFrom && day < bandTo
-                      const isSelected = selectedWeek
-                        ? weekStart(day, weekStartsOn) === selectedWeek
-                        : selectionMode === 'range'
-                          ? (day === selected[0] || day === selected[1]) && !outside
-                          : selected.includes(day)
-                      const filled = isSelected
-                      const col = weekdayIndex(day, weekStartsOn)
-                      const banded = (selectedWeek && isSelected) || ((inBand || isEnd) && bandFrom !== bandTo)
-                      return (
-                        <button
-                          key={day}
-                          type="button"
-                          role="gridcell"
-                          data-day={day}
-                          data-focus-target={day === focused}
-                          tabIndex={day === focused ? 0 : -1}
-                          aria-selected={isSelected || (inBand && !previewing) || undefined}
-                          aria-disabled={disabled || undefined}
-                          aria-current={day === today ? 'date' : undefined}
-                          aria-label={formatFullDate(day, locale)}
-                          onClick={() => {
-                            setFocused(day)
-                            pick(day)
-                          }}
-                          onPointerEnter={() => previewing && setHovered(day)}
-                          onFocus={() => previewing && setHovered(day)}
-                          className={cn(
-                            cellBase,
-                            'rounded-xl',
-                            // A range or a week is one band: square inner corners.
-                            banded && 'rounded-none',
-                            banded && (day === bandFrom || (selectedWeek && col === 0) || col === 0) && 'rounded-l-xl',
-                            banded && (day === bandTo || (selectedWeek && col === 6) || col === 6) && 'rounded-r-xl',
-                            filled
-                              ? 'bg-primary text-primary-foreground'
-                              : inBand || (previewing && isEnd)
-                                ? cn('text-foreground', previewing ? 'bg-primary/15' : 'bg-primary/25')
-                                : outside
-                                  ? 'text-muted-foreground hover:bg-accent'
-                                  : 'text-foreground hover:bg-accent',
-                            disabled && 'cursor-not-allowed text-muted-foreground/50 line-through hover:bg-transparent',
-                            day === today && !filled && 'ring-2 ring-primary/50 ring-inset',
-                          )}
-                        >
-                          {formatDayOfMonth(day, locale)}
-                        </button>
-                      )
-                    })}
-                  </div>
-                ))}
+                {/* With several months, a week made only of the other months' days is left out: a row needs a day. */}
+                {weeks
+                  .filter((week) => monthsCount === 1 || week.some((day) => monthStart(day) === month))
+                  .map((week) => (
+                    <div key={week[0]} role="row" className="grid grid-cols-7 gap-y-0.5">
+                      {week.map((day) => {
+                        const outside = monthStart(day) !== month
+                        // With several months, days of the next and previous months are left blank.
+                        if (outside && monthsCount > 1) return <span key={day} role="gridcell" aria-hidden="true" />
+                        const disabled = isDisabled(day)
+                        const isEnd = day === bandFrom || day === bandTo
+                        const inBand = bandFrom !== undefined && bandTo !== undefined && day > bandFrom && day < bandTo
+                        const isSelected = selectedWeek
+                          ? weekStart(day, weekStartsOn) === selectedWeek
+                          : selectionMode === 'range'
+                            ? (day === selected[0] || day === selected[1]) && !outside
+                            : selected.includes(day)
+                        const filled = isSelected
+                        const col = weekdayIndex(day, weekStartsOn)
+                        const banded = (selectedWeek && isSelected) || ((inBand || isEnd) && bandFrom !== bandTo)
+                        return (
+                          <button
+                            key={day}
+                            type="button"
+                            role="gridcell"
+                            data-day={day}
+                            data-focus-target={day === focused}
+                            tabIndex={day === focused ? 0 : -1}
+                            aria-selected={isSelected || (inBand && !previewing) || undefined}
+                            aria-disabled={disabled || undefined}
+                            aria-current={day === today ? 'date' : undefined}
+                            aria-label={formatFullDate(day, locale)}
+                            onClick={() => {
+                              setFocused(day)
+                              pick(day)
+                            }}
+                            onPointerEnter={() => previewing && setHovered(day)}
+                            onFocus={() => previewing && setHovered(day)}
+                            className={cn(
+                              cellBase,
+                              'rounded-xl',
+                              // A range or a week is one band: square inner corners.
+                              banded && 'rounded-none',
+                              banded && (day === bandFrom || (selectedWeek && col === 0) || col === 0) && 'rounded-l-xl',
+                              banded && (day === bandTo || (selectedWeek && col === 6) || col === 6) && 'rounded-r-xl',
+                              filled
+                                ? 'bg-primary text-primary-foreground'
+                                : inBand || (previewing && isEnd)
+                                  ? cn('text-foreground', previewing ? 'bg-primary/15' : 'bg-primary/25')
+                                  : outside
+                                    ? 'text-muted-foreground hover:bg-accent'
+                                    : 'text-foreground hover:bg-accent',
+                              disabled && 'cursor-not-allowed text-muted-foreground/50 line-through hover:bg-transparent',
+                              day === today && !filled && 'ring-2 ring-primary/50 ring-inset',
+                            )}
+                          >
+                            {formatDayOfMonth(day, locale)}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  ))}
               </div>
             </div>
           )

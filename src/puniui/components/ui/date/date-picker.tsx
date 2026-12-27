@@ -107,7 +107,7 @@ export type DatePickerProps = FieldOwnProps & {
   id?: string
 }
 
-const toArray = (value: IsoDate | IsoDate[] | null | undefined): IsoDate[] =>
+export const toArray = (value: IsoDate | IsoDate[] | null | undefined): IsoDate[] =>
   value == null || value === '' ? [] : Array.isArray(value) ? value.filter(Boolean) : [value]
 
 /** What a form receives: one day, or the days joined with commas; an unfinished range is empty. */
@@ -116,18 +116,18 @@ function submitted(dates: IsoDate[], mode: SelectionMode) {
   return dates.join(',')
 }
 
-const placements: Record<NonNullable<DatePickerProps['placement']>, Placement> = {
+export const placements: Record<NonNullable<DatePickerProps['placement']>, Placement> = {
   start: 'bottom-start',
   center: 'bottom',
   end: 'bottom-end',
   auto: 'bottom-start',
 }
 
-const TABBABLE =
+export const TABBABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'
 
 /** The next element in the page's tab order after `element`, to continue there when Tab leaves the popup. */
-function nextTabbable(element: HTMLElement) {
+export function nextTabbable(element: HTMLElement) {
   const all = [...document.querySelectorAll<HTMLElement>(TABBABLE)].filter((el) => el.offsetParent !== null || el === element)
   const index = all.indexOf(element)
   return index === -1 ? null : (all[index + 1] ?? null)
@@ -607,7 +607,7 @@ type PopupLayerProps = {
 }
 
 /** A popover under the field from 576px up, and a bottom sheet below that (one month, thumb-sized days). */
-function PopupLayer({ wide, anchor, placement, label, onClose, children }: PopupLayerProps) {
+export function PopupLayer({ wide, anchor, placement, label, onClose, children }: PopupLayerProps) {
   if (!wide)
     return (
       <BottomSheet label={label} onClose={onClose}>
@@ -615,11 +615,8 @@ function PopupLayer({ wide, anchor, placement, label, onClose, children }: Popup
       </BottomSheet>
     )
   return (
-    <Popper open anchorEl={anchor} placement={placement} offset={8} role="dialog">
-      <div
-        aria-label={label}
-        className="max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] overflow-auto rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md"
-      >
+    <Popper open anchorEl={anchor} placement={placement} offset={8} role="dialog" aria-label={label}>
+      <div className="max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] overflow-auto rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md">
         {children}
       </div>
     </Popper>

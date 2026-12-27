@@ -7,7 +7,6 @@ import { Segmented } from '../../../puniui/components/ui/segmented'
 import { VENUE_DIRECTORY } from '../../../domain/venueDirectory'
 import { createSearch } from '../../../lib/search'
 import { charDiff, type DiffPart } from '../../../lib/text'
-import { BackToLab, BELOW_LAB_BAR } from '../components/BackToLab'
 import { useDrawerParams } from '../components/useDrawerParams'
 import { SourceFilter } from '../components/SourceFilter'
 import { useCalendarPreference } from '../components/useCalendarPreference'
@@ -52,7 +51,6 @@ export default function Venues() {
 
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToLab />
       <Card className="space-y-1">
         <h2 className="text-lg font-semibold">Locais</h2>
         <p className="text-sm text-muted-foreground">
@@ -67,7 +65,9 @@ export default function Venues() {
         </p>
       </Card>
 
-      <div className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-4 space-y-3 border-b-2 border-border bg-background px-4 py-3 md:-mx-6 md:px-6`}>
+      <div
+        className={`sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 space-y-3 border-b-2 border-border bg-background px-4 py-3 md:-mx-6 md:px-6`}
+      >
         <input
           type="search"
           value={search}

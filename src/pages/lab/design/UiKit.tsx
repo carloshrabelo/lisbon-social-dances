@@ -21,7 +21,6 @@ import { CalendarPicker } from '../../../features/dates/CalendarPicker'
 import { RangeFields } from '../../../features/range/RangeFields'
 import { Loading, ReviewCardSkeleton, SpellingProgress, TableSkeleton } from '../../../features/review/ReviewParts'
 import { agendaToday, type IsoDate } from '../../../lib/dates'
-import { BackToLab } from '../components/BackToLab'
 import { InfoLine } from '../components/EventDetailsAside'
 import { DrawerSection } from '../components/SideDrawer'
 import { ToggleGroup } from '../components/ToggleGroup'
@@ -479,19 +478,6 @@ export default function UiKit() {
         </Doc>
 
         <Doc
-          id="back-to-lab"
-          name="BackToLab"
-          path="pages/lab/components/BackToLab.tsx"
-          description="Barra presa no topo das páginas do Lab. inline: só o link (na barra das abas da Revisão)."
-        >
-          <Story name="inline" code="<BackToLab inline />">
-            <div className="flex h-11 w-full items-center rounded-xl border-2 border-border bg-background px-4">
-              <BackToLab inline />
-            </div>
-          </Story>
-        </Doc>
-
-        <Doc
           id="calendar-bar"
           name="CalendarBar"
           path="pages/lab/components/CalendarBar.tsx · SourceFilter.tsx"
@@ -632,7 +618,6 @@ const NAV: { group: string; items: { id: string; name: string }[] }[] = [
   {
     group: 'Lab',
     items: [
-      { id: 'back-to-lab', name: 'BackToLab' },
       { id: 'calendar-bar', name: 'CalendarBar' },
       { id: 'range', name: 'RangeFields' },
       { id: 'review-parts', name: 'ReviewParts' },

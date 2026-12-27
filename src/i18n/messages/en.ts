@@ -12,6 +12,8 @@ export const en: Messages = {
     info: 'About',
     sidebar: 'Menu and filters',
     mapColumn: 'Map and event details',
+    backToLab: 'Back to Lab',
+    tabs: 'Page tabs',
   },
   routes: { notFound: 'Page not found' },
   dates: {

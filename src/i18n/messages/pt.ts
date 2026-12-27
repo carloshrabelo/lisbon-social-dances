@@ -16,6 +16,8 @@ export const pt = {
     info: 'Sobre',
     sidebar: 'Menu e filtros',
     mapColumn: 'Mapa e detalhes do evento',
+    backToLab: 'Voltar ao Lab',
+    tabs: 'Abas da página',
   },
   routes: { notFound: 'Página não encontrada' },
   dates: {

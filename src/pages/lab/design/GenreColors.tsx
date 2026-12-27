@@ -1,7 +1,6 @@
 import { WarningIcon } from '@phosphor-icons/react'
 import type { CSSProperties } from 'react'
 import { Card } from '../../../puniui/components/ui/card'
-import { BackToLab, BELOW_LAB_BAR } from '../components/BackToLab'
 import { autoFg, contrast, distance, hsl } from './colorMath'
 import { ALL_GENRES, FAMILIES, GOOGLE, type Palette, PALETTES, type Swatch } from './genrePalettes'
 
@@ -251,7 +250,6 @@ const REASONS: { title: string; text: string }[] = [
 export default function GenreColors() {
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      <BackToLab />
       <header className="space-y-3">
         <h1 className="text-2xl font-bold">Cores dos estilos</h1>
         <p>
@@ -265,7 +263,7 @@ export default function GenreColors() {
           com rolagem para o lado (quebrando em linhas, cobria um terço da tela). */}
       <nav
         aria-label="Paletas"
-        className={`sticky ${BELOW_LAB_BAR} z-[5] -mx-1 flex gap-2 overflow-x-auto bg-background px-1 py-2 text-sm whitespace-nowrap md:flex-wrap md:overflow-visible`}
+        className={`sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-1 flex gap-2 overflow-x-auto bg-background px-1 py-2 text-sm whitespace-nowrap md:flex-wrap md:overflow-visible`}
       >
         {PALETTES.map((palette) => (
           <a

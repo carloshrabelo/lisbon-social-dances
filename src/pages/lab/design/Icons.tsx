@@ -4,7 +4,6 @@ import { createContext, createElement, type ReactNode, use, useState } from 'rea
 import { Button } from '../../../puniui/components/ui/button'
 import { Card } from '../../../puniui/components/ui/card'
 import { Segmented } from '../../../puniui/components/ui/segmented'
-import { BackToLab } from '../components/BackToLab'
 import { currentIndex, type Group, type GroupId, GROUPS, type IconComponent, SECTIONS } from './iconGroups'
 import { copyText } from '../../../lib/clipboard'
 
@@ -46,7 +45,6 @@ export default function Icons() {
   return (
     <WeightContext value={weight}>
       <section className="mx-auto max-w-6xl space-y-4">
-        <BackToLab />
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_400px]">
           {/* Opções à esquerda; a amostra fica à direita, fixa na tela (em cima, no celular). */}
           <div className="order-2 space-y-4 lg:order-1">

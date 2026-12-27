@@ -12,7 +12,6 @@ import { type DanceEvent, toDanceEvent } from '../../../domain/event'
 import type { GCalEvent } from '../../../domain/gcal'
 import { addDays, lisbonMidnight, todayIso } from '../../../lib/dates'
 import { EventCard, EventCardSkeleton } from '../../../features/events/EventCard'
-import { BackToLab } from '../components/BackToLab'
 
 // Protótipo: o skeleton do card fica na tela e se ajusta ao tamanho do conteúdo que chega, em vez de
 // ser trocado de uma vez. Três cards de alturas diferentes chegam juntos, depois de um carregamento.
@@ -132,7 +131,6 @@ export default function SkeletonResize() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <style>{viewTransitionCss(easing, duration)}</style>
-      <BackToLab />
       <p className="text-sm text-muted-foreground">
         Três skeletons viram cards do mock, de alturas diferentes, e mais três eventos entram na lista depois do carregamento.{' '}
         <strong>Troca direta</strong>: como o app faz hoje, a altura pula. <strong>Mede a altura</strong>: o mesmo contêiner cresce ou

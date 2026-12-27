@@ -9,7 +9,6 @@ import { PriceDisplayOverride } from '../../../features/price/priceDisplayOverri
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import type { Locale } from '../../../i18n/locale'
 import { LocaleOverride } from '../../../i18n/useI18n'
-import { BackToLab } from '../components/BackToLab'
 import { PRICE_CHIP_VARIANTS } from './chipVariants'
 import { PRICE_FORMATS, type PriceFormatId } from './formatOptions'
 import { PriceFormat } from './PriceFormat'
@@ -135,7 +134,6 @@ export default function PriceFormats() {
 
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Formato de preços</h2>
         <p className="text-sm text-muted-foreground">

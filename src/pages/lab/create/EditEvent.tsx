@@ -3,7 +3,6 @@ import { useParams } from 'react-router'
 import { fetchEventById } from '../../../api/googleCalendar'
 import { Card } from '../../../puniui/components/ui/card'
 import { toDanceEvent } from '../../../domain/event'
-import { BackToLab } from '../components/BackToLab'
 import { EventForm } from './NewEvent'
 
 /**
@@ -24,7 +23,6 @@ export default function EditEvent() {
   if (query.data) return <EventForm key={id} edit={query.data} />
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToLab />
       <Card className="text-sm text-muted-foreground">
         {query.isPending
           ? 'Carregando o evento…'

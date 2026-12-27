@@ -6,7 +6,6 @@ import { Card } from '../../../puniui/components/ui/card'
 import { PriceChips } from '../../../features/price/PriceChips'
 import { priceRows } from './priceRows'
 import { RangeFields } from '../../../features/range/RangeFields'
-import { BackToLab } from '../components/BackToLab'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { copyText } from '../../../lib/clipboard'
 
@@ -60,7 +59,6 @@ export default function Prices() {
 
   return (
     <section className="mx-auto max-w-5xl space-y-4">
-      <BackToLab />
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Preços dos eventos</h2>
         <RangeFields {...range} />

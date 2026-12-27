@@ -12,4 +12,11 @@ export const APP_FULL_NAME = `${APP_NAME} ${APP_PARTNER}`
 export type RouteHandle = {
   /** Título no idioma ativo; sem título, o Header mostra APP_NAME. */
   title?: (t: Messages) => string
+  /**
+   * Página dentro de uma área (ex.: uma ferramenta do Lab): o Header troca o nome do app por "<área> · <título>",
+   * com um botão de voltar para a área antes.
+   */
+  back?: { to: string; section: string; label: (t: Messages) => string }
+  /** Abas da página (rotas filhas): uma segunda linha do Header, presa com ele no topo. */
+  tabs?: readonly { to: string; label: string }[]
 }

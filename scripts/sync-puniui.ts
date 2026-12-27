@@ -27,6 +27,7 @@ export const ENTRIES = [
   'components/ui/speed-dial.tsx',
   'components/ui/spinner.tsx',
   'components/ui/switch.tsx',
+  'components/ui/tabs.tsx',
   'components/ui/toggle-group.tsx',
   'components/ui/tooltip.tsx',
   'lib/utils.ts',

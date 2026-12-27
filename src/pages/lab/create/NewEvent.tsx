@@ -10,7 +10,6 @@ import { agendaToday } from '../../../lib/dates'
 import { readJson, writeJson, writeText } from '../../../lib/storage'
 import { useLocation, useNavigate } from 'react-router'
 import type { DanceEvent } from '../../../domain/event'
-import { BackToLab } from '../components/BackToLab'
 import { DescriptionEditor, type DescriptionEditorHandle } from './DescriptionEditor'
 import { type DescriptionFields, FIELD_LABEL, fieldsFromDescription, fillFromDescription } from './descriptionFields'
 import { DESCRIPTION_SAMPLES } from './descriptionSamples'
@@ -214,7 +213,6 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
 
   return (
     <section className="mx-auto max-w-6xl space-y-4">
-      <BackToLab />
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <Card
           as="form"

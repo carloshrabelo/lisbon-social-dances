@@ -102,6 +102,9 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         navigateFallback: `${base}index.html`,
+        // Arquivos (sitemap.xml, robots.txt, 404.html, events-cache.json…) vêm do servidor, não do app: sem isso, com
+        // o app instalado, abrir /sitemap.xml mostrava a página de não encontrada.
+        navigateFallbackDenylist: [/\/[^/?]+\.[a-z0-9]+(?:\?.*)?$/i],
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,

@@ -616,11 +616,11 @@
       "Bachata",
       "Salsa"
     ],
-    "lastSeen": "2026-12-29",
+    "lastSeen": "2027-01-01",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 19
+    "eventCount": 20
   },
   "bachata.lis": {
     "role": "promoter",
@@ -1734,13 +1734,15 @@
       "Zouk",
       "Tango",
       "West Coast Swing",
-      "Samba"
+      "Samba",
+      "Afro",
+      "Latinas"
     ],
-    "lastSeen": "2026-12-06",
+    "lastSeen": "2027-03-21",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 57
+    "eventCount": 64
   },
   "danzaysonlatinos": {
     "role": "other",
@@ -2704,6 +2706,23 @@
       "pasdedeux"
     ],
     "eventCount": 35
+  },
+  "energisa.forro": {
+    "role": "teacher",
+    "socials": {
+      "instagram": "https://www.instagram.com/energisa.forro/"
+    },
+    "venues": [
+      "Hotel Sintra Jardim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2027-01-02",
+    "sources": [
+      "pasdedeux"
+    ],
+    "eventCount": 1
   },
   "enriquematosforro": {
     "role": "other",
@@ -3837,6 +3856,23 @@
     ],
     "eventCount": 4
   },
+  "gisa.forro": {
+    "role": "teacher",
+    "socials": {
+      "instagram": "https://www.instagram.com/gisa.forro/"
+    },
+    "venues": [
+      "Hotel Sintra Jardim"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2027-01-02",
+    "sources": [
+      "pasdedeux"
+    ],
+    "eventCount": 1
+  },
   "giuliannemartins": {
     "role": "promoter",
     "socials": {
@@ -4092,11 +4128,11 @@
       "Afro",
       "Latinas"
     ],
-    "lastSeen": "2026-12-23",
+    "lastSeen": "2027-03-21",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 11
+    "eventCount": 18
   },
   "jcviajeromx": {
     "role": "other",
@@ -8198,11 +8234,11 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-02-26",
+    "lastSeen": "2027-03-26",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 12
+    "eventCount": 13
   },
   "name:lisa rose": {
     "name": "LISA ROSE",
@@ -13132,11 +13168,11 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-12",
+    "lastSeen": "2027-01-02",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 1
+    "eventCount": 2
   },
   "smashercoelho": {
     "role": "other",

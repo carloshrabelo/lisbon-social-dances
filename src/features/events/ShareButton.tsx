@@ -52,13 +52,15 @@ export function ShareButton({
       onClick={() => void share()}
       aria-live="polite"
       title={iconOnly ? t.event.share : undefined}
-      className={iconOnly ? 'w-11 shrink-0 px-0' : ''}
+      className={iconOnly ? 'w-11 shrink-0 gap-0 px-0' : ''}
+      startIcon={
+        copied ? (
+          <CheckIcon className="size-5 shrink-0" aria-hidden="true" />
+        ) : (
+          <ShareFatIcon className="size-5 shrink-0" aria-hidden="true" />
+        )
+      }
     >
-      {copied ? (
-        <CheckIcon className="size-5 shrink-0" aria-hidden="true" />
-      ) : (
-        <ShareFatIcon className="size-5 shrink-0" aria-hidden="true" />
-      )}
       <span className={iconOnly ? 'sr-only' : ''}>{copied ? t.event.copied : t.event.share}</span>
     </Button>
   )

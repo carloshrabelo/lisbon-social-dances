@@ -120,8 +120,11 @@ export default function TextReview() {
           }
         />
         <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void copyAll()} disabled={reviewed.length === 0 && duplicates.length === 0}>
-            {copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
+          <Button
+            onClick={() => void copyAll()}
+            disabled={reviewed.length === 0 && duplicates.length === 0}
+            startIcon={copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
+          >
             {copied ? 'Copiado' : 'Copiar tudo corrigido, com os links'}
           </Button>
           {ignored.length > 0 && (

@@ -265,8 +265,8 @@ function ActionsBar({ event }: { event: DanceEvent }) {
               downloadIcs(event, eventUrl(event.slug), slugify(event.title) || 'evento')
               setOpen(false)
             }}
+            startIcon={<CalendarDownloadIcon className="size-5" />}
           >
-            <CalendarDownloadIcon className="size-5" />
             {t.tracking.icsCalendar}
           </Button>
         </div>
@@ -278,8 +278,8 @@ function ActionsBar({ event }: { event: DanceEvent }) {
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((value) => !value)}
+          startIcon={<CalendarPlusIcon className="size-5" aria-hidden="true" />}
         >
-          <CalendarPlusIcon className="size-5" aria-hidden="true" />
           {t.event.addToCalendar}
           <CaretUpIcon className={`size-4 transition-transform ${open ? '' : 'rotate-180'}`} aria-hidden="true" />
         </Button>

@@ -47,8 +47,8 @@ export function LocationControl({ compact = false }: { compact?: boolean }) {
               requestLocation()
             }}
             disabled={location.status === 'pending'}
+            startIcon={<GpsFixIcon className="size-5" aria-hidden="true" />}
           >
-            <GpsFixIcon className="size-5" aria-hidden="true" />
             {location.status === 'pending' ? t.location.locating : t.location.show}
           </Button>
           {location.status === 'unavailable' && (

@@ -77,8 +77,12 @@ export default function Icons() {
             <Card className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold">Prévia</h2>
-                <Button onClick={() => void copy()}>
-                  {copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
+                <Button
+                  onClick={() => void copy()}
+                  startIcon={
+                    copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />
+                  }
+                >
                   {copied ? 'Copiado' : 'Copiar escolha'}
                 </Button>
               </div>

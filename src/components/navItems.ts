@@ -23,6 +23,9 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/about', label: (t) => t.nav.info, icon: SmileyIcon },
 ]
 
+/** Caminhos que só aparecem no menu do celular (`mobileOnly`). */
+export const MOBILE_ONLY_PATHS: ReadonlySet<string> = new Set(NAV_ITEMS.filter((item) => item.mobileOnly).map((item) => item.to))
+
 /** Laboratório (/lab): ferramentas internas. Rótulo sem tradução. */
 const LAB_ITEM: NavItem = { to: '/lab', label: () => 'Lab', icon: FlaskIcon, internal: true }
 

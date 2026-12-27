@@ -104,8 +104,12 @@ export default function WeekShotPreview() {
               Copiar texto
             </Button>
           ) : (
-            <Button variant="secondary" disabled={preview?.kind !== 'image'} onClick={download}>
-              <DownloadSimpleIcon className="size-5" aria-hidden="true" />
+            <Button
+              variant="secondary"
+              disabled={preview?.kind !== 'image'}
+              onClick={download}
+              startIcon={<DownloadSimpleIcon className="size-5" aria-hidden="true" />}
+            >
               Baixar PNG
             </Button>
           )}

@@ -441,24 +441,35 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
               com o fundo dele, para os campos passarem por baixo. */}
           {/* No celular, só os ícones (o texto fica para o leitor de tela e no title): tudo numa linha. */}
           <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[5] -mx-4 -mb-4 flex justify-end gap-2 rounded-b-2xl border-t border-border bg-card p-4 sm:flex-wrap xl:bottom-0">
-            <Button variant="ghost" onClick={clear} className="mr-auto" title={edit ? 'Desfazer alterações' : 'Limpar'}>
-              {edit ? (
-                <ArrowCounterClockwiseIcon className="size-5" aria-hidden="true" />
-              ) : (
-                <TrashIcon className="size-5" aria-hidden="true" />
-              )}
+            <Button
+              variant="ghost"
+              onClick={clear}
+              className="mr-auto"
+              title={edit ? 'Desfazer alterações' : 'Limpar'}
+              startIcon={
+                edit ? (
+                  <ArrowCounterClockwiseIcon className="size-5" aria-hidden="true" />
+                ) : (
+                  <TrashIcon className="size-5" aria-hidden="true" />
+                )
+              }
+            >
               <span className="max-sm:sr-only">{edit ? 'Desfazer alterações' : 'Limpar'}</span>
             </Button>
-            <Button variant="secondary" onClick={() => void copyAll()} title={copied ? 'Copiado!' : 'Copiar tudo'}>
-              <CopyIcon className="size-5" aria-hidden="true" />
+            <Button
+              variant="secondary"
+              onClick={() => void copyAll()}
+              title={copied ? 'Copiado!' : 'Copiar tudo'}
+              startIcon={<CopyIcon className="size-5" aria-hidden="true" />}
+            >
               <span className="max-sm:sr-only">{copied ? 'Copiado!' : 'Copiar tudo'}</span>
             </Button>
             <Button
               type="submit"
               disabled={!canSubmit}
               title={edit ? 'Copia a descrição e abre o evento no Google Agenda' : 'Criar no Google Agenda'}
+              startIcon={<ArrowSquareOutIcon className="size-5" aria-hidden="true" />}
             >
-              <ArrowSquareOutIcon className="size-5" aria-hidden="true" />
               <span className="max-sm:sr-only">{edit ? 'Editar no Google Agenda' : 'Criar no Google Agenda'}</span>
             </Button>
           </div>

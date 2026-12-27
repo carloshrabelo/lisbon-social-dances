@@ -152,8 +152,11 @@ export default function SkeletonResize() {
           value={technique}
           onChange={setTechnique}
         />
-        <Button variant="secondary" onClick={() => setRun((value) => value + 1)}>
-          <ArrowCounterClockwiseIcon className="size-5" aria-hidden="true" />
+        <Button
+          variant="secondary"
+          onClick={() => setRun((value) => value + 1)}
+          startIcon={<ArrowCounterClockwiseIcon className="size-5" aria-hidden="true" />}
+        >
           Carregar de novo
         </Button>
       </div>

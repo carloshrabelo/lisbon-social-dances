@@ -61,8 +61,11 @@ export default function InstallBanner() {
           {t.pwa.notNow}
         </Button>
         {mode === 'prompt' && (
-          <Button {...track('pwa.install')} onClick={() => void promptInstall()}>
-            <DownloadSimpleIcon className="size-5" aria-hidden="true" />
+          <Button
+            {...track('pwa.install')}
+            onClick={() => void promptInstall()}
+            startIcon={<DownloadSimpleIcon className="size-5" aria-hidden="true" />}
+          >
             {t.info.installButton}
           </Button>
         )}

@@ -25,8 +25,12 @@ export default function InstallButton() {
   if (deferred) {
     return (
       <InstallCard hint>
-        <Button {...track('pwa.install')} className="w-full sm:w-auto" onClick={() => void promptInstall()}>
-          <DownloadSimpleIcon className="size-5" aria-hidden="true" />
+        <Button
+          {...track('pwa.install')}
+          className="w-full sm:w-auto"
+          onClick={() => void promptInstall()}
+          startIcon={<DownloadSimpleIcon className="size-5" aria-hidden="true" />}
+        >
           {t.info.installButton}
         </Button>
       </InstallCard>

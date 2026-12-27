@@ -11,7 +11,7 @@
 // Com o mock (VITE_USE_MOCK), os eventos vêm dele; com a API, do cache (scripts/lib/eventsCache.ts:
 // gerado de novo se tiver mais de 6 horas, com o publicado no site como base se a API falhar). Sem
 // nenhum, o build segue só com as páginas fixas.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, startApp } from './lib/app.ts'
 import { CACHE_PATH, loadCachedEvents, readCache } from './lib/eventsCache.ts'
@@ -45,6 +45,14 @@ const LEGACY_ROUTES: Record<string, string> = { 'mapa/': 'map/', 'comunidade/': 
 // Eventos de ontem ainda têm página (a madrugada); o sitemap só tem os futuros. Link de evento mais
 // antigo abre pelo app (busca o dia na API), sem a página estática.
 const DAYS_BEFORE = 1
+// Código de cada página (chaves do manifesto do Vite), para o modulepreload. O mapa (Leaflet) só na página do mapa.
+const DANCE = ['src/pages/Dance.tsx']
+const STATIC_PAGE_CODE: Record<StaticPagePath, string[]> = {
+  'map/': ['src/pages/MapPage.tsx', 'src/features/map/EventsMap.tsx'],
+  'community/': ['src/pages/Community.tsx'],
+  'about/': ['src/pages/Info.tsx'],
+  'schools/': ['src/pages/Schools.tsx'],
+}
 const DAYS_AFTER = 90
 
 // A chave da API é restrita por referer (o site): a mesma origem do app.
@@ -75,6 +83,7 @@ try {
 
   const template = readFileSync(join(outDir, 'index.html'), 'utf8')
   writeFileSync(join(outDir, '404.html'), template)
+  const preload = preloader(template)
 
   const today = todayIso()
   let events: ScriptEvent[] = []
@@ -119,7 +128,8 @@ try {
     // do evento quando ele cai fora da primeira janela.
     const day = slugDate(event.slug) ?? agendaStart
     const start = day >= agendaStart && day < addDays(agendaStart, WINDOW_DAYS) ? agendaStart : day
-    for (const lang of PAGE_LANGS) writePage(eventPagePath(event, lang), withWindow(renderEventPage(template, event, siteUrl, lang), start))
+    for (const lang of PAGE_LANGS)
+      writePage(eventPagePath(event, lang), withWindow(preload(renderEventPage(template, event, siteUrl, lang), DANCE), start))
     writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}${eventPagePath(event)}`))
   }
   for (const [from, to] of Object.entries(LEGACY_ROUTES)) writePage(from, renderRedirectPage(`${siteUrl}${to}`))
@@ -133,10 +143,15 @@ try {
   }
   for (const lang of PAGE_LANGS) {
     // Primeira janela da agenda no HTML: os cards aparecem sem esperar a API.
-    writeLangPage(lang, '', withWindow(renderHomePage(template, upcoming, siteUrl, lang), agendaStart))
+    writeLangPage(lang, '', withWindow(preload(renderHomePage(template, upcoming, siteUrl, lang), DANCE), agendaStart))
     for (const page of GENRE_PAGES)
-      writeLangPage(lang, `${page.slug}/`, withWindow(renderGenrePage(template, page, upcoming, siteUrl, lang), agendaStart))
-    for (const path of STATIC_PAGES) writeLangPage(lang, path, renderStaticPage(template, path, siteUrl, lang))
+      writeLangPage(
+        lang,
+        `${page.slug}/`,
+        withWindow(preload(renderGenrePage(template, page, upcoming, siteUrl, lang), DANCE), agendaStart),
+      )
+    for (const path of STATIC_PAGES)
+      writeLangPage(lang, path, preload(renderStaticPage(template, path, siteUrl, lang), STATIC_PAGE_CODE[path]))
   }
   if (cache) console.log(`prerender: janelas de eventos embutidas no HTML (${windowScripts.size} dias de início).`)
   writeFileSync(join(outDir, 'sitemap.xml'), renderSitemap(siteUrl, [...PUBLIC_ROUTES, ...genreRoutes()], upcoming, today))
@@ -147,4 +162,55 @@ try {
   )
 } finally {
   await app.close()
+}
+// O manifesto só serve ao prerender: não vai para o site.
+rmSync(join(outDir, '.vite'), { recursive: true, force: true })
+
+type ManifestChunk = { file: string; imports?: string[]; dynamicImports?: string[]; css?: string[] }
+
+/**
+ * Põe no <head> de uma página o modulepreload do código da rota dela (o chunk lazy e tudo o que ele importa),
+ * e o preload das fontes do primeiro paint. Sem isso, o navegador só pede o chunk da rota depois de baixar e
+ * rodar o index.js (uma cascata de ~2 s no 3G).
+ */
+function preloader(template: string) {
+  const manifest = JSON.parse(readFileSync(join(outDir, '.vite', 'manifest.json'), 'utf8')) as Record<string, ManifestChunk>
+  // Prefixo dos assets (base do Vite), como no script de entrada do index.html.
+  const base = /src="([^"]*)assets\/index-[^"]+\.js"/.exec(template)?.[1] ?? '/'
+  const files = (keys: readonly string[]) => {
+    const js = new Set<string>()
+    const css = new Set<string>()
+    const visit = (key: string) => {
+      const chunk = manifest[key]
+      if (!chunk || js.has(chunk.file)) return
+      js.add(chunk.file)
+      for (const file of chunk.css ?? []) css.add(file)
+      for (const child of chunk.imports ?? []) visit(child)
+    }
+    for (const key of keys) visit(key)
+    return { js: [...js].filter((file) => !template.includes(file)), css: [...css].filter((file) => !template.includes(file)) }
+  }
+  const assets = readdirSync(join(outDir, 'assets'))
+  // Texto (Nunito) e títulos (Fredoka), subconjunto latin: o que o primeiro paint usa.
+  const fonts = ['nunito-latin-wght-normal-', 'fredoka-latin-wght-normal-'].flatMap((prefix) =>
+    assets.filter((file) => file.startsWith(prefix) && file.endsWith('.woff2')),
+  )
+  const fontLinks = fonts.map((file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${file}">`)
+  const cache = new Map<string, string>()
+  return (html: string, keys: readonly string[]) => {
+    const id = keys.join()
+    let links = cache.get(id)
+    if (links === undefined) {
+      const { js, css } = files(keys)
+      links = [
+        ...fontLinks,
+        ...css.map((file) => `<link rel="preload" as="style" crossorigin href="${base}${file}">`),
+        ...js.map((file) => `<link rel="modulepreload" crossorigin href="${base}${file}">`),
+      ].join('\n    ')
+      cache.set(id, links)
+    }
+    // Antes dos modulepreload do index.html, no começo do <head>: antes do JSON dos eventos, que é grande.
+    const at = html.indexOf('<link rel="modulepreload"')
+    return at === -1 ? html.replace('</head>', `    ${links}\n</head>`) : `${html.slice(0, at)}${links}\n    ${html.slice(at)}`
+  }
 }

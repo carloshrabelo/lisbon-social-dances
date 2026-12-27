@@ -268,10 +268,6 @@ export function DateRangePicker({
     }
   }
 
-  /** The days on the wrong side of the other field's day can't be picked while one day is changed. */
-  const isDisabledFor = (day: IsoDate) =>
-    isDisabled(day) || (dates.length === 2 && !draft && (active === 'end' ? day < dates[0] : day > dates[1]))
-
   const onCalendarSelect: CalendarProps['onSelect'] = (next, complete) => {
     if (!complete) {
       setDraft(next)
@@ -420,7 +416,7 @@ export function DateRangePicker({
               today={today}
               locale={locale}
               firstWeekday={firstWeekday}
-              isDisabled={isDisabledFor}
+              isDisabled={isDisabled}
               editing={dates.length === 2 && !draft ? active : undefined}
               autoFocus
               rangeEndMessage={rangeEndMessage}

@@ -43,8 +43,8 @@ export type CalendarProps = {
   /** Days that can't be picked (they stay visible and focusable, dimmed and struck through). */
   isDisabled?: (day: IsoDate) => boolean
   /**
-   * With a complete range: the end a click changes, keeping the other one. Hovering previews the new band. Without
-   * it, a click starts a new range.
+   * With a complete range: the end a click changes, keeping the other one; a day past the kept end starts a new range
+   * from it. Hovering previews the result. Without it, a click starts a new range.
    */
   editing?: 'start' | 'end'
   /** Picks whole weeks: the selected day's week is one band, and a click selects the first day of its week. */
@@ -126,15 +126,17 @@ export function Calendar({
   const swiped = useRef(false)
   const titleId = useId()
 
-  // The selection changed from outside (a typed date, a preset): show its month.
+  // The selection changed (a typed date, a preset, a click): show its month, unless it is already on screen.
   const [shownSelection, setShownSelection] = useState(selected.join())
   if (selected.join() !== shownSelection) {
     setShownSelection(selected.join())
     if (selected.length > 0 && selectionMode !== 'multiple') {
       const day = selectionMode === 'range' ? selected[0] : anchorDay
       setFocused(day)
-      setFirstMonth(monthStart(day))
-      setDirection(0)
+      if (monthStart(day) < firstMonth || monthStart(day) > shiftMonth(firstMonth, monthsCount - 1)) {
+        setFirstMonth(monthStart(day))
+        setDirection(0)
+      }
     }
   }
 
@@ -192,8 +194,13 @@ export function Calendar({
     }
     if (editing && selected.length === 2) {
       setHovered(null)
-      const next = editing === 'start' ? [day, selected[1]] : [selected[0], day]
-      return onSelect(next.sort(), true)
+      const [start, end] = selected
+      // A day past the kept end starts a new range from it.
+      if (editing === 'start' ? day > end : day < start) {
+        setMessage(rangeEndMessage)
+        return onSelect([day], false)
+      }
+      return onSelect(editing === 'start' ? [day, end] : [start, day], true)
     }
     if (selected.length !== 1) {
       setMessage(rangeEndMessage)
@@ -242,13 +249,18 @@ export function Calendar({
   // Range shown: the chosen one, the start and the hovered day while the end is missing, or with `editing` the kept
   // end and the hovered day.
   const editingEnd = selectionMode === 'range' && selected.length === 2 ? editing : undefined
-  const rangeStart = selectionMode !== 'range' ? undefined : editingEnd === 'start' && hovered ? hovered : selected[0]
+  // The hovered day crosses the kept end: the preview is a new range starting there.
+  const crossing = editingEnd !== undefined && hovered !== null && (editingEnd === 'start' ? hovered > selected[1] : hovered < selected[0])
+  const rangeStart =
+    selectionMode !== 'range' ? undefined : crossing || (editingEnd === 'start' && hovered) ? (hovered ?? undefined) : selected[0]
   const rangeEnd =
     selectionMode !== 'range'
       ? undefined
-      : editingEnd === 'end' && hovered
-        ? hovered
-        : (selected[1] ?? (hovered && selected.length === 1 ? hovered : undefined))
+      : crossing
+        ? undefined
+        : editingEnd === 'end' && hovered
+          ? hovered
+          : (selected[1] ?? (hovered && selected.length === 1 ? hovered : undefined))
   const [bandFrom, bandTo] = rangeStart && rangeEnd ? (rangeEnd < rangeStart ? [rangeEnd, rangeStart] : [rangeStart, rangeEnd]) : []
   const selectedWeek = selectWeek && selected[0] ? weekStart(selected[0], weekStartsOn) : null
 

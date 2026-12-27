@@ -65,7 +65,7 @@ export default function Header() {
           {/* Logo e nome do app levam para a agenda. A partir de `xl` a logo fica na sidebar (decorativa
             aqui: o nome vem logo ao lado). O nome não encolhe; se faltar espaço, o nome da página é que
             fica com reticências. */}
-          <Title className="flex min-w-0 flex-1 items-center gap-2 font-bold">
+          <Title className="flex min-w-0 flex-1 items-center gap-2 font-display font-bold">
             <Link
               {...track('nav.link', '/')}
               viewTransition={navViewTransition()}

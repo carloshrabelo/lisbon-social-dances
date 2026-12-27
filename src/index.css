@@ -353,6 +353,21 @@
 ::view-transition-new(root) {
   animation-duration: 150ms;
 }
+/* Troca de tema (src/theme/useTheme.ts): o tema novo cresce num círculo a partir do toque, por cima do antigo. */
+html.theme-transition::view-transition-old(root) {
+  animation: none;
+}
+html.theme-transition::view-transition-new(root) {
+  animation: theme-reveal 450ms ease-out;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

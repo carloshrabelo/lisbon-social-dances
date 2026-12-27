@@ -36,6 +36,30 @@ function resolve(mode: ThemeMode): 'light' | 'dark' {
   return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light'
 }
 
+/** Onde foi o último toque ou clique: o centro do círculo que revela o tema novo. */
+let lastPointer: { x: number; y: number } | null = null
+
+/**
+ * Troca o tema numa view transition: o tema novo aparece num círculo que cresce a partir do último toque (ou do
+ * centro da tela). Sem suporte no navegador, com movimento reduzido ou sem mudança de cor, troca na hora.
+ */
+function applyAnimated(mode: ThemeMode) {
+  const root = document.documentElement
+  const changes = (resolve(mode) === 'dark') !== root.classList.contains('dark')
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!changes || reduced || !('startViewTransition' in document)) return apply(mode)
+  const { innerWidth: width, innerHeight: height } = window
+  const { x, y } = lastPointer ?? { x: width / 2, y: height / 2 }
+  // Raio até o canto mais longe: o círculo cobre a tela inteira no fim.
+  const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
+  root.style.setProperty('--theme-x', `${x}px`)
+  root.style.setProperty('--theme-y', `${y}px`)
+  root.style.setProperty('--theme-radius', `${radius}px`)
+  root.classList.add('theme-transition')
+  const transition = document.startViewTransition(() => apply(mode))
+  void transition.finished.finally(() => root.classList.remove('theme-transition'))
+}
+
 function apply(mode: ThemeMode) {
   const theme = resolve(mode)
   // Classe `dark` no <html>, como na PuniUI (src/index.css).
@@ -48,11 +72,17 @@ function apply(mode: ThemeMode) {
 // Aplica o tema em qualquer página (não só com o seletor aberto) e acompanha o sistema em "Sistema".
 if (typeof window !== 'undefined' && typeof document !== 'undefined' && window.matchMedia) {
   apply(useThemeStore.getState().mode)
+  window.addEventListener('pointerdown', (event) => (lastPointer = { x: event.clientX, y: event.clientY }), {
+    capture: true,
+    passive: true,
+  })
+  // Pelo teclado, o círculo sai do centro.
+  window.addEventListener('keydown', () => (lastPointer = null), { capture: true, passive: true })
   useThemeStore.subscribe((state, previous) => {
-    if (state.mode !== previous.mode) apply(state.mode)
+    if (state.mode !== previous.mode) applyAnimated(state.mode)
   })
   window.matchMedia(DARK_QUERY).addEventListener('change', () => {
-    if (useThemeStore.getState().mode === 'system') apply('system')
+    if (useThemeStore.getState().mode === 'system') applyAnimated('system')
   })
 }
 

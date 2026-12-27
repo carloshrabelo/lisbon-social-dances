@@ -77,7 +77,7 @@ export type DateRangePickerProps = Pick<
 
 /**
  * A period in two date fields, start and end, sharing one range calendar (two months by default): typed in the
- * locale's format or picked; the calendar opened from the end field keeps the start and picks the end.
+ * locale's format or picked. With a complete period, the calendar opened from a field changes only that field's day.
  */
 export function DateRangePicker({
   label,
@@ -228,9 +228,10 @@ export function DateRangePicker({
   // ---- Popup ----
   const openFrom = (side: Side) => {
     setActive(side)
-    // From the end field with a start already chosen, the next day picked is the end.
+    // A complete period: the calendar changes only this field's day (`editing`). From the end field with only a start,
+    // the next day picked is the end.
     const start = typed.start ?? dates[0]
-    setDraft(side === 'end' && start ? [start] : null)
+    setDraft(dates.length < 2 && side === 'end' && start ? [start] : null)
     setOpen(true)
   }
 
@@ -266,6 +267,10 @@ export function DateRangePicker({
       requestAnimationFrame(() => (last ? (nextTabbable(last) ?? last) : null)?.focus())
     }
   }
+
+  /** The days on the wrong side of the other field's day can't be picked while one day is changed. */
+  const isDisabledFor = (day: IsoDate) =>
+    isDisabled(day) || (dates.length === 2 && !draft && (active === 'end' ? day < dates[0] : day > dates[1]))
 
   const onCalendarSelect: CalendarProps['onSelect'] = (next, complete) => {
     if (!complete) {
@@ -415,7 +420,8 @@ export function DateRangePicker({
               today={today}
               locale={locale}
               firstWeekday={firstWeekday}
-              isDisabled={isDisabled}
+              isDisabled={isDisabledFor}
+              editing={dates.length === 2 && !draft ? active : undefined}
               autoFocus
               rangeEndMessage={rangeEndMessage}
               previousMonthLabel={previousMonthLabel}

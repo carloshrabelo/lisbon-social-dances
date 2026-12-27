@@ -42,6 +42,11 @@ export type CalendarProps = {
   firstWeekday?: number
   /** Days that can't be picked (they stay visible and focusable, dimmed and struck through). */
   isDisabled?: (day: IsoDate) => boolean
+  /**
+   * With a complete range: the end a click changes, keeping the other one. Hovering previews the new band. Without
+   * it, a click starts a new range.
+   */
+  editing?: 'start' | 'end'
   /** Picks whole weeks: the selected day's week is one band, and a click selects the first day of its week. */
   selectWeek?: boolean
   /** Moves the focus to the selected day (or today) when the calendar appears, e.g. when a popup opens. */
@@ -86,6 +91,7 @@ export function Calendar({
   firstWeekday,
   isDisabled = () => false,
   selectWeek = false,
+  editing,
   autoFocus = false,
   rangeEndMessage = 'Choose an end date.',
   previousMonthLabel = 'Previous month',
@@ -99,10 +105,12 @@ export function Calendar({
 }: CalendarProps) {
   const weekStartsOn = firstWeekday ?? localeFirstWeekday(locale)
   const anchorDay = selected[selected.length - 1] ?? selected[0] ?? today
-  const [focused, setFocused] = useState<IsoDate>(selected[0] ?? today)
+  const [focused, setFocused] = useState<IsoDate>((editing === 'end' ? selected[1] : undefined) ?? selected[0] ?? today)
   const [firstMonth, setFirstMonth] = useState<IsoDate>(monthStart(selected[0] ?? today))
   const [view, setView] = useState<View>('days')
   const [hovered, setHovered] = useState<IsoDate | null>(null)
+  /** A band follows the pointer or the focus: while a range waits for its end, or while one end is being changed. */
+  const previewing = selectionMode === 'range' && (selected.length === 1 || (editing !== undefined && selected.length === 2))
   const [message, setMessage] = useState('')
   /** Direction of the last month change, for the enter animation (-1 previous, 1 next). */
   const [direction, setDirection] = useState<-1 | 0 | 1>(0)
@@ -176,6 +184,11 @@ export function Calendar({
       const next = selected.includes(day) ? selected.filter((d) => d !== day) : [...selected, day].sort()
       return onSelect(next, false)
     }
+    if (editing && selected.length === 2) {
+      setHovered(null)
+      const next = editing === 'start' ? [day, selected[1]] : [selected[0], day]
+      return onSelect(next.sort(), true)
+    }
     if (selected.length !== 1) {
       setMessage(rangeEndMessage)
       return onSelect([day], false)
@@ -200,7 +213,7 @@ export function Calendar({
     event.preventDefault()
     moved.current = true
     focusDay(next)
-    if (selectionMode === 'range' && selected.length === 1) setHovered(next)
+    if (previewing) setHovered(next)
   }
 
   const onPointerDown = (event: PointerEvent) => {
@@ -220,11 +233,17 @@ export function Calendar({
     turn(dx < 0 ? 1 : -1)
   }
 
-  // Range shown: the chosen one, or the start and the hovered day while the end is missing.
-  const rangeStart = selectionMode === 'range' ? selected[0] : undefined
-  const rangeEnd = selectionMode === 'range' ? (selected[1] ?? (hovered && selected.length === 1 ? hovered : undefined)) : undefined
+  // Range shown: the chosen one, the start and the hovered day while the end is missing, or with `editing` the kept
+  // end and the hovered day.
+  const editingEnd = selectionMode === 'range' && selected.length === 2 ? editing : undefined
+  const rangeStart = selectionMode !== 'range' ? undefined : editingEnd === 'start' && hovered ? hovered : selected[0]
+  const rangeEnd =
+    selectionMode !== 'range'
+      ? undefined
+      : editingEnd === 'end' && hovered
+        ? hovered
+        : (selected[1] ?? (hovered && selected.length === 1 ? hovered : undefined))
   const [bandFrom, bandTo] = rangeStart && rangeEnd ? (rangeEnd < rangeStart ? [rangeEnd, rangeStart] : [rangeStart, rangeEnd]) : []
-  const previewing = selectionMode === 'range' && selected.length === 1
   const selectedWeek = selectWeek && selected[0] ? weekStart(selected[0], weekStartsOn) : null
 
   const header = (title: string, index: number) => (
@@ -415,7 +434,7 @@ export function Calendar({
                         const isSelected = selectedWeek
                           ? weekStart(day, weekStartsOn) === selectedWeek
                           : selectionMode === 'range'
-                            ? (day === selected[0] || day === selected[1]) && !outside
+                            ? (editingEnd ? day === rangeStart || day === rangeEnd : day === selected[0] || day === selected[1]) && !outside
                             : selected.includes(day)
                         const filled = isSelected
                         const col = weekdayIndex(day, weekStartsOn)

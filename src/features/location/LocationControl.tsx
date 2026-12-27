@@ -42,7 +42,7 @@ export function LocationControl({ compact = false }: { compact?: boolean }) {
           <Button
             {...track('location.request')}
             variant="secondary"
-            className={compact ? 'h-9 px-3 text-xs' : 'w-full'}
+            className={compact ? undefined : 'w-full'}
             onClick={() => {
               requestLocation()
             }}

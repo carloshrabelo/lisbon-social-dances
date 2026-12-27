@@ -29,7 +29,7 @@ export function GroupToggle({ genre, label, pressed, onClick, title, id }: Props
       onChange={onClick}
       title={title}
       size="small"
-      className="-mx-1 h-8 shrink-0 rounded-lg px-1 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase hover:bg-muted"
+      className="-mx-1 min-h-8 shrink-0 gap-2 rounded-lg px-1 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase hover:bg-muted"
       label={
         <>
           {emoji && <span aria-hidden="true">{emoji} </span>}

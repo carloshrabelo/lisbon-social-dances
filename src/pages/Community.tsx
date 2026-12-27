@@ -95,7 +95,7 @@ export default function Community() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${t.community.subscribeGoogle} (Android): ${name}`}
-                  className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 px-2 text-xs')}
+                  className={cn(buttonVariants({ variant: 'secondary' }), '')}
                 >
                   <AndroidLogoIcon className="size-4" aria-hidden="true" />
                   {t.community.subscribeGoogle}
@@ -104,7 +104,7 @@ export default function Community() {
                   {...track('community.subscribe-apple', id)}
                   href={webcalUrl(id)}
                   aria-label={`${t.community.subscribeApple}: ${name}`}
-                  className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 px-2 text-xs')}
+                  className={cn(buttonVariants({ variant: 'secondary' }), '')}
                 >
                   <AppleLogoIcon className="size-4" aria-hidden="true" />
                   {t.community.subscribeApple}
@@ -167,7 +167,7 @@ function CopyButton({ text, label, trackValue }: { text: string; label: string; 
           setTimeout(() => setCopied(false), 2000)
         })
       }
-      className={cn(buttonVariants({ variant: 'ghost' }), 'h-9 px-2 text-xs')}
+      className={cn(buttonVariants({ variant: 'ghost' }), '')}
     >
       {copied ? <CheckIcon className="size-4 text-primary-ink" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
       {copied ? t.community.copied : t.community.copyShort}

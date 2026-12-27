@@ -99,7 +99,7 @@ export default function Header() {
           {...track('nav.link', '/new')}
           to="/new"
           aria-label={t.nav.createEvent}
-          className={cn(buttonVariants({ color: 'warning' }), 'h-10 shrink-0 border-dashed px-3 sm:px-4')}
+          className={cn(buttonVariants({ color: 'warning' }), 'shrink-0 border-dashed sm:px-4')}
         >
           <CalendarPlusIcon className="size-5" aria-hidden="true" />
           <span className="hidden sm:inline">{t.nav.createEvent}</span>

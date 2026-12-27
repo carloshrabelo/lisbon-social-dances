@@ -123,7 +123,7 @@ export function EventDetails({
               {...track('event.open-in-maps', event.slug)}
               href={directions.href}
               {...(directions.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 shrink-0 px-3 text-xs')}
+              className={cn(buttonVariants({ variant: 'secondary' }), 'shrink-0')}
             >
               <NavigationArrowIcon className="size-4" aria-hidden="true" />
               {t.event.openInMaps}
@@ -145,7 +145,7 @@ export function EventDetails({
           <Link
             {...track('event.edit', event.slug)}
             to={`/edit/${encodeURIComponent(event.id)}`}
-            className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
+            className={cn(buttonVariants({ variant: 'secondary' }), 'min-w-0 flex-1 whitespace-nowrap')}
           >
             <PencilSimpleIcon className="size-4 shrink-0" aria-hidden="true" />
             {t.event.edit}
@@ -154,7 +154,7 @@ export function EventDetails({
             {...track('event.duplicate', event.slug)}
             to="/new"
             state={{ duplicateOf: event }}
-            className={cn(buttonVariants({ variant: 'secondary' }), 'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap')}
+            className={cn(buttonVariants({ variant: 'secondary' }), 'min-w-0 flex-1 whitespace-nowrap')}
           >
             <CopyIcon className="size-4 shrink-0" aria-hidden="true" />
             {t.event.duplicate}
@@ -167,7 +167,7 @@ export function EventDetails({
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ variant: 'secondary' }),
-                'h-9 min-w-0 flex-1 px-1.5 text-xs whitespace-nowrap text-[#1a73e8]! dark:text-[#8ab4f8]!',
+                'min-w-0 flex-1 whitespace-nowrap text-[#1a73e8]! dark:text-[#8ab4f8]!',
               )}
             >
               {/* "G" colado ao texto: o ícone faz as vezes da letra (GCalendar). */}
@@ -279,9 +279,9 @@ function ActionsBar({ event }: { event: DanceEvent }) {
           aria-controls={menuId}
           onClick={() => setOpen((value) => !value)}
           startIcon={<CalendarPlusIcon className="size-5" aria-hidden="true" />}
+          endIcon={<CaretUpIcon className={`size-4 transition-transform ${open ? '' : 'rotate-180'}`} aria-hidden="true" />}
         >
           {t.event.addToCalendar}
-          <CaretUpIcon className={`size-4 transition-transform ${open ? '' : 'rotate-180'}`} aria-hidden="true" />
         </Button>
         <ShareButton event={event} iconOnly />
       </div>

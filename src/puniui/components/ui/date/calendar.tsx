@@ -106,7 +106,13 @@ export function Calendar({
   const weekStartsOn = firstWeekday ?? localeFirstWeekday(locale)
   const anchorDay = selected[selected.length - 1] ?? selected[0] ?? today
   const [focused, setFocused] = useState<IsoDate>((editing === 'end' ? selected[1] : undefined) ?? selected[0] ?? today)
-  const [firstMonth, setFirstMonth] = useState<IsoDate>(monthStart(selected[0] ?? today))
+  const [firstMonth, setFirstMonth] = useState<IsoDate>(() => {
+    const first = monthStart(selected[0] ?? today)
+    // Changing the end: the end's month is shown, as the last month when the start's month is too far to fit.
+    const end = editing === 'end' ? selected[1] : undefined
+    if (!end || monthStart(end) <= shiftMonth(first, monthsCount - 1)) return first
+    return shiftMonth(monthStart(end), -(monthsCount - 1))
+  })
   const [view, setView] = useState<View>('days')
   const [hovered, setHovered] = useState<IsoDate | null>(null)
   /** A band follows the pointer or the focus: while a range waits for its end, or while one end is being changed. */

@@ -68,7 +68,8 @@ test.describe('filtro', () => {
     await expect(latinas).toBeChecked()
     await expect(bachata).toHaveAttribute('aria-pressed', 'true')
     await expect(bachata).toBeEnabled()
-    await expect(page).toHaveURL(/genres=latinas/)
+    // Um estilo só (o conjunto Latinas) vai para a página dele.
+    await expect(page).toHaveURL(/\/latinas\/$/)
 
     await bachata.click()
     await expect(latinas).toHaveAttribute('aria-checked', 'mixed')
@@ -77,6 +78,7 @@ test.describe('filtro', () => {
 
     await bachata.click()
     await expect(latinas).toBeChecked()
+    await expect(page).toHaveURL(/\/latinas\/$/)
 
     await tracked(page, 'filters.clear').filter({ visible: true }).click()
     await expect(latinas).not.toBeChecked()

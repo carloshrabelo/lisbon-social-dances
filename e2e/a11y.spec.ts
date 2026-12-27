@@ -37,6 +37,18 @@ for (const { name, scheme, query } of VARIANTS) {
       await expectNoViolations(page)
     })
 
+    test('página de estilo', async ({ page }) => {
+      await openAgenda(page, `/bachata/${query}`)
+      await expectNoViolations(page)
+    })
+
+    test('página de estilo em inglês', async ({ page }) => {
+      // Sem cards: zouk pode não ter evento nos próximos dias do mock (vale o estado vazio também).
+      await page.goto(`/en/zouk/${query}`)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
     test('filtros abertos', async ({ page }) => {
       await openAgenda(page, `/${query}`)
       await tracked(page, 'filters.open').filter({ visible: true }).click()

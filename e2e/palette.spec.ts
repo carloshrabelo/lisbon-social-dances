@@ -32,8 +32,8 @@ test('no iframe, ?external_theme=acucar liga o tema, sai da URL e fica no claro'
   const frame = await openEmbedded(page, '/?external_theme=acucar&genres=salsa', 'article')
   expect(await palette(frame)).toBe('acucar')
   await expect(frame.locator(':root')).not.toHaveClass(/\bdark\b/)
-  // O parâmetro sai; os outros ficam.
-  expect(await appFrame(page).evaluate(() => location.search)).toBe('?genres=salsa')
+  // O parâmetro sai; o filtro fica (um estilo só: a página dele).
+  expect(await appFrame(page).evaluate(() => location.pathname + location.search)).toBe('/salsa/')
 
   // Sem os atalhos de dia nem o botão de exportar.
   await expect(frame.getByRole('group', { name: 'Atalhos de dia' })).toHaveCount(0)

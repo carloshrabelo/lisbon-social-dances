@@ -35,7 +35,10 @@ test('link antigo com id que não existe só limpa o parâmetro', async ({ page 
 test('a agenda tem JSON-LD ItemList e o evento aberto, DanceEvent', async ({ page }) => {
   await openAgenda(page)
   const types = await page.evaluate(() =>
-    [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent!)['@type']),
+    [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+      const data = JSON.parse(s.textContent!)
+      return ((data['@graph'] ?? [data]) as { '@type': string }[]).map((node) => node['@type'])
+    }),
   )
   expect(types).toContain('ItemList')
 })

@@ -1,51 +1,84 @@
-import { CalendarBlankIcon, FunnelIcon, GearIcon, HeartIcon, MoonIcon, ShareNetworkIcon, SunIcon } from '@phosphor-icons/react'
+import {
+  ArrowSquareOutIcon,
+  CalendarBlankIcon,
+  CaretLeftIcon,
+  ChatTextIcon,
+  ChatsTeardropIcon,
+  CompassIcon,
+  ExportIcon,
+  FunnelIcon,
+  GearIcon,
+  HeartIcon,
+  ImageSquareIcon,
+  MoonIcon,
+  ShareNetworkIcon,
+  SmileyIcon,
+  SneakerMoveIcon,
+  SunIcon,
+} from '@phosphor-icons/react'
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
-import { Logo } from '../../../components/Logo'
 import LanguageToggle from '../../../components/LanguageToggle'
+import { Logo } from '../../../components/Logo'
 import ThemeToggle from '../../../components/ThemeToggle'
-import { Button, buttonVariants, IconButton, iconButtonVariants } from '../../../puniui/components/ui/button'
-import { Card } from '../../../puniui/components/ui/card'
-import { Chip, ToggleChip } from '../../../puniui/components/ui/chip'
 import { genreChipProps, OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
-import { Highlight } from '../../../puniui/components/ui/highlight'
-import { Segmented } from '../../../puniui/components/ui/segmented'
-import { Skeleton } from '../../../puniui/components/ui/skeleton'
-import { Switch } from '../../../puniui/components/ui/switch'
-import { Tooltip } from '../../../puniui/components/ui/tooltip'
 import type { DanceEvent } from '../../../domain/event'
 import { GENRES } from '../../../domain/genres'
+import { CalendarPicker } from '../../../features/dates/CalendarPicker'
 import { EventCard, EventCardSkeleton } from '../../../features/events/EventCard'
 import { EventStatusBadge } from '../../../features/events/EventStatusBadge'
 import { NoPriceChips, PriceChips } from '../../../features/price/PriceChips'
-import { CalendarPicker } from '../../../features/dates/CalendarPicker'
 import { RangeFields } from '../../../features/range/RangeFields'
 import { Loading, ReviewCardSkeleton, SpellingProgress, TableSkeleton } from '../../../features/review/ReviewParts'
+import { useI18n } from '../../../i18n/useI18n'
 import { agendaToday, type IsoDate } from '../../../lib/dates'
+import { FEATURE_FLAG_SURFACE } from '../../../lib/featureFlags'
+import { AppBar } from '../../../puniui/components/ui/app-bar'
+import { BottomNavigation } from '../../../puniui/components/ui/bottom-navigation'
+import { BottomSheet } from '../../../puniui/components/ui/bottom-sheet'
+import { Button, buttonVariants, IconButton, iconButtonVariants } from '../../../puniui/components/ui/button'
+import { Card } from '../../../puniui/components/ui/card'
+import { Checkbox } from '../../../puniui/components/ui/checkbox'
+import { Chip, ToggleChip } from '../../../puniui/components/ui/chip'
+import { Empty } from '../../../puniui/components/ui/empty'
+import { Highlight } from '../../../puniui/components/ui/highlight'
+import { Result } from '../../../puniui/components/ui/result'
+import { Segmented } from '../../../puniui/components/ui/segmented'
+import { Select } from '../../../puniui/components/ui/select'
+import { Skeleton } from '../../../puniui/components/ui/skeleton'
+import { SpeedDial } from '../../../puniui/components/ui/speed-dial'
+import { Spinner } from '../../../puniui/components/ui/spinner'
+import { Switch } from '../../../puniui/components/ui/switch'
+import { Tabs } from '../../../puniui/components/ui/tabs'
+import { TextField } from '../../../puniui/components/ui/text-field'
+import { TimeField } from '../../../puniui/components/ui/time-field'
+import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
+import { Tooltip } from '../../../puniui/components/ui/tooltip'
+import { cn } from '../../../puniui/lib/utils'
 import { InfoLine } from '../components/EventDetailsAside'
 import { DrawerSection } from '../components/SideDrawer'
-import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
-import { useI18n } from '../../../i18n/useI18n'
-import { FEATURE_FLAG_SURFACE } from '../../../lib/featureFlags'
-import { cn } from '../../../puniui/lib/utils'
 
-// Cores do tema (variáveis de src/index.css): as duas paletas lado a lado, cada uma num trecho com a própria classe (light ou dark).
+/** Documentação da PuniUI (Storybook publicado). */
+const PUNIUI_DOCS = 'https://carloshrabelo.dev/puniui/'
+const docsUrl = (id: string) => `${PUNIUI_DOCS}?path=/docs/${id}`
+
+// Tokens do tema com os nomes da PuniUI (shadcn/ui), mais os do app (header, pulso do mapa).
 const TOKENS = [
-  ['bg', 'Fundo da página'],
-  ['surface', 'Cards e painéis'],
-  ['surface-muted', 'Hover, campos'],
+  ['background', 'Fundo da página'],
+  ['card', 'Cards e painéis'],
+  ['muted', 'Hover, campos'],
   ['border', 'Bordas e base 3D'],
-  ['fg', 'Texto'],
-  ['fg-muted', 'Texto secundário'],
-  ['brand', 'Roxo da logo: ação principal'],
-  ['brand-shadow', 'Base 3D do roxo'],
-  ['brand-fg', 'Texto sobre o roxo'],
-  ['brand-ink', 'Roxo como texto'],
-  ['pulse', 'Pulso do pino no mapa'],
-  ['accent', 'Ciano: links, botão secundário'],
+  ['foreground', 'Texto'],
+  ['muted-foreground', 'Texto secundário'],
+  ['primary', 'Roxo da logo: ação principal'],
+  ['primary-shadow', 'Base 3D do roxo'],
+  ['primary-foreground', 'Texto sobre o roxo'],
+  ['primary-ink', 'Roxo como texto'],
+  ['secondary-foreground', 'Ciano: links, botão secundário'],
   ['badge', 'Rosa: contador'],
-  ['badge-fg', 'Texto do contador'],
-  ['header', 'Header'],
-  ['header-fg', 'Texto do header'],
+  ['badge-foreground', 'Texto do contador'],
+  ['pulse', 'Pulso do pino no mapa (app)'],
+  ['header', 'Header (app)'],
+  ['header-fg', 'Texto do header (app)'],
 ] as const
 
 /** Amanhã, na hora dada (os exemplos ficam "por vir", sem o selo do momento). */
@@ -94,43 +127,51 @@ const SAMPLES: { label: string; event: DanceEvent }[] = [
   },
 ]
 
-/**
- * UI Kit (/lab/ui-kit): os componentes do app num lugar só, com as variações e os estados, para conferir o visual
- * (nos dois temas, trocando o tema no menu) e escolher o que usar numa tela nova. Sem i18n: não é para o público.
- */
 /** Hoje na agenda (Lisboa), para o calendário de exemplo. */
 const TODAY = agendaToday()
 
+/**
+ * UI Kit (/lab/ui-kit): os componentes que o app usa, no mesmo agrupamento da documentação da PuniUI (de onde eles
+ * vêm, copiados em src/puniui), com o link para a página de cada um lá, e o que é só do app: as paletas, as cores
+ * dos estilos e as peças próprias (Logo, seletores de tema e idioma, banners, cards). Sem i18n: não é para o público.
+ */
 export default function UiKit() {
   const { locale } = useI18n()
   const [segment, setSegment] = useState<'list' | 'map' | 'both'>('list')
   const [on, setOn] = useState(true)
+  const [checked, setChecked] = useState(true)
   const [pressed, setPressed] = useState<string[]>(['Salsa'])
   const [query, setQuery] = useState('bachata')
-  const [withHint, setWithHint] = useState(false)
   const [pickedDay, setPickedDay] = useState<IsoDate>(TODAY)
+  const [time, setTime] = useState<string | null>('21:00')
+  const [calendar, setCalendar] = useState('pasdedeux')
   const [checks, setChecks] = useState<string[]>(['aliases', 'duplicates'])
   const [kinds, setKinds] = useState<string[]>(['missing', 'description', 'unknown'])
-  const [classKinds, setClassKinds] = useState<string[]>(['yes', 'maybe'])
-  const [calendars, setCalendars] = useState<string[]>(['pasdedeux'])
   const [from, setFrom] = useState<IsoDate>('2026-12-16')
   const [to, setTo] = useState<IsoDate>('2027-03-16')
+  const [tab, setTab] = useState('/review')
+  const [nav, setNav] = useState('#agenda')
+  const [sheet, setSheet] = useState(false)
 
   return (
     <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
-      {/* Título e o tema da página (os componentes seguem ele). */}
       <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-border pb-5 lg:col-span-2">
         <div className="max-w-2xl space-y-2">
-          <h1 className="font-display text-3xl font-semibold">UI Kit</h1>
+          <h2 className="font-display text-3xl font-semibold">UI Kit</h2>
           <p className="text-muted-foreground">
-            Os componentes do app, cada um com as variações e os estados, o import e um exemplo de uso. Seguem o tema escolhido ao lado; as
-            cores mostram os dois.
+            Os componentes vêm da{' '}
+            <a href={PUNIUI_DOCS} target="_blank" rel="noopener noreferrer" className="font-bold text-primary-ink hover:underline">
+              PuniUI
+            </a>
+            , copiados sem alterações em <code className="text-sm">src/puniui</code> (ver{' '}
+            <code className="text-sm">src/puniui/PUNIUI.md</code>
+            ). Aqui ficam os que o app usa, agrupados como na documentação dela e com o link para cada página, e o que é só do app: paletas,
+            cores dos estilos e peças próprias.
           </p>
         </div>
         <ThemeToggle />
       </header>
 
-      {/* Menu da biblioteca: categorias e componentes (âncoras na página). No celular, uma lista de links no topo. */}
       <aside className="lg:sticky lg:top-[calc(3.5rem+1.5rem)] lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
         <nav aria-label="Componentes" className="space-y-4 text-sm">
           {NAV.map(({ group, items }) => (
@@ -154,23 +195,42 @@ export default function UiKit() {
       </aside>
 
       <div className="min-w-0 space-y-14">
+        {/* ── Do app: fundamentos ── */}
         <Doc
           id="colors"
-          name="Cores"
+          name="Paletas"
           path="src/index.css"
-          description="As variáveis do tema, nos dois temas (independente do tema da página)."
+          description="Os tokens nos temas do app, lado a lado (independente do tema da página): claro, escuro, a paleta Açúcar FM e um trecho claro dentro do escuro."
         >
           <div className="grid gap-4 xl:grid-cols-2">
-            <Palette theme="light" />
-            <Palette theme="dark" />
+            <Palette theme="light" title="Claro" />
+            <Palette theme="dark" title="Escuro" />
+            <Palette theme="light" palette="acucar" title="Açúcar FM (data-palette)" />
+            <div className="dark rounded-2xl bg-background p-3">
+              <Palette theme="light" title="Claro dentro do escuro (.light)" />
+            </div>
           </div>
         </Doc>
 
         <Doc
+          id="genres"
+          name="Cores dos estilos"
+          path="components/ui/genreColors.ts"
+          description="A cor de cada estilo, no Chip da PuniUI (genreChipProps). As opções comparadas estão em /lab/genre-colors."
+        >
+          <Story name="Estilos" code={'<Chip {...genreChipProps("Salsa")} />'}>
+            {GENRES.map((genre) => (
+              <Chip key={genre} {...genreChipProps(genre)} />
+            ))}
+            <Chip colorClassName={OTHER_COLOR_CLASSES}>Fora da lista</Chip>
+          </Story>
+        </Doc>
+
+        <Doc
           id="typography"
-          name="Tipografia"
-          path="Fredoka (font-display) · Nunito (texto)"
-          description="Títulos em Fredoka; o resto em Nunito."
+          name="Tipografia e logo"
+          path="Fredoka (font-display) · Nunito (texto) · components/Logo.tsx"
+          description="Títulos em Fredoka; o resto em Nunito. A logo em WebP, de 64 a 256 px."
         >
           <Story name="Escala" code={'<h2 className="font-display text-lg font-semibold">'}>
             <div className="space-y-2">
@@ -179,32 +239,33 @@ export default function UiKit() {
               <p className="text-sm font-bold text-muted-foreground uppercase">Rótulo de seção · text-sm bold</p>
               <p>Texto corrido · text-base</p>
               <p className="text-sm text-muted-foreground">Texto secundário · text-sm text-muted-foreground</p>
-              <p className="text-xs">Texto pequeno · text-xs</p>
             </div>
           </Story>
           <Story name="Logo" code="<Logo size={48} />">
-            <Logo size={48} /> <span className="text-sm text-muted-foreground">64 a 256 px (WebP)</span>
+            <Logo size={48} />
           </Story>
         </Doc>
 
+        {/* ── Inputs ── */}
         <Doc
           id="button"
           name="Button"
-          path="components/ui/Button.tsx"
-          description="Ação com texto, 44 px de altura, com a base 3D do tema."
+          docs="components-inputs-buttons-button--docs"
+          path="puniui/components/ui/button.tsx"
+          description="Ação com texto, 44 px, com a base 3D. A cor warning tracejada marca o que é interno (feature flag)."
         >
-          <Story name="Variantes" code={'<Button variant="secondary">Secondary</Button>'}>
+          <Story name="Variantes" code={'<Button variant="secondary" startIcon={…}>'}>
             <Button>Primary</Button>
-            <Button variant="secondary">Secondary</Button>
+            <Button variant="secondary" startIcon={<ShareNetworkIcon className="size-5" aria-hidden="true" />}>
+              Secondary
+            </Button>
             <Button variant="ghost">Ghost</Button>
             <Button color="warning" className="border-dashed">
-              Internal (flag)
+              Interno (flag)
             </Button>
+            <Button disabled>Desabilitado</Button>
           </Story>
-          <Story name="Desabilitado" code="<Button disabled>Disabled</Button>">
-            <Button disabled>Disabled</Button>
-          </Story>
-          <Story name="Link com cara de botão" code={"<a className={buttonVariants({ variant: 'secondary' })}>"}>
+          <Story name="Link com cara de botão" code={"<Link className={buttonVariants({ variant: 'secondary' })}>"}>
             <a href="#button" className={buttonVariants({ variant: 'secondary' })}>
               Link como botão
             </a>
@@ -214,15 +275,16 @@ export default function UiKit() {
         <Doc
           id="icon-button"
           name="IconButton"
+          docs="components-inputs-buttons-button--docs"
           path="puniui/components/ui/button.tsx"
-          description="Só ícone, 44 × 44, com o nome no label (lido e no tooltip nativo)."
+          description="Só ícone, 44 × 44, com o nome no label. A variante tool é a dos botões ao lado da faixa de dias."
         >
           <Story name="Variantes" code={'<IconButton label="Compartilhar" icon={<ShareNetworkIcon />} />'}>
             <IconButton label="Compartilhar" icon={<ShareNetworkIcon className="size-5" />} />
             <IconButton label="Favorito" variant="secondary" icon={<HeartIcon className="size-5" />} />
             <IconButton label="Ajustes" variant="primary" icon={<GearIcon className="size-5" />} />
           </Story>
-          <Story name="Ferramenta (ao lado da faixa de dias)" code={"className={iconButtonVariants({ variant: 'tool' })} aria-expanded"}>
+          <Story name="tool (calendário e filtro)" code={"className={iconButtonVariants({ variant: 'tool' })} aria-expanded"}>
             <button type="button" className={cn(iconButtonVariants({ variant: 'tool' }), 'size-14')} aria-label="Calendário">
               <CalendarBlankIcon className="size-6" aria-hidden="true" />
             </button>
@@ -238,69 +300,13 @@ export default function UiKit() {
         </Doc>
 
         <Doc
-          id="chip"
-          name="Chip · ToggleChip"
-          path="puniui/components/ui/chip.tsx · components/ui/genreColors.ts"
-          description="Estilos na cor de cada um. Chip só mostra (28 px); ToggleChip liga e desliga (32 px)."
+          id="toggle-button"
+          name="Segmented · ToggleGroup"
+          docs="components-inputs-buttons-toggle-button--docs"
+          path="puniui/components/ui/segmented.tsx · toggle-group.tsx"
+          description="Uma opção entre poucas (Segmented) ou várias ligadas ao mesmo tempo (ToggleGroup, pelo menos uma)."
         >
-          <Story name="Chip: estilos" code={'<Chip {...genreChipProps("Salsa")} />'}>
-            {GENRES.map((genre) => (
-              <Chip key={genre} {...genreChipProps(genre)} />
-            ))}
-            <Chip colorClassName={OTHER_COLOR_CLASSES}>Fora da lista</Chip>
-            <Chip>Neutro</Chip>
-          </Story>
-          <Story name="ToggleChip: filtro" code={'<ToggleChip {...genreChipProps("Salsa")} pressed={on} onClick={toggle} />'}>
-            {(['Salsa', 'Bachata', 'Kizomba'] as const).map((genre) => (
-              <ToggleChip
-                key={genre}
-                {...genreChipProps(genre)}
-                pressed={pressed.includes(genre)}
-                onClick={() => setPressed((list) => (list.includes(genre) ? list.filter((g) => g !== genre) : [...list, genre]))}
-              />
-            ))}
-            <ToggleChip {...genreChipProps('Latinas')} variant="group" pressed />
-            <ToggleChip pressed={false} disabled>
-              Desabilitado
-            </ToggleChip>
-          </Story>
-        </Doc>
-
-        <Doc
-          id="status"
-          name="EventStatusBadge"
-          path="features/events/EventStatusBadge.tsx"
-          description="Estado do evento. O “Agora” pulsa; o pequeno vai antes do título."
-        >
-          <Story name="Estados" code={'<EventStatusBadge status="live" small />'}>
-            <EventStatusBadge status="live" />
-            <EventStatusBadge status="live" small />
-            <EventStatusBadge status="ended" />
-            <EventStatusBadge status="cancelled" />
-            <EventStatusBadge status="postponed" />
-          </Story>
-        </Doc>
-
-        <Doc
-          id="price"
-          name="PriceChips"
-          path="features/price/PriceChips.tsx"
-          description="Preço do evento em chips, com os detalhes de cada valor."
-        >
-          <Story name="Variações" code={'<PriceChips price="5€ | 8€ com bebida" variant="auto" locale={locale} />'}>
-            <PriceChips price="5€ | 8€ com bebida" variant="auto" locale={locale} />
-            <PriceChips price="Gratuito" variant="auto" locale={locale} />
-            <NoPriceChips hasDescription />
-          </Story>
-        </Doc>
-
-        <Doc
-          id="segmented"
-          name="Segmented"
-          path="components/ui/Segmented.tsx"
-          description="Uma opção entre poucas (radiogroup). O fundo da marcada desliza ao trocar."
-        >
-          <Story name="Padrão" code={'<Segmented label="Visualização" value={value} onChange={setValue} options={[…]} />'}>
+          <Story name="Segmented" code={'<Segmented label="Visualização" value={value} onChange={setValue} options={[…]} />'}>
             <Segmented
               label="Visualização"
               value={segment}
@@ -312,35 +318,7 @@ export default function UiKit() {
               ]}
             />
           </Story>
-          <Story name="Com ícones: Tema e Idioma" code="<ThemeToggle /> <LanguageToggle />">
-            <ThemeToggle />
-            <LanguageToggle />
-          </Story>
-          <Story
-            name="soft, com Todos (primary) e toggle: qualquer clique troca · Revisão › Preço"
-            code={"<Segmented soft options={[{ value: 'all', label: 'Todos sem preço', primary: true }, …]} />"}
-          >
-            <Segmented
-              soft
-              className="[&_[role=radio]]:flex-auto"
-              label="Mostrar"
-              value={withHint ? 'hint' : 'all'}
-              onChange={() => setWithHint((value) => !value)}
-              options={[
-                { value: 'all', label: 'Todos sem preço', primary: true },
-                { value: 'hint', label: 'Com valor na descrição' },
-              ]}
-            />
-          </Story>
-        </Doc>
-
-        <Doc
-          id="toggle-group"
-          name="ToggleGroup"
-          path="pages/lab/components/ToggleGroup.tsx"
-          description="Várias opções ligadas ao mesmo tempo (pelo menos uma), nos botões do Segmented."
-        >
-          <Story name="Padrão · Revisão › Texto" code={'<ToggleGroup hideLabel label="Verificar" … />'}>
+          <Story name="ToggleGroup · Revisão › Texto" code={'<ToggleGroup hideLabel label="Verificar" … />'}>
             <ToggleGroup
               label="Verificar"
               hideLabel
@@ -369,30 +347,120 @@ export default function UiKit() {
               allLabel="Todos"
             />
           </Story>
-          <Story name="Com Todos e animated · Revisão › Aulas" code={'<ToggleGroup allLabel="Todos" animated … />'}>
-            <ToggleGroup
-              label="Mostrar"
-              hideLabel
-              className="w-max max-w-full"
+        </Doc>
+
+        <Doc
+          id="text-field"
+          name="TextField"
+          docs="components-inputs-text-numbers-text-field--docs"
+          path="puniui/components/ui/text-field.tsx"
+          description="Campo de texto (as buscas do Lab)."
+        >
+          <Story name="Busca" code={'<TextField type="search" label="Buscar" hideLabel />'}>
+            <TextField type="search" label="Buscar nome ou endereço" hideLabel placeholder="Buscar nome ou endereço" className="w-72" />
+          </Story>
+        </Doc>
+
+        <Doc
+          id="selection"
+          name="Switch · Checkbox · Select"
+          docs="components-inputs-selection-switch--docs"
+          path="puniui/components/ui/switch.tsx · checkbox.tsx · select.tsx"
+          description="Liga e desliga (feature flags), marca (Dia inteiro, título dos grupos do filtro) e escolhe numa lista (Calendário, correções)."
+        >
+          <Story name="Switch e Checkbox" code="<Switch checked={on} onChange={setOn} label={…} /> <Checkbox label=… />">
+            <Switch checked={on} onChange={setOn} label={on ? 'Ligado' : 'Desligado'} />
+            <Checkbox label="Dia inteiro" checked={checked} onChange={setChecked} />
+            <Checkbox label="Latinas (parte marcada)" checked={false} indeterminate onChange={() => {}} />
+          </Story>
+          <Story name="Select" code={'<Select label="Calendário" value={value} onChange={setValue} options={[…]} />'}>
+            <Select
+              label="Calendário"
+              value={calendar}
+              onChange={setCalendar}
+              className="w-72"
               options={[
-                { value: 'yes', label: 'Tem aula' },
-                { value: 'maybe', label: 'Talvez' },
+                { value: 'pasdedeux', label: 'Pas de Deux' },
+                { value: 'tangolx', label: 'Tango (tangolx.com)' },
+                { value: 'tradicionais', label: 'Danças tradicionais' },
               ]}
-              selected={classKinds}
-              onChange={setClassKinds}
-              allLabel="Todos"
-              animated
             />
           </Story>
         </Doc>
 
-        <Doc id="switch" name="Switch" path="components/ui/Switch.tsx" description="Liga e desliga uma coisa só (role switch).">
-          <Story name="Com rótulo" code="<Switch checked={on} onChange={setOn} label={…} />">
-            <Switch checked={on} onChange={setOn} label={on ? 'Ligado' : 'Desligado'} />
+        <Doc
+          id="pickers"
+          name="Calendar · RangeFields · TimeField"
+          docs="components-inputs-pickers-date-picker--docs"
+          path="features/dates/CalendarPicker.tsx · features/range/RangeFields.tsx · puniui/components/ui/time-field.tsx"
+          description="O calendário da faixa de dias (deslize para trocar de mês), o período da Revisão e o horário do Novo evento."
+        >
+          <Story name="Calendário do app" code="<CalendarPicker value={day} today={today} onSelect={setDay} />">
+            <div className="w-72 rounded-2xl border-2 border-border bg-card p-3">
+              <CalendarPicker value={pickedDay} today={TODAY} onSelect={setPickedDay} />
+            </div>
+          </Story>
+          <Story name="Período e horário" code="<RangeFields {...range} /> <TimeField label=… />">
+            <RangeFields from={from} setFrom={setFrom} to={to} setTo={setTo} />
+            <TimeField
+              label="Início"
+              value={time}
+              onChange={setTime}
+              locale="pt-BR"
+              openLabel="Escolher horário"
+              nowText="Agora"
+              doneText="Pronto"
+            />
           </Story>
         </Doc>
 
-        <Doc id="tooltip" name="Tooltip" path="components/ui/Tooltip.tsx" description="Dica no hover e no foco do teclado.">
+        {/* ── Data display ── */}
+        <Doc
+          id="chip"
+          name="Chip · ToggleChip"
+          docs="components-data-display-chip--docs"
+          path="puniui/components/ui/chip.tsx"
+          description="Chip só mostra (28 px); ToggleChip liga e desliga (32 px), neutro quando desligado."
+        >
+          <Story name="ToggleChip: filtro" code={'<ToggleChip {...genreChipProps("Salsa")} pressed={on} onClick={toggle} />'}>
+            {(['Salsa', 'Bachata', 'Kizomba'] as const).map((genre) => (
+              <ToggleChip
+                key={genre}
+                {...genreChipProps(genre)}
+                pressed={pressed.includes(genre)}
+                onClick={() => setPressed((list) => (list.includes(genre) ? list.filter((g) => g !== genre) : [...list, genre]))}
+              />
+            ))}
+            <ToggleChip {...genreChipProps('Latinas')} variant="group" pressed />
+            <ToggleChip pressed={false} disabled>
+              Desabilitado
+            </ToggleChip>
+            <Chip>Neutro</Chip>
+          </Story>
+        </Doc>
+
+        <Doc
+          id="highlight"
+          name="Highlight"
+          docs="components-data-display-highlight--docs"
+          path="puniui/components/ui/highlight.tsx"
+          description="Destaca no texto o que foi buscado (sem acento e sem caixa), com as regras da busca."
+        >
+          <Story name="Busca" code={'<Highlight text={title} query={query} />'}>
+            <TextField label="Busca" hideLabel value={query} onChange={(event) => setQuery(event.target.value)} className="w-56" />
+            <span>
+              <Highlight text="Noite de Bachata e Salsa no Miradouro" query={query} />
+            </span>
+          </Story>
+        </Doc>
+
+        <Doc
+          id="tooltip"
+          name="Tooltip"
+          docs="components-data-display-tooltip--docs"
+          path="puniui/components/ui/tooltip.tsx"
+          description="Dica no hover e no foco do teclado."
+        >
           <Story name="Passe o mouse ou foque" code={'<Tooltip label="Adicionar à agenda"><IconButton … /></Tooltip>'}>
             <Tooltip label="Adicionar à agenda" align="start">
               <IconButton label="Adicionar à agenda" variant="secondary" icon={<CalendarBlankIcon className="size-5" />} />
@@ -401,42 +469,115 @@ export default function UiKit() {
         </Doc>
 
         <Doc
-          id="calendar"
-          name="CalendarPicker"
-          path="features/dates/CalendarPicker.tsx"
-          description="Escolher uma data (o popup do botão de calendário da agenda). Deslize para trocar de mês."
+          id="empty"
+          name="Empty"
+          docs="components-data-display-empty--docs"
+          path="puniui/components/ui/empty.tsx"
+          description="Lista vazia: a agenda sem eventos, o mapa sem eventos no dia e as Escolas."
         >
-          <Story name="Mês" code="<CalendarPicker value={day} today={today} onSelect={setDay} />">
-            <div className="w-72 rounded-2xl border-2 border-border bg-card p-3">
-              <CalendarPicker value={pickedDay} today={TODAY} onSelect={setPickedDay} />
+          <Story name="Agenda e mapa" code={'<Empty image={<CalendarXIcon />} description={…} />'}>
+            <Empty description="Nenhum evento encontrado a partir desta data." />
+            <Card className="w-64">
+              <Empty image="simple" size="small" description="Nenhum evento neste dia." className="py-0" />
+            </Card>
+          </Story>
+        </Doc>
+
+        {/* ── Feedback ── */}
+        <Doc
+          id="progress"
+          name="Spinner · ProgressBar"
+          docs="components-feedback-progress--docs"
+          path="puniui/components/ui/spinner.tsx · progress-bar.tsx · features/review/ReviewParts.tsx"
+          description="Carregando e o progresso da verificação de ortografia (Loading e SpellingProgress, com os textos do Lab)."
+        >
+          <Story name="Revisão" code="<Loading /> <SpellingProgress done={12} total={28} />">
+            <Loading />
+            <Spinner color="primary" />
+            <div className="w-72">
+              <SpellingProgress done={12} total={28} />
             </div>
           </Story>
         </Doc>
 
         <Doc
-          id="highlight"
-          name="Highlight"
-          path="components/ui/Highlight.tsx"
-          description="Destaca no texto o que foi buscado (sem acento e sem caixa)."
+          id="result"
+          name="Result"
+          docs="components-feedback-result--docs"
+          path="puniui/components/ui/result.tsx"
+          description="Página não encontrada (404) e erro de rota (500)."
         >
-          <Story name="Busca" code={'<Highlight text={title} query={query} />'}>
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              aria-label="Busca"
-              className="h-11 rounded-xl border-2 border-border bg-card px-3 text-sm"
+          <Story name="404" code={'<Result status="404" title=… subtitle=… extra=… />'}>
+            <Result
+              status="404"
+              title="Página não encontrada"
+              subtitle="O endereço pode ter mudado."
+              extra={<Button>Voltar para a agenda</Button>}
+              className="w-full"
             />
-            <span>
-              <Highlight text="Noite de Bachata e Salsa no Miradouro" query={query} />
-            </span>
+          </Story>
+        </Doc>
+
+        <Doc
+          id="skeleton"
+          name="Skeleton"
+          docs="components-feedback-skeleton--docs"
+          path="puniui/components/ui/skeleton.tsx"
+          description="O carregando, nas medidas do conteúdo real."
+        >
+          <Story name="Card e tabelas" code={'<Skeleton className="h-6 w-2/3" /> <EventCardSkeleton /> <TableSkeleton … />'}>
+            <Card className="w-full max-w-sm space-y-2">
+              <Skeleton className="h-6 w-2/3" />
+              <Skeleton className="h-4 w-1/2" />
+              <Skeleton className="h-7 w-20 rounded-xl" />
+            </Card>
+            <div className="w-full space-y-3">
+              <TableSkeleton columns={['Quando', 'Título no calendário', 'Local']} rows={2} />
+              <ReviewCardSkeleton />
+            </div>
+          </Story>
+        </Doc>
+
+        {/* ── Surfaces ── */}
+        <Doc
+          id="app-bar"
+          name="AppBar"
+          docs="components-surfaces-app-bar--docs"
+          path="puniui/components/ui/app-bar.tsx · components/Header.tsx"
+          description="A barra do topo. No Lab, ela mostra o voltar e “Lab · ferramenta”, com as abas embaixo quando há."
+        >
+          <Story name="Página do Lab" code="<AppBar>…</AppBar>">
+            <div className="w-full overflow-hidden rounded-xl border-2 border-border">
+              <AppBar sticky={false} className="bg-header text-header-fg">
+                <IconButton label="Voltar ao Lab" edge="start" icon={<CaretLeftIcon weight="bold" className="size-6" />} />
+                <span className="font-display text-xl font-bold">Lab</span>
+                <span aria-hidden="true" className="opacity-60">
+                  ·
+                </span>
+                <span className="truncate font-display text-xl font-semibold opacity-80">Revisão</span>
+              </AppBar>
+              <Tabs
+                label="Abas"
+                value={tab}
+                onChange={setTab}
+                activation="manual"
+                className="bg-header px-2"
+                tabs={[
+                  { value: '/review', label: 'Texto' },
+                  { value: '/review/no-price', label: 'Preço' },
+                  { value: '/review/no-venue', label: 'Local' },
+                ]}
+              />
+            </div>
           </Story>
         </Doc>
 
         <Doc
           id="card"
-          name="Card · Skeleton"
-          path="components/ui/Card.tsx · Skeleton.tsx · lib/featureFlags.ts"
-          description="Superfícies e o carregando."
+          name="Card"
+          docs="components-surfaces-card--docs"
+          path="puniui/components/ui/card.tsx · lib/featureFlags.ts"
+          description="Superfícies: o card, o painel flutuante e a área de feature flag do app."
         >
           <Story name="Superfícies" code={'<Card variant="panel">'}>
             <div className="grid w-full gap-4 sm:grid-cols-3">
@@ -445,12 +586,159 @@ export default function UiKit() {
               <div className={`${FEATURE_FLAG_SURFACE} p-4`}>Área de feature flag</div>
             </div>
           </Story>
-          <Story name="Skeleton" code={'<Skeleton className="h-6 w-2/3" />'}>
-            <Card className="w-full max-w-sm space-y-2">
-              <Skeleton className="h-6 w-2/3" />
-              <Skeleton className="h-4 w-1/2" />
-              <Skeleton className="h-7 w-20 rounded-xl" />
-            </Card>
+        </Doc>
+
+        {/* ── Navigation ── */}
+        <Doc
+          id="bottom-navigation"
+          name="BottomNavigation · SideNav"
+          docs="components-navigation-bottom-navigation--docs"
+          path="puniui/components/ui/bottom-navigation.tsx · side-nav.tsx · components/navLinks.tsx"
+          description="O menu do app: embaixo até 1279 px, na coluna lateral depois. O Lab fica em âmbar."
+        >
+          <Story name="Barra de baixo" code="<BottomNavigation label=… items=… renderLink={renderNavLink} />">
+            <div className="w-full max-w-md overflow-hidden rounded-xl border-2 border-border">
+              <BottomNavigation
+                label="Navegação de exemplo"
+                fixed={false}
+                renderLink={({ href, ...props }) => (
+                  <a
+                    href={href}
+                    {...props}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      setNav(href)
+                    }}
+                  />
+                )}
+                items={[
+                  { href: '#agenda', label: 'Agenda', icon: SneakerMoveIcon },
+                  { href: '#explorar', label: 'Explorar', icon: CompassIcon },
+                  { href: '#comunidade', label: 'Comunidade', icon: ChatsTeardropIcon },
+                  { href: '#sobre', label: 'Sobre', icon: SmileyIcon },
+                ].map((item) => ({ ...item, active: item.href === nav }))}
+              />
+            </div>
+          </Story>
+        </Doc>
+
+        <Doc
+          id="speed-dial"
+          name="SpeedDial"
+          docs="components-navigation-speed-dial--docs"
+          path="puniui/components/ui/speed-dial.tsx · features/weekShot/WeekShotButton.tsx"
+          description="O Exportar da agenda: abre as opções em cascata."
+        >
+          <Story name="Exportar" code={'<SpeedDial label="Exportar" icon={…} hint="Exportar" actions={[…]} />'}>
+            <div className="flex h-64 w-full items-end justify-end">
+              <SpeedDial
+                label="Exportar"
+                hint="Exportar"
+                icon={<ExportIcon weight="bold" className="size-7" aria-hidden="true" />}
+                actions={[
+                  { label: 'Texto', icon: <ChatTextIcon weight="bold" className="size-5" aria-hidden="true" />, onClick: () => {} },
+                  {
+                    label: 'Imagem do dia',
+                    icon: <ImageSquareIcon weight="bold" className="size-5" aria-hidden="true" />,
+                    onClick: () => {},
+                  },
+                ]}
+              />
+            </div>
+          </Story>
+        </Doc>
+
+        <Doc
+          id="drawer"
+          name="BottomSheet"
+          docs="components-navigation-drawer--docs"
+          path="puniui/components/ui/bottom-sheet.tsx"
+          description="A folha que sobe de baixo no celular (filtros, calendário, detalhes no mapa)."
+        >
+          <Story name="Abrir" code={'<BottomSheet label="Filtros" onClose={close}>…</BottomSheet>'}>
+            <Button variant="secondary" onClick={() => setSheet(true)}>
+              Abrir a folha
+            </Button>
+            {sheet && (
+              <BottomSheet
+                label="Folha de exemplo"
+                onClose={() => setSheet(false)}
+                footer={(close) => (
+                  <Button className="w-full" onClick={close}>
+                    Pronto
+                  </Button>
+                )}
+              >
+                <p className="p-4 text-sm">Conteúdo da folha.</p>
+              </BottomSheet>
+            )}
+          </Story>
+        </Doc>
+
+        {/* ── Só do app ── */}
+        <Doc
+          id="toggles"
+          name="Tema e idioma"
+          path="components/ThemeToggle.tsx · LanguageToggle.tsx"
+          description="O Segmented da PuniUI com o rastreamento de clique (TrackedSegmented), na página Sobre."
+        >
+          <Story name="Seletores" code="<ThemeToggle /> <LanguageToggle />">
+            <ThemeToggle />
+            <LanguageToggle />
+          </Story>
+        </Doc>
+
+        <Doc
+          id="banners"
+          name="Banners do app"
+          path="components/InstallBanner.tsx · OfflineBanner.tsx · ReloadPrompt.tsx"
+          description="Aparecem sozinhos, conforme o estado do aparelho; por isso ficam descritos aqui, sem exemplo."
+        >
+          <ul className="grid gap-3 text-sm sm:grid-cols-3">
+            <li>
+              <Card className="h-full space-y-1">
+                <p className="font-bold">InstallBanner</p>
+                <p className="text-muted-foreground">
+                  Convite para instalar o app, depois de alguns segundos, fora do Sobre e da paleta Açúcar.
+                </p>
+              </Card>
+            </li>
+            <li>
+              <Card className="h-full space-y-1">
+                <p className="font-bold">OfflineBanner</p>
+                <p className="text-muted-foreground">
+                  Sem internet: avisa de quando são os eventos guardados. Teste com o modo offline do navegador.
+                </p>
+              </Card>
+            </li>
+            <li>
+              <Card className="h-full space-y-1">
+                <p className="font-bold">ReloadPrompt</p>
+                <p className="text-muted-foreground">
+                  “Pronto para usar offline”, por alguns segundos, quando o service worker termina de guardar o app.
+                </p>
+              </Card>
+            </li>
+          </ul>
+        </Doc>
+
+        <Doc
+          id="status"
+          name="EventStatusBadge · PriceChips"
+          path="features/events/EventStatusBadge.tsx · features/price/PriceChips.tsx"
+          description="Estado do evento (o “Agora” pulsa) e o preço em chips."
+        >
+          <Story name="Estados" code={'<EventStatusBadge status="live" small />'}>
+            <EventStatusBadge status="live" />
+            <EventStatusBadge status="live" small />
+            <EventStatusBadge status="ended" />
+            <EventStatusBadge status="cancelled" />
+            <EventStatusBadge status="postponed" />
+          </Story>
+          <Story name="Preço" code={'<PriceChips price="5€ | 8€ com bebida" variant="auto" locale={locale} />'}>
+            <PriceChips price="5€ | 8€ com bebida" variant="auto" locale={locale} />
+            <PriceChips price="Gratuito" variant="auto" locale={locale} />
+            <NoPriceChips hasDescription />
           </Story>
         </Doc>
 
@@ -476,48 +764,7 @@ export default function UiKit() {
           </div>
         </Doc>
 
-        <Doc
-          id="calendar-bar"
-          name="CalendarBar"
-          path="pages/lab/components/CalendarBar.tsx · SourceFilter.tsx"
-          description="Rodapé preso embaixo com os calendários; a seta oculta e vira um FAB com a contagem."
-        >
-          <Story name="Conteúdo do rodapé" code={'<CalendarBar count={n}><ToggleGroup framed={false} … /></CalendarBar>'}>
-            <div className="w-full rounded-xl border-2 border-border bg-card/95 px-4 py-2">
-              <ToggleGroup
-                label="Calendários"
-                framed={false}
-                hideLabel
-                options={[
-                  { value: 'pasdedeux', label: 'Pas de Deux' },
-                  { value: 'tangolx', label: 'Tango (tangolx.com)' },
-                  { value: 'tradicionais', label: 'Danças tradicionais' },
-                ]}
-                selected={calendars}
-                onChange={setCalendars}
-              />
-            </div>
-          </Story>
-        </Doc>
-
-        <Doc id="range" name="RangeFields" path="features/range/RangeFields.tsx" description="Período De / Até das páginas da Revisão.">
-          <Story name="Período" code="<RangeFields {...range} />">
-            <RangeFields from={from} setFrom={setFrom} to={to} setTo={setTo} />
-          </Story>
-        </Doc>
-
-        <Doc
-          id="review-parts"
-          name="ReviewParts · DrawerSection · InfoLine"
-          path="features/review/ReviewParts.tsx · pages/lab/components"
-          description="Carregando, progresso, esqueletos e as partes dos painéis do Lab."
-        >
-          <Story name="Carregando e progresso" code="<Loading /> <SpellingProgress done={12} total={28} />">
-            <Loading />
-            <div className="w-64">
-              <SpellingProgress done={12} total={28} />
-            </div>
-          </Story>
+        <Doc id="lab-parts" name="Peças do Lab" path="pages/lab/components" description="As partes dos painéis do Lab.">
           <Story
             name="Seção do drawer e linha de informação"
             code={'<DrawerSection title="Calendários">…</DrawerSection> <InfoLine label="…">'}
@@ -529,20 +776,14 @@ export default function UiKit() {
               <InfoLine label="Valor na descrição">5€</InfoLine>
             </div>
           </Story>
-          <Story name="Esqueletos" code="<TableSkeleton columns={[…]} /> <ReviewCardSkeleton />">
-            <div className="w-full space-y-3">
-              <TableSkeleton columns={['Quando', 'Título no calendário', 'Local']} rows={2} />
-              <ReviewCardSkeleton />
-            </div>
-          </Story>
         </Doc>
       </div>
     </div>
   )
 }
 
-/** As cores de um tema, no fundo dele, com o valor de cada variável (lido do CSS aplicado ao trecho). */
-function Palette({ theme }: { theme: 'light' | 'dark' }) {
+/** Os tokens de um tema, no fundo dele, com o valor de cada variável (lido do CSS aplicado ao trecho). */
+function Palette({ theme, palette, title }: { theme: 'light' | 'dark'; palette?: 'acucar'; title: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [values, setValues] = useState<Record<string, string>>({})
   useLayoutEffect(() => {
@@ -550,11 +791,11 @@ function Palette({ theme }: { theme: 'light' | 'dark' }) {
     const style = getComputedStyle(ref.current)
     setValues(Object.fromEntries(TOKENS.map(([token]) => [token, style.getPropertyValue(`--${token}`).trim()])))
   }, [])
-  return (
+  const box = (
     <div ref={ref} className={`${theme} space-y-3 rounded-2xl border-2 border-border bg-background p-4 text-foreground`}>
       <h3 className="flex items-center gap-2 text-sm font-bold">
         {theme === 'light' ? <SunIcon className="size-5" aria-hidden="true" /> : <MoonIcon className="size-5" aria-hidden="true" />}
-        {theme === 'light' ? 'Claro' : 'Escuro'}
+        {title}
       </h3>
       <ul className="grid gap-2 sm:grid-cols-2">
         {TOKENS.map(([token, use]) => (
@@ -570,73 +811,89 @@ function Palette({ theme }: { theme: 'light' | 'dark' }) {
       </ul>
     </div>
   )
+  return palette ? <div data-palette={palette}>{box}</div> : box
 }
 
-/** Categoria de cada componente no menu (a mesma ordem da página). */
+/** O menu da página, no agrupamento da documentação da PuniUI, com o que é só do app no começo e no fim. */
 const NAV: { group: string; items: { id: string; name: string }[] }[] = [
   {
-    group: 'Fundamentos',
+    group: 'Fundamentos (app)',
     items: [
-      { id: 'colors', name: 'Cores' },
-      { id: 'typography', name: 'Tipografia' },
+      { id: 'colors', name: 'Paletas' },
+      { id: 'genres', name: 'Cores dos estilos' },
+      { id: 'typography', name: 'Tipografia e logo' },
     ],
   },
   {
-    group: 'Ações',
+    group: 'Inputs › Buttons',
     items: [
       { id: 'button', name: 'Button' },
       { id: 'icon-button', name: 'IconButton' },
+      { id: 'toggle-button', name: 'Segmented · ToggleGroup' },
     ],
   },
+  { group: 'Inputs › Text & numbers', items: [{ id: 'text-field', name: 'TextField' }] },
+  { group: 'Inputs › Selection', items: [{ id: 'selection', name: 'Switch · Checkbox · Select' }] },
+  { group: 'Inputs › Pickers', items: [{ id: 'pickers', name: 'Calendar · RangeFields · TimeField' }] },
   {
-    group: 'Exibição',
+    group: 'Data display',
     items: [
       { id: 'chip', name: 'Chip · ToggleChip' },
-      { id: 'status', name: 'EventStatusBadge' },
-      { id: 'price', name: 'PriceChips' },
       { id: 'highlight', name: 'Highlight' },
-    ],
-  },
-  {
-    group: 'Controles',
-    items: [
-      { id: 'segmented', name: 'Segmented' },
-      { id: 'toggle-group', name: 'ToggleGroup' },
-      { id: 'switch', name: 'Switch' },
       { id: 'tooltip', name: 'Tooltip' },
-      { id: 'calendar', name: 'CalendarPicker' },
+      { id: 'empty', name: 'Empty' },
     ],
   },
   {
-    group: 'Superfícies',
+    group: 'Feedback',
     items: [
-      { id: 'card', name: 'Card · Skeleton' },
+      { id: 'progress', name: 'Spinner · ProgressBar' },
+      { id: 'result', name: 'Result' },
+      { id: 'skeleton', name: 'Skeleton' },
+    ],
+  },
+  {
+    group: 'Surfaces',
+    items: [
+      { id: 'app-bar', name: 'AppBar' },
+      { id: 'card', name: 'Card' },
+    ],
+  },
+  {
+    group: 'Navigation',
+    items: [
+      { id: 'bottom-navigation', name: 'BottomNavigation · SideNav' },
+      { id: 'speed-dial', name: 'SpeedDial' },
+      { id: 'drawer', name: 'BottomSheet' },
+    ],
+  },
+  {
+    group: 'Só do app',
+    items: [
+      { id: 'toggles', name: 'Tema e idioma' },
+      { id: 'banners', name: 'Banners' },
+      { id: 'status', name: 'Estado e preço' },
       { id: 'event-card', name: 'EventCard' },
-    ],
-  },
-  {
-    group: 'Lab',
-    items: [
-      { id: 'calendar-bar', name: 'CalendarBar' },
-      { id: 'range', name: 'RangeFields' },
-      { id: 'review-parts', name: 'ReviewParts' },
+      { id: 'lab-parts', name: 'Peças do Lab' },
     ],
   },
 ]
 
 const groupOf = (id: string) => NAV.find(({ items }) => items.some((item) => item.id === id))?.group
 
-/** Página de um componente: categoria, nome, de onde importar, para que serve e os exemplos. */
+/** Página de um componente: categoria, nome, o link para a PuniUI (quando vem dela), de onde importar e os exemplos. */
 function Doc({
   id,
   name,
   path,
+  docs,
   description,
   children,
 }: {
   id: string
   name: string
   path: string
+  docs?: string
   description: string
   children: ReactNode
 }) {
@@ -644,9 +901,22 @@ function Doc({
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 space-y-4">
       <header className="space-y-1.5 border-b-2 border-border pb-3">
         <p className="text-xs font-bold tracking-wide text-primary-ink uppercase">{groupOf(id)}</p>
-        <h2 id={`${id}-title`} className="font-display text-2xl font-semibold">
-          {name}
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 id={`${id}-title`} className="font-display text-2xl font-semibold">
+            {name}
+          </h3>
+          {docs && (
+            <a
+              href={docsUrl(docs)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-bold text-primary-ink hover:underline"
+            >
+              Ver na PuniUI
+              <ArrowSquareOutIcon className="size-4" aria-hidden="true" />
+            </a>
+          )}
+        </div>
         <p className="text-sm text-muted-foreground">{description}</p>
         <code className="inline-block rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">{path}</code>
       </header>

@@ -165,7 +165,8 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
         <EventFeed startDate={startDate} filter={filter} onOpenEvent={openFromList} />
 
         {/* Botão flutuante no canto da lista: exporta o dia em foco ou a semana a partir dele, com os filtros. */}
-        {!embedded && <WeekShotButton start={activeDay} genres={genres} />}
+        {/* Escondido com os filtros abertos: no desktop ficava por cima do preço, no painel. */}
+        {!embedded && !filtersOpen && <WeekShotButton start={activeDay} genres={genres} />}
       </div>
 
       {/* A partir de `md` (tablet): coluna do mapa. A partir de `xl`, ela divide o espaço com os detalhes

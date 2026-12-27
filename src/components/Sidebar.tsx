@@ -6,6 +6,7 @@ import { SideNav } from '../puniui/components/ui/side-nav'
 import { focusRing } from '../puniui/components/ui/button'
 import { cn } from '../puniui/lib/utils'
 import { useI18n } from '../i18n/useI18n'
+import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { track } from '../analytics/track'
 import { navViewTransition } from '../lib/embedded'
 
@@ -22,6 +23,7 @@ type SlotRef = (element: HTMLElement | null) => void
 export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; bottomSlotRef: SlotRef }) {
   const { t } = useI18n()
   const items = useMenuItems(labClassName)
+  const localized = useLocalizedPath()
   return (
     <aside
       aria-label={t.nav.sidebar}
@@ -32,7 +34,7 @@ export default function Sidebar({ slotRef, bottomSlotRef }: { slotRef: SlotRef; 
         <Link
           {...track('nav.link', '/')}
           viewTransition={navViewTransition()}
-          to="/"
+          to={localized('/')}
           aria-label={APP_FULL_NAME}
           title={APP_FULL_NAME}
           className={cn('mx-auto rounded-lg', focusRing)}

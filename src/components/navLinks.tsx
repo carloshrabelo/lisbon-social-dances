@@ -2,6 +2,9 @@ import type { ComponentType } from 'react'
 import { Link, matchPath, useLocation } from 'react-router'
 import { track } from '../analytics/track'
 import { useI18n } from '../i18n/useI18n'
+import { splitLocalePath } from '../i18n/localePath'
+import { useLocalizedPath } from '../i18n/useLocalizedPath'
+import { genrePageAt } from '../domain/genrePages'
 import { navViewTransition } from '../lib/embedded'
 import type { NavItem as PuniNavItem, RenderNavLink } from '../puniui/components/ui/nav-link'
 import { MOBILE_ONLY_PATHS, type NavItem, useNavItems } from './navItems'
@@ -26,7 +29,7 @@ export const renderNavLink: RenderNavLink = ({ href, ...props }) => (
     {...track('nav.link', href)}
     viewTransition={navViewTransition()}
     to={href}
-    data-mobile-only={MOBILE_ONLY_PATHS.has(href) || undefined}
+    data-mobile-only={MOBILE_ONLY_PATHS.has(splitLocalePath(href).path) || undefined}
     {...props}
   />
 )
@@ -40,11 +43,14 @@ export function useMenuItems(
   internalIcon?: (Icon: NavItem['icon'], active: boolean) => PuniNavItem['icon'],
 ) {
   const { t } = useI18n()
-  const { pathname } = useLocation()
+  const localized = useLocalizedPath()
+  // Página atual sem o prefixo do idioma (/en/map → /map); as páginas de estilo são a agenda.
+  const { path } = splitLocalePath(useLocation().pathname)
+  const current = genrePageAt(path) ? '/' : path
   return useNavItems().map(({ to, label, icon, mobileOnly, internal }): PuniNavItem & { mobileOnly?: boolean } => {
-    const active = !!matchPath({ path: to, end: to === '/' }, pathname) || (to !== '/' && pathname.startsWith(`${to}/`))
+    const active = !!matchPath({ path: to, end: to === '/' }, current) || (to !== '/' && current.startsWith(`${to}/`))
     return {
-      href: to,
+      href: internal ? to : localized(to),
       label: label(t),
       icon: internal && internalIcon ? internalIcon(icon, active) : decorative(icon),
       active,

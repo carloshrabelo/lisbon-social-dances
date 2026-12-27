@@ -3,6 +3,7 @@ import { Link, useLocation, useMatches, useNavigate } from 'react-router'
 import { APP_NAME, APP_PARTNER, type RouteHandle } from '../app'
 import { Logo } from './Logo'
 import { useI18n } from '../i18n/useI18n'
+import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { track } from '../analytics/track'
 import { isFeatureEnabled } from '../lib/featureFlags'
 import { navViewTransition } from '../lib/embedded'
@@ -25,8 +26,11 @@ export default function Header() {
   const { pathname } = useLocation()
   const createLink = isFeatureEnabled('editor') && pathname !== '/new'
   const navigate = useNavigate()
+  const localized = useLocalizedPath()
 
   const back = handle?.back
+  // Página com o próprio <h1> (páginas de estilo): o nome do app vira um bloco comum.
+  const Title = handle?.ownHeading ? 'div' : 'h1'
   const tabs = handle?.tabs
 
   const bar = (
@@ -61,11 +65,11 @@ export default function Header() {
           {/* Logo e nome do app levam para a agenda. A partir de `xl` a logo fica na sidebar (decorativa
             aqui: o nome vem logo ao lado). O nome não encolhe; se faltar espaço, o nome da página é que
             fica com reticências. */}
-          <h1 className="flex min-w-0 flex-1 items-center gap-2 font-bold">
+          <Title className="flex min-w-0 flex-1 items-center gap-2 font-bold">
             <Link
               {...track('nav.link', '/')}
               viewTransition={navViewTransition()}
-              to="/"
+              to={localized('/')}
               className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Logo size={52} className="size-13 shrink-0 xl:hidden" />
@@ -89,7 +93,7 @@ export default function Header() {
                 <span className="sr-only sm:not-sr-only sm:truncate sm:text-lg sm:font-semibold sm:opacity-80 md:text-xl">{page}</span>
               </>
             )}
-          </h1>
+          </Title>
         </>
       )}
       {createLink && (

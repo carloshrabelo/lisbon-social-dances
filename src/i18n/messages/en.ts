@@ -185,6 +185,7 @@ export const en: Messages = {
     version: 'Version',
   },
   seo: {
+    ogImageAlt: 'Lisbon Dance with Pas de Deux — social dance events in Lisbon',
     homeTitle: 'Lisbon Dance with Pas de Deux — Social dance events in Lisbon',
     homeDescription:
       'Salsa, bachata, kizomba, forró, swing and other social dance practices, parties and festivals in Lisbon, with a map and style filters.',
@@ -198,6 +199,100 @@ export const en: Messages = {
     mapTitle: 'Map — Lisbon Dance',
     mapDescription: 'Map of social dance events in Lisbon, day by day.',
     notFoundTitle: 'Page not found — Lisbon Dance',
+    genreTitle: (heading) => `${heading}: parties, socials and festivals — Lisbon Dance`,
+    genreDescription: (name) =>
+      `${name.charAt(0).toUpperCase()}${name.slice(1)} events in Lisbon: parties, socials and festivals, with times, venues, prices and a map. Updated daily.`,
+    styles: 'Styles',
+    stylesHint: 'The events of each style, with the filter already on.',
+    upcoming: 'Upcoming events',
+    noUpcoming: 'No events of this style in the coming days.',
+  },
+  genrePages: {
+    zouk: {
+      name: 'zouk',
+      heading: 'Zouk in Lisbon',
+      intro: 'Brazilian zouk is a partner dance that grew out of lambada, known for its flowing body and head movements.',
+    },
+    forro: {
+      name: 'forró',
+      heading: 'Forró in Lisbon',
+      intro: "Forró is the partner dance from Brazil's Northeast, danced to the accordion, zabumba drum and triangle.",
+    },
+    salsa: {
+      name: 'salsa',
+      heading: 'Salsa in Lisbon',
+      intro: 'Salsa is a Latin partner dance with roots in Cuban and Puerto Rican music. This page also lists the Cuban salsa events.',
+    },
+    bachata: {
+      name: 'bachata',
+      heading: 'Bachata in Lisbon',
+      intro: 'Bachata is a partner dance from the Dominican Republic, now danced in styles such as Dominican and sensual.',
+    },
+    merengue: {
+      name: 'merengue',
+      heading: 'Merengue in Lisbon',
+      intro: 'Merengue is the national dance of the Dominican Republic, with a simple step and a fast rhythm.',
+    },
+    latinas: {
+      name: 'Latin dance',
+      heading: 'Latin dance in Lisbon',
+      intro: 'Latin dance events: salsa, bachata and merengue, on their own or together at the same party.',
+    },
+    kizomba: {
+      name: 'kizomba',
+      heading: 'Kizomba in Lisbon',
+      intro: 'Kizomba is a partner dance from Angola, slow and close, danced to the music of the same name.',
+    },
+    semba: {
+      name: 'semba',
+      heading: 'Semba in Lisbon',
+      intro: 'Semba is a traditional partner dance from Angola, faster and more festive, and one of the roots of kizomba.',
+    },
+    'urban-kiz': {
+      name: 'urban kiz',
+      heading: 'Urban kiz in Lisbon',
+      intro: 'Urban kiz is a style derived from kizomba, with more electronic music and sharper steps.',
+    },
+    afro: {
+      name: 'Afro dance',
+      heading: 'Afro dance in Lisbon',
+      intro: 'Events of dances from Angola: kizomba, semba and urban kiz, on their own or together at the same party.',
+    },
+    swing: {
+      name: 'swing',
+      heading: 'Swing dancing in Lisbon',
+      intro: 'Swing covers the dances of the swing era, such as lindy hop, balboa and shag. This page includes the balboa events.',
+    },
+    blues: {
+      name: 'blues',
+      heading: 'Blues dancing in Lisbon',
+      intro: 'Blues is a slow, improvised partner dance, danced to blues music.',
+    },
+    'west-coast-swing': {
+      name: 'West Coast Swing',
+      heading: 'West Coast Swing in Lisbon',
+      intro: 'West Coast Swing is a partner dance from the United States, danced in a line (the "slot") to current music.',
+    },
+    tango: {
+      name: 'tango',
+      heading: 'Tango in Lisbon',
+      intro: 'Argentine tango is the partner dance of the Río de la Plata, danced at milongas.',
+    },
+    bolero: {
+      name: 'bolero',
+      heading: 'Bolero in Lisbon',
+      intro: 'Bolero is a slow, romantic partner dance of Cuban origin.',
+    },
+    balfolk: {
+      name: 'European folk dance',
+      heading: 'European folk dance (balfolk) in Lisbon',
+      intro: 'Balls of traditional European dances (balfolk): circle, couple and line dances.',
+    },
+    samba: {
+      name: 'samba',
+      heading: 'Samba in Lisbon',
+      intro: 'Samba de gafieira is the ballroom partner dance born in Rio de Janeiro, danced to samba music.',
+    },
   },
   tracking: {
     googleCalendar: 'Google Calendar',

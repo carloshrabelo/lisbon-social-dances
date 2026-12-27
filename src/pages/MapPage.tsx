@@ -13,6 +13,8 @@ import { EventCard } from '../features/events/EventCard'
 import { eventFocus } from '../features/events/eventFocusStore'
 import { useDayEvents } from '../features/events/useDayEvents'
 import { eventPath } from '../features/events/useSelectedEvent'
+import { localizedPath, splitLocalePath } from '../i18n/localePath'
+import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { GenreFilter } from '../features/genres/GenreFilter'
 import { GenreFilterButton } from '../features/genres/GenreFilterButton'
 import { useGenreFilter } from '../features/genres/useGenreFilter'
@@ -21,7 +23,8 @@ import { useMediaQuery } from '../puniui/hooks/use-media-query'
 import { MD_QUERY } from '../lib/breakpoints'
 import { OfflineBanner } from '../components/OfflineBanner'
 import { useI18n } from '../i18n/useI18n'
-import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
+import { useDocumentHead } from '../seo/useDocumentHead'
+import { usePageSeo } from '../seo/usePageSeo'
 import { track } from '../analytics/track'
 
 // Leaflet só é baixado quando o mapa aparece.
@@ -39,20 +42,23 @@ export default function MapPage() {
   const { startDate } = useLoaderData() as EventsLoaderData
   const location = useLocation()
   const isMd = useMediaQuery(MD_QUERY)
-  if (isMd) return <Navigate to={{ pathname: '/', search: location.search }} replace />
+  if (isMd)
+    return <Navigate to={{ pathname: localizedPath('/', splitLocalePath(location.pathname).lang), search: location.search }} replace />
   return <DayMap key={startDate} startDate={startDate} />
 }
 
 function DayMap({ startDate }: { startDate: IsoDate }) {
   const { t } = useI18n()
   const navigate = useNavigate()
+  const localized = useLocalizedPath()
   const [searchParams, setSearchParams] = useSearchParams()
   const { selected: genres } = useGenreFilter()
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filtersId = useId()
   const carouselTitleId = useId()
 
-  useDocumentHead({ title: t.seo.mapTitle, description: t.seo.mapDescription, canonical: `${siteUrl()}map/` })
+  const seo = usePageSeo()
+  useDocumentHead({ title: seo.t.seo.mapTitle, description: seo.t.seo.mapDescription, ...seo.urls('map/') })
   // Saindo da página, limpa só o hover. A seleção não é desta página: um reset aqui roda depois de a
   // agenda ler o evento da URL (/event/<slug>/) e fecharia os detalhes recém-abertos.
   useEffect(
@@ -148,9 +154,9 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
     (slug: string) => {
       const params = new URLSearchParams(searchParams)
       params.delete(DAY_PARAM)
-      void navigate({ pathname: eventPath(slug), search: toSearchString(params) }, { state: { openedFromList: true } })
+      void navigate({ pathname: localized(eventPath(slug)), search: toSearchString(params) }, { state: { openedFromList: true } })
     },
-    [navigate, searchParams],
+    [navigate, searchParams, localized],
   )
 
   return (

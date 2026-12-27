@@ -10,6 +10,7 @@ import { EventDetailsDrawer, EventDetailsPanel } from '../features/events/Select
 import { useLegacyEventRedirect } from '../features/events/useLegacyEventRedirect'
 import { useSelectedEvent } from '../features/events/useSelectedEvent'
 import { GenreFilter } from '../features/genres/GenreFilter'
+import { GenreIntro } from '../features/genres/GenreIntro'
 import { GenreFilterPopover } from '../features/genres/GenreFilterPopover'
 import { GenreFilterButton } from '../features/genres/GenreFilterButton'
 import { LocationControl } from '../features/location/LocationControl'
@@ -29,7 +30,10 @@ import { ChangesBanner } from '../features/tracking/ChangesBanner'
 import { OfflineBanner } from '../components/OfflineBanner'
 import { track } from '../analytics/track'
 
-/** Rota "/" — eventos de dança. Um feed novo (e estado novo) para cada data inicial. */
+/**
+ * Rota "/" — eventos de dança; também as páginas de estilo (/bachata/) e as versões em inglês (/en/…). Um feed
+ * novo (e estado novo) para cada data inicial.
+ */
 export default function Dance() {
   const { startDate, today } = useLoaderData() as EventsLoaderData
   return <DanceFeed key={startDate} startDate={startDate} today={today} />
@@ -90,10 +94,12 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
 
   return (
     <div className="flex gap-6">
-      <DanceHead startDate={startDate} selectedSlug={selectedSlug} />
+      <DanceHead startDate={startDate} selectedSlug={selectedSlug} genres={genres} />
       {/* Tablet: a lista vai até 26rem (416px) e o mapa fica com o resto; a lista só encolhe se o mapa
           ficar com menos de 16rem. A partir de `xl`, a lista ocupa o resto e o mapa tem largura fixa. */}
       <div className="min-w-0 flex-1 space-y-4 md:max-w-104 md:shrink md:grow-0 md:basis-104 xl:max-w-none xl:grow xl:basis-0">
+        {/* Página de estilo (/bachata/): o <h1> e a introdução, acima da barra fixa. */}
+        <GenreIntro />
         {/* Fixo logo abaixo do header enquanto a lista rola. flex + gap (e não space-y): o popover de
             filtros, absoluto, não muda o espaçamento dos outros ao abrir. */}
         <div

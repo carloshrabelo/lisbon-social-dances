@@ -1,3 +1,8 @@
+import type { GenrePageSlug } from '../../domain/genrePages'
+
+/** Textos de uma página de estilo. */
+type GenrePageText = { name: string; heading: string; intro: string }
+
 /**
  * Textos em português (o idioma de referência: define o tipo Messages).
  *
@@ -190,6 +195,7 @@ export const pt = {
     version: 'Versão',
   },
   seo: {
+    ogImageAlt: 'Lisbon Dance with Pas de Deux — agenda de dança social em Lisboa',
     homeTitle: 'Lisbon Dance with Pas de Deux — Agenda de dança social em Lisboa',
     homeDescription:
       'Práticas, festas e festivais de salsa, bachata, kizomba, forró, swing e outros estilos em Lisboa, com mapa e filtros por estilo.',
@@ -203,7 +209,108 @@ export const pt = {
     mapTitle: 'Mapa — Lisbon Dance',
     mapDescription: 'Mapa dos eventos de dança social em Lisboa, dia a dia.',
     notFoundTitle: 'Página não encontrada — Lisbon Dance',
+    /** Página de estilo: título da aba, a partir do <h1> ("Dançar bachata em Lisboa"). */
+    genreTitle: (heading: string) => `${heading}: festas, práticas e festivais — Lisbon Dance`,
+    genreDescription: (name: string) =>
+      `Agenda de ${name} em Lisboa: festas, práticas e festivais, com horário, local, preço e mapa. Atualizada todos os dias.`,
+    /** Lista de links para as páginas de estilo (Sobre e páginas estáticas). */
+    styles: 'Estilos',
+    stylesHint: 'A agenda de cada estilo, com o filtro já marcado.',
+    upcoming: 'Próximos eventos',
+    noUpcoming: 'Nenhum evento deste estilo na agenda dos próximos dias.',
   },
+  /**
+   * Páginas de estilo (src/domain/genrePages.ts): nome em minúsculas no meio da frase, <h1> e a introdução
+   * visível. Só fatos conhecidos sobre cada dança; nada sobre a cena de Lisboa que a agenda não mostre.
+   */
+  genrePages: {
+    zouk: {
+      name: 'zouk',
+      heading: 'Dançar zouk em Lisboa',
+      intro: 'O zouk brasileiro é uma dança a dois que nasceu da lambada, conhecida pelos movimentos fluidos de tronco e cabeça.',
+    },
+    forro: {
+      name: 'forró',
+      heading: 'Dançar forró em Lisboa',
+      intro: 'O forró é a dança a dois do Nordeste do Brasil, dançada ao som de sanfona, zabumba e triângulo.',
+    },
+    salsa: {
+      name: 'salsa',
+      heading: 'Dançar salsa em Lisboa',
+      intro:
+        'A salsa é uma dança a dois latina, com raízes na música cubana e porto-riquenha. Esta página inclui também os eventos de salsa cubana.',
+    },
+    bachata: {
+      name: 'bachata',
+      heading: 'Dançar bachata em Lisboa',
+      intro: 'A bachata é uma dança a dois da República Dominicana, hoje dançada em estilos como o dominicano e o sensual.',
+    },
+    merengue: {
+      name: 'merengue',
+      heading: 'Dançar merengue em Lisboa',
+      intro: 'O merengue é a dança nacional da República Dominicana, de passo simples e ritmo rápido.',
+    },
+    latinas: {
+      name: 'danças latinas',
+      heading: 'Danças latinas em Lisboa',
+      intro: 'Eventos de danças latinas: salsa, bachata e merengue, sozinhas ou juntas na mesma festa.',
+    },
+    kizomba: {
+      name: 'kizomba',
+      heading: 'Dançar kizomba em Lisboa',
+      intro: 'A kizomba é uma dança a dois de Angola, lenta e próxima, dançada ao som da música com o mesmo nome.',
+    },
+    semba: {
+      name: 'semba',
+      heading: 'Dançar semba em Lisboa',
+      intro: 'O semba é uma dança a dois tradicional de Angola, mais rápida e festiva, e uma das raízes da kizomba.',
+    },
+    'urban-kiz': {
+      name: 'urban kiz',
+      heading: 'Dançar urban kiz em Lisboa',
+      intro: 'O urban kiz é um estilo derivado da kizomba, com música mais eletrônica e passos mais marcados.',
+    },
+    afro: {
+      name: 'danças afro',
+      heading: 'Danças afro em Lisboa',
+      intro: 'Eventos de danças de origem angolana: kizomba, semba e urban kiz, sozinhas ou juntas na mesma festa.',
+    },
+    swing: {
+      name: 'swing',
+      heading: 'Dançar swing em Lisboa',
+      intro: 'Swing reúne as danças da era do swing, como o lindy hop, o balboa e o shag. Esta página inclui os eventos de balboa.',
+    },
+    blues: {
+      name: 'blues',
+      heading: 'Dançar blues em Lisboa',
+      intro: 'O blues é uma dança a dois lenta e improvisada, dançada ao som da música blues.',
+    },
+    'west-coast-swing': {
+      name: 'west coast swing',
+      heading: 'Dançar west coast swing em Lisboa',
+      intro: 'O west coast swing é uma dança a dois dos Estados Unidos, dançada numa linha (o "slot") e com música atual.',
+    },
+    tango: {
+      name: 'tango',
+      heading: 'Dançar tango em Lisboa',
+      intro: 'O tango argentino é a dança a dois do Rio da Prata, dançada nas milongas.',
+    },
+    bolero: {
+      name: 'bolero',
+      heading: 'Dançar bolero em Lisboa',
+      intro: 'O bolero é uma dança a dois lenta e romântica, de origem cubana.',
+    },
+    balfolk: {
+      name: 'danças tradicionais europeias',
+      heading: 'Danças tradicionais europeias em Lisboa',
+      intro: 'Bailes de danças tradicionais europeias (balfolk): danças de roda, em pares e em linha.',
+    },
+    samba: {
+      name: 'samba',
+      heading: 'Dançar samba em Lisboa',
+      intro: 'O samba de gafieira é a dança a dois de salão nascida no Rio de Janeiro, ao som do samba.',
+    },
+  } satisfies Record<GenrePageSlug, GenrePageText>,
   tracking: {
     googleCalendar: 'Google Agenda',
     icsCalendar: 'Apple / Outlook (.ics)',

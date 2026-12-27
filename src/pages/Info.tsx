@@ -8,14 +8,17 @@ import { Card } from '../puniui/components/ui/card'
 import { formatDateTime } from '../features/events/format'
 import { useI18n } from '../i18n/useI18n'
 import { useOnline } from '../lib/useOnline'
-import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
+import { useDocumentHead } from '../seo/useDocumentHead'
+import { usePageSeo } from '../seo/usePageSeo'
 import { track } from '../analytics/track'
+import { StylesList } from '../features/genres/StylesList'
 
 /** Rota "/about": o que é, de onde vêm os eventos, preferências e instalar. */
 export default function Info() {
   const online = useOnline()
   const { t, locale } = useI18n()
-  useDocumentHead({ title: t.seo.infoTitle, description: t.seo.infoDescription, canonical: `${siteUrl()}about/` })
+  const seo = usePageSeo()
+  useDocumentHead({ title: seo.t.seo.infoTitle, description: seo.t.seo.infoDescription, ...seo.urls('about/') })
 
   const sources = [
     {
@@ -77,6 +80,9 @@ export default function Info() {
           ))}
         </ul>
       </Card>
+
+      {/* Links para as páginas de estilo (/bachata/…), no idioma ativo. */}
+      <StylesList />
 
       {/* Rótulo em cima e botões sempre embaixo, ocupando a largura (não mudam de lugar). */}
       <Card className="space-y-4">

@@ -1,6 +1,8 @@
 import { type LoaderFunctionArgs, replace } from 'react-router'
 import { toDanceEvent } from '../domain/event'
-import { canonicalGenresSearch, toSearchString } from '../domain/genreFilter'
+import { canonicalGenresSearch, GENRES_PARAM, toSearchString } from '../domain/genreFilter'
+import { isListingPath, listingLocation, selectedGenres } from '../features/genres/listingLocation'
+import { localeForPath } from '../i18n/locale'
 import { slugDate } from '../domain/slug'
 import { WINDOW_DAYS } from './config'
 import { addDays, agendaToday, type IsoDate, isIsoDate } from '../lib/dates'
@@ -22,10 +24,20 @@ export type EventsLoaderData = {
  */
 export function eventsLoader({ request, params }: LoaderFunctionArgs): EventsLoaderData | Response {
   const url = new URL(request.url)
+  const path = appPath(url.pathname)
+
+  // Agenda e páginas de estilo: o filtro com um estilo só mora na página dele (/?genres=bachata → /bachata/,
+  // também nos links antigos), e a página de estilo com outros estilos no ?genres= volta para a agenda.
+  if (isListingPath(path)) {
+    const target = listingLocation(selectedGenres(path, url.search), path, url.search, localeForPath(path))
+    const samePath = target.pathname.replace(/\/$/, '') === path.replace(/\/$/, '')
+    const sameGenres = (new URLSearchParams(target.search).get(GENRES_PARAM) ?? '') === (url.searchParams.get(GENRES_PARAM) ?? '')
+    if (!samePath || !sameGenres || url.searchParams.getAll(GENRES_PARAM).length > 1) return replace(`${target.pathname}${target.search}`)
+  }
 
   // ?genres= fora do formato canônico (caixa alta, acento, inválidos): troca a URL, sem novo item no histórico.
   const canonical = canonicalGenresSearch(url.searchParams)
-  if (canonical) return replace(`${appPath(url.pathname)}${toSearchString(canonical)}`)
+  if (canonical) return replace(`${path}${toSearchString(canonical)}`)
 
   const param = url.searchParams.get('date')
   // Até as 05:00, "hoje" ainda é o dia anterior (ver agendaToday).
@@ -37,7 +49,7 @@ export function eventsLoader({ request, params }: LoaderFunctionArgs): EventsLoa
   const day = typeof params.slug === 'string' ? slugDate(params.slug) : undefined
   if (day && !isIsoDate(param) && !inFirstWindow(day, startDate) && !isCached(startDate, params.slug!)) {
     url.searchParams.set('date', day)
-    return replace(`${appPath(url.pathname)}${toSearchString(url.searchParams)}`)
+    return replace(`${path}${toSearchString(url.searchParams)}`)
   }
 
   // Primeira janela embutida no HTML (build): os cards aparecem sem esperar a API, que atualiza em seguida.

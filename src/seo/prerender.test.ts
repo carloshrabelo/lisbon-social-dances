@@ -1,14 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import type { DanceEvent } from '../domain/event'
 import { slugFromPath } from '../features/events/useSelectedEvent'
-import { renderEventPage, renderHomePage, renderRedirectPage, renderSitemap } from './prerender'
+import { genrePageBySlug } from '../domain/genrePages'
+import { renderEventPage, renderGenrePage, renderHomePage, renderRedirectPage, renderSitemap, renderStaticPage } from './prerender'
 
 const site = 'https://example.com/ai/'
-const template = `<html><head>
+const template = `<html lang="pt-BR"><head>
 <title>Agenda</title>
 <meta name="description" content="padrão" />
+<meta name="robots" content="index, follow" />
 <link rel="canonical" href="${site}" />
+<link rel="alternate" hreflang="pt-BR" href="${site}" />
+<link rel="alternate" hreflang="en-US" href="${site}" />
+<link rel="alternate" hreflang="x-default" href="${site}" />
 <meta property="og:url" content="${site}" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
 </head><body><div id="root"></div></body></html>`
 
 const event: DanceEvent = {
@@ -28,8 +35,9 @@ const event: DanceEvent = {
 }
 
 describe('slugFromPath', () => {
-  it('lê o slug de /event/<slug>/ (com ou sem barra final)', () => {
+  it('lê o slug de /event/<slug>/ (com ou sem barra final, também sob /en/)', () => {
     expect(slugFromPath('/event/2026-11-17-samba-x1y2z/')).toBe('2026-11-17-samba-x1y2z')
+    expect(slugFromPath('/en/event/2026-11-17-samba-x1y2z/')).toBe('2026-11-17-samba-x1y2z')
     expect(slugFromPath('/event/2026-11-17-samba-x1y2z')).toBe('2026-11-17-samba-x1y2z')
     expect(slugFromPath('/')).toBeNull()
     expect(slugFromPath('/event/')).toBeNull()
@@ -54,7 +62,23 @@ describe('renderEventPage', () => {
     expect(html).toContain(`<link rel="canonical" href="${url}" />`)
     expect(html).toContain(`<meta property="og:url" content="${url}" />`)
     expect(html).toContain('"@type":"DanceEvent"')
+    expect(html).toContain('"@type":"BreadcrumbList"')
     expect(html).not.toContain('content="padrão"')
+  })
+
+  it('hreflang das duas versões, x-default em português', () => {
+    expect(html).toContain(`<link rel="alternate" hreflang="pt-BR" href="${url}" />`)
+    expect(html).toContain(`<link rel="alternate" hreflang="en-US" href="${site}en/event/${event.slug}/" />`)
+    expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${url}" />`)
+  })
+
+  it('versão em inglês: lang, título, canonical e og:locale', () => {
+    const en = renderEventPage(template, event, site, 'en')
+    expect(en).toContain('<html lang="en-US">')
+    expect(en).toContain(`<link rel="canonical" href="${site}en/event/${event.slug}/" />`)
+    expect(en).toContain('<meta property="og:locale" content="en_US" />')
+    expect(en).toContain('<meta property="og:locale:alternate" content="pt_BR" />')
+    expect(en).toContain('Tuesday')
   })
 
   it('conteúdo do evento no #root, com HTML escapado', () => {
@@ -64,21 +88,63 @@ describe('renderEventPage', () => {
   })
 })
 
-describe('renderHomePage / renderSitemap', () => {
-  it('agenda com links para as páginas dos eventos', () => {
-    expect(renderHomePage(template, [event], site)).toContain(`<a href="${site}event/${event.slug}/">`)
+describe('renderGenrePage / renderStaticPage', () => {
+  const samba = genrePageBySlug('samba')!
+  const salsa = { ...event, slug: 'salsa-x', title: 'Noite de salsa', genres: ['Salsa' as const] }
+
+  it('página de estilo: h1, introdução, só os eventos do estilo e links para os outros estilos', () => {
+    const html = renderGenrePage(template, samba, [event, salsa], site, 'pt')
+    expect(html).toContain('<title>Dançar samba em Lisboa: festas, práticas e festivais — Lisbon Dance</title>')
+    expect(html).toContain('<h1 class="text-2xl font-semibold">Dançar samba em Lisboa</h1>')
+    expect(html).toContain(`<link rel="canonical" href="${site}samba/" />`)
+    expect(html).toContain(`<a href="${site}event/${event.slug}/">`)
+    expect(html).not.toContain('Noite de salsa')
+    expect(html).toContain(`<a href="${site}bachata/">Dançar bachata em Lisboa</a>`)
+    expect(html).toContain('"@type":"ItemList"')
   })
 
-  it('sitemap com rotas fixas e eventos', () => {
-    const xml = renderSitemap(site, ['', 'about/'], [event], '2026-11-17')
+  it('em inglês, com links em inglês; sem evento, o aviso', () => {
+    const html = renderGenrePage(template, genrePageBySlug('zouk')!, [], site, 'en')
+    expect(html).toContain('<html lang="en-US">')
+    expect(html).toContain('<h1 class="text-2xl font-semibold">Zouk in Lisbon</h1>')
+    expect(html).toContain(`<link rel="alternate" hreflang="pt-BR" href="${site}zouk/" />`)
+    expect(html).toContain(`<a href="${site}en/bachata/">Bachata in Lisbon</a>`)
+    expect(html).toContain('No events of this style in the coming days.')
+  })
+
+  it('página fixa com o head da página; Escolas com noindex', () => {
+    expect(renderStaticPage(template, 'about/', site, 'en')).toContain(`<link rel="canonical" href="${site}en/about/" />`)
+    expect(renderStaticPage(template, 'schools/', site, 'pt')).toContain('<meta name="robots" content="noindex, follow" />')
+  })
+})
+
+describe('renderHomePage / renderSitemap', () => {
+  it('agenda com links para as páginas dos eventos e dos estilos', () => {
+    const html = renderHomePage(template, [event], site)
+    expect(html).toContain(`<a href="${site}event/${event.slug}/">`)
+    expect(html).toContain(`<a href="${site}zouk/">`)
+    expect(html).toContain('"@type":"WebSite"')
+    expect(html).toContain('"@type":"Organization"')
+  })
+
+  it('sitemap com as duas línguas e as alternativas (hreflang) em cada URL', () => {
+    const xml = renderSitemap(site, ['', 'about/', 'zouk/'], [event], '2026-11-17')
+    expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"')
     expect(xml).toContain(`<loc>${site}about/</loc>`)
+    expect(xml).toContain(`<loc>${site}en/about/</loc>`)
+    expect(xml).toContain(`<loc>${site}en/zouk/</loc>`)
     expect(xml).toContain(`<loc>${site}event/${event.slug}/</loc>`)
+    expect(xml).toContain(`<loc>${site}en/event/${event.slug}/</loc>`)
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="pt-BR" href="${site}zouk/"/><xhtml:link rel="alternate" hreflang="en-US" href="${site}en/zouk/"/><xhtml:link rel="alternate" hreflang="x-default" href="${site}zouk/"/>`,
+    )
   })
 
   it('lastmod do evento: a última alteração no calendário (sem ela, o dia do build)', () => {
     const changed = { ...event, updated: new Date('2026-11-10T23:30:00Z') } // 10/11 23:30 UTC = 10/11 em Lisboa
     const xml = renderSitemap(site, [''], [changed, { ...event, slug: 'outro' }], '2026-11-17')
     expect(xml).toContain(`<loc>${site}event/${event.slug}/</loc><lastmod>2026-11-10</lastmod>`)
+    expect(xml).toContain(`<loc>${site}en/event/${event.slug}/</loc><lastmod>2026-11-10</lastmod>`)
     expect(xml).toContain(`<loc>${site}event/outro/</loc><lastmod>2026-11-17</lastmod>`)
     expect(xml).toContain(`<loc>${site}</loc><lastmod>2026-11-17</lastmod>`)
   })

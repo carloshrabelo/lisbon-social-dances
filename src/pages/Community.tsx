@@ -26,7 +26,8 @@ import {
   WHATSAPP_GROUPS,
 } from '../content/community'
 import { useI18n } from '../i18n/useI18n'
-import { siteUrl, useDocumentHead } from '../seo/useDocumentHead'
+import { useDocumentHead } from '../seo/useDocumentHead'
+import { usePageSeo } from '../seo/usePageSeo'
 import { track } from '../analytics/track'
 import { copyText } from '../lib/clipboard'
 import { buttonVariants } from '../puniui/components/ui/button'
@@ -41,7 +42,8 @@ const LINK_ROW =
  */
 export default function Community() {
   const { t } = useI18n()
-  useDocumentHead({ title: t.seo.communityTitle, description: t.seo.communityDescription, canonical: `${siteUrl()}community/` })
+  const seo = usePageSeo()
+  useDocumentHead({ title: seo.t.seo.communityTitle, description: seo.t.seo.communityDescription, ...seo.urls('community/') })
 
   return (
     <section className="mx-auto max-w-2xl space-y-4">

@@ -4,7 +4,7 @@ import { Button } from '../../../puniui/components/ui/button'
 import { Card } from '../../../puniui/components/ui/card'
 import { CALENDARS } from '../../../domain/calendarSources'
 import { IGNORED_WORDS } from '../../../domain/spelling'
-import { RangeFields } from '../../../features/range/RangeFields'
+import { DateRangeField } from '../../../features/range/DateRangeField'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { ReviewCard } from '../../../features/review/ReviewCard'
 import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
@@ -103,7 +103,7 @@ export default function TextReview() {
           perfis do Instagram escritos errado, e eventos com o mesmo nome no mesmo dia (cadastrados duas vezes). Eventos que se repetem com
           o mesmo texto aparecem uma vez só.
         </p>
-        <RangeFields {...range} />
+        <DateRangeField {...range} />
         <p className="text-sm text-muted-foreground" aria-live="polite">
           {status ?? <Loading />}
         </p>

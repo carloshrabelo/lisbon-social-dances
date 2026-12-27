@@ -3,7 +3,7 @@ import { Card } from '../../../puniui/components/ui/card'
 import { type ClassCertainty, classHint, type ClassHint } from '../../../domain/classes'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
-import { RangeFields } from '../../../features/range/RangeFields'
+import { DateRangeField } from '../../../features/range/DateRangeField'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
 import { lisbonDate } from '../../../lib/dates'
@@ -48,7 +48,7 @@ export default function Classes() {
       <section className="min-w-0 flex-1 space-y-4">
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">Eventos com aula ou workshop</h2>
-          <RangeFields {...range} />
+          <DateRangeField {...range} />
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {query.isLoading ? (
               <Loading />

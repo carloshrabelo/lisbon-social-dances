@@ -3,7 +3,7 @@ import { Card } from '../../../puniui/components/ui/card'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
 import { useGeocodedEvents } from '../../../features/location/useGeocodedEvents'
-import { RangeFields } from '../../../features/range/RangeFields'
+import { DateRangeField } from '../../../features/range/DateRangeField'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
 import { useReviewSources } from './reviewSources'
@@ -131,7 +131,7 @@ export default function NoVenue() {
             errar. A correção é em <code className="rounded bg-muted px-1">src/content/venues.json</code> (ou{' '}
             <code className="rounded bg-muted px-1">pnpm venues:check --fix</code>).
           </p>
-          <RangeFields {...range} />
+          <DateRangeField {...range} />
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {query.isLoading ? (
               <Loading />

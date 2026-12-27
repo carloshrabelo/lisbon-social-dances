@@ -27,7 +27,7 @@ import { CalendarPicker } from '../../../features/dates/CalendarPicker'
 import { EventCard, EventCardSkeleton } from '../../../features/events/EventCard'
 import { EventStatusBadge } from '../../../features/events/EventStatusBadge'
 import { NoPriceChips, PriceChips } from '../../../features/price/PriceChips'
-import { RangeFields } from '../../../features/range/RangeFields'
+import { DateRangeField } from '../../../features/range/DateRangeField'
 import { Loading, ReviewCardSkeleton, SpellingProgress, TableSkeleton } from '../../../features/review/ReviewParts'
 import { useI18n } from '../../../i18n/useI18n'
 import { agendaToday, type IsoDate } from '../../../lib/dates'
@@ -390,9 +390,9 @@ export default function UiKit() {
 
         <Doc
           id="pickers"
-          name="Calendar · RangeFields · TimeField"
+          name="Calendar · DatePicker (período) · TimeField"
           docs="components-inputs-pickers-date-picker--docs"
-          path="features/dates/CalendarPicker.tsx · features/range/RangeFields.tsx · puniui/components/ui/time-field.tsx"
+          path="features/dates/CalendarPicker.tsx · features/range/DateRangeField.tsx · puniui/components/ui/time-field.tsx"
           description="O calendário da faixa de dias (deslize para trocar de mês), o período da Revisão e o horário do Novo evento."
         >
           <Story name="Calendário do app" code="<CalendarPicker value={day} today={today} onSelect={setDay} />">
@@ -400,8 +400,8 @@ export default function UiKit() {
               <CalendarPicker value={pickedDay} today={TODAY} onSelect={setPickedDay} />
             </div>
           </Story>
-          <Story name="Período e horário" code="<RangeFields {...range} /> <TimeField label=… />">
-            <RangeFields from={from} setFrom={setFrom} to={to} setTo={setTo} />
+          <Story name="Período e horário" code="<DateRangeField {...range} /> <TimeField label=… />">
+            <DateRangeField from={from} setFrom={setFrom} to={to} setTo={setTo} />
             <TimeField
               label="Início"
               value={time}
@@ -834,7 +834,7 @@ const NAV: { group: string; items: { id: string; name: string }[] }[] = [
   },
   { group: 'Inputs › Text & numbers', items: [{ id: 'text-field', name: 'TextField' }] },
   { group: 'Inputs › Selection', items: [{ id: 'selection', name: 'Switch · Checkbox · Select' }] },
-  { group: 'Inputs › Pickers', items: [{ id: 'pickers', name: 'Calendar · RangeFields · TimeField' }] },
+  { group: 'Inputs › Pickers', items: [{ id: 'pickers', name: 'Calendar · DatePicker (período) · TimeField' }] },
   {
     group: 'Data display',
     items: [
@@ -927,7 +927,7 @@ function Doc({
 
 /**
  * Um exemplo: o nome, a prévia num quadro pontilhado e, embaixo, como usar. Sem overflow-hidden: popovers dos exemplos
- * (o calendário do RangeFields) passam da moldura; o quadro sem código arredonda os próprios cantos de baixo.
+ * (o calendário do DatePicker) passam da moldura; o quadro sem código arredonda os próprios cantos de baixo.
  */
 function Story({ name, code, children }: { name: string; code?: string; children: ReactNode }) {
   return (

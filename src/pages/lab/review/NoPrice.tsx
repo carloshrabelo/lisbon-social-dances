@@ -4,7 +4,7 @@ import { Segmented } from '../../../puniui/components/ui/segmented'
 import { lisbonDate } from '../../../lib/dates'
 import type { DanceEvent } from '../../../domain/event'
 import { formatDayHeading, formatTimeRange } from '../../../features/events/format'
-import { RangeFields } from '../../../features/range/RangeFields'
+import { DateRangeField } from '../../../features/range/DateRangeField'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
@@ -54,7 +54,7 @@ export default function NoPrice() {
       <section className="min-w-0 flex-1 space-y-4">
         <Card className="space-y-3">
           <h2 className="text-lg font-semibold">Eventos sem preço</h2>
-          <RangeFields {...range} />
+          <DateRangeField {...range} />
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {query.isLoading ? (
               <Loading />

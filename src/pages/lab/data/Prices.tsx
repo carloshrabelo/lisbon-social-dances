@@ -5,7 +5,7 @@ import { Button } from '../../../puniui/components/ui/button'
 import { Card } from '../../../puniui/components/ui/card'
 import { PriceChips } from '../../../features/price/PriceChips'
 import { priceRows } from './priceRows'
-import { RangeFields } from '../../../features/range/RangeFields'
+import { DateRangeField } from '../../../features/range/DateRangeField'
 import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { copyText } from '../../../lib/clipboard'
 
@@ -61,7 +61,7 @@ export default function Prices() {
     <section className="mx-auto max-w-5xl space-y-4">
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Preços dos eventos</h2>
-        <RangeFields {...range} />
+        <DateRangeField {...range} />
         <p className="text-sm text-muted-foreground">
           {query.isPending
             ? 'Carregando eventos…'

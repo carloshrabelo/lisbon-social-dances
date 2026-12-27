@@ -65,7 +65,10 @@ antigo, `carloshrabelo.dev/ai/`, era de teste e não tinha usuários: ficou sem 
 - [x] `https://lisbondance.com/` abre com eventos (14 dias, 65 eventos em 24/11); `http://`, `www` e
   `carloshrabelo.dev/lisbon-social-dances/` redirecionam para `https://lisbondance.com/`.
 - [x] `robots.txt` e `sitemap.xml` na raiz respondem 200.
-- [ ] Google Search Console: propriedade do domínio novo e enviar o `sitemap.xml`.
+- [ ] Google Search Console: propriedade de domínio `lisbondance.com` (registro TXT no DNS), enviar `sitemap.xml`
+  (458 URLs com hreflang, gerado a cada deploy) e pedir a indexação de `/bachata/`, `/zouk/` e `/en/`.
+- [ ] Rich Results Test (https://search.google.com/test/rich-results) numa página de evento e numa de estilo.
+- [ ] Acompanhar no Search Console as buscas "bachata lisboa" e "zouk in lisbon".
 - [ ] Previews de link (WhatsApp, Facebook Sharing Debugger) com o domínio novo.
 
 ### 2. Formulário "Sugerir evento"
@@ -284,19 +287,32 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
 
 #### Pendente
 
-- [ ] **JSON-LD dos eventos** (validado nas 267 páginas do build): **9 eventos sem `location`**, que o Google exige
-  (ex.: "Milonga Tango na Rua", sem local no calendário). Opções: não gerar o JSON-LD `Event` desses eventos, ou
-  usar a cidade como `Place`. Recomendados ausentes em todos: `image` (dá para usar o `og-image.jpg`) e `organizer`
-  (do diretório de promotores, `src/content/promoters.json`).
+- [ ] **JSON-LD dos eventos**: `image`, `organizer`, `performer`, `endDate` e `offers` entraram em 27/12. Falta
+  `location` nos eventos sem local no calendário (126 de 990 blocos nos dados de 27/12), que o Google exige: não gerar
+  o `Event` desses eventos, ou usar a cidade como `Place`. `availability: InStock` é suposto para eventos com preço
+  e não cancelados (o calendário não diz se ainda há ingresso).
   Lista dos eventos sem local (e dos locais sem coordenadas) em `/lab/no-venue`.
 - [ ] Formulário "Sugerir evento" no Playwright quando existir (seção 2).
 - [ ] Rodar `pnpm analyze` antes de adicionar dependências ao chunk inicial (`index` ≈ 132 KB gz).
+- [ ] **Primeiro carregamento**: carregar os detalhes do evento só quando um evento abre e o código de exportar
+  (`makeShot`) só ao exportar (hoje cerca de 400 kB no primeiro carregamento). O retrato da primeira tela
+  (`scripts/snapshot.ts`) não cobre o mapa, usa o layout de celular no computador e, em `/`, mostra português para
+  quem tem o navegador em inglês.
+- [ ] **PuniUI** (`src/puniui/`, `pnpm sync:puniui`): ainda sem ela `DatePickerPopup` (bottom sheet até 1280px; a
+  PuniUI troca em 576px), `WeekStrip`, os menus de rede e de ordenação (seleção múltipla aberta), os campos do editor,
+  `CalendarBar` → `FabBar` e `VenueInput` → `Autocomplete`. O ToggleGroup da PuniUI não tem `alternate`: na revisão de
+  Aulas, desmarcar a última opção a deixa ligada. `UI.md` e o README ainda citam os caminhos do kit antigo.
 - [ ] Persister do TanStack Query em IndexedDB quando o cache de eventos passar de ~1 MB (o mapa agora busca datas avulsas).
 
 ### 11. Repositório local
 
 - [ ] `stash@{0}` ("WIP", de um `stash pop` com conflito no `venues.json`): o conteúdo já está nos commits. Conferir com `git stash show -p stash@{0}` e apagar com `git stash drop`.
 - [x] `Ajusts.md` (fora do git): já não existe (conferido em 24/11).
+- [ ] `feat/filter-section` (worktree `~/workdir/ai-filters`): filtros de horário, preço, distância e "aula antes",
+  refeitos sobre o `main` em 27/12; esperando ajustes antes do merge.
+- [ ] Apagar os branches já mergeados: `feat/external-theme-no-install`, `feat/external-theme-trim`,
+  `feat/theme-acucar`, `feat/theme-iframe`, `feat/seo-ssg-share-analytics` e `fix/e2e-ci` (os dois `feat/theme-acucar`
+  e `feat/seo-ssg-share-analytics` também no GitHub).
 
 ### 12. Opcional
 

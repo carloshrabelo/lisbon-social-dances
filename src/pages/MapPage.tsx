@@ -234,7 +234,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
               {isError ? (
                 <Card role="alert" className="flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
                   {t.feed.loadError}
-                  <Button variant="secondary" onClick={() => void refetch()}>
+                  <Button {...track('map.retry')} variant="secondary" onClick={() => void refetch()}>
                     {t.feed.retry}
                   </Button>
                 </Card>

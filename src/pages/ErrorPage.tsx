@@ -1,4 +1,5 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router'
+import { track } from '../analytics/track'
 import { useI18n } from '../i18n/useI18n'
 import { Button } from '../puniui/components/ui/button'
 import { Result } from '../puniui/components/ui/result'
@@ -21,7 +22,11 @@ export default function ErrorPage() {
         titleAs="h1"
         title={t.errors.title}
         subtitle={message}
-        extra={<Button onClick={() => window.location.reload()}>{t.errors.reload}</Button>}
+        extra={
+          <Button {...track('errors.reload')} onClick={() => window.location.reload()}>
+            {t.errors.reload}
+          </Button>
+        }
       />
     </main>
   )

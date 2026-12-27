@@ -35,6 +35,7 @@ import { eventUrl } from '../../seo/useDocumentHead'
 import { untrackEvent, useIsTracked, trackEvent } from '../tracking/trackedEvents'
 import { downloadIcs, googleCalendarUrl } from './calendarLinks'
 import { track } from '../../analytics/track'
+import { type TrackTag, useTrackTags } from '../../lib/useTrackTags'
 import { FEATURE_FLAG_SURFACE, isFeatureEnabled } from '../../lib/featureFlags'
 import { cn } from '../../puniui/lib/utils'
 
@@ -289,12 +290,28 @@ function ActionsBar({ event }: { event: DanceEvent }) {
   )
 }
 
+/** Links da descrição: o tipo do link, nunca a URL (pode ser o perfil de uma pessoa). */
+const descriptionLinkTag: TrackTag = (element) => {
+  const href = element.getAttribute('href') ?? ''
+  const kind = /instagram\.com\/(p|reel)\//.test(href)
+    ? 'instagram-post'
+    : /instagram\.com/.test(href)
+      ? 'instagram'
+      : /facebook\.com|fb\.me/.test(href)
+        ? 'facebook'
+        : 'link'
+  return { id: 'event.description-link', value: kind }
+}
+
 /** Descrição completa, sem recolher. Links e palavras longas quebram em vez de alargar o painel. */
 function Description({ html }: { html: string }) {
   const { t } = useI18n()
+  const ref = useRef<HTMLDivElement>(null)
+  useTrackTags(ref, 'a[href]', descriptionLinkTag)
   return (
     <section aria-label={t.event.description}>
       <div
+        ref={ref}
         className="text-[15px] [overflow-wrap:anywhere] text-foreground [&_a]:text-(--primary-ink) [&_a]:underline"
         // Sanitizado em renderDescription (DOMPurify).
         dangerouslySetInnerHTML={{ __html: html }}

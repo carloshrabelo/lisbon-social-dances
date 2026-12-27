@@ -27,6 +27,9 @@ export const pt = {
     otherDate: 'Outra data',
     previousMonth: 'Mês anterior',
     nextMonth: 'Próximo mês',
+    previousYears: 'Anos anteriores',
+    nextYears: 'Próximos anos',
+    chooseMonth: 'Escolher mês e ano',
     days: 'Dias',
   },
   feed: {

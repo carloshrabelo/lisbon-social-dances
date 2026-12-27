@@ -63,7 +63,7 @@ describe('DayShortcuts', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Outra data' }))
     const sheet = document.querySelector('dialog[open]') as HTMLElement
     expect(sheet.getAttribute('aria-label')).toBe('Escolher data')
-    fireEvent.click(within(sheet).getByRole('button', { name: /, 10\/11/ }))
+    fireEvent.click(sheet.querySelector<HTMLElement>('[data-day="2026-11-10"]')!)
     expect(onSelect).toHaveBeenCalledWith('2026-11-10')
   })
 

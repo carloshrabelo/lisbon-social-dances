@@ -23,6 +23,9 @@ export const en: Messages = {
     otherDate: 'Other date',
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
+    previousYears: 'Previous years',
+    nextYears: 'Next years',
+    chooseMonth: 'Choose the month and year',
     days: 'Days',
   },
   feed: {

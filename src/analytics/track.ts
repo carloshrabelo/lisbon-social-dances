@@ -24,6 +24,16 @@ export type TrackId =
   | 'dates.calendar-previous-month'
   | 'dates.calendar-next-month'
   | 'dates.calendar-day' // value: YYYY-MM-DD
+  | 'dates.calendar-choose-month' // título do mês: abre a grade de meses e anos
+  | 'dates.calendar-previous-year'
+  | 'dates.calendar-next-year'
+  | 'dates.calendar-previous-years'
+  | 'dates.calendar-next-years'
+  | 'dates.calendar-month' // value: nome do mês na grade de meses
+  | 'dates.calendar-year' // value: YYYY
+  | 'dates.preset' // value: texto do atalho ("Próximos 7 dias")
+  | 'dates.range-start' // abre o calendário pelo primeiro dia do período
+  | 'dates.range-end' // abre o calendário pelo último dia do período
   // Filtros
   | 'filters.open'
   | 'filters.group' // value: Latinas | Afro | BR | other-styles
@@ -31,6 +41,10 @@ export type TrackId =
   | 'filters.clear'
   | 'filters.done'
   | 'filters.close'
+  // Agenda (lista)
+  | 'feed.load-more'
+  | 'feed.search-more'
+  | 'feed.retry'
   // Eventos
   | 'event.open' // value: slug
   | 'event.card-add-to-calendar' // value: slug
@@ -41,6 +55,7 @@ export type TrackId =
   | 'event.open-in-maps' // value: slug
   | 'event.untrack' // value: slug
   | 'event.close'
+  | 'event.description-link' // value: instagram | instagram-post | facebook | link (nunca a URL)
   | 'event.change-view' // value: slug (aviso de mudança)
   | 'event.change-ok' // value: slug
   | 'event.edit' // value: slug (flag editor)
@@ -55,6 +70,9 @@ export type TrackId =
   | 'map.cluster' // value: total de eventos
   | 'map.fit'
   | 'map.outside'
+  | 'map.zoom-in'
+  | 'map.zoom-out'
+  | 'map.retry'
   // Localização
   | 'location.request'
   // Comunidade
@@ -70,6 +88,81 @@ export type TrackId =
   | 'pwa.install-dismiss'
   | 'pwa.offline-close'
   | 'about.link' // value: URL
+  // Erros
+  | 'not-found.link' // value: rota
+  | 'errors.reload'
+  // Lab (ferramentas internas, ff:editor)
+  | 'lab.tool' // value: rota da ferramenta (cards e contagens do índice, links entre ferramentas)
+  | 'lab.tab' // value: rota da aba no cabeçalho
+  | 'lab.flag' // value: nome da flag
+  | 'lab.calendars' // value: id do calendário | show | hide
+  | 'lab.filter' // value: opção (filtros das revisões e listas)
+  | 'lab.event-select' // value: slug (linha da tabela, abre os detalhes ao lado)
+  | 'lab.event-page' // value: slug
+  | 'lab.event-google' // value: slug
+  | 'lab.details-close'
+  | 'lab.stored-events' // abre a lista de eventos salvos
+  | 'lab.stored-event' // abre um evento salvo
+  | 'review.copy-all'
+  | 'review.clear-ignored'
+  | 'review.copy-title' // value: slug
+  | 'review.copy-description' // value: slug
+  | 'review.show-description' // value: slug
+  | 'review.fix'
+  | 'review.ignore'
+  | 'review.duplicate-open' // value: slug
+  | 'review.open-osm' // value: slug
+  | 'review.search-maps' // value: slug
+  | 'prices.copy' // value: list | json
+  | 'people.networks'
+  | 'people.network' // value: rede
+  | 'people.networks-clear'
+  | 'people.sort'
+  | 'people.sort-option' // value: opção
+  | 'people.jump' // value: grupo
+  | 'people.group' // value: grupo (abre e fecha)
+  | 'people.open' // sem valor: o @ é de uma pessoa
+  | 'people.social' // value: rede
+  | 'venues.open' // sem valor
+  | 'venues.group' // value: grupo (abre e fecha)
+  | 'venues.map-link'
+  | 'new.sample' // value: nome do exemplo
+  | 'new.fill'
+  | 'new.undo-fill'
+  | 'new.date'
+  | 'new.start-time'
+  | 'new.end-time'
+  | 'new.all-day'
+  | 'new.status'
+  | 'new.calendar'
+  | 'new.clear'
+  | 'new.copy-all'
+  | 'new.submit'
+  | 'new.copy-title'
+  | 'new.format' // value: formato (bold, italic…)
+  | 'new.emoji' // value: emoji
+  | 'new.panel' // value: styles | people | venue | emoji
+  | 'new.style' // value: tag do estilo
+  | 'new.title-tag'
+  | 'new.title-tag-remove' // value: tag
+  | 'new.person-prefix' // value: id do prefixo
+  | 'new.person-option' // sem valor: o @ é de uma pessoa
+  | 'new.price'
+  | 'new.price-from-name'
+  | 'new.price-remove'
+  | 'new.price-pick' // value: typed | suggestion
+  | 'new.chip-remove'
+  | 'new.chip-close'
+  | 'new.chip-save'
+  | 'new.venue-unlink'
+  | 'new.venue-option'
+  | 'design.section' // value: id da seção (índices das páginas de design)
+  | 'design.docs' // value: página da documentação da PuniUI
+  | 'design.option' // value: opção (controles das páginas de design)
+  | 'design.copy'
+  | 'design.download'
+  | 'design.replay'
+  | 'design.icon' // value: nome do ícone
 
 /** Atributos de rastreamento para espalhar num elemento: `<button {...track('filters.open')}>`. */
 export function track(id: TrackId, value?: string | number) {

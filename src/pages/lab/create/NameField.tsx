@@ -5,6 +5,7 @@ import { useDismiss } from '../components/useDismiss'
 import type { DraftStyle } from './eventDraft'
 import { StyleChoices } from './StyleChoices'
 import { matchingGroups, tagGenres } from './styleTags'
+import { track } from '../../../analytics/track'
 
 type Props = {
   id: string
@@ -49,6 +50,7 @@ export function NameField({ id, name, onName, tag, styles, onPick, blocked, onRe
     <div ref={box} className="relative">
       <div className="flex h-11 w-full items-center gap-1.5 rounded-lg border border-border bg-card pr-3 pl-1.5 focus-within:outline-2 focus-within:outline-primary">
         <button
+          {...track('new.title-tag')}
           type="button"
           aria-haspopup="dialog"
           aria-expanded={open}
@@ -115,6 +117,7 @@ export function NameField({ id, name, onName, tag, styles, onPick, blocked, onRe
                       </span>
                     ) : (
                       <button
+                        {...track('new.title-tag-remove', style.tag)}
                         type="button"
                         aria-label={`Tirar ${style.tag} do título`}
                         onClick={() => onRemove(style)}

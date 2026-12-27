@@ -9,6 +9,7 @@ import {
   priceSuggestions,
   readsFromDescription,
 } from './eventDraft'
+import { track } from '../../../analytics/track'
 
 type Props = {
   /** O preço que o app vai ler (do título, da descrição) ou um valor escrito no nome. */
@@ -84,6 +85,7 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
       <div className="flex flex-wrap items-center gap-2">
         <button
           ref={triggerRef}
+          {...track('new.price')}
           type="button"
           aria-expanded={open}
           aria-controls={popoverId}
@@ -117,6 +119,7 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
         </button>
         {shown?.source === 'name' && (
           <button
+            {...track('new.price-from-name')}
             type="button"
             onClick={onMoveFromName}
             className="cursor-pointer rounded-lg px-2 py-1 text-sm font-semibold text-primary-ink hover:bg-muted"
@@ -126,6 +129,7 @@ export function PriceTag({ shown, onChange, onToDescription, onMoveFromName, wit
         )}
         {shown?.source === 'title' && (
           <button
+            {...track('new.price-remove')}
             type="button"
             onClick={() => onChange('')}
             aria-label="Tirar o preço"
@@ -226,6 +230,7 @@ export function PriceForm({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <CheckLine check={check} />
             <button
+              {...track('new.price-pick', 'typed')}
               type="button"
               disabled={blocked}
               onClick={() => onPick(typed)}
@@ -242,6 +247,7 @@ export function PriceForm({
           {suggestions.map((suggestion) => (
             <li key={suggestion.price}>
               <button
+                {...track('new.price-pick', 'suggestion')}
                 type="button"
                 onClick={() => onPick(suggestion.price)}
                 className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-2 py-2 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"

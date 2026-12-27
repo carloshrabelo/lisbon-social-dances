@@ -6,6 +6,7 @@ import { Card } from '../../../puniui/components/ui/card'
 import type { DanceEvent } from '../../../domain/event'
 import { EventDetails } from '../../../features/events/EventDetails'
 import { eventPath } from '../../../features/events/useSelectedEvent'
+import { track } from '../../../analytics/track'
 
 /** Linha "rótulo: valor" no topo do painel (ex.: "Valor na descrição: 5€"). */
 export function InfoLine({ label, children }: { label: string; children: ReactNode }) {
@@ -61,16 +62,31 @@ export function EventDetailsAside({
             <p className="font-medium break-words">{summary}</p>
             {extra}
             <p>
-              <Link to={eventPath(event.slug)} className="font-medium text-primary-ink hover:underline">
+              <Link
+                {...track('lab.event-page', event.slug)}
+                to={eventPath(event.slug)}
+                className="font-medium text-primary-ink hover:underline"
+              >
                 Abrir no app
               </Link>
               {' · '}
-              <a href={event.calendarUrl} target="_blank" rel="noreferrer" className="font-medium text-primary-ink hover:underline">
+              <a
+                {...track('lab.event-google', event.slug)}
+                href={event.calendarUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-primary-ink hover:underline"
+              >
                 Google Agenda
               </a>
             </p>
           </div>
-          <IconButton label="Fechar detalhes" icon={<XIcon className="size-5" aria-hidden="true" />} onClick={onClose} />
+          <IconButton
+            {...track('lab.details-close')}
+            label="Fechar detalhes"
+            icon={<XIcon className="size-5" aria-hidden="true" />}
+            onClick={onClose}
+          />
         </div>
         <hr className="border-border" />
         <EventDetails key={event.id} event={event} headingId={headingId} />

@@ -8,6 +8,7 @@ import { formatDayHeading, formatTimeRange } from '../../../features/events/form
 import { Loading } from '../../../features/review/ReviewParts'
 import { addDays, lisbonDate, todayIso } from '../../../lib/dates'
 import { EventDrawer } from '../people/EventDrawer'
+import { track } from '../../../analytics/track'
 
 /** Período dos eventos com dia: o mesmo dos scripts diários (30 dias atrás a 90 à frente). */
 const DAYS_BEFORE = 30
@@ -58,7 +59,10 @@ export function StoredEvents({
   return (
     <section className="space-y-1.5">
       <details className="group">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs font-bold tracking-wide text-muted-foreground uppercase [&::-webkit-details-marker]:hidden">
+        <summary
+          {...track('lab.stored-events')}
+          className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs font-bold tracking-wide text-muted-foreground uppercase [&::-webkit-details-marker]:hidden"
+        >
           <CaretRightIcon
             weight="bold"
             className="size-3.5 transition group-open:rotate-90 motion-reduce:transition-none"
@@ -81,6 +85,7 @@ export function StoredEvents({
             {events.map(({ id, title, event }) => (
               <li key={id}>
                 <button
+                  {...track('lab.stored-event')}
                   type="button"
                   onClick={() => onOpen(id)}
                   aria-haspopup="dialog"

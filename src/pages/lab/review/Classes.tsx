@@ -10,8 +10,16 @@ import { lisbonDate } from '../../../lib/dates'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
 import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
 import { useReviewSources } from './reviewSources'
+import { track } from '../../../analytics/track'
+import { TrackArea } from '../../../components/TrackArea'
+import { byLabel } from '../../../lib/trackLabels'
 
 type Row = { event: DanceEvent; summary: string; hint: ClassHint }
+
+const CLASS_OPTIONS = [
+  { value: 'yes', label: 'Tem aula' },
+  { value: 'maybe', label: 'Talvez' },
+] satisfies { value: ClassCertainty; label: string }[]
 
 const CERTAINTY: Record<ClassCertainty, { label: string; className: string }> = {
   yes: { label: 'Tem aula', className: 'bg-primary/10 text-primary-ink' },
@@ -60,20 +68,19 @@ export default function Classes() {
               `${events.length} eventos · ${sure} com aula · ${rows.length - sure} talvez`
             )}
           </p>
-          <ToggleGroup
-            label="Mostrar"
-            hideLabel
-            className="w-max max-w-full"
-            options={[
-              { value: 'yes', label: 'Tem aula' },
-              { value: 'maybe', label: 'Talvez' },
-            ]}
-            selected={kinds}
-            onChange={setKinds}
-            allLabel="Todos"
-            // Duas opções: desligar a única ligada liga a outra (alternam, como um toggle).
-            animated
-          />
+          <TrackArea id="lab.filter" selector="button" value={byLabel(CLASS_OPTIONS, { Todos: 'all' })}>
+            <ToggleGroup
+              label="Mostrar"
+              hideLabel
+              className="w-max max-w-full"
+              options={CLASS_OPTIONS}
+              selected={kinds}
+              onChange={setKinds}
+              allLabel="Todos"
+              // Duas opções: desligar a única ligada liga a outra (alternam, como um toggle).
+              animated
+            />
+          </TrackArea>
         </Card>
 
         {query.isLoading && <TableSkeleton columns={['Quando', 'Título no calendário', 'Aula na descrição']} />}
@@ -109,6 +116,7 @@ export default function Classes() {
                       <td className="px-4 py-2 break-words">
                         {/* A linha inteira abre os detalhes (o botão se estica sobre ela). */}
                         <button
+                          {...track('lab.event-select', event.slug)}
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelectedId(isSelected ? null : event.id)}

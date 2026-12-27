@@ -1,5 +1,6 @@
 import { genreColorClasses, OTHER_COLOR_CLASSES } from '../../../components/ui/genreColors'
 import { sameTag, type TagGroup, tagGenres } from './styleTags'
+import { track } from '../../../analytics/track'
 
 type Props = {
   /** Grupos já filtrados pela busca (matchingGroups). */
@@ -30,6 +31,7 @@ export function StyleChoices({ groups, onPick, current, keepFocus, blocked }: Pr
               return (
                 <button
                   key={tag}
+                  {...track('new.style', tag)}
                   type="button"
                   aria-pressed={current === undefined ? undefined : sameTag(tag, current)}
                   onMouseDown={keepFocus ? (event) => event.preventDefault() : undefined}

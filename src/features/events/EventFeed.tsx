@@ -16,6 +16,7 @@ import { GrowIn } from './GrowIn'
 import { lastSearchedDay, shouldPauseFilteredSearch } from './filteredSearch'
 import { formatDayHeading, formatDayInSentence } from './format'
 import { useI18n } from '../../i18n/useI18n'
+import { track } from '../../analytics/track'
 import { genreLabel } from '../genres/genreLabel'
 import { groupByDay } from './groupByDay'
 
@@ -210,7 +211,7 @@ function EventFeedContent({
       {isFetchNextPageError ? (
         <div className="flex flex-col items-center gap-2 text-center">
           <p className="text-sm text-muted-foreground">{t.feed.loadMoreError}</p>
-          <Button variant="secondary" onClick={() => void fetchNextPage()}>
+          <Button {...track('feed.retry')} variant="secondary" onClick={() => void fetchNextPage()}>
             {t.feed.retry}
           </Button>
         </div>
@@ -223,12 +224,14 @@ function EventFeedContent({
               formatDayInSentence(lastSearchedDay(data.pages, startDate), locale),
             )}
           </p>
-          <Button onClick={searchMore}>{t.feed.searchMore}</Button>
+          <Button {...track('feed.search-more')} onClick={searchMore}>
+            {t.feed.searchMore}
+          </Button>
         </div>
       ) : hasNextPage ? (
         !isFetchingNextPage && (
           <div className="flex justify-center">
-            <Button variant="secondary" onClick={() => void fetchNextPage()}>
+            <Button {...track('feed.load-more')} variant="secondary" onClick={() => void fetchNextPage()}>
               {t.feed.loadMore}
             </Button>
           </div>
@@ -300,7 +303,9 @@ function FeedError({ onRetry }: { onRetry: () => void }) {
     <div role="alert" className="flex flex-col items-center gap-3 py-12 text-center">
       <WarningCircleIcon className="size-16 text-primary-ink/70" aria-hidden="true" />
       <p className="font-bold">{t.feed.loadError}</p>
-      <Button onClick={onRetry}>{t.feed.retry}</Button>
+      <Button {...track('feed.retry')} onClick={onRetry}>
+        {t.feed.retry}
+      </Button>
     </div>
   )
 }

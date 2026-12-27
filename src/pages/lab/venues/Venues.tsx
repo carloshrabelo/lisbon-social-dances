@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { Card } from '../../../puniui/components/ui/card'
 import { Highlight } from '../../../puniui/components/ui/highlight'
-import { Segmented } from '../../../puniui/components/ui/segmented'
 import { VENUE_DIRECTORY } from '../../../domain/venueDirectory'
 import { createSearch } from '../../../lib/search'
 import { charDiff, type DiffPart } from '../../../lib/text'
@@ -16,6 +15,8 @@ import { DUPLICATES, eventCount, mapsLink, MISSING, missingInfo, type Place, PLA
 import { buttonVariants } from '../../../puniui/components/ui/button'
 import { cn } from '../../../puniui/lib/utils'
 import { TextField } from '../../../puniui/components/ui/text-field'
+import { TrackedSegmented } from '../../../components/TrackedSegmented'
+import { track } from '../../../analytics/track'
 
 const ALL_SOURCES = PLACES.map((place) => place.sources)
 const code = 'rounded bg-muted px-1'
@@ -59,7 +60,7 @@ export default function Venues() {
           (o <code className={code}>pnpm venues:check</code> acrescenta os novos todo dia). À mão: <code className={code}>name</code> e{' '}
           <code className={code}>sameAs</code> (outra grafia do mesmo lugar: a chave da principal). {PLACES.length} lugares, {spellings}{' '}
           grafias. Locais que ainda não estão no arquivo:{' '}
-          <Link to="/review/no-venue" className="font-medium text-primary-ink hover:underline">
+          <Link {...track('lab.tool', '/review/no-venue')} to="/review/no-venue" className="font-medium text-primary-ink hover:underline">
             revisão de locais
           </Link>
           .
@@ -78,7 +79,8 @@ export default function Venues() {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar nome ou endereço"
         />
-        <Segmented
+        <TrackedSegmented
+          trackId="lab.filter"
           soft
           label="Informações"
           className="[&_[role=radio]]:px-2 sm:[&_[role=radio]]:px-3"
@@ -121,7 +123,13 @@ export default function Venues() {
 function PlaceCard({ place, query, onOpen }: { place: Place; query: string; onOpen: () => void }) {
   const missing = missingInfo(place)
   return (
-    <button type="button" onClick={onOpen} aria-haspopup="dialog" className="block h-full w-full cursor-pointer text-left">
+    <button
+      {...track('venues.open')}
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      className="block h-full w-full cursor-pointer text-left"
+    >
       <Card className="flex h-full items-start gap-3 hover:border-primary">
         <MapPinIcon className="mt-0.5 size-5 shrink-0 text-primary-ink" weight="fill" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-0.5">
@@ -143,7 +151,10 @@ function PlaceCard({ place, query, onOpen }: { place: Place; query: string; onOp
 function Duplicates({ onOpen }: { onOpen: (key: string) => void }) {
   return (
     <details open className="group rounded-2xl border-2 border-b-4 border-amber-400/70 bg-amber-400/10 p-4">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+      <summary
+        {...track('venues.group', 'duplicates')}
+        className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden"
+      >
         <CaretRightIcon weight="bold" className="size-4 transition group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
         Possíveis duplicados <span className="text-sm font-normal text-muted-foreground">({DUPLICATES.length})</span>
       </summary>
@@ -206,12 +217,19 @@ function DuplicateSide({
         )}
       </p>
       <p className="text-xs text-muted-foreground">
-        <a href={mapsLink(entry)} target="_blank" rel="noreferrer" className="text-primary-ink tabular-nums hover:underline">
+        <a
+          {...track('venues.map-link')}
+          href={mapsLink(entry)}
+          target="_blank"
+          rel="noreferrer"
+          className="text-primary-ink tabular-nums hover:underline"
+        >
           {entry.lat.toFixed(5)}, {entry.lng.toFixed(5)}
         </a>{' '}
         · {eventCount(location)} eventos
       </p>
       <button
+        {...track('venues.open')}
         type="button"
         onClick={() => onOpen(location)}
         className={cn(buttonVariants({ variant: 'ghost' }), 'mt-auto h-10 self-start px-3 text-sm')}

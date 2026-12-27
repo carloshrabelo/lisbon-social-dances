@@ -23,6 +23,7 @@ import { buttonVariants } from '../../../puniui/components/ui/button'
 import { cn } from '../../../puniui/lib/utils'
 import { genreChipProps } from '../../../components/ui/genreColors'
 import { TextField } from '../../../puniui/components/ui/text-field'
+import { track } from '../../../analytics/track'
 
 const BY_HANDLE = new Map(DIRECTORY)
 const ALL_SOURCES = DIRECTORY.map(([, entry]) => entry.sources)
@@ -136,6 +137,7 @@ export default function People() {
           {groups.map(({ role, people }) => (
             <a
               key={role}
+              {...track('people.jump', role)}
               href={`#grupo-${role}`}
               onClick={(event) => jumpTo(event, role)}
               className="font-medium text-primary-ink hover:underline"
@@ -192,7 +194,10 @@ export default function People() {
 function Duplicates({ onOpen }: { onOpen: (handle: string) => void }) {
   return (
     <details open className="group rounded-2xl border-2 border-b-4 border-amber-400/70 bg-amber-400/10 p-4">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+      <summary
+        {...track('people.group', 'duplicates')}
+        className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold [&::-webkit-details-marker]:hidden"
+      >
         <CaretRightIcon weight="bold" className="size-4 transition group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
         Possíveis duplicados <span className="text-sm font-normal text-muted-foreground">({DUPLICATES.length})</span>
       </summary>
@@ -267,6 +272,7 @@ function DuplicateSide({
       </div>
       <SocialLinks entry={entry} />
       <button
+        {...track('people.open')}
         type="button"
         onClick={() => onOpen(handle)}
         className={cn(buttonVariants({ variant: 'ghost' }), 'mt-auto h-9 w-full text-xs')}
@@ -283,6 +289,7 @@ function PersonCard({ handle, entry, query, onOpen }: { handle: string; entry: P
   const genres = entry.genres.filter(isGenre).slice(0, 3)
   return (
     <button
+      {...track('people.open')}
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
@@ -364,6 +371,7 @@ function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value
   return (
     <div ref={box} className="relative rounded-2xl border-2 border-b-4 border-border bg-card p-1">
       <button
+        {...track('people.sort')}
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -385,6 +393,7 @@ function SortMenu({ value, onChange, disabled }: { value: Sort; onChange: (value
           {(Object.keys(SORT_LABEL) as Sort[]).map((option) => (
             <button
               key={option}
+              {...track('people.sort-option', option)}
               type="button"
               role="menuitemradio"
               aria-checked={option === value}

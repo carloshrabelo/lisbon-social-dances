@@ -14,6 +14,7 @@ import { useI18n } from '../../i18n/useI18n'
 import type { Coords } from '../location/distance'
 import { useUserLocation } from '../location/userLocation'
 import { track, type TrackId } from '../../analytics/track'
+import { applyTrackTag } from '../../lib/useTrackTags'
 
 /** Centro de Lisboa, quando não há pinos. */
 const LISBON: L.LatLngTuple = [38.7223, -9.1393]
@@ -68,6 +69,7 @@ export default function EventsMap({
       <TileLayer url={TILES_URL} attribution={ATTRIBUTION} maxZoom={19} crossOrigin />
       {/* Por padrão embaixo: em cima fica o resumo do dia. */}
       <ZoomControl position={zoomPosition} />
+      <TrackZoom />
       <FitControl position={zoomPosition} label={t.map.fit} places={places} userCoords={userCoords} inset={inset} />
 
       <Pins places={places} selectedPlace={selectedPlace} onOpenEvent={onOpenEvent} />
@@ -95,6 +97,19 @@ export default function EventsMap({
       )}
     </MapContainer>
   )
+}
+
+/** Os botões + e − do Leaflet (fora do React) ganham o rastreamento; refeito a cada render (o controle muda de canto). */
+function TrackZoom() {
+  const map = useMap()
+  useEffect(() => {
+    const container = map.getContainer()
+    const zoomIn = container.querySelector<HTMLElement>('.leaflet-control-zoom-in')
+    const zoomOut = container.querySelector<HTMLElement>('.leaflet-control-zoom-out')
+    if (zoomIn) applyTrackTag(zoomIn, { id: 'map.zoom-in' })
+    if (zoomOut) applyTrackTag(zoomOut, { id: 'map.zoom-out' })
+  })
+  return null
 }
 
 /** O mapa muda de altura quando os detalhes abrem embaixo dele: o Leaflet precisa recalcular. */

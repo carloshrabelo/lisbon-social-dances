@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { track } from '../analytics/track'
 import { useI18n } from '../i18n/useI18n'
 import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { buttonVariants } from '../puniui/components/ui/button'
@@ -20,10 +21,15 @@ export default function NotFound() {
       className="py-12"
       extra={
         <>
-          <Link viewTransition to={localized('/')} className={buttonVariants()}>
+          <Link {...track('not-found.link', '/')} viewTransition to={localized('/')} className={buttonVariants()}>
             {t.errors.backHome}
           </Link>
-          <Link viewTransition to={localized('/community')} className={buttonVariants({ variant: 'secondary' })}>
+          <Link
+            {...track('not-found.link', '/community')}
+            viewTransition
+            to={localized('/community')}
+            className={buttonVariants({ variant: 'secondary' })}
+          >
             {t.nav.community}
           </Link>
         </>

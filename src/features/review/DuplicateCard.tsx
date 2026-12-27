@@ -3,6 +3,7 @@ import { Card } from '../../puniui/components/ui/card'
 import { CALENDARS } from '../../domain/calendarSources'
 import type { DanceEvent } from '../../domain/event'
 import { when } from './review'
+import { track } from '../../analytics/track'
 
 /** Eventos com o mesmo nome no mesmo dia: horário, calendário e local de cada um, com o link do Google Agenda. */
 export function DuplicateCard({ events }: { events: readonly DanceEvent[] }) {
@@ -17,6 +18,7 @@ export function DuplicateCard({ events }: { events: readonly DanceEvent[] }) {
         {events.map((event) => (
           <li key={event.id} className="flex flex-wrap items-center gap-x-2">
             <a
+              {...track('review.duplicate-open', event.slug)}
               href={event.calendarUrl}
               target="_blank"
               rel="noreferrer"

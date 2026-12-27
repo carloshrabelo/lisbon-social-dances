@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import ThemeToggle from '../../../components/ThemeToggle'
 import { Button } from '../../../puniui/components/ui/button'
 import { Card } from '../../../puniui/components/ui/card'
-import { Segmented } from '../../../puniui/components/ui/segmented'
 import { GenreFilter } from '../../../features/genres/GenreFilter'
 import { useGenreFilter } from '../../../features/genres/useGenreFilter'
 import { loadShotEvents, type Shot, shotDays, shotFileName, shotImage, shotText } from '../../../features/weekShot/makeShot'
@@ -12,6 +11,9 @@ import { useI18n } from '../../../i18n/useI18n'
 import { agendaToday, type IsoDate } from '../../../lib/dates'
 import { useTheme } from '../../../theme/useTheme'
 import { DateField } from '../../../puniui/components/ui/date/date-field'
+import { TrackedSegmented } from '../../../components/TrackedSegmented'
+import { track } from '../../../analytics/track'
+import { TrackArea } from '../../../components/TrackArea'
 
 /** O que foi gerado e para qual combinação (`key`): enquanto a da tela é outra, está gerando. */
 type Preview = { key: string } & ({ kind: 'image'; url: string } | { kind: 'text'; text: string } | { kind: 'error'; message: string })
@@ -71,15 +73,18 @@ export default function WeekShotPreview() {
     <div className="mx-auto max-w-6xl space-y-4">
       <Card className="space-y-4">
         <div className="flex flex-wrap items-end gap-4">
-          <DateField
-            label="Dia"
-            value={start}
-            onChange={setStart}
-            locale="pt-BR"
-            previousMonthLabel="Mês anterior"
-            nextMonthLabel="Próximo mês"
-          />
-          <Segmented
+          <TrackArea id="design.option" value="day">
+            <DateField
+              label="Dia"
+              value={start}
+              onChange={setStart}
+              locale="pt-BR"
+              previousMonthLabel="Mês anterior"
+              nextMonthLabel="Próximo mês"
+            />
+          </TrackArea>
+          <TrackedSegmented
+            trackId="design.option"
             label="O que exportar"
             value={shot}
             onChange={setShot}
@@ -97,6 +102,7 @@ export default function WeekShotPreview() {
         <div className="flex flex-wrap items-center gap-3">
           {shot === 'text' ? (
             <Button
+              {...track('design.copy', 'week-text')}
               variant="secondary"
               disabled={preview?.kind !== 'text'}
               onClick={() => preview?.kind === 'text' && void navigator.clipboard.writeText(preview.text)}
@@ -105,6 +111,7 @@ export default function WeekShotPreview() {
             </Button>
           ) : (
             <Button
+              {...track('design.download', 'week-image')}
               variant="secondary"
               disabled={preview?.kind !== 'image'}
               onClick={download}

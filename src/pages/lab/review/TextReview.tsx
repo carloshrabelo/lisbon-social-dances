@@ -15,6 +15,9 @@ import { useSpellcheck } from '../../../features/review/useSpellcheck'
 import { useIgnoredWords } from '../../../features/review/ignoredWords'
 import { copyText } from '../../../lib/clipboard'
 import { useReviewSources } from './reviewSources'
+import { TrackArea } from '../../../components/TrackArea'
+import { byLabel } from '../../../lib/trackLabels'
+import { track } from '../../../analytics/track'
 
 /**
  * O que verificar: ortografia (LanguageTool, mais lento), perfis escritos errado e eventos repetidos. Ao
@@ -109,18 +112,21 @@ export default function TextReview() {
         </p>
         {checkingSpelling && <SpellingProgress done={spelling.progress} total={spelling.total} />}
         {/* Vários ao mesmo tempo, no visual do Segmented (pelo menos um fica ligado). */}
-        <ToggleGroup
-          label="Verificar"
-          hideLabel
-          className="w-max max-w-full"
-          options={CHECK_OPTIONS}
-          selected={CHECK_OPTIONS.filter(({ value }) => checks[value]).map(({ value }) => value)}
-          onChange={(on) =>
-            setChecks({ aliases: on.includes('aliases'), spelling: on.includes('spelling'), duplicates: on.includes('duplicates') })
-          }
-        />
+        <TrackArea id="lab.filter" selector="button" value={byLabel(CHECK_OPTIONS)}>
+          <ToggleGroup
+            label="Verificar"
+            hideLabel
+            className="w-max max-w-full"
+            options={CHECK_OPTIONS}
+            selected={CHECK_OPTIONS.filter(({ value }) => checks[value]).map(({ value }) => value)}
+            onChange={(on) =>
+              setChecks({ aliases: on.includes('aliases'), spelling: on.includes('spelling'), duplicates: on.includes('duplicates') })
+            }
+          />
+        </TrackArea>
         <div className="flex flex-wrap items-center gap-3">
           <Button
+            {...track('review.copy-all')}
             onClick={() => void copyAll()}
             disabled={reviewed.length === 0 && duplicates.length === 0}
             startIcon={copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
@@ -128,7 +134,7 @@ export default function TextReview() {
             {copied ? 'Copiado' : 'Copiar tudo corrigido, com os links'}
           </Button>
           {ignored.length > 0 && (
-            <Button variant="ghost" onClick={() => setIgnored([])}>
+            <Button {...track('review.clear-ignored')} variant="ghost" onClick={() => setIgnored([])}>
               Voltar a mostrar {ignored.length} palavras ignoradas
             </Button>
           )}

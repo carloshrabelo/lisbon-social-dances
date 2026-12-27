@@ -4,6 +4,7 @@ import { mapsLink, missingInfo } from './venueData'
 import { DrawerSection, SideDrawer } from '../components/SideDrawer'
 import { StoredEvents } from '../components/StoredEvents'
 import { SourcesSection } from '../components/SourceFilter'
+import { track } from '../../../analytics/track'
 
 const code = 'rounded bg-muted px-1'
 
@@ -45,6 +46,7 @@ export function VenueDrawer({
 
       <DrawerSection title="Mapa">
         <a
+          {...track('venues.map-link')}
           href={mapsLink(entry)}
           target="_blank"
           rel="noreferrer"

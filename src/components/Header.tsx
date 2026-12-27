@@ -2,6 +2,8 @@ import { CalendarPlusIcon, CaretLeftIcon } from '@phosphor-icons/react'
 import { Link, useLocation, useMatches, useNavigate } from 'react-router'
 import { APP_NAME, APP_PARTNER, type RouteHandle } from '../app'
 import { Logo } from './Logo'
+import { byLabel } from '../lib/trackLabels'
+import { TrackArea } from './TrackArea'
 import { useI18n } from '../i18n/useI18n'
 import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { track } from '../analytics/track'
@@ -115,14 +117,16 @@ export default function Header() {
   return (
     <div className="sticky top-0 z-10">
       {bar}
-      <Tabs
-        label={t.nav.tabs}
-        tabs={tabs.map(({ to, label }) => ({ value: to, label }))}
-        value={tabs.find(({ to }) => to === pathname.replace(/\/$/, ''))?.to ?? tabs[0].to}
-        onChange={(to) => void navigate(to)}
-        activation="manual"
-        className="bg-header px-2 md:px-4 xl:px-6"
-      />
+      <TrackArea id="lab.tab" selector='[role="tab"]' value={byLabel(tabs.map(({ to, label }) => ({ value: to, label })))}>
+        <Tabs
+          label={t.nav.tabs}
+          tabs={tabs.map(({ to, label }) => ({ value: to, label }))}
+          value={tabs.find(({ to }) => to === pathname.replace(/\/$/, ''))?.to ?? tabs[0].to}
+          onChange={(to) => void navigate(to)}
+          activation="manual"
+          className="bg-header px-2 md:px-4 xl:px-6"
+        />
+      </TrackArea>
     </div>
   )
 }

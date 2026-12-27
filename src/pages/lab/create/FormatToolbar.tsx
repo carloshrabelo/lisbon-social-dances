@@ -22,6 +22,7 @@ import { StyleChoices } from './StyleChoices'
 import { KNOWN_VENUES, searchVenues } from './venueSearch'
 import { matchingGroups } from './styleTags'
 import type { InlineFormat, LineFormat } from './whatsappFormat'
+import { track } from '../../../analytics/track'
 
 type Props = {
   onInline: (format: InlineFormat) => void
@@ -154,6 +155,7 @@ export function FormatToolbar({ onInline, onLines, onEmoji, onStyle, onPerson, o
       {INLINE.map(({ format, Icon, label }) => (
         <button
           key={format}
+          {...track('new.format', format)}
           type="button"
           title={label}
           aria-label={label}
@@ -168,6 +170,7 @@ export function FormatToolbar({ onInline, onLines, onEmoji, onStyle, onPerson, o
       {LINES.map(({ format, Icon, label }) => (
         <button
           key={format}
+          {...track('new.format', format)}
           type="button"
           title={label}
           aria-label={label}
@@ -198,6 +201,7 @@ export function FormatToolbar({ onInline, onLines, onEmoji, onStyle, onPerson, o
                   {items.map(([emoji, name]) => (
                     <button
                       key={emoji}
+                      {...track('new.emoji')}
                       type="button"
                       title={name}
                       aria-label={name}
@@ -240,6 +244,7 @@ function Popover({
     // Sem "relative": o painel abre logo abaixo da barra inteira (a barra é a referência), na largura dela.
     <div ref={box}>
       <button
+        {...track('new.panel', label)}
         type="button"
         title={label}
         aria-label={label}
@@ -381,6 +386,7 @@ function VenuePanel({ onPick }: { onPick: (venue: string) => void }) {
         {venues.map((venue, index) => (
           <li
             key={venue}
+            {...track('new.venue-option')}
             role="option"
             aria-selected={index === active}
             ref={index === active ? (item) => item?.scrollIntoView({ block: 'nearest' }) : undefined}

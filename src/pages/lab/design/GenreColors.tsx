@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { Card } from '../../../puniui/components/ui/card'
 import { autoFg, contrast, distance, hsl } from './colorMath'
 import { ALL_GENRES, FAMILIES, GOOGLE, type Palette, PALETTES, type Swatch } from './genrePalettes'
+import { track } from '../../../analytics/track'
 
 /** Superfícies dos dois temas do app (src/index.css), fixas para a prévia mostrar os dois lado a lado. */
 const THEMES = {
@@ -268,6 +269,7 @@ export default function GenreColors() {
         {PALETTES.map((palette) => (
           <a
             key={palette.id}
+            {...track('design.section', palette.id)}
             href={`#${palette.id}`}
             className="shrink-0 rounded-xl border-2 border-border bg-card px-3 py-1 font-bold text-primary-ink hover:bg-muted"
           >

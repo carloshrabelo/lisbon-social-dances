@@ -1,0 +1,319 @@
+/*
+ * PuniUI theme for shadcn/ui (Tailwind CSS v4).
+ *
+ * Import it after Tailwind in the app's global stylesheet:
+ *   @import 'tailwindcss';
+ *   @import 'puniui/theme.css';
+ *
+ * Tokens use the shadcn/ui names, so stock shadcn components pick up the theme too. Tokens that shadcn/ui does not
+ * have (the darker "base" under 3D controls, the neutral chip colour) are PuniUI extensions.
+ * Dark mode follows shadcn/ui: add the `dark` class to <html>. Text contrast is AA (≥ 4.5:1) in both modes.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+
+  --background: #f7f7f7;
+  --foreground: #4b4b4b;
+  --card: #ffffff;
+  --card-foreground: #4b4b4b;
+  --popover: #ffffff;
+  --popover-foreground: #4b4b4b;
+  --primary: #6d3fd9;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #0b7f9e; /* 4.6:1 */
+  --muted: #f7f7f7;
+  --muted-foreground: #696969; /* 5.1:1; also 4.7:1 on a primary/10 selected row */
+  --accent: #f7f7f7;
+  --accent-foreground: #4b4b4b;
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #6d3fd9;
+
+  /* PuniUI extensions */
+  --primary-shadow: #4e2aa6; /* base of 3D primary controls */
+  --primary-ink: #6d3fd9; /* primary as text: 5.8:1 on the background */
+  --neutral: #e2e8f0; /* neutral chips and skeletons */
+  --neutral-foreground: #334155;
+
+  /* Status colours. -shadow: base of 3D controls; -ink: the colour as text on the background or a card. */
+  --destructive-shadow: #8e1c1c;
+  --destructive-ink: #b92323; /* 5.9:1; also 5:1 on a destructive/15 tint */
+  --success: #2b7a3b;
+  --success-foreground: #ffffff; /* 5.3:1 */
+  --success-shadow: #1d5428;
+  --success-ink: #22662f; /* 6.5:1; also 5.3:1 on a success/15 tint */
+  --warning: #ffc800;
+  --warning-foreground: #3d2c00; /* 8.7:1 */
+  --warning-shadow: #d9a400;
+  --warning-ink: #8a5a00; /* 5.5:1 */
+  --info: #1769aa;
+  --info-foreground: #ffffff; /* 5.8:1 */
+  --info-shadow: #0f4a78;
+  --info-ink: #1769aa; /* 5.4:1 */
+  /* Counters on buttons: the logo pink with navy text, 5:1. */
+  --badge: #e04fd6;
+  --badge-foreground: #141450;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #131f24;
+  --foreground: #f1f7fb;
+  --card: #202f36;
+  --card-foreground: #f1f7fb;
+  --popover: #202f36;
+  --popover-foreground: #f1f7fb;
+  --primary: #6d3fd9;
+  --primary-foreground: #ffffff;
+  --secondary: #202f36;
+  --secondary-foreground: #4dd4f5; /* 7.9:1 */
+  --muted: #1a2a31;
+  --muted-foreground: #9db3bf;
+  --accent: #1a2a31;
+  --accent-foreground: #f1f7fb;
+  --destructive: #ef5350;
+  --destructive-foreground: #131f24;
+  --border: #37464f;
+  --input: #37464f;
+  --ring: #c98af5;
+
+  --primary-shadow: #4e2aa6;
+  --primary-ink: #c98af5; /* the purple as text is 2.7:1 here; this lilac is 5.5:1 */
+  --neutral: #3a3e66;
+  --neutral-foreground: #e2e4ff;
+
+  --destructive-shadow: #b71c1c;
+  --destructive-ink: #ff8a80; /* 6:1 */
+  --success: #2b7a3b;
+  --success-foreground: #ffffff;
+  --success-shadow: #1d5428;
+  --success-ink: #6fdc8c; /* 8:1 */
+  --warning: #ffc800;
+  --warning-foreground: #3d2c00;
+  --warning-shadow: #d9a400;
+  --warning-ink: #ffd54f; /* 9.8:1 */
+  --info: #1769aa;
+  --info-foreground: #ffffff;
+  --info-shadow: #0f4a78;
+  --info-ink: #7cc8f8; /* 7.5:1 */
+  --badge: #e04fd6;
+  --badge-foreground: #141450;
+}
+
+/*
+ * Mobile first: a control smaller than 40×40px (a chip's ✕, a carousel dot) keeps its look but gets an invisible
+ * 40×40 hit area centred on it. Don't use it on an element that is itself positioned absolute or fixed.
+ */
+@utility touch-target {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.5rem);
+    height: max(100%, 2.5rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@theme {
+  /* Calendar month change: the new month slides in from the side it comes from. */
+  --animate-month-next: month-next 200ms ease-out;
+  --animate-month-previous: month-previous 200ms ease-out;
+  /* Progress bar without a value. */
+  --animate-progress-indeterminate: progress-indeterminate 1.4s ease-in-out infinite;
+  /* A floating button appearing, and a bar coming up from the bottom (FabBar). */
+  --animate-pop-in: pop-in 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-slide-up: slide-up 220ms ease-out;
+  --animate-bounce-in: bounce-in 320ms ease-out;
+
+  @keyframes month-next {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+  @keyframes month-previous {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.8);
+    }
+    60% {
+      transform: scale(1.15);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+  @keyframes progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: 'Nunito Variable', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fredoka Variable', 'Fredoka', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-shadow: var(--primary-shadow);
+  --color-primary-ink: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neutral: var(--neutral);
+  --color-neutral-foreground: var(--neutral-foreground);
+  --color-destructive-shadow: var(--destructive-shadow);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-badge: var(--badge);
+  --color-badge-foreground: var(--badge-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-shadow: var(--success-shadow);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-shadow: var(--warning-shadow);
+  --color-warning-ink: var(--warning-ink);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-shadow: var(--info-shadow);
+  --color-info-ink: var(--info-ink);
+}
+
+/* BorderBeam's light: a conic gradient that turns around the element's centre. */
+@keyframes puni-border-beam {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans font-semibold text-foreground antialiased;
+  }
+
+  /* Headings use the rounded display font. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Charts. Five categorical slots, used in this order and never cycled: violet, aqua, orange, magenta, yellow. The order
+ * is part of the colour-blind safety: checked with the dataviz palette validator, light against the card (#fff) and
+ * dark against the card (#202f36) and the background (#131f24). Every slot is 3:1 or more on its surface, adjacent
+ * slots are ΔE ≥ 13 apart under protan, deutan and tritan simulation, and the first three stay apart in any pairing.
+ * Gridlines and the axis are one step off the surface; dots carry a ring in the surface colour.
+ */
+:root {
+  --chart-1: #6d3fd9;
+  --chart-2: #00a3a3;
+  --chart-3: #e0620e;
+  --chart-4: #d946c4;
+  --chart-5: #b98200;
+  --chart-grid: #ececec;
+  --chart-axis: #c2c2c2;
+  --chart-surface: var(--card);
+}
+
+.dark {
+  --chart-1: #9877f0;
+  --chart-2: #14adad;
+  --chart-3: #e8762a;
+  --chart-4: #de52cb;
+  --chart-5: #c98d0a;
+  --chart-grid: #2f3f47;
+  --chart-axis: #50636d;
+}
+
+/* Charts appearing: bars grow from the baseline, lines and donut rings draw themselves, washes fade in. */
+@theme {
+  --animate-chart-grow: chart-grow 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-chart-draw: chart-draw 500ms ease-out both;
+  --animate-chart-fade: chart-fade 400ms ease-out both;
+
+  @keyframes chart-grow {
+    from {
+      transform: scale(var(--chart-grow-x, 1), var(--chart-grow-y, 0));
+    }
+  }
+  @keyframes chart-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes chart-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@theme inline {
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+}

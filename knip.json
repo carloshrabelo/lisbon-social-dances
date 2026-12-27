@@ -10,5 +10,6 @@
     "src/api/eventsCache.ts",
     "src/api/googleCalendar.ts",
     "src/api/swrEvents.ts"
-  ]
+  ],
+  "ignore": ["src/puniui/**"]
 }

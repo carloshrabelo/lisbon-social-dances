@@ -1,7 +1,7 @@
 import { CALENDAR_SOURCES, CALENDARS, type CalendarSource } from '../../../domain/calendarSources'
 import { CalendarBar } from './CalendarBar'
 import { DrawerSection } from './SideDrawer'
-import { ToggleGroup } from './ToggleGroup'
+import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
 
 /** Nome curto de cada calendário nos filtros. */
 const SHORT: Record<CalendarSource, string> = { pasdedeux: 'Pas de Deux', tangolx: 'Tango', tradicionais: 'Tradicionais' }

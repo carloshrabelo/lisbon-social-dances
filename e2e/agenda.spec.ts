@@ -65,21 +65,21 @@ test.describe('filtro', () => {
     const bachata = tracked(page, 'filters.genre', 'Bachata').filter({ visible: true })
 
     await latinas.click()
-    await expect(latinas).toHaveAttribute('aria-pressed', 'true')
+    await expect(latinas).toBeChecked()
     await expect(bachata).toHaveAttribute('aria-pressed', 'true')
     await expect(bachata).toBeEnabled()
     await expect(page).toHaveURL(/genres=latinas/)
 
     await bachata.click()
-    await expect(latinas).toHaveAttribute('aria-pressed', 'mixed')
+    await expect(latinas).toHaveAttribute('aria-checked', 'mixed')
     await expect(bachata).toHaveAttribute('aria-pressed', 'false')
     await expect(page).toHaveURL(/genres=salsa,salsa-cubana,merengue/)
 
     await bachata.click()
-    await expect(latinas).toHaveAttribute('aria-pressed', 'true')
+    await expect(latinas).toBeChecked()
 
     await tracked(page, 'filters.clear').filter({ visible: true }).click()
-    await expect(latinas).toHaveAttribute('aria-pressed', 'false')
+    await expect(latinas).not.toBeChecked()
     await expect(page).not.toHaveURL(/genres=/)
   })
 })

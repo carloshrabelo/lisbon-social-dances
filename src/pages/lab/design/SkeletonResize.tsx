@@ -12,6 +12,7 @@ import { type DanceEvent, toDanceEvent } from '../../../domain/event'
 import type { GCalEvent } from '../../../domain/gcal'
 import { addDays, lisbonMidnight, todayIso } from '../../../lib/dates'
 import { EventCard, EventCardSkeleton } from '../../../features/events/EventCard'
+import { Select } from '../../../puniui/components/ui/select'
 
 // Protótipo: o skeleton do card fica na tela e se ajusta ao tamanho do conteúdo que chega, em vez de
 // ser trocado de uma vez. Três cards de alturas diferentes chegam juntos, depois de um carregamento.
@@ -159,18 +160,14 @@ export default function SkeletonResize() {
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <select
+        <Select
+          label="Curva da animação"
+          hideLabel
           value={easingId}
-          onChange={(change) => setEasingId(change.target.value as EasingId)}
-          aria-label="Curva da animação"
-          className="h-11 rounded-lg border-2 border-border bg-card px-3 text-sm font-semibold"
-        >
-          {EASINGS.map((item) => (
-            <option key={item.id} value={item.id}>
-              Curva: {item.label}
-            </option>
-          ))}
-        </select>
+          onChange={setEasingId}
+          className="w-auto min-w-56"
+          options={EASINGS.map((item) => ({ value: item.id, label: `Curva: ${item.label}` }))}
+        />
         <Segmented
           label="Duração"
           options={DURATIONS.map((value) => ({ value: String(value), label: `${value}ms` }))}

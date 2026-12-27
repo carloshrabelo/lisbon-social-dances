@@ -8,7 +8,7 @@ import { useEventsInRange } from '../../../features/range/useEventsInRange'
 import { Loading, TableSkeleton } from '../../../features/review/ReviewParts'
 import { lisbonDate } from '../../../lib/dates'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
-import { ToggleGroup } from '../components/ToggleGroup'
+import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
 import { useReviewSources } from './reviewSources'
 
 type Row = { event: DanceEvent; summary: string; hint: ClassHint }
@@ -72,7 +72,6 @@ export default function Classes() {
             onChange={setKinds}
             allLabel="Todos"
             // Duas opções: desligar a única ligada liga a outra (alternam, como um toggle).
-            alternate
             animated
           />
         </Card>

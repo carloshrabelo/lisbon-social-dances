@@ -152,7 +152,8 @@ function FamilyBox({ label, labelledBy, pressed, onToggle, children }: BlockProp
       aria-label={label}
       aria-labelledby={labelledBy}
       onClick={(event) => {
-        if (!(event.target as HTMLElement).closest('button')) onToggle()
+        // A caixa de seleção do título (label) já marca sozinha.
+        if (!(event.target as HTMLElement).closest('button, label, input')) onToggle()
       }}
       className={`cursor-pointer space-y-2 rounded-2xl border-2 border-b-4 p-3 transition-colors hover:bg-muted ${tone}`}
     >

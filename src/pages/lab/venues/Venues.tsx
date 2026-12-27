@@ -15,6 +15,7 @@ import { VenueDrawer } from './VenueDrawer'
 import { DUPLICATES, eventCount, mapsLink, MISSING, missingInfo, type Place, PLACE_BY_KEY, PLACES } from './venueData'
 import { buttonVariants } from '../../../puniui/components/ui/button'
 import { cn } from '../../../puniui/lib/utils'
+import { TextField } from '../../../puniui/components/ui/text-field'
 
 const ALL_SOURCES = PLACES.map((place) => place.sources)
 const code = 'rounded bg-muted px-1'
@@ -68,13 +69,14 @@ export default function Venues() {
       <div
         className={`sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 space-y-3 border-b-2 border-border bg-background px-4 py-3 md:-mx-6 md:px-6`}
       >
-        <input
+        <TextField
           type="search"
+          label="Buscar nome ou endereço"
+          hideLabel
+          fullWidth
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar nome ou endereço"
-          aria-label="Buscar nome ou endereço"
-          className="h-11 w-full rounded-lg border border-border bg-card px-3 text-sm"
         />
         <Segmented
           soft

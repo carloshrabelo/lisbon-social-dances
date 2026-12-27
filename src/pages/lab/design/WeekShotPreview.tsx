@@ -9,8 +9,9 @@ import { GenreFilter } from '../../../features/genres/GenreFilter'
 import { useGenreFilter } from '../../../features/genres/useGenreFilter'
 import { loadShotEvents, type Shot, shotDays, shotFileName, shotImage, shotText } from '../../../features/weekShot/makeShot'
 import { useI18n } from '../../../i18n/useI18n'
-import { agendaToday, type IsoDate, isIsoDate } from '../../../lib/dates'
+import { agendaToday, type IsoDate } from '../../../lib/dates'
 import { useTheme } from '../../../theme/useTheme'
+import { DateField } from '../../../puniui/components/ui/date/date-field'
 
 /** O que foi gerado e para qual combinação (`key`): enquanto a da tela é outra, está gerando. */
 type Preview = { key: string } & ({ kind: 'image'; url: string } | { kind: 'text'; text: string } | { kind: 'error'; message: string })
@@ -70,15 +71,14 @@ export default function WeekShotPreview() {
     <div className="mx-auto max-w-6xl space-y-4">
       <Card className="space-y-4">
         <div className="flex flex-wrap items-end gap-4">
-          <label className="space-y-1 text-sm">
-            <span className="block font-bold text-muted-foreground">Dia</span>
-            <input
-              type="date"
-              value={start}
-              onChange={(event) => isIsoDate(event.target.value) && setStart(event.target.value)}
-              className="h-11 rounded-xl border-2 border-border bg-card px-3"
-            />
-          </label>
+          <DateField
+            label="Dia"
+            value={start}
+            onChange={setStart}
+            locale="pt-BR"
+            previousMonthLabel="Mês anterior"
+            nextMonthLabel="Próximo mês"
+          />
           <Segmented
             label="O que exportar"
             value={shot}

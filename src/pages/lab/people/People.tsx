@@ -22,6 +22,7 @@ import { RoleTag } from './roles'
 import { buttonVariants } from '../../../puniui/components/ui/button'
 import { cn } from '../../../puniui/lib/utils'
 import { genreChipProps } from '../../../components/ui/genreColors'
+import { TextField } from '../../../puniui/components/ui/text-field'
 
 const BY_HANDLE = new Map(DIRECTORY)
 const ALL_SOURCES = DIRECTORY.map(([, entry]) => entry.sources)
@@ -117,13 +118,14 @@ export default function People() {
         ref={toolbar}
         className={`sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-[5] -mx-4 space-y-3 border-b-2 border-border bg-background px-4 py-3 md:-mx-6 md:px-6`}
       >
-        <input
+        <TextField
           type="search"
+          label="Buscar @, nome, estilo ou local"
+          hideLabel
+          fullWidth
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar @, nome, estilo ou local"
-          aria-label="Buscar @, nome, estilo ou local"
-          className="h-11 w-full rounded-lg border border-border bg-card px-3 text-sm"
         />
         <div className="flex items-center gap-3">
           <NetworkMenu selected={networks} onChange={setNetworks} />

@@ -1,6 +1,6 @@
-import { CheckIcon, MinusIcon } from '@phosphor-icons/react'
 import { GENRE_EMOJI, type Genre } from '../../domain/genres'
 import { track } from '../../analytics/track'
+import { Checkbox } from '../../puniui/components/ui/checkbox'
 
 type Props = {
   /** Conjunto (Latinas, Afro, BR): nome e bandeira vêm do gênero. */
@@ -15,31 +15,27 @@ type Props = {
 }
 
 /**
- * Título clicável de uma seção do filtro, com caixa de seleção: marca o grupo todo. Diferente dos
- * chips de estilo logo abaixo, que são as opções do grupo.
+ * Título clicável de uma seção do filtro: o Checkbox da PuniUI (intermediário com só parte do grupo marcada), que
+ * marca o grupo todo. Diferente dos chips de estilo logo abaixo, que são as opções do grupo.
  */
 export function GroupToggle({ genre, label, pressed, onClick, title, id }: Props) {
   const emoji = genre ? GENRE_EMOJI[genre] : undefined
-  const checked = pressed === true
   return (
-    <button
+    <Checkbox
       id={id}
-      type="button"
       {...track('filters.group', genre ?? 'other-styles')}
-      aria-pressed={pressed}
-      onClick={onClick}
+      checked={pressed === true}
+      indeterminate={pressed === 'mixed'}
+      onChange={onClick}
       title={title}
-      className="-mx-1 inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-1 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-    >
-      <span
-        aria-hidden="true"
-        className={`inline-flex size-5 items-center justify-center rounded-md border-2 ${pressed ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}
-      >
-        {checked && <CheckIcon weight="bold" className="size-3.5" />}
-        {pressed === 'mixed' && <MinusIcon weight="bold" className="size-3.5" />}
-      </span>
-      {emoji && <span aria-hidden="true">{emoji}</span>}
-      {label ?? genre}
-    </button>
+      size="small"
+      className="-mx-1 h-8 shrink-0 rounded-lg px-1 text-sm font-extrabold tracking-wide whitespace-nowrap uppercase hover:bg-muted"
+      label={
+        <>
+          {emoji && <span aria-hidden="true">{emoji} </span>}
+          {label ?? genre}
+        </>
+      }
+    />
   )
 }

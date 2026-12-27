@@ -2,7 +2,7 @@ import { Outlet } from 'react-router'
 import { CALENDAR_SOURCES, CALENDARS } from '../../../domain/calendarSources'
 import { useCalendarPreference } from '../components/useCalendarPreference'
 import { CalendarBar } from '../components/CalendarBar'
-import { ToggleGroup } from '../components/ToggleGroup'
+import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
 import { DEFAULT_REVIEW_SOURCES, type ReviewContext } from './reviewSources'
 
 /**

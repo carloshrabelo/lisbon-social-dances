@@ -35,6 +35,11 @@ import { NameField } from './NameField'
 import { VenueInput } from './VenueInput'
 import { KNOWN_VENUES } from './venueSearch'
 import { sameTag } from './styleTags'
+import { Checkbox } from '../../../puniui/components/ui/checkbox'
+import { DatePicker } from '../../../puniui/components/ui/date/date-picker'
+import { Select } from '../../../puniui/components/ui/select'
+import { TimeField } from '../../../puniui/components/ui/time-field'
+import { formatShortDate } from '../../../puniui/lib/dates'
 
 const STORAGE_KEY = 'lab.newEvent.draft'
 /** Calendário escolhido, guardado à parte do rascunho: vale para os próximos eventos (e depois de "Limpar"). */
@@ -57,7 +62,17 @@ const isSavedEdit = (value: unknown): value is SavedEdit =>
 const LINK_BUTTON =
   'inline-flex cursor-pointer items-center gap-1 rounded font-semibold text-primary-ink hover:underline disabled:cursor-default disabled:opacity-40 disabled:hover:no-underline focus-visible:outline-2 focus-visible:outline-primary'
 
-const INPUT = 'h-11 w-full rounded-lg border border-border bg-card px-3'
+/** Valores no lugar do vazio do rascunho (o Select da PuniUI não escolhe o valor vazio). */
+const CONFIRMED = 'confirmed'
+const MY_CALENDAR = 'mine'
+
+/** Textos do TimeField da PuniUI, em português. */
+const TIME_TEXTS = {
+  openLabel: 'Escolher horário',
+  nowText: 'Agora',
+  doneText: 'Pronto',
+  outOfRangeText: (min: string, max: string) => `Entre ${min} e ${max}.`,
+}
 
 /** Criar evento (/new). */
 export default function NewEvent() {
@@ -341,57 +356,52 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <Field label="Data">
-              {(id) => (
-                <input id={id} type="date" required value={draft.date} onChange={(e) => set('date', e.target.value)} className={INPUT} />
-              )}
-            </Field>
-            <Field label="Início">
-              {(id) => (
-                <input
-                  id={id}
-                  type="time"
-                  required={!draft.allDay}
-                  disabled={draft.allDay}
-                  value={draft.startTime}
-                  onChange={(e) => set('startTime', e.target.value)}
-                  className={`${INPUT} disabled:opacity-50`}
-                />
-              )}
-            </Field>
-            <Field
+            <DatePicker
+              label="Data"
+              required
+              trigger="button"
+              value={draft.date || null}
+              onChange={(value) => set('date', value)}
+              locale="pt-BR"
+              dateFormat={formatShortDate}
+              calendarButtonLabel="Escolher data"
+              invalidDateMessage="Data inválida."
+              previousMonthLabel="Mês anterior"
+              nextMonthLabel="Próximo mês"
+            />
+            <TimeField
+              label="Início"
+              required={!draft.allDay}
+              disabled={draft.allDay}
+              value={draft.startTime || null}
+              onChange={(value) => set('startTime', value ?? '')}
+              locale="pt-BR"
+              {...TIME_TEXTS}
+            />
+            <TimeField
               label="Fim"
-              hint={!draft.allDay && draft.endTime && draft.endTime <= draft.startTime ? 'Termina no dia seguinte.' : undefined}
-            >
-              {(id) => (
-                <input
-                  id={id}
-                  type="time"
-                  disabled={draft.allDay}
-                  value={draft.endTime}
-                  onChange={(e) => set('endTime', e.target.value)}
-                  className={`${INPUT} disabled:opacity-50`}
-                />
-              )}
-            </Field>
+              helperText={!draft.allDay && draft.endTime && draft.endTime <= draft.startTime ? 'Termina no dia seguinte.' : undefined}
+              disabled={draft.allDay}
+              value={draft.endTime || null}
+              onChange={(value) => set('endTime', value ?? '')}
+              locale="pt-BR"
+              {...TIME_TEXTS}
+            />
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <label className="inline-flex min-h-11 items-center gap-2 text-sm">
-              <input type="checkbox" checked={draft.allDay} onChange={(e) => set('allDay', e.target.checked)} className="size-5" />
-              Dia inteiro
-            </label>
-            <label className="inline-flex min-h-11 items-center gap-2 text-sm">
-              Situação
-              <select
-                value={draft.status}
-                onChange={(e) => set('status', e.target.value as EventDraft['status'])}
-                className="h-11 rounded-lg border border-border bg-card px-2"
-              >
-                <option value="">Confirmado</option>
-                <option value="cancelled">Cancelado</option>
-                <option value="postponed">Adiado</option>
-              </select>
-            </label>
+            <Checkbox label="Dia inteiro" checked={draft.allDay} onChange={(checked) => set('allDay', checked)} className="min-h-11" />
+            <Select
+              label="Situação"
+              value={draft.status || CONFIRMED}
+              onChange={(value) => set('status', value === CONFIRMED ? '' : value)}
+              size="small"
+              className="w-auto min-w-40"
+              options={[
+                { value: CONFIRMED, label: 'Confirmado' },
+                { value: 'cancelled', label: 'Cancelado' },
+                { value: 'postponed', label: 'Adiado' },
+              ]}
+            />
           </div>
 
           <Field
@@ -407,31 +417,24 @@ export function EventForm({ edit }: { edit?: DanceEvent }) {
             {(id) => <VenueInput id={id} value={draft.location} onChange={(value) => set('location', value)} />}
           </Field>
 
-          <Field
+          <Select
             label="Calendário"
-            hint={
+            helperText={
               edit
                 ? 'O calendário onde o evento está: para mudar, use "Mudar para…" no Google Agenda.'
                 : 'Pré-seleciona o calendário no Google Agenda (só para quem pode editá-lo).'
             }
-          >
-            {(id) => (
-              <select
-                id={id}
-                disabled={!!edit}
-                value={draft.calendar}
-                onChange={(e) => set('calendar', e.target.value as EventDraft['calendar'])}
-                className={INPUT}
-              >
-                <option value="">O meu (padrão)</option>
-                {CALENDAR_SOURCES.map((source) => (
-                  <option key={source} value={source}>
-                    {CALENDARS[source].label} ({CALENDARS[source].calendarId})
-                  </option>
-                ))}
-              </select>
-            )}
-          </Field>
+            disabled={!!edit}
+            value={draft.calendar || MY_CALENDAR}
+            onChange={(value) => set('calendar', value === MY_CALENDAR ? '' : value)}
+            options={[
+              { value: MY_CALENDAR, label: 'O meu (padrão)' },
+              ...CALENDAR_SOURCES.map((source) => ({
+                value: source,
+                label: `${CALENDARS[source].label} (${CALENDARS[source].calendarId})`,
+              })),
+            ]}
+          />
 
           {/* Limpar à esquerda; à direita, Copiar tudo e a ação principal (Criar no Google Agenda) por último. Sem
               espaço numa linha, o que quebra fica à direita (justify-end). Presa embaixo enquanto o formulário rola:

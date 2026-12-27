@@ -1,4 +1,8 @@
 import type { FieldIssue } from './review'
+import { Select } from '../../puniui/components/ui/select'
+
+/** Opção "Não corrigir" (o Select da PuniUI não tem valor vazio escolhível). */
+const NO_FIX = '__nao-corrigir__'
 
 /** Um erro: o trecho em volta, a palavra errada e a correção escolhida (ou "não corrigir"). */
 export function IssueRow({
@@ -36,20 +40,20 @@ export function IssueRow({
       </span>
       <span aria-hidden="true">→</span>
       {issue.suggestions.length > 1 || issue.kind === 'spelling' ? (
-        <select
-          value={value ?? ''}
-          onChange={(e) => onChange(e.target.value || null)}
-          aria-label={`Correção de ${issue.word}`}
-          className="h-9 rounded-lg border border-border bg-card px-2 font-medium"
-        >
-          {issue.suggestions.map((suggestion) => (
-            <option key={suggestion} value={suggestion}>
-              {prefix}
-              {suggestion}
-            </option>
-          ))}
-          <option value="">Não corrigir</option>
-        </select>
+        <Select
+          label={`Correção de ${issue.word}`}
+          hideLabel
+          size="small"
+          value={value ?? NO_FIX}
+          onChange={(next) => onChange(next === NO_FIX ? null : next)}
+          options={[
+            ...issue.suggestions.map((suggestion) => ({ value: suggestion, label: `${prefix}${suggestion}` })),
+            { value: NO_FIX, label: 'Não corrigir' },
+          ]}
+          searchLabel="Buscar"
+          noOptionsText="Nenhuma sugestão"
+          className="w-auto min-w-40"
+        />
       ) : (
         <span className="font-medium">
           {prefix}

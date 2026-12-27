@@ -10,7 +10,7 @@ import { useReviewSources } from './reviewSources'
 import { lisbonDate } from '../../../lib/dates'
 import { htmlToText } from '../../../lib/text'
 import { EventDetailsAside, InfoLine } from '../components/EventDetailsAside'
-import { ToggleGroup } from '../components/ToggleGroup'
+import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
 
 type Kind = 'missing' | 'description' | 'unknown'
 type Row = { event: DanceEvent; kind: Kind; summary: string; hint?: string }

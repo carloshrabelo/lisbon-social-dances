@@ -23,7 +23,7 @@ import { Loading, ReviewCardSkeleton, SpellingProgress, TableSkeleton } from '..
 import { agendaToday, type IsoDate } from '../../../lib/dates'
 import { InfoLine } from '../components/EventDetailsAside'
 import { DrawerSection } from '../components/SideDrawer'
-import { ToggleGroup } from '../components/ToggleGroup'
+import { ToggleGroup } from '../../../puniui/components/ui/toggle-group'
 import { useI18n } from '../../../i18n/useI18n'
 import { FEATURE_FLAG_SURFACE } from '../../../lib/featureFlags'
 import { cn } from '../../../puniui/lib/utils'
@@ -369,7 +369,7 @@ export default function UiKit() {
               allLabel="Todos"
             />
           </Story>
-          <Story name="Com Todos, alternate e animated · Revisão › Aulas" code={'<ToggleGroup allLabel="Todos" alternate animated … />'}>
+          <Story name="Com Todos e animated · Revisão › Aulas" code={'<ToggleGroup allLabel="Todos" animated … />'}>
             <ToggleGroup
               label="Mostrar"
               hideLabel
@@ -381,7 +381,6 @@ export default function UiKit() {
               selected={classKinds}
               onChange={setClassKinds}
               allLabel="Todos"
-              alternate
               animated
             />
           </Story>

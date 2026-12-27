@@ -3,6 +3,7 @@ import { QueryErrorResetBoundary, useSuspenseInfiniteQuery } from '@tanstack/rea
 import { Fragment, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ErrorBoundary } from '../../components/ErrorBoundary'
 import { Button } from '../../puniui/components/ui/button'
+import { Empty } from '../../puniui/components/ui/empty'
 import { Skeleton } from '../../puniui/components/ui/skeleton'
 import { addDays, agendaToday, type IsoDate } from '../../lib/dates'
 import type { Locale } from '../../i18n/locale'
@@ -168,10 +169,15 @@ function EventFeedContent({
   return (
     <div className="space-y-6" aria-busy={isFetchingNextPage}>
       {days.length === 0 && !hasNextPage && (
-        <div className="flex flex-col items-center gap-3 py-12 text-center">
-          <CalendarXIcon className="size-16 text-primary-ink/70" aria-hidden="true" />
-          <p className="max-w-sm font-bold">{genres.length > 0 ? t.feed.emptyForGenres(genreNames) : t.feed.emptyFromDate}</p>
-        </div>
+        <Empty
+          className="py-12"
+          image={<CalendarXIcon className="size-16 text-primary-ink/70" aria-hidden="true" />}
+          description={
+            <p className="max-w-sm font-bold text-foreground">
+              {genres.length > 0 ? t.feed.emptyForGenres(genreNames) : t.feed.emptyFromDate}
+            </p>
+          }
+        />
       )}
 
       {/* Uma grade só: o cabeçalho do dia ocupa a linha inteira e os cards seguem em 2 colunas

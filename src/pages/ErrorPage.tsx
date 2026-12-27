@@ -1,8 +1,9 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router'
-import { WarningCircleIcon } from '@phosphor-icons/react'
-import { Button } from '../puniui/components/ui/button'
 import { useI18n } from '../i18n/useI18n'
+import { Button } from '../puniui/components/ui/button'
+import { Result } from '../puniui/components/ui/result'
 
+/** Erro de rota (fora do layout): o Result da PuniUI com o código (404 ou 500) e o botão de recarregar. */
 export default function ErrorPage() {
   const { t } = useI18n()
   const error = useRouteError()
@@ -11,13 +12,17 @@ export default function ErrorPage() {
     : error instanceof Error
       ? error.message
       : t.errors.unknown
+  const status = isRouteErrorResponse(error) && error.status === 404 ? '404' : '500'
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
-      <WarningCircleIcon className="size-16 text-primary-ink" aria-hidden="true" />
-      <h1 className="text-2xl font-bold">{t.errors.title}</h1>
-      <p className="text-muted-foreground">{message}</p>
-      <Button onClick={() => window.location.reload()}>{t.errors.reload}</Button>
-    </div>
+    <main className="flex min-h-dvh flex-col items-center justify-center p-6">
+      <Result
+        status={status}
+        titleAs="h1"
+        title={t.errors.title}
+        subtitle={message}
+        extra={<Button onClick={() => window.location.reload()}>{t.errors.reload}</Button>}
+      />
+    </main>
   )
 }

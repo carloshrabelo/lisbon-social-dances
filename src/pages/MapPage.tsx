@@ -3,6 +3,7 @@ import { Navigate, useLoaderData, useLocation, useNavigate, useSearchParams } fr
 import { BottomSheet } from '../puniui/components/ui/bottom-sheet'
 import { Button } from '../puniui/components/ui/button'
 import { Card } from '../puniui/components/ui/card'
+import { Empty } from '../puniui/components/ui/empty'
 import { type IsoDate, isIsoDate } from '../lib/dates'
 import type { EventsLoaderData } from '../api/eventsLoader'
 import { toSearchString } from '../domain/genreFilter'
@@ -232,7 +233,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
                 </Card>
               ) : (
                 <Card role="status" className="text-center text-sm text-muted-foreground">
-                  {isPending ? t.map.loading : t.map.none}
+                  {isPending ? t.map.loading : <Empty image="simple" size="small" description={t.map.none} className="py-0" />}
                 </Card>
               )}
             </li>

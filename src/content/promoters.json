@@ -5378,6 +5378,22 @@
     ],
     "eventCount": 2
   },
+  "name:alexandru agapie": {
+    "name": "Alexandru Agapie",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolónia 59"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2027-02-08",
+    "sources": [
+      "tangolx"
+    ],
+    "eventCount": 1
+  },
   "name:alexia": {
     "name": "Alexia",
     "role": "dj",
@@ -5756,6 +5772,22 @@
     ],
     "eventCount": 3
   },
+  "name:bill raimnond": {
+    "name": "Bill Raimnond",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Rua de Santa Apolónia 59"
+    ],
+    "genres": [
+      "Tango"
+    ],
+    "lastSeen": "2027-02-15",
+    "sources": [
+      "tangolx"
+    ],
+    "eventCount": 1
+  },
   "name:boieiro": {
     "name": "Boieiro",
     "role": "dj",
@@ -5801,7 +5833,8 @@
       "Foyer do Teatro das Avenidas",
       "Mafondana Café - Centro Comercial Gemini(Estação Entrecampos) - Lisboa",
       "Panteão Nacional - Campo De Santa Clara 1100Lisboa",
-      "Av. da Liberdade 157"
+      "Av. da Liberdade 157",
+      "Lisboa em Tango - Espaço Argentino de Tango"
     ],
     "genres": [
       "Tango"
@@ -5810,7 +5843,7 @@
     "sources": [
       "tangolx"
     ],
-    "eventCount": 13
+    "eventCount": 14
   },
   "name:cabelinho": {
     "name": "CABELINHO",
@@ -6205,16 +6238,17 @@
       "Miradouro da Graça",
       "Panteão Nacional - Campo De Santa Clara 1100 Lisboa",
       "Salão Nobre da Junta de freguesia do Lumiar",
-      "Salão Nobre do Hospital Júlio de Matos"
+      "Salão Nobre do Hospital Júlio de Matos",
+      "Rua de Santa Apolónia 59"
     ],
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2026-11-18",
+    "lastSeen": "2027-01-25",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 13
+    "eventCount": 14
   },
   "name:danilo": {
     "name": "DANILO",

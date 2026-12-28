@@ -1,7 +1,7 @@
 // Depois do prerender: põe no HTML de cada página o retrato do app já montado (o DOM do #root), para o primeiro
 // paint já ser o app, e não uma lista de texto que pisca quando o React monta (src/main.tsx só troca o retrato
 // pelo app quando a página está pronta).
-//   - agenda e páginas de estilo, comunidade, sobre e escolas: o retrato de cada uma, nas duas línguas;
+//   - agenda e páginas de estilo, comunidade, sobre, escolas, guia e locais: o retrato de cada uma, nas duas línguas;
 //   - páginas de evento: o retrato da agenda da língua (o app abre os detalhes por cima ao montar);
 //   - mapa: fica sem retrato (o Leaflet não sai num HTML estático).
 // O bloco do prerender (lista de eventos com links e os links dos estilos) continua no HTML, só para leitores
@@ -19,11 +19,12 @@ const SCREENS = 2
 const LANGS = { pt: { prefix: '', locale: 'pt-BR' }, en: { prefix: 'en/', locale: 'en-US' } } as const
 type Lang = keyof typeof LANGS
 // Páginas com retrato próprio, além da agenda e dos estilos (as pastas com index.html na raiz do dist).
-const STATIC_PAGES = ['community/', 'about/', 'schools/']
+const STATIC_PAGES = ['community/', 'about/', 'schools/', 'guide/']
 // Fora da raiz: páginas de outras línguas, de evento, do mapa, redirecionamentos antigos e assets.
 const NOT_LISTING = new Set([
   'en',
   'event',
+  'venue',
   'map',
   'assets',
   'evento',
@@ -48,6 +49,9 @@ const listingPaths = [
     .filter((dir) => !NOT_LISTING.has(dir) && isPage(dir))
     .map((dir) => `${dir}/`),
 ]
+
+// Páginas de local (venue/<slug>/).
+const venuePaths = readdirSync(join(outDir, 'venue')).map((slug) => `venue/${slug}/`)
 
 let chromium: typeof import('@playwright/test').chromium
 try {
@@ -142,7 +146,7 @@ try {
   let count = 0
   for (const lang of Object.keys(LANGS) as Lang[]) {
     const { prefix } = LANGS[lang]
-    for (const path of [...listingPaths, ...STATIC_PAGES]) {
+    for (const path of [...listingPaths, ...STATIC_PAGES, ...venuePaths]) {
       const file = join(outDir, prefix, path, 'index.html')
       const snapshot = await capture(`${prefix}${path}`, lang).catch((error: unknown) => {
         console.warn(`snapshot: /${prefix}${path} sem retrato (${error instanceof Error ? error.message.split('\n')[0] : String(error)}).`)

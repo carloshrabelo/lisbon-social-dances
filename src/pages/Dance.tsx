@@ -99,7 +99,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
           ficar com menos de 16rem. A partir de `xl`, a lista ocupa o resto e o mapa tem largura fixa. */}
       <div className="min-w-0 flex-1 space-y-4 md:max-w-104 md:shrink md:grow-0 md:basis-104 xl:max-w-none xl:grow xl:basis-0">
         {/* Página de estilo (/bachata/): o <h1> e a introdução, acima da barra fixa. */}
-        <GenreIntro />
+        <GenreIntro startDate={startDate} today={today} />
         {/* Fixo logo abaixo do header enquanto a lista rola. flex + gap (e não space-y): o popover de
             filtros, absoluto, não muda o espaçamento dos outros ao abrir. */}
         <div

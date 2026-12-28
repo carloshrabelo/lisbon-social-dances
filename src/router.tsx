@@ -1,6 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import type { RouteHandle } from './app'
 import { eventsLoader } from './api/eventsLoader'
+import { upcomingLoader } from './api/upcomingEvents'
 import AppLayout from './layouts/AppLayout'
 import ErrorPage from './pages/ErrorPage'
 import { LegacyRedirect } from './components/LegacyRedirect'
@@ -49,6 +50,20 @@ function pageRoutes(lang: 'pt' | 'en'): RouteObject[] {
       path: 'community',
       handle: { title: (t) => t.nav.community } satisfies RouteHandle,
       lazy: { Component: async () => (await import('./pages/Community')).default },
+    },
+    {
+      // Guia: onde dançar em cada dia da semana, primeira vez, estilos e locais.
+      path: 'guide',
+      loader: upcomingLoader,
+      handle: { title: (t) => t.guide.nav, ownHeading: true } satisfies RouteHandle,
+      lazy: { Component: async () => (await import('./pages/Guide')).default },
+    },
+    {
+      // Local com eventos recorrentes (ver src/domain/venuePages.ts).
+      path: 'venue/:slug',
+      loader: upcomingLoader,
+      handle: { title: (t) => t.venuePages.nav, ownHeading: true } satisfies RouteHandle,
+      lazy: { Component: async () => (await import('./pages/VenuePage')).default },
     },
     {
       path: 'about',

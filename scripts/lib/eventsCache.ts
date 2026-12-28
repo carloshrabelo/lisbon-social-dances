@@ -13,6 +13,10 @@ export const CACHE_PATH = join(root, '.cache', 'events.json')
 const DAYS_BEFORE = 1
 const DAYS_AFTER = 90
 
+/** Eventos já passados (de 30 dias atrás ao começo do cache), só para as páginas estáticas deles; não é publicado. */
+const PAST_PATH = join(root, '.cache', 'past-events.json')
+const PAST_DAYS = 30
+
 /** Cache mais velho que isso é gerado de novo antes de ser usado. */
 const MAX_AGE_HOURS = 6
 
@@ -31,10 +35,10 @@ type CalendarModule = {
 }
 type SourcesModule = { CALENDAR_SOURCES: readonly string[] }
 
-export function readCache(): EventsCache | undefined {
-  if (!existsSync(CACHE_PATH)) return undefined
+export function readCache(path = CACHE_PATH): EventsCache | undefined {
+  if (!existsSync(path)) return undefined
   try {
-    const data: unknown = JSON.parse(readFileSync(CACHE_PATH, 'utf8'))
+    const data: unknown = JSON.parse(readFileSync(path, 'utf8'))
     const cache = data as EventsCache
     return typeof cache.generatedAt === 'string' && Array.isArray(cache.items) ? cache : undefined
   } catch {
@@ -42,9 +46,9 @@ export function readCache(): EventsCache | undefined {
   }
 }
 
-function writeCache(cache: EventsCache) {
-  mkdirSync(dirname(CACHE_PATH), { recursive: true })
-  writeFileSync(CACHE_PATH, `${JSON.stringify(cache)}\n`)
+function writeCache(cache: EventsCache, path = CACHE_PATH) {
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, `${JSON.stringify(cache)}\n`)
 }
 
 /**
@@ -66,6 +70,14 @@ export async function generateCache(app: App): Promise<{ cache: EventsCache; ori
     const perSource = await Promise.all(CALENDAR_SOURCES.map((source) => fetchCalendarItems(source, params)))
     const cache = { generatedAt: new Date().toISOString(), from, to, items: perSource.flat().map(cacheItem) }
     writeCache(cache)
+    try {
+      const pastFrom = addDays(today, -PAST_DAYS)
+      const window = { timeMin: lisbonMidnight(pastFrom), timeMax: lisbonMidnight(from) }
+      const past = await Promise.all(CALENDAR_SOURCES.map((source) => fetchCalendarItems(source, window)))
+      writeCache({ generatedAt: cache.generatedAt, from: pastFrom, to: from, items: past.flat().map(cacheItem) }, PAST_PATH)
+    } catch (error) {
+      console.warn(`events:cache: eventos passados indisponíveis (${error instanceof Error ? error.message : String(error)}).`)
+    }
     return { cache, origin: 'api' }
   } catch (error) {
     console.warn(`events:cache: Google Calendar API falhou (${error instanceof Error ? error.message : String(error)}).`)
@@ -99,6 +111,13 @@ export async function loadCachedEvents(app: App, from: IsoDate, to: IsoDate): Pr
     if (generated.origin !== 'api') console.warn(`Usando o cache de ${cache.generatedAt} (${generated.origin}).`)
   }
   return eventsFromCache(cache, from, to)
+}
+
+/** Eventos já passados guardados por generateCache; vazio se não houver (a API falhou ou cache antigo). */
+export async function loadPastEvents(app: App): Promise<ScriptEvent[]> {
+  const { eventsFromCache } = await app.load<CacheModule>('/src/api/eventsCache.ts')
+  const past = readCache(PAST_PATH)
+  return past ? eventsFromCache(past, past.from, past.to) : []
 }
 
 /**

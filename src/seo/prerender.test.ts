@@ -2,7 +2,17 @@ import { describe, expect, it } from 'vitest'
 import type { DanceEvent } from '../domain/event'
 import { slugFromPath } from '../features/events/useSelectedEvent'
 import { genrePageBySlug } from '../domain/genrePages'
-import { renderEventPage, renderGenrePage, renderHomePage, renderRedirectPage, renderSitemap, renderStaticPage } from './prerender'
+import { venuePageBySlug } from '../domain/venuePages'
+import {
+  renderEventPage,
+  renderGenrePage,
+  renderGuidePage,
+  renderHomePage,
+  renderRedirectPage,
+  renderSitemap,
+  renderStaticPage,
+  renderVenuePage,
+} from './prerender'
 
 const site = 'https://example.com/ai/'
 const template = `<html lang="pt-BR"><head>
@@ -10,8 +20,8 @@ const template = `<html lang="pt-BR"><head>
 <meta name="description" content="padrão" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="${site}" />
-<link rel="alternate" hreflang="pt-BR" href="${site}" />
-<link rel="alternate" hreflang="en-US" href="${site}" />
+<link rel="alternate" hreflang="pt" href="${site}" />
+<link rel="alternate" hreflang="en" href="${site}" />
 <link rel="alternate" hreflang="x-default" href="${site}" />
 <meta property="og:url" content="${site}" />
 <meta property="og:locale" content="pt_BR" />
@@ -67,8 +77,8 @@ describe('renderEventPage', () => {
   })
 
   it('hreflang das duas versões, x-default em português', () => {
-    expect(html).toContain(`<link rel="alternate" hreflang="pt-BR" href="${url}" />`)
-    expect(html).toContain(`<link rel="alternate" hreflang="en-US" href="${site}en/event/${event.slug}/" />`)
+    expect(html).toContain(`<link rel="alternate" hreflang="pt" href="${url}" />`)
+    expect(html).toContain(`<link rel="alternate" hreflang="en" href="${site}en/event/${event.slug}/" />`)
     expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${url}" />`)
   })
 
@@ -107,9 +117,31 @@ describe('renderGenrePage / renderStaticPage', () => {
     const html = renderGenrePage(template, genrePageBySlug('zouk')!, [], site, 'en')
     expect(html).toContain('<html lang="en-US">')
     expect(html).toContain('<h1 data-seo-shown class="text-2xl font-semibold">Zouk in Lisbon</h1>')
-    expect(html).toContain(`<link rel="alternate" hreflang="pt-BR" href="${site}zouk/" />`)
+    expect(html).toContain(`<link rel="alternate" hreflang="pt" href="${site}zouk/" />`)
     expect(html).toContain(`<a href="${site}en/bachata/">Bachata in Lisbon</a>`)
     expect(html).toContain('No events of this style in the coming days.')
+  })
+
+  it('resumo do estilo com dados da agenda, e links para as páginas de local', () => {
+    const atGiro = { ...event, venue: { location: 'R. dos Fanqueiros 286, 1100-213 Lisboa, Portugal', name: 'x', address: '' } }
+    const html = renderGenrePage(template, samba, [atGiro], site, 'pt', [atGiro])
+    expect(html).toContain('Nas próximas duas semanas: 1 evento na região de Lisboa. Dias com mais eventos: terça-feira.')
+    expect(html).toContain(`Onde: <a href="${site}venue/giro-dancas/">Giro Danças</a>.`)
+    expect(renderGenrePage(template, samba, [], site, 'pt')).not.toContain('Nas próximas duas semanas')
+  })
+
+  it('página de local: só os eventos dele, Place e hreflang; guia por dia da semana', () => {
+    const giro = venuePageBySlug('giro-dancas')!
+    const atGiro = { ...event, title: 'Roda', venue: { location: 'Giro Danças, Lisboa', name: 'x', address: '' } }
+    const html = renderVenuePage(template, giro, [atGiro, salsa], site, 'en')
+    expect(html).toContain(`<link rel="canonical" href="${site}en/venue/giro-dancas/" />`)
+    expect(html).toContain(`<link rel="alternate" hreflang="pt" href="${site}venue/giro-dancas/" />`)
+    expect(html).toContain('"@type":"Place"')
+    expect(html).toContain('>Roda</a>')
+    expect(html).not.toContain('Noite de salsa')
+    const guide = renderGuidePage(template, [atGiro], site, 'pt')
+    expect(guide).toContain('<h3>terça-feira</h3>')
+    expect(guide).toContain(`<a href="${site}samba/">Samba</a>`)
   })
 
   it('página fixa com o head da página; Escolas com noindex', () => {
@@ -136,7 +168,7 @@ describe('renderHomePage / renderSitemap', () => {
     expect(xml).toContain(`<loc>${site}event/${event.slug}/</loc>`)
     expect(xml).toContain(`<loc>${site}en/event/${event.slug}/</loc>`)
     expect(xml).toContain(
-      `<xhtml:link rel="alternate" hreflang="pt-BR" href="${site}zouk/"/><xhtml:link rel="alternate" hreflang="en-US" href="${site}en/zouk/"/><xhtml:link rel="alternate" hreflang="x-default" href="${site}zouk/"/>`,
+      `<xhtml:link rel="alternate" hreflang="pt" href="${site}zouk/"/><xhtml:link rel="alternate" hreflang="en" href="${site}en/zouk/"/><xhtml:link rel="alternate" hreflang="x-default" href="${site}zouk/"/>`,
     )
   })
 

@@ -49,6 +49,14 @@ for (const { name, scheme, query } of VARIANTS) {
       await expectNoViolations(page)
     })
 
+    test('guia e página de local', async ({ page }) => {
+      for (const path of ['/guide/', '/en/venue/mirage-lounge/']) {
+        await page.goto(`${path}${query}`)
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+        await expectNoViolations(page)
+      }
+    })
+
     test('filtros abertos', async ({ page }) => {
       await openAgenda(page, `/${query}`)
       await tracked(page, 'filters.open').filter({ visible: true }).click()

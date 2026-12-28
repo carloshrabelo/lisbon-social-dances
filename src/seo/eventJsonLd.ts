@@ -5,8 +5,7 @@ import { extractPromoters } from '../domain/promoters'
 import { normalizePrice } from '../domain/price/translatePrice'
 import { priceParts } from '../domain/price/priceParts'
 import { APP_FULL_NAME } from '../app'
-import type { PageLang } from '../i18n/localePath'
-import { HREFLANG } from './urls'
+import { LOCALE_OF, type PageLang } from '../i18n/localePath'
 
 // Dados estruturados (Schema.org, JSON-LD) das páginas: o site e quem o mantém (agenda), a trilha de navegação
 // (páginas de estilo e de evento), a lista dos próximos eventos e cada evento (DanceEvent). Tudo vem dos dados
@@ -28,7 +27,7 @@ export function jsonLdGraph(nodes: readonly JsonLd[]): JsonLd {
 
 /** O site (WebSite), no idioma da página: `url` é a agenda nesse idioma. */
 export function websiteJsonLd(url: string, lang: PageLang): JsonLd {
-  return { '@context': 'https://schema.org', '@type': 'WebSite', name: APP_FULL_NAME, url, inLanguage: HREFLANG[lang] }
+  return { '@context': 'https://schema.org', '@type': 'WebSite', name: APP_FULL_NAME, url, inLanguage: LOCALE_OF[lang] }
 }
 
 /**
@@ -53,6 +52,12 @@ export function breadcrumbJsonLd(items: readonly { name: string; url: string }[]
     itemListElement: items.map(({ name, url }, index) => ({ '@type': 'ListItem', position: index + 1, name, item: url })),
   }
 }
+
+/**
+ * O evento entra nos dados estruturados? Só com local: o Google exige `location` e recusa o evento sem ele. Esses eventos
+ * ficam fora dos dados estruturados (a página continua igual), em vez de um local inventado.
+ */
+export const hasJsonLd = (event: DanceEvent) => event.venue !== undefined
 
 /** Schema.org DanceEvent (https://schema.org/DanceEvent) de um evento, com os campos que o Google lê. */
 export function eventJsonLd(event: DanceEvent, url: string, siteUrl: string): JsonLd {
@@ -81,12 +86,12 @@ export function eventJsonLd(event: DanceEvent, url: string, siteUrl: string): Js
   }
 }
 
-/** Lista de eventos (agenda e páginas de estilo). */
+/** Lista de eventos (agenda, páginas de estilo e de local), só os que têm local (ver hasJsonLd). */
 export function eventListJsonLd(events: readonly DanceEvent[], urlFor: (event: DanceEvent) => string, siteUrl: string): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: events.map((event, index) => ({
+    itemListElement: events.filter(hasJsonLd).map((event, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: eventJsonLd(event, urlFor(event), siteUrl),
@@ -98,7 +103,7 @@ export function eventListJsonLd(events: readonly DanceEvent[], urlFor: (event: D
  * Local (Place) com o endereço do calendário em partes (PostalAddress): "R. X 13, 1100-621 Lisboa, Portugal"
  * → rua, código postal, localidade e país. Só o que está no texto; local sem endereço fica com o nome.
  */
-function placeOf(venue: Venue): JsonLd {
+export function placeOf(venue: Pick<Venue, 'name' | 'address' | 'lat' | 'lng'>): JsonLd {
   const parts = venue.address
     .split(',')
     .map((part) => part.trim())

@@ -106,6 +106,11 @@ describe('eventJsonLd', () => {
     expect(ld.offers).not.toHaveProperty('availability')
   })
 
+  it('evento sem local fica fora da lista (o Google exige location)', () => {
+    const list = eventListJsonLd([{ ...event, venue: undefined }, event], (e) => `u/${e.id}`, site)
+    expect(list.itemListElement).toMatchObject([{ position: 1, item: { url: 'u/a' } }])
+  })
+
   it('lista com posições', () => {
     const list = eventListJsonLd([event, { ...event, id: 'b' }], (e) => `u/${e.id}`, site)
     expect(list).toMatchObject({ '@type': 'ItemList', itemListElement: [{ position: 1 }, { position: 2 }] })

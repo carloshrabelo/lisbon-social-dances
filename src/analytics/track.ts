@@ -88,6 +88,11 @@ export type TrackId =
   | 'pwa.install-dismiss'
   | 'pwa.offline-close'
   | 'about.link' // value: URL
+  // Páginas de conteúdo (estilo, local e guia)
+  | 'content.venue' // value: slug do local
+  | 'content.style' // value: slug do estilo
+  | 'content.guide'
+  | 'content.map' // value: slug do local (abre no Google Maps)
   // Erros
   | 'not-found.link' // value: rota
   | 'errors.reload'

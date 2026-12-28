@@ -13,7 +13,7 @@ evidência entre parênteses.
 
 1. **Barra de status do iPhone** (seção 8): com o header branco, o relógio e a bateria podem sumir no app instalado.
    Conferir num aparelho; a correção é de uma linha.
-2. **JSON-LD dos eventos** (seção 10): 9 eventos sem local, que o Google exige; `image` e `organizer` ausentes.
+2. **Search Console** (seção 1): enviar o sitemap e acompanhar a indexação das páginas novas (guia e locais).
 3. **Domínio próprio** (seção 1): no ar desde 24/11; falta o e-mail, o `.pt` e o Search Console.
 4. **Formulário "Sugerir evento"** (seção 2): só precisa do e-mail do domínio (seção 1) ou de um e-mail pessoal até lá.
 5. **Performance**: preconnect, logo WebP, rótulos, eventos no HTML e SWR aplicados. O LCP no celular varia entre
@@ -66,7 +66,8 @@ antigo, `carloshrabelo.dev/ai/`, era de teste e não tinha usuários: ficou sem 
   `carloshrabelo.dev/lisbon-social-dances/` redirecionam para `https://lisbondance.com/`.
 - [x] `robots.txt` e `sitemap.xml` na raiz respondem 200.
 - [ ] Google Search Console: propriedade de domínio `lisbondance.com` (registro TXT no DNS), enviar `sitemap.xml`
-  (458 URLs com hreflang, gerado a cada deploy) e pedir a indexação de `/bachata/`, `/zouk/` e `/en/`.
+  (cerca de 480 URLs com hreflang, gerado a cada deploy) e pedir a indexação de `/bachata/`, `/zouk/`, `/guide/`,
+  `/venue/giro-dancas/` e `/en/`. Depois, olhar Indexação > Páginas e Core Web Vitals (celular).
 - [ ] Rich Results Test (https://search.google.com/test/rich-results) numa página de evento e numa de estilo.
 - [ ] Acompanhar no Search Console as buscas "bachata lisboa" e "zouk in lisbon".
 - [ ] Previews de link (WhatsApp, Facebook Sharing Debugger) com o domínio novo.
@@ -237,6 +238,10 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
 - [ ] Testar o preview de links (agenda e evento) no WhatsApp, Instagram/Facebook ([Sharing Debugger](https://developers.facebook.com/tools/debug/)) e LinkedIn.
 - [x] Link antigo `…/?event=<id>` vai para `/event/<slug>/` (mantendo a query); id inexistente só limpa o parâmetro (teste em `e2e/seo.spec.ts`).
 
+- [x] Páginas de local (`/venue/<slug>/`, lista em `src/domain/venuePages.ts`), guia (`/guide/`), resumo da agenda nas
+  páginas de estilo, `hreflang` por língua (`pt`, `en`) e eventos passados no ar por 30 dias (28/12).
+- [ ] Pedir links de volta: pasdedeux.pt, tangolx.com, danças europeias, escolas e promotores (link "ver a agenda" na bio).
+
 ### 8. Testes em aparelhos reais
 
 - [ ] **Barra de status do iPhone (PWA instalado)**: `apple-mobile-web-app-status-bar-style` é `black-translucent` (texto branco) e o header do tema claro agora é branco. Se o relógio e a bateria sumirem, trocar para `default` em `index.html` ou escurecer o header no tema claro.
@@ -287,9 +292,8 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
 
 #### Pendente
 
-- [ ] **JSON-LD dos eventos**: `image`, `organizer`, `performer`, `endDate` e `offers` entraram em 27/12. Falta
-  `location` nos eventos sem local no calendário (126 de 990 blocos nos dados de 27/12), que o Google exige: não gerar
-  o `Event` desses eventos, ou usar a cidade como `Place`. `availability: InStock` é suposto para eventos com preço
+- [x] **JSON-LD dos eventos**: `image`, `organizer`, `performer`, `endDate` e `offers` entraram em 27/12; desde 28/12,
+  evento sem local no calendário fica sem `Event` (o Google exige `location`). `availability: InStock` é suposto para eventos com preço
   e não cancelados (o calendário não diz se ainda há ingresso).
   Lista dos eventos sem local (e dos locais sem coordenadas) em `/lab/no-venue`.
 - [ ] Formulário "Sugerir evento" no Playwright quando existir (seção 2).

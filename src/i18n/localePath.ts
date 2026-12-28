@@ -2,7 +2,7 @@ import { genrePageAt } from '../domain/genrePages'
 import type { Locale } from './locale'
 
 // Idioma na URL. As páginas em inglês ficam sob /en/ (/en/, /en/bachata/, /en/event/<slug>/, /en/map…);
-// as outras são as em português. Nas páginas /en/* e nas de estilo em português (/bachata/), o idioma da
+// as outras são as em português. Nas páginas /en/* e nas de estilo, local e guia em português (/bachata/), o idioma da
 // URL vale mais que o detectado; nas outras sem prefixo (/, /map, /event/<slug>/…), o app segue o idioma
 // do navegador (ou o escolhido), mas o canonical e o hreflang continuam dizendo português.
 
@@ -29,12 +29,12 @@ export function localizedPath(pathname: string, lang: PageLang): string {
 
 /**
  * Idioma imposto pela URL, ou null quando vale o do navegador: inglês em /en/*, português nas páginas de
- * estilo sem prefixo (/bachata/).
+ * estilo (/bachata/), de local (/venue/…/) e no guia sem prefixo.
  */
 export function urlLocaleOf(pathname: string): Locale | null {
   const { lang, path } = splitLocalePath(pathname)
   if (lang === 'en') return 'en-US'
-  return genrePageAt(path) ? 'pt-BR' : null
+  return genrePageAt(path) || /^\/(?:guide|venue\/[^/]+)\/?$/.test(path) ? 'pt-BR' : null
 }
 
 /** Caminho do app a partir do `location.pathname` do navegador (tira o basename do deploy). */

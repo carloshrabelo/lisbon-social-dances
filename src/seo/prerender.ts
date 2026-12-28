@@ -8,15 +8,28 @@
 import { type IsoDate, lisbonDate } from '../lib/dates'
 import type { DanceEvent } from '../domain/event'
 import { matchesGenres } from '../domain/genreFilter'
-import { GENRE_PAGES, type GenrePage, type GenrePageSlug } from '../domain/genrePages'
+import { GENRE_PAGES, type GenrePage, genrePageFor, type GenrePageSlug } from '../domain/genrePages'
 import { visibleGenres } from '../domain/genres'
+import { listingFacts, type VenueRef, weekdayFacts } from '../domain/listingFacts'
+import { VENUE_PAGES, type VenuePage, venuePageFor } from '../domain/venuePages'
 import { formatDayHeading, formatTimeRange } from '../features/events/format'
 import { LOCALE_OF, type PageLang } from '../i18n/localePath'
 import { MESSAGES } from '../i18n/messages'
 import { translatePrice } from '../domain/price/translatePrice'
 import { APP_FULL_NAME } from '../app'
-import { eventHead, eventPageUrl, eventSummary, genreHead, genrePageTexts, homeHead, type PageHead } from './pageHeads'
-import { alternatesOf, genreSitePath, HREFLANG, OG_LOCALE, pageUrl, type SitePath } from './urls'
+import { factsText, weekdayName } from './listingText'
+import {
+  eventHead,
+  eventPageUrl,
+  eventSummary,
+  genreHead,
+  genrePageTexts,
+  guideHead,
+  homeHead,
+  type PageHead,
+  venueHead,
+} from './pageHeads'
+import { alternatesOf, genreSitePath, GUIDE_SITE_PATH, HREFLANG, OG_LOCALE, pageUrl, type SitePath, venueSitePath } from './urls'
 
 /** Idiomas de todas as páginas. */
 export const PAGE_LANGS: readonly PageLang[] = ['pt', 'en']
@@ -34,6 +47,12 @@ export const legacyEventPagePath = (event: DanceEvent) => `evento/${event.slug}/
 
 /** Caminhos das páginas de estilo ('bachata/'), para o sitemap e o build. */
 export const genreRoutes = (): SitePath[] => GENRE_PAGES.map(({ slug }) => genreSitePath(slug))
+
+/** Caminhos do guia e das páginas de local ('venue/giro-dancas/'), para o sitemap. */
+export const contentRoutes = (): SitePath[] => [GUIDE_SITE_PATH, ...VENUE_PAGES.map(({ slug }) => venueSitePath(slug))]
+
+export { UPCOMING_DAYS } from '../api/upcomingEvents'
+export { VENUE_PAGES } from '../domain/venuePages'
 
 /**
  * Página estática que só redireciona (rotas antigas, em português). O JavaScript mantém a busca e o
@@ -62,6 +81,16 @@ export function renderEventPage(template: string, event: DanceEvent, siteUrl: st
   const t = MESSAGES[LOCALE_OF[lang]]
   const { when } = eventSummary(event, lang)
   const genres = visibleGenres(event.genres).join(', ') || event.rawTag
+  // Quem chega por um evento que já passou segue para os próximos: o estilo e o local dele, e a agenda.
+  const past = event.end.getTime() < Date.now()
+  const styles = [...new Set(visibleGenres(event.genres).flatMap((genre) => genrePageFor(genre)?.slug ?? []))]
+  const venuePage = venuePageFor(event.venue)
+  const links = [
+    ...styles.map(
+      (slug) => `<a href="${pageUrl(siteUrl, genreSitePath(slug), lang)}">${escapeHtml(genrePageTexts(lang, slug).heading)}</a>`,
+    ),
+    ...(venuePage ? [venueLink({ name: venuePage.name, slug: venuePage.slug }, siteUrl, lang)] : []),
+  ]
 
   const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
   <p><a href="${pageUrl(siteUrl, '', lang)}">${APP_FULL_NAME}</a></p>
@@ -69,11 +98,13 @@ export function renderEventPage(template: string, event: DanceEvent, siteUrl: st
     <h1 class="text-2xl font-semibold">${escapeHtml(event.title)}</h1>
     <p><time datetime="${event.start.toISOString()}">${escapeHtml(when)}</time></p>
     ${event.status === 'cancelled' ? `<p><strong>${escapeHtml(t.event.cancelled)}</strong></p>` : ''}
+    ${past ? `<p><strong>${escapeHtml(t.seo.pastEvent)}</strong></p>` : ''}
     ${genres ? `<p>${escapeHtml(genres)}</p>` : ''}
     ${event.price ? `<p>${escapeHtml(translatePrice(event.price, LOCALE_OF[lang]))}</p>` : ''}
     ${event.venue ? `<address>${escapeHtml([event.venue.name, event.venue.address].filter(Boolean).join(', '))}</address>` : ''}
     ${event.description ? `<div>${paragraphs(event.description)}</div>` : ''}
   </article>
+  ${links.length > 0 ? `<p>${escapeHtml(t.seo.upcoming)}: ${links.join(' · ')}</p>` : ''}
 </main>`
 
   return withBody(withHead(template, eventHead({ siteUrl, lang }, event), { article: true }), body)
@@ -95,6 +126,7 @@ export function renderHomePage(template: string, events: readonly DanceEvent[], 
   <p ${SHOWN}>${escapeHtml(t.seo.homeDescription)}</p>
 ${eventList(upcoming, siteUrl, lang)}
 ${stylesNav(siteUrl, lang)}
+${venuesNav(siteUrl, lang)}
 </main>`
   return withBody(withHead(template, homeHead({ siteUrl, lang }, upcoming)), body)
 }
@@ -106,19 +138,62 @@ export function renderGenrePage(
   events: readonly DanceEvent[],
   siteUrl: string,
   lang: PageLang,
+  /** Primeira janela da agenda (duas semanas), a mesma do app: a base do resumo do estilo. */
+  firstWindow: readonly DanceEvent[] = [],
 ): string {
   const t = MESSAGES[LOCALE_OF[lang]]
+  const facts = listingFacts(firstWindow.filter((event) => matchesGenres(event.genres, [page.filter])))
   const { heading, intro } = genrePageTexts(lang, page.slug)
   const upcoming = events.filter((event) => matchesGenres(event.genres, [page.filter])).slice(0, LIST_SIZE)
   const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
   <p ${SHOWN}><a href="${pageUrl(siteUrl, '', lang)}">${APP_FULL_NAME}</a></p>
   <h1 ${SHOWN} class="text-2xl font-semibold">${escapeHtml(heading)}</h1>
   <p ${SHOWN}>${escapeHtml(intro)}</p>
+${facts ? `  <p ${SHOWN}>${escapeHtml(factsText(facts, lang))}${facts.venues.length > 0 ? ` ${escapeHtml(t.listing.where)} ${venueLinks(facts.venues, siteUrl, lang)}.` : ''}</p>` : ''}
   <h2 class="text-lg font-semibold">${escapeHtml(t.seo.upcoming)}</h2>
 ${upcoming.length > 0 ? eventList(upcoming, siteUrl, lang) : `  <p>${escapeHtml(t.seo.noUpcoming)}</p>`}
 ${stylesNav(siteUrl, lang, page.slug)}
+${venuesNav(siteUrl, lang)}
 </main>`
   return withBody(withHead(template, genreHead({ siteUrl, lang }, page, upcoming)), body)
+}
+
+/** Página de local (/venue/giro-dancas/): endereço, os próximos eventos nele e os outros locais. */
+export function renderVenuePage(template: string, page: VenuePage, events: readonly DanceEvent[], siteUrl: string, lang: PageLang): string {
+  const t = MESSAGES[LOCALE_OF[lang]]
+  const upcoming = events.filter((event) => venuePageFor(event.venue) === page)
+  const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
+  <h1 ${SHOWN} class="text-2xl font-semibold">${escapeHtml(page.name)}</h1>
+  <address>${escapeHtml(page.address)}</address>
+  <p ${SHOWN}>${escapeHtml(t.venuePages.intro)}</p>
+  <h2 class="text-lg font-semibold">${escapeHtml(t.seo.upcoming)}</h2>
+${upcoming.length > 0 ? eventList(upcoming, siteUrl, lang) : `  <p>${escapeHtml(t.venuePages.noUpcoming)}</p>`}
+${venuesNav(siteUrl, lang, page.slug)}
+${stylesNav(siteUrl, lang)}
+</main>`
+  return withBody(withHead(template, venueHead({ siteUrl, lang }, page, upcoming)), body)
+}
+
+/** Guia (/guide/): onde dançar em cada dia da semana, a primeira vez, os estilos e os locais. */
+export function renderGuidePage(template: string, events: readonly DanceEvent[], siteUrl: string, lang: PageLang): string {
+  const t = MESSAGES[LOCALE_OF[lang]]
+  const week = weekdayFacts(events).map(({ weekday, genres, venues }) => {
+    const styles = genres.map(({ slug, filter }) => `<a href="${pageUrl(siteUrl, genreSitePath(slug), lang)}">${escapeHtml(filter)}</a>`)
+    const where = venues.length > 0 ? `<p>${escapeHtml(t.listing.where)} ${venueLinks(venues, siteUrl, lang)}</p>` : ''
+    return `  <h3>${escapeHtml(weekdayName(weekday, lang))}</h3>\n  ${styles.length > 0 ? `<p>${styles.join(', ')}</p>` : ''}${where}`
+  })
+  const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
+  <h1 ${SHOWN} class="text-2xl font-semibold">${escapeHtml(t.guide.heading)}</h1>
+  <p ${SHOWN}>${escapeHtml(t.guide.intro)}</p>
+${week.length > 0 ? `  <h2 class="text-lg font-semibold">${escapeHtml(t.guide.week)}</h2>\n${week.join('\n')}` : ''}
+  <h2 class="text-lg font-semibold">${escapeHtml(t.guide.firstTime)}</h2>
+  <ul>
+${t.guide.tips.map((tip) => `    <li>${escapeHtml(tip)}</li>`).join('\n')}
+  </ul>
+${stylesNav(siteUrl, lang)}
+${venuesNav(siteUrl, lang)}
+</main>`
+  return withBody(withHead(template, guideHead({ siteUrl, lang })), body)
 }
 
 /** Páginas fixas (mapa, comunidade, sobre, escolas): o <head> da página; o conteúdo vem do app. */
@@ -143,6 +218,7 @@ export function renderStaticPage(template: string, path: StaticPagePath, siteUrl
   <h1 ${SHOWN} class="text-2xl font-semibold">${escapeHtml(heading)}</h1>
   <p ${SHOWN}>${escapeHtml(description)}</p>
 ${stylesNav(siteUrl, lang)}
+${venuesNav(siteUrl, lang)}
 </main>`
   return withBody(withHead(template, head, { noindex: path === 'schools/' }), body)
 }
@@ -201,6 +277,27 @@ ${items.join('\n')}
   </nav>`
 }
 
+const venueLink = ({ name, slug }: VenueRef, siteUrl: string, lang: PageLang) =>
+  slug ? `<a href="${pageUrl(siteUrl, venueSitePath(slug), lang)}">${escapeHtml(name)}</a>` : escapeHtml(name)
+
+const venueLinks = (venues: readonly VenueRef[], siteUrl: string, lang: PageLang) =>
+  venues.map((venue) => venueLink(venue, siteUrl, lang)).join(', ')
+
+/** Links para o guia e para todas as páginas de local, no idioma da página (a atual, sem link). */
+function venuesNav(siteUrl: string, lang: PageLang, current?: string): string {
+  const t = MESSAGES[LOCALE_OF[lang]]
+  const items = VENUE_PAGES.map(({ name, slug }) =>
+    slug === current ? `    <li aria-current="page">${escapeHtml(name)}</li>` : `    <li>${venueLink({ name, slug }, siteUrl, lang)}</li>`,
+  )
+  return `  <nav aria-label="${escapeHtml(t.venuePages.list)}">
+  <p><a href="${pageUrl(siteUrl, GUIDE_SITE_PATH, lang)}">${escapeHtml(t.guide.open)}</a></p>
+  <h2 class="text-lg font-semibold">${escapeHtml(t.venuePages.list)}</h2>
+  <ul>
+${items.join('\n')}
+  </ul>
+  </nav>`
+}
+
 // ---------------------------------------------------------------------------
 
 const withBody = (html: string, body: string) => html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
@@ -211,7 +308,7 @@ function withHead(template: string, head: PageHead, { article = false, noindex =
   const description = escapeHtml(head.description)
   const other: PageLang = head.lang === 'pt' ? 'en' : 'pt'
   const html = template
-    .replace(/<html lang="[^"]*"/, `<html lang="${HREFLANG[head.lang]}"`)
+    .replace(/<html lang="[^"]*"/, `<html lang="${LOCALE_OF[head.lang]}"`)
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${description}$2`)
     .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, `$1${noindex ? 'noindex, follow' : 'index, follow'}$2`)
@@ -225,8 +322,8 @@ function withHead(template: string, head: PageHead, { article = false, noindex =
     .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${title}$2`)
     .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${description}$2`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${head.canonical}$2`)
-    .replace(/(<link\s+rel="alternate"\s+hreflang="pt-BR"\s+href=")[^"]*(")/, `$1${head.alternates.pt}$2`)
-    .replace(/(<link\s+rel="alternate"\s+hreflang="en-US"\s+href=")[^"]*(")/, `$1${head.alternates.en}$2`)
+    .replace(/(<link\s+rel="alternate"\s+hreflang="pt"\s+href=")[^"]*(")/, `$1${head.alternates.pt}$2`)
+    .replace(/(<link\s+rel="alternate"\s+hreflang="en"\s+href=")[^"]*(")/, `$1${head.alternates.en}$2`)
     .replace(/(<link\s+rel="alternate"\s+hreflang="x-default"\s+href=")[^"]*(")/, `$1${head.alternates.pt}$2`)
   return head.jsonLd ? addJsonLd(html, head.jsonLd) : html
 }

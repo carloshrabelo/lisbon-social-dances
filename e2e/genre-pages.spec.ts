@@ -64,8 +64,8 @@ test('/en/zouk/ em inglês: lang, título, canonical, hreflang e JSON-LD', async
   await expect(page).toHaveTitle(/^Zouk in Lisbon/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/zouk in lisbon/i)
   expect(await head(page, 'link[rel="canonical"]', 'href')).toMatch(/\/en\/zouk\/$/)
-  expect(await head(page, 'link[hreflang="pt-BR"]', 'href')).toMatch(/:\d+\/zouk\/$/)
-  expect(await head(page, 'link[hreflang="en-US"]', 'href')).toMatch(/\/en\/zouk\/$/)
+  expect(await head(page, 'link[hreflang="pt"]', 'href')).toMatch(/:\d+\/zouk\/$/)
+  expect(await head(page, 'link[hreflang="en"]', 'href')).toMatch(/\/en\/zouk\/$/)
   expect(await head(page, 'link[hreflang="x-default"]', 'href')).toMatch(/:\d+\/zouk\/$/)
   expect(await head(page, 'meta[property="og:locale"]', 'content')).toBe('en_US')
 

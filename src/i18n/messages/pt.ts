@@ -201,12 +201,12 @@ export const pt = {
       'Práticas, festas e festivais de salsa, bachata, kizomba, forró, swing e outros estilos em Lisboa, com mapa e filtros por estilo.',
     eventTitle: (title: string, day: string) => `${title} · ${day} — Lisbon Dance`,
     eventNotFoundTitle: 'Evento não encontrado — Lisbon Dance',
-    infoTitle: 'Info — Lisbon Dance',
-    communityTitle: 'Comunidade — Lisbon Dance',
+    infoTitle: 'Sobre a agenda de dança social em Lisboa — Lisbon Dance',
+    communityTitle: 'Comunidade de dança em Lisboa: grupos e calendários — Lisbon Dance',
     communityDescription: 'Outros calendários de dança, grupos do WhatsApp e perfis da comunidade de dança em Lisboa.',
     infoDescription: 'Sobre o Lisbon Dance with Pas de Deux: de onde vêm os eventos, tema, idioma e instalação do app.',
     schoolsTitle: 'Escolas — Lisbon Dance',
-    mapTitle: 'Mapa — Lisbon Dance',
+    mapTitle: 'Mapa dos eventos de dança em Lisboa — Lisbon Dance',
     mapDescription: 'Mapa dos eventos de dança social em Lisboa, dia a dia.',
     notFoundTitle: 'Página não encontrada — Lisbon Dance',
     /** Página de estilo: título da aba, a partir do <h1> ("Dançar bachata em Lisboa"). */
@@ -216,6 +216,7 @@ export const pt = {
     /** Título da lista de links para as páginas de estilo no HTML pré-renderizado. */
     styles: 'Estilos',
     upcoming: 'Próximos eventos',
+    pastEvent: 'Este evento já aconteceu.',
     noUpcoming: 'Nenhum evento deste estilo na agenda dos próximos dias.',
   },
   /**
@@ -310,6 +311,45 @@ export const pt = {
       intro: 'O samba de gafieira é a dança a dois de salão nascida no Rio de Janeiro, ao som do samba.',
     },
   } satisfies Record<GenrePageSlug, GenrePageText>,
+  /** Resumo da agenda (páginas de estilo): só números e nomes que a agenda mostra. */
+  listing: {
+    nextTwoWeeks: (n: number) => `Nas próximas duas semanas: ${n} ${n === 1 ? 'evento' : 'eventos'} na região de Lisboa.`,
+    busiestDays: (days: string) => `Dias com mais eventos: ${days}.`,
+    where: 'Onde:',
+  },
+  /** Páginas dos locais (src/domain/venuePages.ts). */
+  venuePages: {
+    nav: 'Local',
+    title: (name: string) => `${name}: agenda de festas e eventos de dança — Lisbon Dance`,
+    description: (name: string, address: string) =>
+      `Próximos eventos de dança em ${name} (${address}): dia, horário, estilo e preço. Agenda atualizada todos os dias.`,
+    intro: 'Os eventos de dança das próximas quatro semanas neste local. Toque num evento para ver o preço e os detalhes.',
+    noUpcoming: 'Nenhum evento neste local nas próximas quatro semanas.',
+    openMap: 'Abrir no mapa',
+    list: 'Locais com eventos de dança',
+  },
+  /** Guia (/guide/). */
+  guide: {
+    nav: 'Guia',
+    open: 'Guia: onde dançar em Lisboa',
+    title: 'Onde dançar em Lisboa em cada dia da semana — Lisbon Dance',
+    description:
+      'Guia de dança social em Lisboa para iniciantes e visitantes: o que há em cada dia da semana, os locais, os estilos e como ir à primeira festa.',
+    heading: 'Onde dançar em Lisboa',
+    intro:
+      'Dança social é dançar por prazer, com pessoas diferentes ao longo da noite, sem coreografia nem palco. Este guia mostra o que há em Lisboa em cada dia da semana e o que saber antes da primeira festa.',
+    week: 'Em cada dia da semana',
+    weekHint: 'Pelos eventos das próximas quatro semanas na região de Lisboa.',
+    firstTime: 'A primeira vez',
+    tips: [
+      'Dá para ir sem par: nas festas sociais é comum trocar de par ao longo da noite, e qualquer pessoa pode convidar.',
+      'Se está começando, procure um evento com aula antes da festa. Quando há aula, ela costuma estar na descrição do evento.',
+      'Dizer "não, obrigado" a um convite é normal, e ouvir também.',
+      'Confira o dia, o horário e o preço na página do evento antes de sair: a agenda muda toda semana.',
+    ],
+    styles: 'Por estilo',
+    noEvents: 'A agenda não carregou. Veja os eventos na página inicial.',
+  },
   tracking: {
     googleCalendar: 'Google Agenda',
     icsCalendar: 'Apple / Outlook (.ics)',

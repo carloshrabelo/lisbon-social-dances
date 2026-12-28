@@ -24,6 +24,7 @@ import { EventDistance } from '../location/EventDistance'
 import { navigationLink } from '../location/navigationLink'
 import { useGeocodedVenue } from '../location/useGeocodedEvents'
 import { EventStatusBadge } from './EventStatusBadge'
+import { VenueName } from '../content/VenueName'
 import { formatDayHeading, formatTimeRange } from './format'
 import { CalendarDownloadIcon } from '../../components/icons/CalendarDownloadIcon'
 import { NoPriceChips, PriceChips } from '../price/PriceChips'
@@ -93,7 +94,7 @@ export function EventDetails({
         {event.venue && (
           <Row icon={<MapPinIcon className="size-5" aria-hidden="true" />} label={t.event.where}>
             <span className="flex items-baseline justify-between gap-2">
-              <span className="min-w-0 break-words">{event.venue.name}</span>
+              <VenueName venue={event.venue} />
               <EventDistance venue={event.venue} />
             </span>
             {event.venue.address && <span className="block break-words text-muted-foreground">{event.venue.address}</span>}

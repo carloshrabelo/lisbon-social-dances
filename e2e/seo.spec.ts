@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openAgenda } from './helpers'
+import { openAgenda, tracked } from './helpers'
 
 /** Primeiro evento carregado na agenda, lido do cache salvo no aparelho (o persister do TanStack Query). */
 async function firstCachedEvent(page: import('@playwright/test').Page) {
@@ -41,4 +41,21 @@ test('a agenda tem JSON-LD ItemList e o evento aberto, DanceEvent', async ({ pag
     }),
   )
   expect(types).toContain('ItemList')
+})
+
+test('página de local lista os eventos dele e leva ao evento e ao guia', async ({ page }) => {
+  await page.goto('/venue/mirage-lounge/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mirage Lounge')
+  await expect(page).toHaveTitle(/^Mirage Lounge: agenda/)
+  await tracked(page, 'event.open').first().click()
+  await expect(page).toHaveURL(/\/event\//)
+  await tracked(page, 'content.venue', 'mirage-lounge').filter({ visible: true }).first().click()
+  await expect(page).toHaveURL(/\/venue\/mirage-lounge\/$/)
+  await tracked(page, 'content.guide').click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Onde dançar em Lisboa')
+})
+
+test('local que não existe: página não encontrada, sem indexar', async ({ page }) => {
+  await page.goto('/venue/nao-existe/')
+  await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/)
 })

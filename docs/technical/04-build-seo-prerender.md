@@ -38,13 +38,25 @@ flowchart TB
 ```
 
 - **Quem lê:** buscadores e prévias de link leem o `<head>`. A pessoa vê o app, que substitui o conteúdo.
-- **Quais eventos ganham página:** só os do período do cache, de ontem a +90 dias. O link de um evento mais antigo
-  continua funcionando: o `404.html` abre o app, e o `eventsLoader` leva o feed ao dia do evento.
+- **Quais eventos ganham página:** de 30 dias atrás a +90 dias. Os já passados vêm de `.cache/past-events.json` (gerado pelo
+  `events:cache`, não publicado), avisam que o evento já aconteceu e levam aos próximos do mesmo estilo e local. O link
+  de um evento mais antigo continua funcionando: o `404.html` abre o app, e o `eventsLoader` leva o feed ao dia do evento.
+- **Sem local no calendário:** a página sai sem `DanceEvent` no JSON-LD (o Google exige `location`).
 - **Links antigos** (`/evento/<slug>`): uma página que redireciona para `/event/<slug>/`.
+
+## Páginas de conteúdo
+
+- **Estilo** (`/bachata/`): além da introdução, um resumo calculado da primeira janela da agenda (quantos eventos, em que
+  dias e onde), igual no app e no HTML (`src/domain/listingFacts.ts`, `src/seo/listingText.ts`).
+- **Local** (`/venue/<slug>/`): lista escolhida à mão em `src/domain/venuePages.ts`. Para incluir um local, acrescentar
+  slug, nome, endereço e os trechos do `location` que o identificam; rotas, sitemap e links saem dali.
+- **Guia** (`/guide/`): o que há em cada dia da semana, pelas próximas quatro semanas, com links para estilos e locais.
+- Os resumos contam só a região de Lisboa (45 km); os calendários têm também Porto, Coimbra…
+- `hreflang` usa só a língua (`pt`, `en`); o `<html lang>` continua `pt-BR` e `en-US`.
 
 ## Sitemap
 
-- Rotas fixas (`/`, `map/`, `community/`, `about/`) e **só os eventos futuros**.
+- Rotas fixas (`/`, `map/`, `community/`, `about/`), estilos, guia, locais e **só os eventos futuros**.
 - `lastmod` de cada evento = a última alteração no calendário (`updated` da API, no fuso de Lisboa). Sem ela, a data
   de hoje.
 

@@ -1,12 +1,15 @@
 import { CalendarDotsIcon, CloudSlashIcon, HeartIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import InstallButton from '../components/InstallButton'
 import LanguageToggle from '../components/LanguageToggle'
 import ThemeToggle from '../components/ThemeToggle'
 import { isAcucarPalette } from '../theme/palette'
+import { buttonVariants } from '../puniui/components/ui/button'
 import { Card } from '../puniui/components/ui/card'
 import { formatDateTime } from '../features/events/format'
 import { useI18n } from '../i18n/useI18n'
+import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { useOnline } from '../lib/useOnline'
 import { useDocumentHead } from '../seo/useDocumentHead'
 import { usePageSeo } from '../seo/usePageSeo'
@@ -17,6 +20,7 @@ export default function Info() {
   const online = useOnline()
   const { t, locale } = useI18n()
   const seo = usePageSeo()
+  const localized = useLocalizedPath()
   useDocumentHead({ title: seo.t.seo.infoTitle, description: seo.t.seo.infoDescription, ...seo.urls('about/') })
 
   const sources = [
@@ -60,6 +64,9 @@ export default function Info() {
             {t.info.thanks[0]} <ExternalLink href="https://www.instagram.com/ateterca/">@ateterca</ExternalLink> {t.info.thanks[1]}
           </span>
         </p>
+        <Link {...track('content.guide')} to={localized('/guide/')} className={buttonVariants({ variant: 'secondary' })}>
+          {t.guide.open}
+        </Link>
         <h3 className="pt-1 text-sm font-bold text-muted-foreground">{t.info.sources}</h3>
         <ul className="space-y-2">
           {sources.map(({ label, link, by }) => (

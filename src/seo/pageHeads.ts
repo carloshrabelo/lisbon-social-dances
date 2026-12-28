@@ -2,12 +2,22 @@ import { APP_NAME } from '../app'
 import type { DanceEvent } from '../domain/event'
 import { type GenrePage, genrePageFor, type GenrePageSlug } from '../domain/genrePages'
 import { visibleGenres } from '../domain/genres'
+import type { VenuePage } from '../domain/venuePages'
 import { formatDayHeading, formatTimeRange } from '../features/events/format'
 import { LOCALE_OF, type PageLang } from '../i18n/localePath'
 import { MESSAGES } from '../i18n/messages'
 import { lisbonDate } from '../lib/dates'
-import { breadcrumbJsonLd, eventJsonLd, eventListJsonLd, jsonLdGraph, organizationJsonLd, websiteJsonLd } from './eventJsonLd'
-import { type Alternates, alternatesOf, eventSitePath, genreSitePath, pageUrl } from './urls'
+import {
+  breadcrumbJsonLd,
+  eventJsonLd,
+  eventListJsonLd,
+  hasJsonLd,
+  jsonLdGraph,
+  organizationJsonLd,
+  placeOf,
+  websiteJsonLd,
+} from './eventJsonLd'
+import { type Alternates, alternatesOf, eventSitePath, genreSitePath, GUIDE_SITE_PATH, pageUrl, venueSitePath } from './urls'
 
 // <head> das páginas da agenda (agenda, página de estilo e evento), igual no app (DanceHead) e nas páginas
 // estáticas do build (prerender.ts): título, descrição, canonical, hreflang e JSON-LD, no idioma da URL.
@@ -28,6 +38,10 @@ const textsOf = (lang: PageLang) => MESSAGES[LOCALE_OF[lang]]
 /** URL de um evento no idioma da página. */
 export const eventPageUrl = ({ siteUrl, lang }: Context, event: DanceEvent) => pageUrl(siteUrl, eventSitePath(event.slug), lang)
 
+/** ItemList dos eventos com local; nada se não há nenhum (uma lista vazia seria um erro para o Google). */
+const eventList = (context: Context, events: readonly DanceEvent[]) =>
+  events.some(hasJsonLd) ? [eventListJsonLd(events, (event) => eventPageUrl(context, event), context.siteUrl)] : []
+
 /** Agenda (/ e /en/): o site, a organização e a lista dos próximos eventos. */
 export function homeHead(context: Context, upcoming: readonly DanceEvent[]): PageHead {
   const { siteUrl, lang } = context
@@ -39,11 +53,7 @@ export function homeHead(context: Context, upcoming: readonly DanceEvent[]): Pag
     canonical: url,
     alternates: alternatesOf(siteUrl, ''),
     lang,
-    jsonLd: jsonLdGraph([
-      websiteJsonLd(url, lang),
-      organizationJsonLd(siteUrl),
-      ...(upcoming.length > 0 ? [eventListJsonLd(upcoming, (event) => eventPageUrl(context, event), siteUrl)] : []),
-    ]),
+    jsonLd: jsonLdGraph([websiteJsonLd(url, lang), organizationJsonLd(siteUrl), ...eventList(context, upcoming)]),
   }
 }
 
@@ -70,7 +80,50 @@ export function genreHead(context: Context, page: GenrePage & { slug: GenrePageS
         { name: APP_NAME, url: pageUrl(siteUrl, '', lang) },
         { name: heading, url },
       ]),
-      ...(upcoming.length > 0 ? [eventListJsonLd(upcoming, (event) => eventPageUrl(context, event), siteUrl)] : []),
+      ...eventList(context, upcoming),
+    ]),
+  }
+}
+
+/** Página de um local (/venue/giro-dancas/): o lugar, a trilha e a lista dos próximos eventos nele. */
+export function venueHead(context: Context, page: VenuePage, upcoming: readonly DanceEvent[]): PageHead {
+  const { siteUrl, lang } = context
+  const t = textsOf(lang)
+  const path = venueSitePath(page.slug)
+  const url = pageUrl(siteUrl, path, lang)
+  return {
+    title: t.venuePages.title(page.name),
+    description: t.venuePages.description(page.name, page.address.replace(/, Portugal$/, '')),
+    canonical: url,
+    alternates: alternatesOf(siteUrl, path),
+    lang,
+    jsonLd: jsonLdGraph([
+      { ...placeOf(page), url },
+      breadcrumbJsonLd([
+        { name: APP_NAME, url: pageUrl(siteUrl, '', lang) },
+        { name: t.guide.nav, url: pageUrl(siteUrl, GUIDE_SITE_PATH, lang) },
+        { name: page.name, url },
+      ]),
+      ...eventList(context, upcoming),
+    ]),
+  }
+}
+
+/** Guia (/guide/): onde dançar em cada dia da semana. */
+export function guideHead({ siteUrl, lang }: Context): PageHead {
+  const t = textsOf(lang)
+  const url = pageUrl(siteUrl, GUIDE_SITE_PATH, lang)
+  return {
+    title: t.guide.title,
+    description: t.guide.description,
+    canonical: url,
+    alternates: alternatesOf(siteUrl, GUIDE_SITE_PATH),
+    lang,
+    jsonLd: jsonLdGraph([
+      breadcrumbJsonLd([
+        { name: APP_NAME, url: pageUrl(siteUrl, '', lang) },
+        { name: t.guide.heading, url },
+      ]),
     ]),
   }
 }
@@ -100,7 +153,7 @@ export function eventHead(context: Context, event: DanceEvent): PageHead {
     alternates: alternatesOf(siteUrl, eventSitePath(event.slug)),
     lang,
     jsonLd: jsonLdGraph([
-      eventJsonLd(event, url, siteUrl),
+      ...(hasJsonLd(event) ? [eventJsonLd(event, url, siteUrl)] : []),
       breadcrumbJsonLd([
         { name: APP_NAME, url: pageUrl(siteUrl, '', lang) },
         ...(page ? [{ name: genrePageTexts(lang, page.slug).heading, url: pageUrl(siteUrl, genreSitePath(page.slug), lang) }] : []),

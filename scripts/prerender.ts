@@ -1,6 +1,7 @@
 // Gera as páginas estáticas depois do `vite build` (SEO sem servidor: GitHub Pages):
-//   dist/event/<slug>/index.html  — uma por evento (de ontem a 90 dias à frente: o período do cache)
+//   dist/event/<slug>/index.html  — uma por evento (de 30 dias atrás a 90 à frente)
 //   dist/index.html                — agenda com a lista dos próximos eventos
+//   dist/guide/, venue/<local>/     — guia e páginas de local (src/domain/venuePages.ts)
 //   dist/<estilo>/index.html       — uma por página de estilo (src/domain/genrePages.ts), com os eventos dela
 //   dist/map/, community/, about/, schools/ — páginas fixas com o <head> de cada uma
 //   dist/en/…                      — tudo isso em inglês (/en/, /en/<estilo>/, /en/event/<slug>/, /en/map/…)
@@ -14,23 +15,36 @@
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, startApp } from './lib/app.ts'
-import { CACHE_PATH, loadCachedEvents, readCache } from './lib/eventsCache.ts'
+import { CACHE_PATH, loadCachedEvents, loadPastEvents, readCache } from './lib/eventsCache.ts'
 import type { DatesModule, IsoDate, ScriptEvent } from './lib/types.ts'
 
 type PageLang = 'pt' | 'en'
 type GenrePage = { slug: string; filter: string }
+type VenuePage = { slug: string }
 type StaticPagePath = 'map/' | 'community/' | 'about/' | 'schools/'
 
 type PrerenderModule = {
   PAGE_LANGS: readonly PageLang[]
   eventPagePath: (event: ScriptEvent, lang?: PageLang) => string
   genreRoutes: () => string[]
+  contentRoutes: () => string[]
+  VENUE_PAGES: readonly VenuePage[]
+  UPCOMING_DAYS: number
   legacyEventPagePath: (event: ScriptEvent) => string
   renderRedirectPage: (url: string) => string
   loadEvents: (from: IsoDate, to: IsoDate) => Promise<ScriptEvent[]>
   renderEventPage: (template: string, event: ScriptEvent, siteUrl: string, lang: PageLang) => string
   renderHomePage: (template: string, events: ScriptEvent[], siteUrl: string, lang: PageLang) => string
-  renderGenrePage: (template: string, page: GenrePage, events: ScriptEvent[], siteUrl: string, lang: PageLang) => string
+  renderGenrePage: (
+    template: string,
+    page: GenrePage,
+    events: ScriptEvent[],
+    siteUrl: string,
+    lang: PageLang,
+    firstWindow: ScriptEvent[],
+  ) => string
+  renderVenuePage: (template: string, page: VenuePage, events: ScriptEvent[], siteUrl: string, lang: PageLang) => string
+  renderGuidePage: (template: string, events: ScriptEvent[], siteUrl: string, lang: PageLang) => string
   renderStaticPage: (template: string, path: StaticPagePath, siteUrl: string, lang: PageLang) => string
   renderSitemap: (siteUrl: string, routes: readonly string[], events: ScriptEvent[], today: IsoDate) => string
 }
@@ -42,8 +56,9 @@ const PUBLIC_ROUTES = ['', 'map/', 'community/', 'about/']
 const STATIC_PAGES: StaticPagePath[] = ['map/', 'community/', 'about/', 'schools/']
 // Rotas antigas, em português → novas: páginas que só redirecionam (links já compartilhados).
 const LEGACY_ROUTES: Record<string, string> = { 'mapa/': 'map/', 'comunidade/': 'community/', 'info/': 'about/', 'escolas/': 'schools/' }
-// Eventos de ontem ainda têm página (a madrugada); o sitemap só tem os futuros. Link de evento mais
-// antigo abre pelo app (busca o dia na API), sem a página estática.
+// Eventos de ontem ainda estão no cache (a madrugada); os mais antigos, até 30 dias, vêm de um arquivo à parte
+// (loadPastEvents): a página continua no ar, com links para os próximos do mesmo estilo e local, em vez de virar 404
+// no dia seguinte. O sitemap só tem os futuros. Link de evento ainda mais antigo abre pelo app (busca o dia na API).
 const DAYS_BEFORE = 1
 // Código de cada página (chaves do manifesto do Vite), para o modulepreload. O mapa (Leaflet) só na página do mapa.
 const DANCE = ['src/pages/Dance.tsx']
@@ -60,16 +75,21 @@ const app = await startApp({ name: 'prerender', referer: siteUrl })
 try {
   const {
     PAGE_LANGS,
+    UPCOMING_DAYS,
+    VENUE_PAGES,
+    contentRoutes,
     eventPagePath,
     genreRoutes,
     legacyEventPagePath,
     loadEvents,
     renderEventPage,
     renderGenrePage,
+    renderGuidePage,
     renderHomePage,
     renderRedirectPage,
     renderStaticPage,
     renderSitemap,
+    renderVenuePage,
   } = await app.load<PrerenderModule>('/src/seo/prerender.ts')
   const { GENRE_PAGES } = await app.load<{ GENRE_PAGES: readonly GenrePage[] }>('/src/domain/genrePages.ts')
   const { addDays, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
@@ -87,12 +107,15 @@ try {
 
   const today = todayIso()
   let events: ScriptEvent[] = []
+  let past: ScriptEvent[] = []
   try {
     const [from, to] = [addDays(today, -DAYS_BEFORE), addDays(today, DAYS_AFTER)]
     if (USE_MOCK) events = await loadEvents(from, to)
     else {
       events = await loadCachedEvents(app, from, to)
       copyFileSync(CACHE_PATH, join(outDir, 'events-cache.json'))
+      const current = new Set(events.map((event) => event.slug))
+      past = (await loadPastEvents(app)).filter((event) => !current.has(event.slug))
     }
   } catch (error) {
     console.warn(`prerender: eventos indisponíveis (${error instanceof Error ? error.message : String(error)}); só páginas fixas.`)
@@ -132,9 +155,18 @@ try {
       writePage(eventPagePath(event, lang), withWindow(preload(renderEventPage(template, event, siteUrl, lang), DANCE), start))
     writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}${eventPagePath(event)}`))
   }
+  // Já passaram: sem a janela de eventos embutida (o cache não tem esses dias).
+  for (const event of past) {
+    for (const lang of PAGE_LANGS) writePage(eventPagePath(event, lang), preload(renderEventPage(template, event, siteUrl, lang), DANCE))
+    writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}${eventPagePath(event)}`))
+  }
   for (const [from, to] of Object.entries(LEGACY_ROUTES)) writePage(from, renderRedirectPage(`${siteUrl}${to}`))
 
   const upcoming = events.filter((event) => event.end.getTime() > Date.now())
+  const startingBefore = (list: ScriptEvent[], day: IsoDate) => list.filter((event) => event.start < lisbonMidnight(day))
+  // O que o app usa em cada página: a primeira janela da agenda (estilos) e as próximas semanas (guia e locais).
+  const firstWindow = startingBefore(events, addDays(agendaStart, WINDOW_DAYS)).filter((event) => event.end > lisbonMidnight(agendaStart))
+  const nextWeeks = startingBefore(upcoming, addDays(today, UPCOMING_DAYS))
   // Páginas por idioma (para o resumo no fim).
   const pages: Record<PageLang, number> = { pt: 0, en: 0 }
   const writeLangPage = (lang: PageLang, path: string, html: string) => {
@@ -148,17 +180,25 @@ try {
       writeLangPage(
         lang,
         `${page.slug}/`,
-        withWindow(preload(renderGenrePage(template, page, upcoming, siteUrl, lang), DANCE), agendaStart),
+        withWindow(preload(renderGenrePage(template, page, upcoming, siteUrl, lang, firstWindow), DANCE), agendaStart),
+      )
+    writeLangPage(lang, 'guide/', preload(renderGuidePage(template, nextWeeks, siteUrl, lang), ['src/pages/Guide.tsx']))
+    for (const page of VENUE_PAGES)
+      writeLangPage(
+        lang,
+        `venue/${page.slug}/`,
+        preload(renderVenuePage(template, page, nextWeeks, siteUrl, lang), ['src/pages/VenuePage.tsx']),
       )
     for (const path of STATIC_PAGES)
       writeLangPage(lang, path, preload(renderStaticPage(template, path, siteUrl, lang), STATIC_PAGE_CODE[path]))
   }
   if (cache) console.log(`prerender: janelas de eventos embutidas no HTML (${windowScripts.size} dias de início).`)
-  writeFileSync(join(outDir, 'sitemap.xml'), renderSitemap(siteUrl, [...PUBLIC_ROUTES, ...genreRoutes()], upcoming, today))
+  const routes = [...PUBLIC_ROUTES, ...genreRoutes(), ...contentRoutes()]
+  writeFileSync(join(outDir, 'sitemap.xml'), renderSitemap(siteUrl, routes, upcoming, today))
 
-  const sitemapUrls = (PUBLIC_ROUTES.length + genreRoutes().length + upcoming.length) * PAGE_LANGS.length
+  const sitemapUrls = (routes.length + upcoming.length) * PAGE_LANGS.length
   console.log(
-    `prerender: ${events.length} eventos (uma página por idioma); páginas fixas e de estilo: ${pages.pt} em português, ${pages.en} em inglês (+ ${events.length} de evento em cada); ${sitemapUrls} URLs no sitemap.`,
+    `prerender: ${events.length} eventos e ${past.length} já passados (uma página por idioma); páginas fixas, de estilo e de local: ${pages.pt} em português, ${pages.en} em inglês; ${sitemapUrls} URLs no sitemap.`,
   )
 } finally {
   await app.close()

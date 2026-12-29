@@ -1,5 +1,5 @@
 import type { DanceEvent } from '../../../domain/event'
-import { isGenericTitle, KNOWN_SERIES } from '../../../domain/series'
+import { isGenericTitle, isMarkedRecurring, KNOWN_SERIES } from '../../../domain/series'
 import { slugify } from '../../../domain/slug'
 import { lisbonDate } from '../../../lib/dates'
 
@@ -7,6 +7,8 @@ export type RecurringRow = {
   key: string
   /** A primeira edição do período. */
   next: DanceEvent
+  /** Marcado por nós no recurring-events.json; senão, inferido do calendário. */
+  marked: boolean
   /** Quantas edições há no período. */
   count: number
   /** Edições criadas à mão, fora da repetição do Google Agenda. */
@@ -22,18 +24,12 @@ const weekdayIndex = (event: DanceEvent) => (new Date(`${lisbonDate(event.start)
 const weekdayName = (index: number) => WEEKDAY.format(new Date(Date.UTC(2024, 0, 1 + index)))
 
 /**
- * Eventos que se repetem, juntos pela série ou pelo título, como o link fixo (domain/series.ts):
- * - `series`: têm repetição no Google Agenda, mesmo com uma só edição no período, ou são séries conhecidas
- *   (KNOWN_SERIES): têm link fixo;
- * - `manual`: o mesmo título em 2 dias ou mais, mas criados um a um: sem link fixo.
- * - `missing`: nomes das séries conhecidas sem edição no período.
- * As listas vão da mais frequente para a menos frequente.
+ * Eventos que se repetem, juntos pela série ou pelo título, como o link fixo (domain/series.ts), do mais frequente para o
+ * menos frequente: os marcados, os que têm repetição no Google Agenda (mesmo com uma só edição no período) e os que têm
+ * o mesmo título em 2 dias ou mais (sem link fixo: `next.series` fica vazio). `missing`: nomes dos marcados sem edição
+ * no período.
  */
-export function recurringRows(events: readonly DanceEvent[]): {
-  series: RecurringRow[]
-  manual: RecurringRow[]
-  missing: string[]
-} {
+export function recurringRows(events: readonly DanceEvent[]): { rows: RecurringRow[]; missing: string[] } {
   const groups = new Map<string, DanceEvent[]>()
   for (const event of events) {
     const key = event.series ?? slugify(event.title)
@@ -43,24 +39,25 @@ export function recurringRows(events: readonly DanceEvent[]): {
     else groups.set(key, [event])
   }
 
-  const series: RecurringRow[] = []
-  const manual: RecurringRow[] = []
+  const rows: RecurringRow[] = []
   for (const [key, group] of groups) {
     const sorted = group.toSorted((a, b) => a.start.getTime() - b.start.getTime())
     const inSeries = sorted.filter((event) => event.series)
-    const row = {
+    const days = new Set(sorted.map((event) => lisbonDate(event.start)))
+    if (inSeries.length === 0 && days.size < 2) continue
+    // O link fixo mostra a próxima edição da série, não uma avulsa com o mesmo título.
+    const next = inSeries[0] ?? sorted[0]
+    rows.push({
       key,
-      // O link fixo mostra a próxima edição da série, não uma avulsa com o mesmo título.
-      next: inSeries[0] ?? sorted[0],
+      next,
+      marked: isMarkedRecurring(next.title),
       count: sorted.length,
       loose: sorted.length - inSeries.length,
       weekdays: [...new Set(sorted.map(weekdayIndex))].sort((a, b) => a - b).map(weekdayName),
-    }
-    if (inSeries.length > 0) series.push(row)
-    else if (new Set(sorted.map((event) => lisbonDate(event.start))).size > 1) manual.push(row)
+    })
   }
 
-  const byCount = (a: RecurringRow, b: RecurringRow) => b.count - a.count || a.key.localeCompare(b.key)
+  rows.sort((a, b) => b.count - a.count || a.key.localeCompare(b.key))
   const missing = KNOWN_SERIES.map(({ name }) => name).filter((name) => !groups.has(slugify(name)))
-  return { series: series.sort(byCount), manual: manual.sort(byCount), missing }
+  return { rows, missing }
 }

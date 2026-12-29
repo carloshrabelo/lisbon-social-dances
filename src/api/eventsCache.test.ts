@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import type { GCalEvent } from '../domain/gcal'
-import { cacheAgeHours, cacheItem, type EventsCache, eventsFromCache, isEventsCache, itemsInWindow } from './eventsCache'
+import {
+  cacheAgeHours,
+  cacheItem,
+  editionsFromCache,
+  type EventsCache,
+  eventsFromCache,
+  isEventsCache,
+  itemsInWindow,
+  lastEditions,
+} from './eventsCache'
 
 const item = (id: string, start: string, end: string, over: Partial<GCalEvent> = {}): GCalEvent => ({
   id,
@@ -33,6 +42,21 @@ describe('eventsCache', () => {
       ['b', 'pasdedeux'],
       ['c', 'tangolx'],
     ])
+  })
+
+  it('última edição só das séries sem próxima marcada', () => {
+    const weekly = (id: string, day: string, series: string) =>
+      item(id, `${day}T19:00:00Z`, `${day}T23:00:00Z`, { summary: `Salsa • ${series}`, recurringEventId: series })
+    const list = [
+      weekly('p2', '2026-11-20', 'Parada'),
+      weekly('p1', '2026-11-13', 'Parada'),
+      weekly('v1', '2026-11-20', 'Viva'),
+      weekly('v2', '2026-11-27', 'Viva'),
+    ]
+    expect(lastEditions([...items, ...list], '2026-11-24').map(({ id }) => id)).toEqual(['p2'])
+    // No dia da edição ela ainda é a atual.
+    expect(lastEditions(list, '2026-11-20')).toEqual([])
+    expect(editionsFromCache({ ...cache, lastEditions: [list[0]] }).map(({ id }) => id)).toEqual(['p2', 'a', 'b', 'c'])
   })
 
   it('formato e idade', () => {

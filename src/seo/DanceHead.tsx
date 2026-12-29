@@ -47,7 +47,9 @@ export function DanceHead({
 
   const context = { siteUrl: siteUrl(), lang }
   let head
-  if (selectedSlug && event) head = eventHead(context, event)
+  // Aberto no link fixo de uma série: o canonical é ele, também quando mostra a última edição (que já passou).
+  const onSeriesPage = !!event?.series && splitLocalePath(pathname).path.includes(`/event/${event.series}`)
+  if (selectedSlug && event) head = eventHead(context, onSeriesPage ? { ...event, slug: event.series! } : event)
   else if (selectedSlug && event === null) {
     // Evento que não existe mais (ou fora das datas carregadas): não indexar; aponta para a agenda.
     head = {

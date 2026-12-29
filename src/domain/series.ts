@@ -1,32 +1,49 @@
+import recurringEvents from '../content/recurring-events.json'
 import { agendaToday, type IsoDate, lisbonDate } from '../lib/dates'
 import type { DanceEvent } from './event'
 import { slugDate, slugify } from './slug'
 
 // Link fixo dos eventos que se repetem: /event/forro-da-liberdade/ é sempre a próxima edição. A do dia vale até as
-// 05:00 da manhã seguinte (agendaToday, o mesmo corte da agenda); depois, o link passa para a próxima. As edições
+// 05:00 da manhã seguinte (agendaToday, o mesmo corte da agenda); depois, o link passa para a próxima, se já houver uma
+// marcada; senão, continua na última. As edições
 // seguintes continuam com o link do dia delas (/event/2027-01-10-forro-da-liberdade-…/).
 //
-// Vale para as séries do Google Agenda (recurringEventId) e para as de KNOWN_SERIES. A chave é o título, não o id da série: quem mantém o
-// calendário às vezes recria a série, e o link não pode mudar. Mudar o título muda o link.
-
-type KnownSeries = { name: string; title: RegExp; /** Mostra só o nome, sem os acréscimos do título. */ short?: true }
+// Vale para as séries do Google Agenda (recurringEventId) e para as do src/content/recurring-events.json. A chave é o
+// título, não o id da série: quem mantém o calendário às vezes recria a série, e o link não pode mudar. Mudar o título
+// muda o link.
 
 /**
- * Séries que o calendário cria um evento de cada vez: têm link fixo mesmo sem repetição no Google Agenda, também nas
- * edições com acréscimos no título ("UDance Social Set • Carnaval Edition"). Com `short`, o app mostra só o nome
- * ("DanSunday (c\\ Workshops)" e "Dansunday Social" → "DanSunday").
+ * Um evento do recurring-events.json: os que se sabe que são recorrentes, mas que o calendário cria um de cada vez, sem
+ * repetição no Google Agenda. O título do calendário só precisa começar com o nome, sem contar maiúsculas, acentos e
+ * pontuação: "UDance Social Set • Carnaval Edition" é da série "UDance Social Set".
  */
-export const KNOWN_SERIES: readonly KnownSeries[] = [
-  { name: 'DanSunday', title: /^dan\s?sunday\b/i, short: true },
-  { name: 'UDance Social Set', title: /^u\s?dance social set\b/i },
-]
+export type KnownSeries = {
+  /** Nome do evento; o link fixo sai dele (/event/udance-social-set/). */
+  name: string
+  /** Outras grafias do nome no calendário. */
+  otherNames?: string[]
+  /** O app mostra só o nome, sem os acréscimos do título: "DanSunday (c\\ Workshops)" → "DanSunday". */
+  onlyName?: boolean
+}
 
-const knownSeries = (title: string) => KNOWN_SERIES.find((series) => series.title.test(title))
+export const KNOWN_SERIES: readonly KnownSeries[] = recurringEvents
 
-/** Título que o app mostra: só o nome nas séries conhecidas com `short`; senão, o próprio título. */
+const KNOWN_PREFIXES = KNOWN_SERIES.flatMap((series) =>
+  [series.name, ...(series.otherNames ?? [])].map((name) => ({ series, prefix: slugify(name) })),
+)
+
+function knownSeries(title: string): KnownSeries | undefined {
+  const slug = slugify(title)
+  return KNOWN_PREFIXES.find(({ prefix }) => slug === prefix || slug.startsWith(`${prefix}-`))?.series
+}
+
+/** O evento é recorrente porque está no recurring-events.json? */
+export const isMarkedRecurring = (title: string) => knownSeries(title) !== undefined
+
+/** Título que o app mostra: só o nome nas séries conhecidas com `onlyName`; senão, o próprio título. */
 export function displayTitle(title: string): string {
   const known = knownSeries(title)
-  return known?.short ? known.name : title
+  return known?.onlyName ? known.name : title
 }
 
 /** Títulos que não identificam um evento ("Sem título"). */
@@ -50,6 +67,13 @@ const isCurrent = (event: DanceEvent, today: IsoDate) => lisbonDate(event.start)
 /** A próxima edição de uma série numa lista ordenada pelo início. */
 export const nextOccurrence = (events: readonly DanceEvent[], series: string, today: IsoDate = agendaToday()) =>
   events.find((event) => event.series === series && isCurrent(event, today))
+
+/**
+ * A edição que o link fixo mostra: a próxima ou, sem nenhuma marcada, a última que houve. A lista tem de estar ordenada
+ * pelo início.
+ */
+export const currentEdition = (events: readonly DanceEvent[], series: string, today: IsoDate = agendaToday()) =>
+  nextOccurrence(events, series, today) ?? events.findLast((event) => event.series === series)
 
 /**
  * Marca a próxima edição de cada série com o link fixo (`pageSlug`). A lista tem de estar em ordem e começar em hoje

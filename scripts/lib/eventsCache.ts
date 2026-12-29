@@ -13,20 +13,26 @@ export const CACHE_PATH = join(root, '.cache', 'events.json')
 const DAYS_BEFORE = 1
 const DAYS_AFTER = 90
 
-/** Eventos já passados (de 30 dias atrás ao começo do cache), só para as páginas estáticas deles; não é publicado. */
+/**
+ * Eventos já passados (de um ano atrás ao começo do cache); não é publicado. Os dos últimos 30 dias têm página estática;
+ * dos mais antigos sai a última edição das séries sem próxima marcada (`lastEditions` do cache).
+ */
 const PAST_PATH = join(root, '.cache', 'past-events.json')
-const PAST_DAYS = 30
+const PAST_DAYS = 365
+const PAST_PAGES_DAYS = 30
 
 /** Cache mais velho que isso é gerado de novo antes de ser usado. */
 const MAX_AGE_HOURS = 6
 
 type GCalEvent = { source?: string }
-type EventsCache = { generatedAt: string; from: IsoDate; to: IsoDate; items: GCalEvent[] }
+type EventsCache = { generatedAt: string; from: IsoDate; to: IsoDate; items: GCalEvent[]; lastEditions?: GCalEvent[] }
 
 type CacheModule = {
   CACHE_FILE_NAME: string
   cacheItem: (item: GCalEvent) => GCalEvent
   eventsFromCache: (cache: EventsCache, from: IsoDate, to: IsoDate) => ScriptEvent[]
+  lastEditions: (items: GCalEvent[], today: IsoDate) => GCalEvent[]
+  editionsFromCache: (cache: EventsCache) => ScriptEvent[]
   cacheAgeHours: (cache: EventsCache) => number
   isEventsCache: (value: unknown) => value is EventsCache
 }
@@ -56,10 +62,10 @@ function writeCache(cache: EventsCache, path = CACHE_PATH) {
  * no site (do último deploy) e, sem ele, o que já estava no disco. Lança só se não sobrar nenhum.
  */
 export async function generateCache(app: App): Promise<{ cache: EventsCache; origin: 'api' | 'site' | 'disk' }> {
-  const { addDays, lisbonMidnight, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
+  const { addDays, agendaToday, lisbonMidnight, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
   const { fetchCalendarItems } = await app.load<CalendarModule>('/src/api/googleCalendar.ts')
   const { CALENDAR_SOURCES } = await app.load<SourcesModule>('/src/domain/calendarSources.ts')
-  const { CACHE_FILE_NAME, cacheItem, isEventsCache } = await app.load<CacheModule>('/src/api/eventsCache.ts')
+  const { CACHE_FILE_NAME, cacheItem, isEventsCache, lastEditions } = await app.load<CacheModule>('/src/api/eventsCache.ts')
 
   const today = todayIso()
   const from = addDays(today, -DAYS_BEFORE)
@@ -68,13 +74,15 @@ export async function generateCache(app: App): Promise<{ cache: EventsCache; ori
     const params = { timeMin: lisbonMidnight(from), timeMax: lisbonMidnight(to) }
     // Todos ou nenhum: um calendário faltando apagaria os eventos dele de quem usa o cache.
     const perSource = await Promise.all(CALENDAR_SOURCES.map((source) => fetchCalendarItems(source, params)))
-    const cache = { generatedAt: new Date().toISOString(), from, to, items: perSource.flat().map(cacheItem) }
+    const cache: EventsCache = { generatedAt: new Date().toISOString(), from, to, items: perSource.flat().map(cacheItem) }
     writeCache(cache)
     try {
       const pastFrom = addDays(today, -PAST_DAYS)
       const window = { timeMin: lisbonMidnight(pastFrom), timeMax: lisbonMidnight(from) }
-      const past = await Promise.all(CALENDAR_SOURCES.map((source) => fetchCalendarItems(source, window)))
-      writeCache({ generatedAt: cache.generatedAt, from: pastFrom, to: from, items: past.flat().map(cacheItem) }, PAST_PATH)
+      const past = (await Promise.all(CALENDAR_SOURCES.map((source) => fetchCalendarItems(source, window)))).flat().map(cacheItem)
+      writeCache({ generatedAt: cache.generatedAt, from: pastFrom, to: from, items: past }, PAST_PATH)
+      cache.lastEditions = lastEditions([...past, ...cache.items], agendaToday())
+      writeCache(cache)
     } catch (error) {
       console.warn(`events:cache: eventos passados indisponíveis (${error instanceof Error ? error.message : String(error)}).`)
     }
@@ -113,11 +121,19 @@ export async function loadCachedEvents(app: App, from: IsoDate, to: IsoDate): Pr
   return eventsFromCache(cache, from, to)
 }
 
-/** Eventos já passados guardados por generateCache; vazio se não houver (a API falhou ou cache antigo). */
+/** Eventos dos últimos 30 dias guardados por generateCache; vazio se não houver (a API falhou ou cache antigo). */
 export async function loadPastEvents(app: App): Promise<ScriptEvent[]> {
   const { eventsFromCache } = await app.load<CacheModule>('/src/api/eventsCache.ts')
+  const { addDays, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
   const past = readCache(PAST_PATH)
-  return past ? eventsFromCache(past, past.from, past.to) : []
+  return past ? eventsFromCache(past, addDays(todayIso(), -PAST_PAGES_DAYS), past.to) : []
+}
+
+/** Última edição das séries sem próxima marcada (o link fixo delas continua nela). */
+export async function loadLastEditions(app: App): Promise<ScriptEvent[]> {
+  const { editionsFromCache } = await app.load<CacheModule>('/src/api/eventsCache.ts')
+  const cache = readCache()
+  return cache ? editionsFromCache({ ...cache, items: [] }) : []
 }
 
 /**

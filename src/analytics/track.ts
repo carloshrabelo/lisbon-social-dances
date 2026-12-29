@@ -55,6 +55,7 @@ export type TrackId =
   | 'event.open-in-maps' // value: slug
   | 'event.untrack' // value: slug
   | 'event.close'
+  | 'event.expand' // value: expand | collapse (desktop)
   | 'event.description-link' // value: instagram | instagram-post | facebook | link (nunca a URL)
   | 'event.change-view' // value: slug (aviso de mudança)
   | 'event.change-ok' // value: slug
@@ -107,6 +108,7 @@ export type TrackId =
   | 'lab.event-page' // value: slug
   | 'lab.event-google' // value: slug
   | 'lab.details-close'
+  | 'lab.details-expand' // value: expand | collapse
   | 'lab.stored-events' // abre a lista de eventos salvos
   | 'lab.stored-event' // abre um evento salvo
   | 'review.copy-all'

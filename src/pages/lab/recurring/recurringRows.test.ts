@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { toDanceEvent } from '../../../domain/event'
+import { KNOWN_SERIES } from '../../../domain/series'
 import { recurringRows } from './recurringRows'
 
 const event = (title: string, day: string, recurringEventId?: string) =>
@@ -13,26 +14,27 @@ const event = (title: string, day: string, recurringEventId?: string) =>
   } as Parameters<typeof toDanceEvent>[0])
 
 describe('recurringRows', () => {
-  it('separa as séries do Google Agenda dos títulos repetidos à mão', () => {
-    const { series, manual } = recurringRows([
+  it('acha as séries do Google Agenda e os títulos repetidos à mão (sem link fixo)', () => {
+    const { rows } = recurringRows([
       event('Forró da Liberdade', '2027-01-10', 'a'),
       event('Forró da Liberdade', '2027-01-03', 'a'),
-      event('Jam session', '2027-01-03'),
-      event('Jam session', '2027-01-08'),
+      event('Noite Nova', '2027-01-03'),
+      event('Noite Nova', '2027-01-08'),
       event('Festa única', '2027-01-03'),
       event('Mensal', '2027-01-20', 'b'),
     ])
-    expect(series.map(({ key, count }) => [key, count])).toEqual([
-      ['forro-da-liberdade', 2],
-      ['mensal', 1],
+    expect(rows.map(({ key, count, marked, next }) => [key, count, marked, !!next.series])).toEqual([
+      ['forro-da-liberdade', 2, false, true],
+      ['noite-nova', 2, false, false],
+      ['mensal', 1, false, true],
     ])
-    expect(series[0].next.slug).toContain('2027-01-03')
-    expect(series[0].weekdays).toEqual(['dom.'])
-    expect(manual.map(({ key, weekdays }) => [key, weekdays])).toEqual([['jam-session', ['sex.', 'dom.']]])
+    expect(rows[0].next.slug).toContain('2027-01-03')
+    expect(rows[0].weekdays).toEqual(['dom.'])
+    expect(rows[1].weekdays).toEqual(['sex.', 'dom.'])
   })
 
   it('conta as edições avulsas de uma série; ignora "Sem título" e o mesmo título duas vezes no dia', () => {
-    const { series, manual } = recurringRows([
+    const { rows } = recurringRows([
       event('Festa', '2027-01-03'),
       event('Festa', '2027-01-10', 'a'),
       event('Sem título', '2027-01-03'),
@@ -40,13 +42,18 @@ describe('recurringRows', () => {
       { ...event('Dupla', '2027-01-03'), id: '1' },
       { ...event('Dupla', '2027-01-03'), id: '2' },
     ])
-    expect(series).toHaveLength(1)
-    expect(series[0]).toMatchObject({ count: 2, loose: 1 })
-    expect(series[0].next.slug).toContain('2027-01-10')
-    expect(manual).toEqual([])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ count: 2, loose: 1 })
+    expect(rows[0].next.slug).toContain('2027-01-10')
+  })
+
+  it('diferencia os marcados no recurring-events.json', () => {
+    const { rows } = recurringRows([event('UDance Social Set', '2027-01-03')])
+    expect(rows).toMatchObject([{ key: 'udance-social-set', marked: true }])
   })
 
   it('avisa das séries conhecidas sem edição no período', () => {
-    expect(recurringRows([event('DanSunday (c\\ Workshops)', '2027-01-03')]).missing).toEqual(['UDance Social Set'])
+    expect(recurringRows([event('DanSunday (c\\ Workshops)', '2027-01-03')]).missing).not.toContain('DanSunday')
+    expect(recurringRows([]).missing).toEqual(KNOWN_SERIES.map(({ name }) => name))
   })
 })

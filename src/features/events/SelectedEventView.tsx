@@ -1,4 +1,4 @@
-import { CaretLeftIcon, CalendarXIcon, XIcon } from '@phosphor-icons/react'
+import { ArrowsInSimpleIcon, ArrowsOutSimpleIcon, CaretLeftIcon, CalendarXIcon } from '@phosphor-icons/react'
 import { type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { IconButton } from '../../puniui/components/ui/button'
 import { Card } from '../../puniui/components/ui/card'
@@ -83,8 +83,14 @@ function useStickyHeaderHeight(header: RefObject<HTMLElement | null>, offset = 0
   }, [header, offset])
 }
 
-/** A partir de `xl`: os detalhes ocupam a coluna do mapa. Título e botão de fechar fixos no topo. */
-export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-1' }: ViewProps & { className?: string }) {
+/** A partir de `xl`: os detalhes ocupam a coluna do mapa. Voltar, título e expandir fixos no topo. */
+export function EventDetailsPanel({
+  startDate,
+  slug,
+  onClose,
+  onExpand,
+  className = 'flex-1',
+}: ViewProps & { onExpand: () => void; className?: string }) {
   const headingId = useId()
   const { t } = useI18n()
   const { event, reveal } = useOpenedEvent(startDate, slug)
@@ -110,12 +116,19 @@ export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-
     >
       {/* -top-4 e -mt-4/pt-4: gruda na borda do card, cobrindo o padding (por onde o texto apareceria). */}
       <div ref={headerRef} className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-start gap-2 bg-card px-4 pt-4 pb-2">
-        <HeaderTitle event={event} reveal={reveal} id={headingId} className="pt-1.5 text-xl" />
         <IconButton
           {...track('event.close')}
-          label={t.event.closeDetails}
-          icon={<XIcon className="size-5" aria-hidden="true" />}
+          label={t.event.back}
+          icon={<CaretLeftIcon className="size-6" aria-hidden="true" weight="bold" />}
           onClick={onClose}
+          className="-ml-2 shrink-0"
+        />
+        <HeaderTitle event={event} reveal={reveal} id={headingId} className="pt-1.5 text-xl" />
+        <IconButton
+          {...track('event.expand', 'expand')}
+          label={t.event.expandDetails}
+          icon={<ArrowsOutSimpleIcon className="size-5" aria-hidden="true" weight="bold" />}
+          onClick={onExpand}
         />
       </div>
       <DetailsBody event={event} reveal={reveal} />
@@ -123,15 +136,21 @@ export function EventDetailsPanel({ startDate, slug, onClose, className = 'flex-
   )
 }
 
-/** Abaixo de `xl`: os detalhes abrem como uma página num drawer que entra pela direita. */
-export function EventDetailsDrawer({ startDate, slug, onClose }: ViewProps) {
+/**
+ * Detalhes na tela toda, num drawer que entra pela direita, como uma página: abaixo de `xl`, sempre; a partir de `xl`,
+ * quando o painel é expandido. Com `onCollapse`, um botão os reduz de volta ao painel.
+ */
+export function EventDetailsDrawer({ startDate, slug, onClose, onCollapse }: ViewProps & { onCollapse?: () => void }) {
+  const { t } = useI18n()
   const headingId = useId()
   const { event, reveal } = useOpenedEvent(startDate, slug)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   useStickyHeaderHeight(headerRef)
   // Entra e sai pela direita, como uma página.
-  const { visible, requestClose } = useModalTransition(dialogRef, onClose)
+  // Reduzir sai com a mesma animação, mas o evento continua aberto (no painel).
+  const collapsing = useRef(false)
+  const { visible, requestClose } = useModalTransition(dialogRef, () => (collapsing.current && onCollapse ? onCollapse() : onClose()))
 
   useEffect(() => {
     document.getElementById(headingId)?.focus({ preventScroll: true })
@@ -152,8 +171,21 @@ export function EventDetailsDrawer({ startDate, slug, onClose }: ViewProps) {
     >
       <DrawerHeader ref={headerRef} onClose={requestClose}>
         <HeaderTitle event={event} reveal={reveal} id={headingId} className="line-clamp-2 text-lg leading-snug" />
+        {onCollapse && (
+          <IconButton
+            {...track('event.expand', 'collapse')}
+            label={t.event.collapseDetails}
+            icon={<ArrowsInSimpleIcon className="size-5" aria-hidden="true" weight="bold" />}
+            onClick={() => {
+              collapsing.current = true
+              requestClose()
+            }}
+            className="shrink-0 text-header-fg hover:bg-white/10 hover:text-header-fg xl:justify-self-end"
+          />
+        )}
       </DrawerHeader>
-      <div className="mx-auto flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] max-w-3xl flex-col px-4 pt-4">
+      {/* A partir de `xl`, a coluna tem o fundo do card, como o painel (e as barras fixas de EventDetails). */}
+      <div className="mx-auto flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] max-w-3xl flex-col border-border px-4 pt-4 xl:border-x-2 xl:bg-card">
         <DetailsBody event={event} reveal={reveal} />
       </div>
     </dialog>
@@ -165,7 +197,8 @@ function DrawerHeader({ ref, onClose, children }: { ref: RefObject<HTMLElement |
   const { t } = useI18n()
   return (
     <header ref={ref} className="sticky top-0 z-10 border-b-2 border-border bg-header pt-[env(safe-area-inset-top)] text-header-fg">
-      <div className="flex min-h-14 items-center gap-2 px-2 py-1 md:px-4">
+      {/* A partir de `xl`, o título alinha com o texto da coluna (max-w-3xl menos borda e px-4); os botões ficam nas bordas. */}
+      <div className="flex min-h-14 items-center gap-2 px-2 py-1 md:px-4 xl:grid xl:grid-cols-[1fr_minmax(0,45.75rem)_1fr] xl:gap-0">
         <IconButton
           {...track('event.close')}
           label={t.event.back}

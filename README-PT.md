@@ -151,7 +151,7 @@ pnpm dev
 ```
 src/
   api/         fonte dos eventos (Google Calendar API / mock), TanStack Query, loader das rotas
-  content/     venues.json, promoters.json e links da Comunidade
+  content/     venues.json, promoters.json, recurring-events.json (eventos recorrentes sem repetição no Google Agenda), events-with-class.json (eventos com aula que a descrição não cita) e links da Comunidade
   lib/         datas, localStorage seguro e adaptador de persistência do Zustand
   domain/      modelo DanceEvent, parser de gêneros e do título, regras do filtro
   i18n/        idioma (detecção, store da escolha salva) e textos pt-BR / en-US

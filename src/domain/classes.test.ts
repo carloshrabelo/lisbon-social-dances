@@ -15,7 +15,13 @@ describe('classHint', () => {
     expect(hint('📚 Opening Classes | 5:30 PM – 6:30 PM:')?.certainty).toBe('yes')
   })
 
+  it('marcado no events-with-class.json: certa, mesmo sem a descrição dizer', () => {
+    expect(classHint({ title: 'Festival "Barulho Bom"' })?.certainty).toBe('yes')
+    expect(classHint({ title: 'Barulho Bom Live Music' })).toBeUndefined()
+  })
+
   it('abertura da noite sem horário é certa', () => {
+    expect(hint('SPECIAL CLASS | SOCIAL DE BACHATA COM PAULO, BEATRIZ & HUGO 🔥')?.certainty).toBe('yes')
     expect(hint('A noite começa com uma aula de salsa pela Tanya')?.certainty).toBe('yes')
     expect(hint('Our monthly party, with beginners workshop & party for only 5€.')?.certainty).toBe('yes')
     expect(hint('Aula taster de blues')?.certainty).toBe('yes')
@@ -28,6 +34,22 @@ describe('classHint', () => {
 
   it('no título é certa', () => {
     expect(hint('', 'Party After Workshop')).toEqual({ certainty: 'yes', snippet: 'Party After Workshop' })
+  })
+
+  it('aviso de que não há aula vale mais que as outras linhas (exemplos do calendário)', () => {
+    const usual = '<br>20:00 Workshop<br>21:00 Social'
+    expect(hint(`No workshop this time — just great music, lots of dancing!${usual}`)).toBeUndefined()
+    expect(hint(`No class this week — just an amazing sunset social 🌅${usual}`)).toBeUndefined()
+    expect(hint(`Atenção: neste dia, não haverá a aula semanal no horário habitual das 20h30.${usual}`)).toBeUndefined()
+    expect(hint(`Sem aula desta vez!${usual}`)).toBeUndefined()
+    expect(hint('No workshop this time', 'Party with Workshop')).toBeUndefined()
+  })
+
+  it('preço sem a aula ou falta de vaga não é aviso de que não há', () => {
+    expect(hint('21:00 Aula de salsa<br>Festa sem aula: 8€')?.certainty).toBe('yes')
+    expect(hint('21:00 Class<br>No class: 5€')?.certainty).toBe('yes')
+    expect(hint('Vagas Limitadas (não garantimos vaga de workshop no próprio dia)<br>21:00 Workshop')?.certainty).toBe('yes')
+    expect(hint('Não perca! 21:00 Workshop de zouk')?.certainty).toBe('yes')
   })
 
   it('sem aula: undefined (palavras parecidas não contam)', () => {

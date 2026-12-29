@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { agendaToday } from '../lib/dates'
 import { toDanceEvent } from './event'
-import { canonicalSlugOf, nextOccurrence, pageSlugOf, seriesSlug, withPageSlugs } from './series'
+import { slugDate, slugify } from './slug'
+import {
+  canonicalSlugOf,
+  currentEdition,
+  isGenericTitle,
+  KNOWN_SERIES,
+  nextOccurrence,
+  pageSlugOf,
+  seriesSlug,
+  withPageSlugs,
+} from './series'
 
 const raw = (day: string) =>
   ({
@@ -48,6 +58,14 @@ describe('link fixo das séries', () => {
     expect(seriesSlug('Udance Social na Bica', undefined)).toBeUndefined()
   })
 
+  it('recurring-events.json: só campos conhecidos e nomes que servem de link, sem repetir', () => {
+    const slugs = KNOWN_SERIES.flatMap(({ name, otherNames = [] }) => [name, ...otherNames]).map((name) => slugify(name))
+    for (const slug of slugs) expect(isGenericTitle(slug) || slugDate(slug), slug).toBeFalsy()
+    expect(new Set(slugs).size).toBe(slugs.length)
+    const fields = new Set(KNOWN_SERIES.flatMap((series) => Object.keys(series)))
+    expect([...fields].filter((field) => !['name', 'otherNames', 'onlyName'].includes(field))).toEqual([])
+  })
+
   it('a edição do dia vale até as 05:00 da manhã seguinte', () => {
     expect(linked('2027-01-02T12:00:00Z')).toEqual(['2027-01-03'])
     expect(linked('2027-01-03T23:30:00Z')).toEqual(['2027-01-03'])
@@ -65,5 +83,11 @@ describe('link fixo das séries', () => {
     ])
     expect(nextOccurrence(sundays, 'forro-da-liberdade', '2027-01-04')).toBe(sundays[1])
     expect(nextOccurrence(sundays, 'forro-da-liberdade', '2027-02-01')).toBeUndefined()
+  })
+
+  it('sem próxima marcada, o link continua na última edição', () => {
+    expect(currentEdition(sundays, 'forro-da-liberdade', '2027-01-04')).toBe(sundays[1])
+    expect(currentEdition(sundays, 'forro-da-liberdade', '2027-02-01')).toBe(sundays[2])
+    expect(currentEdition(sundays, 'outra', '2027-02-01')).toBeUndefined()
   })
 })

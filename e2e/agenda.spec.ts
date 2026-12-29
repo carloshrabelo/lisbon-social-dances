@@ -142,3 +142,28 @@ test('/review carrega', async ({ page }) => {
   await expect(page).toHaveTitle(/Revisão/)
   await expect(page.getByRole('main')).toBeVisible()
 })
+
+test('desktop: detalhes expandidos na tela toda, e de volta ao painel; no celular e no tablet, sem o botão', async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 820, height: 1000 })
+  await openAgenda(page)
+  await tracked(page, 'event.open').first().click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(tracked(page, 'event.expand')).toHaveCount(0)
+  if (isMobile) return
+
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await tracked(page, 'event.expand', 'expand').click()
+  const drawer = page.getByRole('dialog')
+  await expect.poll(async () => (await drawer.boundingBox())?.x).toBe(0)
+  expect((await drawer.boundingBox())?.width).toBe(1280)
+  await tracked(page, 'event.expand', 'collapse').click()
+  await expect(drawer).toHaveCount(0)
+  await expect(page).toHaveURL(/\/event\//)
+
+  // Fechar expandido fecha o evento; o próximo abre no painel.
+  await tracked(page, 'event.expand', 'expand').click()
+  await tracked(page, 'event.close').filter({ visible: true }).click()
+  await expect(page).not.toHaveURL(/\/event\//)
+  await tracked(page, 'event.open').first().click()
+  await expect(tracked(page, 'event.expand', 'expand')).toBeVisible()
+})

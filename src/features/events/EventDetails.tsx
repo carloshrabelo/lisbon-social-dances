@@ -13,6 +13,8 @@ import {
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Chip } from '../../puniui/components/ui/chip'
+import { eventTiming } from './timing'
+import { useNow } from '../../hooks/useNow'
 import { ClassChip } from './ClassChip'
 import { genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
 import { Skeleton } from '../../puniui/components/ui/skeleton'
@@ -58,6 +60,8 @@ export function EventDetails({
 }) {
   const { t, locale } = useI18n()
   const tracked = useIsTracked(event.id)
+  // O link fixo de uma série sem próxima edição mostra a última, que já passou.
+  const ended = eventTiming(event, useNow()) === 'ended'
   const instagramPost = t.event.instagramPost
   const html = useMemo(
     () => (event.description ? renderDescription(event.description, { instagramPost }) : ''),
@@ -78,7 +82,7 @@ export function EventDetails({
           </h2>
         )}
         <div className="flex flex-wrap gap-2">
-          {event.status && <EventStatusBadge status={event.status} />}
+          {event.status ? <EventStatusBadge status={event.status} /> : ended && <EventStatusBadge status="ended" />}
           {event.genres.length > 0
             ? visibleGenres(event.genres).map((genre) => <Chip key={genre} {...genreChipProps(genre)} />)
             : event.rawTag && <Chip colorClassName={OTHER_COLOR_CLASSES}>{event.rawTag}</Chip>}

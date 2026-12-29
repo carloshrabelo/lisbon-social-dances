@@ -92,7 +92,12 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
   const closeFilters = useCallback(() => setFiltersOpen(false), [])
   const filtersId = useId()
 
+  // Desktop: detalhes expandidos para a tela toda. Fechar o evento (também pelo "voltar") volta ao painel.
+  const [expanded, setExpanded] = useState(false)
+  if (expanded && !selectedSlug) setExpanded(false)
+
   const detailsProps = { startDate, slug: selectedSlug ?? '', onClose: close }
+  const panelProps = { ...detailsProps, onExpand: () => setExpanded(true) }
 
   // Com o tema externo (site embutido no iframe da rádio): sem os atalhos de dia nem o botão de exportar.
   const embedded = isAcucarPalette()
@@ -175,7 +180,9 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
                 flex-grow (base 0), na ordem visual também no HTML (leitura e Tab seguem a tela):
                 - aberto pela lista: detalhes em cima (2/3) e mapa embaixo (1/3);
                 - aberto pelo mapa ou por link: mapa em cima (2/5) e detalhes embaixo (3/5). */}
-            {isXl && selectedSlug && fromList && <EventDetailsPanel key="details" {...detailsProps} className="grow-2 basis-0" />}
+            {isXl && selectedSlug && fromList && !expanded && (
+              <EventDetailsPanel key="details" {...panelProps} className="grow-2 basis-0" />
+            )}
             <MapPanel
               key="map"
               startDate={startDate}
@@ -184,13 +191,17 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
               onOpenEvent={openFromMap}
               className={!isXl || !selectedSlug ? 'flex-1' : fromList ? 'grow basis-0' : 'grow-2 basis-0'}
             />
-            {isXl && selectedSlug && !fromList && <EventDetailsPanel key="details" {...detailsProps} className="grow-3 basis-0" />}
+            {isXl && selectedSlug && !fromList && !expanded && (
+              <EventDetailsPanel key="details" {...panelProps} className="grow-3 basis-0" />
+            )}
           </>
         )}
       </aside>
 
-      {/* Abaixo de `xl`: detalhes como página num drawer. */}
-      {!isXl && selectedSlug && <EventDetailsDrawer startDate={startDate} slug={selectedSlug} onClose={close} />}
+      {/* Abaixo de `xl`: detalhes como página num drawer. A partir de `xl`, só quando expandidos. */}
+      {selectedSlug && (!isXl || expanded) && (
+        <EventDetailsDrawer {...detailsProps} onCollapse={isXl ? () => setExpanded(false) : undefined} />
+      )}
     </div>
   )
 }

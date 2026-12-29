@@ -1,6 +1,6 @@
 import { type DanceEvent, toDanceEvent } from '../domain/event'
 import type { GCalDateTime, GCalEvent } from '../domain/gcal'
-import { type IsoDate, lisbonMidnight } from '../lib/dates'
+import { type IsoDate, lisbonDate, lisbonMidnight } from '../lib/dates'
 
 // Cache dos eventos (scripts/events-cache.ts): os três calendários de ontem a 90 dias à frente,
 // já adaptados (com `source`), gerado uma vez por dia. Os scripts (venues, promoters, prerender)
@@ -14,6 +14,8 @@ export type EventsCache = {
   from: IsoDate
   to: IsoDate
   items: GCalEvent[]
+  /** Última edição das séries sem próxima marcada: o link fixo delas continua nela (domain/series.ts). */
+  lastEditions?: GCalEvent[]
 }
 
 /**
@@ -52,6 +54,22 @@ export function eventsFromCache(cache: EventsCache, from: IsoDate, to: IsoDate):
   }
   return [...byId.values()]
 }
+
+const byStart = (a: GCalEvent, b: GCalEvent) => startOf(a).getTime() - startOf(b).getTime()
+
+/** A última edição de cada série que não tem outra de `today` em diante. */
+export function lastEditions(items: readonly GCalEvent[], today: IsoDate): GCalEvent[] {
+  const latest = new Map<string, GCalEvent>()
+  for (const item of items.toSorted(byStart)) {
+    const { series } = toDanceEvent(item)
+    if (series) latest.set(series, item)
+  }
+  return [...latest.values()].filter((item) => lisbonDate(startOf(item)) < today)
+}
+
+/** Todos os eventos do cache, com as últimas edições das séries sem próxima, ordenados pelo início. */
+export const editionsFromCache = (cache: EventsCache): DanceEvent[] =>
+  [...(cache.lastEditions ?? []), ...cache.items].sort(byStart).map(toDanceEvent)
 
 /** Idade do cache em horas. */
 export const cacheAgeHours = (cache: EventsCache, now = Date.now()) => (now - Date.parse(cache.generatedAt)) / (DAY_MS / 24)

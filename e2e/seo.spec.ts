@@ -82,16 +82,31 @@ test('evento semanal: o link fixo abre a próxima edição, e abrir pela agenda 
   await expect(page).toHaveURL(/\/event\/(festa-mirage|\d{4}-\d{2}-\d{2}-festa-mirage-\w+)\/$/)
 })
 
-test('lab: eventos recorrentes em abas, com os detalhes num drawer', async ({ page }) => {
+test('lab: eventos recorrentes com filtro e os detalhes num drawer', async ({ page, isMobile }) => {
   await page.goto('/lab/recurring')
   await page.getByRole('button', { name: 'Festa Mirage' }).click()
   const drawer = page.getByRole('dialog', { name: 'Festa Mirage' })
   await expect(drawer).toBeVisible()
   await expect(page).toHaveURL(/\/lab\/recurring\?e=/)
+  // A posição do Tailwind é a propriedade `translate`: sem ela na transição, o drawer abre sem animar.
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(drawer).toHaveCSS('transition-property', /translate/)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  // Expandir: no tablet e no desktop; no celular o drawer já ocupa a tela.
+  const expand = drawer.getByRole('button', { name: 'Expandir detalhes' })
+  if (isMobile) await expect(expand).toBeHidden()
+  else {
+    await expand.click()
+    await expect.poll(async () => (await drawer.boundingBox())?.width).toBe(page.viewportSize()!.width)
+    await drawer.getByRole('button', { name: 'Reduzir detalhes' }).click()
+    await expect.poll(async () => (await drawer.boundingBox())?.width).toBeLessThan(page.viewportSize()!.width)
+  }
   await page.keyboard.press('Escape')
   await expect(drawer).toBeHidden()
 
-  await page.getByRole('tab', { name: 'Sem link fixo' }).click()
-  await expect(page).toHaveURL(/\/lab\/recurring\/no-link$/)
-  await expect(page.getByRole('heading', { level: 2, name: /^Repetidos sem link fixo/ })).toBeVisible()
+  const list = page.getByRole('region', { name: 'Eventos recorrentes' })
+  await page.getByRole('radio', { name: /^Marcado/ }).click()
+  await expect(list.getByText('Festa Mirage')).toHaveCount(0)
+  await page.getByRole('radio', { name: /^Inferido/ }).click()
+  await expect(list.getByText('Festa Mirage')).toHaveCount(1)
 })

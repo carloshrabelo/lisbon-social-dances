@@ -1,6 +1,7 @@
 // Gera as páginas estáticas depois do `vite build` (SEO sem servidor: GitHub Pages):
 //   dist/event/<slug>/index.html  — uma por evento (de 30 dias atrás a 90 à frente)
-//   dist/event/<série>/index.html  — link fixo dos eventos que se repetem: a próxima edição (src/domain/series.ts)
+//   dist/event/<série>/index.html  — link fixo dos eventos que se repetem: a próxima edição
+//                                    ou, sem nenhuma marcada, a última (src/domain/series.ts)
 //   dist/index.html                — agenda com a lista dos próximos eventos
 //   dist/guide/, venue/<local>/     — guia e páginas de local (src/domain/venuePages.ts)
 //   dist/<estilo>/index.html       — uma por página de estilo (src/domain/genrePages.ts), com os eventos dela
@@ -16,7 +17,7 @@
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, startApp } from './lib/app.ts'
-import { CACHE_PATH, loadCachedEvents, loadPastEvents, readCache } from './lib/eventsCache.ts'
+import { CACHE_PATH, loadCachedEvents, loadLastEditions, loadPastEvents, readCache } from './lib/eventsCache.ts'
 import type { DatesModule, IsoDate, ScriptEvent } from './lib/types.ts'
 
 type PageLang = 'pt' | 'en'
@@ -97,7 +98,7 @@ try {
   const { GENRE_PAGES } = await app.load<{ GENRE_PAGES: readonly GenrePage[] }>('/src/domain/genrePages.ts')
   const { addDays, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
   const { USE_MOCK, WINDOW_DAYS } = await app.load<{ USE_MOCK: boolean; WINDOW_DAYS: number }>('/src/api/config.ts')
-  const { agendaToday, lisbonMidnight } = await app.load<DatesModule & { agendaToday: () => IsoDate }>('/src/lib/dates.ts')
+  const { agendaToday, lisbonMidnight } = await app.load<DatesModule>('/src/lib/dates.ts')
   const { itemsInWindow } = await app.load<{ itemsInWindow: (items: unknown[], timeMin: Date, timeMax: Date) => unknown[] }>(
     '/src/api/eventsCache.ts',
   )
@@ -111,6 +112,7 @@ try {
   const today = todayIso()
   let events: ScriptEvent[] = []
   let past: ScriptEvent[] = []
+  let lastEditions: ScriptEvent[] = []
   try {
     const [from, to] = [addDays(today, -DAYS_BEFORE), addDays(today, DAYS_AFTER)]
     if (USE_MOCK) events = await loadEvents(from, to)
@@ -119,6 +121,7 @@ try {
       copyFileSync(CACHE_PATH, join(outDir, 'events-cache.json'))
       const current = new Set(events.map((event) => event.slug))
       past = (await loadPastEvents(app)).filter((event) => !current.has(event.slug))
+      lastEditions = await loadLastEditions(app)
     }
   } catch (error) {
     console.warn(`prerender: eventos indisponíveis (${error instanceof Error ? error.message : String(error)}); só páginas fixas.`)
@@ -167,6 +170,13 @@ try {
   for (const event of past) {
     for (const lang of PAGE_LANGS) writePage(eventPagePath(event, lang), preload(renderEventPage(template, event, siteUrl, lang), DANCE))
     writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}${eventPagePath(event)}`))
+  }
+  // Séries sem próxima edição marcada: o link fixo continua na última, com o canonical nele mesmo.
+  const linked = new Set(events.flatMap(({ pageSlug }) => pageSlug ?? []))
+  for (const event of lastEditions) {
+    if (!event.series || linked.has(event.series)) continue
+    const page = { ...event, slug: event.series }
+    for (const lang of PAGE_LANGS) writePage(eventPagePath(page, lang), preload(renderEventPage(template, page, siteUrl, lang), DANCE))
   }
   for (const [from, to] of Object.entries(LEGACY_ROUTES)) writePage(from, renderRedirectPage(`${siteUrl}${to}`))
 

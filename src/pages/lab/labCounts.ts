@@ -28,8 +28,8 @@ export function useLabCounts(): Partial<Record<LabToolPath, LabCount[]>> {
     const events = query.data.filter((event) => sources.includes(event.source))
     const recurring = recurringRows(query.data)
     return {
-      series: recurring.series.length,
-      manual: recurring.manual.length,
+      series: recurring.rows.filter(({ next }) => next.series).length,
+      manual: recurring.rows.filter(({ next }) => !next.series).length,
       noPrice: events.filter((event) => !event.price).length,
       noVenue: events.filter((event) => !event.venue).length,
       classesMaybe: events.filter((event) => classHint(event)?.certainty === 'maybe').length,
@@ -45,7 +45,7 @@ export function useLabCounts(): Partial<Record<LabToolPath, LabCount[]>> {
     ],
     '/lab/recurring': [
       { label: 'com link fixo', value: fromEvents?.series },
-      { label: 'sem link fixo', value: fromEvents?.manual, todo: true, to: '/lab/recurring/no-link' },
+      { label: 'sem link fixo', value: fromEvents?.manual, todo: true },
     ],
     '/lab/people': [
       { label: 'pessoas', value: DIRECTORY.length },

@@ -11,6 +11,8 @@ export type ScriptEvent = {
   /** Calendário de onde veio (pasdedeux, tangolx, tradicionais). */
   source: string
   slug: string
+  /** Slug fixo da série, se o evento se repete. */
+  series?: string
   /** Link fixo, na próxima edição de uma série (src/domain/series.ts). */
   pageSlug?: string
   start: Date
@@ -20,6 +22,7 @@ export type ScriptEvent = {
 
 export type DatesModule = {
   todayIso: () => IsoDate
+  agendaToday: () => IsoDate
   addDays: (date: IsoDate, days: number) => IsoDate
   lisbonDate: (at: Date) => IsoDate
   lisbonMidnight: (day: IsoDate) => Date

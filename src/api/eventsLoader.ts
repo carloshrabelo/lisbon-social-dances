@@ -8,7 +8,7 @@ import { nextOccurrence } from '../domain/series'
 import { WINDOW_DAYS } from './config'
 import { addDays, agendaToday, type IsoDate, isIsoDate, lisbonDate } from '../lib/dates'
 import { seedInitialEvents } from './initialEvents'
-import { findNextOccurrence } from './nextOccurrence'
+import { findCurrentEdition } from './nextOccurrence'
 import { seedSwrEvents } from './swrEvents'
 import { eventsInfiniteQueryOptions } from './queries'
 import { queryClient } from './queryClient'
@@ -56,18 +56,24 @@ export function eventsLoader({ request, params }: LoaderFunctionArgs): EventsLoa
 
   // Primeira janela embutida no HTML (build): os cards aparecem sem esperar a API, que atualiza em seguida.
   seedInitialEvents(queryClient, startDate)
-  void queryClient.prefetchInfiniteQuery(eventsInfiniteQueryOptions(startDate))
+  const loaded = queryClient.prefetchInfiniteQuery(eventsInfiniteQueryOptions(startDate))
   // Eventos de até 2 horas atrás (cron): aparecem antes da API, que os substitui quando responder.
   void seedSwrEvents(queryClient, startDate)
 
   // Link fixo de uma série (/event/forro-da-liberdade/): quase sempre a próxima edição está na primeira janela. Se
-  // não está nos dados que já chegaram, procura o dia dela, e o feed começa nele quando cai mais à frente (mensais).
+  // não está nos dados que já chegaram, procura o dia dela, e o feed começa nele quando cai mais à frente (mensais) ou já
+  // passou (sem próxima marcada, o link fica na última).
   const series = params.slug
   if (series && !day && !isIsoDate(param) && !cachedOccurrence(startDate, series, today)) {
-    return findNextOccurrence(series, today).then((event) => {
-      const next = event && lisbonDate(event.start)
-      if (!next || inFirstWindow(next, startDate)) return { startDate, today }
-      url.searchParams.set('date', next)
+    return findCurrentEdition(series, today).then(async (event) => {
+      const editionDay = event && lisbonDate(event.start)
+      if (!editionDay || inFirstWindow(editionDay, startDate)) return { startDate, today }
+      // Já passou: antes de ficar nela, confere nos calendários se marcaram a próxima depois do cache (que é diário).
+      if (editionDay < today) {
+        await loaded
+        if (cachedOccurrence(startDate, series, today)) return { startDate, today }
+      }
+      url.searchParams.set('date', editionDay)
       return replace(`${path}${toSearchString(url.searchParams)}`)
     })
   }

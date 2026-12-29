@@ -24,7 +24,7 @@ beforeAll(async () => {
 describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
   it('painel (desktop): o título fica no header fixo, no lugar do rótulo "Detalhes do evento"', async () => {
     setViewport(1440)
-    renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} />, { queryClient })
+    renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} onExpand={() => {}} />, { queryClient })
     const heading = await screen.findByRole('heading', { level: 2, name: event.title })
     expect(screen.queryByText('Detalhes do evento')).toBeNull()
     // Um título só (o corpo não repete) e com o foco ao abrir.
@@ -32,14 +32,17 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
     await waitFor(() => expect(document.activeElement).toBe(heading))
     const header = heading.parentElement!
     expect(header.className).toMatch(/\bsticky\b/)
-    expect(within(header).getByRole('button', { name: 'Fechar detalhes' })).toBeTruthy()
+    expect(within(header).getByRole('button', { name: 'Voltar' })).toBeTruthy()
   })
 
   it('"Abrir no mapa" fica fixo logo abaixo do header, pela altura medida em --details-sticky-top', async () => {
     setViewport(1440)
-    const { container } = renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} />, {
-      queryClient,
-    })
+    const { container } = renderWithProviders(
+      <EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} onExpand={() => {}} />,
+      {
+        queryClient,
+      },
+    )
     const maps = await screen.findByRole('link', { name: /abrir no mapa/i })
     const row = maps.parentElement!
     expect(row.className).toContain('sticky')
@@ -51,7 +54,7 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
 
   it('descrição completa, sem "Ver mais"', async () => {
     setViewport(1440)
-    renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} />, { queryClient })
+    renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} onExpand={() => {}} />, { queryClient })
     const description = await screen.findByRole('region', { name: 'Descrição' })
     expect(description.firstElementChild?.className).not.toContain('line-clamp')
     expect(screen.queryByRole('button', { name: /ver mais/i })).toBeNull()
@@ -69,7 +72,7 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
 
   it('evento que não existe: "não encontrado" no título', async () => {
     setViewport(1440)
-    renderWithProviders(<EventDetailsPanel startDate={START} slug="nao-existe" onClose={() => {}} />, { queryClient })
+    renderWithProviders(<EventDetailsPanel startDate={START} slug="nao-existe" onClose={() => {}} onExpand={() => {}} />, { queryClient })
     expect(await screen.findByRole('heading', { level: 2, name: 'Evento não encontrado nas datas carregadas.' })).toBeTruthy()
   })
 })
@@ -77,9 +80,12 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
 describe('skeleton then reveal', () => {
   it('com o evento já no cache, aparece direto, sem skeleton e sem fade', async () => {
     setViewport(1440)
-    const { container } = renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} />, {
-      queryClient,
-    })
+    const { container } = renderWithProviders(
+      <EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} onExpand={() => {}} />,
+      {
+        queryClient,
+      },
+    )
     await screen.findByRole('heading', { level: 2, name: event.title })
     expect(container.querySelector('[aria-busy="true"]')).toBeNull()
     expect(container.innerHTML).not.toContain('animate-fade-in')
@@ -87,9 +93,12 @@ describe('skeleton then reveal', () => {
 
   it('sem dados: mostra o skeleton e o conteúdo entra com fade no lugar dele', async () => {
     setViewport(1440)
-    const { container } = renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} />, {
-      queryClient: testQueryClient(),
-    })
+    const { container } = renderWithProviders(
+      <EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} onExpand={() => {}} />,
+      {
+        queryClient: testQueryClient(),
+      },
+    )
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
     await screen.findByRole('heading', { level: 2, name: event.title })
     expect(container.querySelector('[aria-busy="true"]')).toBeNull()

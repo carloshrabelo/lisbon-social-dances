@@ -144,7 +144,9 @@ export function Popper({
   const { ref: floatingRef, style, side } = useAnchorPosition(anchorEl, mounted, placement, offset, !disableFlip)
   if (!mounted || !anchorEl) return null
   return (
-    <Portal disablePortal={disablePortal}>
+    // Inside a modal <dialog> the layer must stay in the dialog: the dialog is in the top layer, above the rest of
+    // the page, and the page around it is inert.
+    <Portal disablePortal={disablePortal} container={anchorEl.closest('dialog')}>
       <div
         ref={(node) => {
           floatingRef(node)

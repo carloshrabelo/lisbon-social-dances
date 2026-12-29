@@ -16,10 +16,10 @@ const SELECTED = 'bg-primary text-primary-foreground'
 const COMMIT_MS = 250
 
 /** Um bloco de filtros: o título, com uma linha até o fim como nos conjuntos de estilos, e os controles. */
-function Block({ title, children }: { title: string; children: ReactNode }) {
+function Block({ title, tour, children }: { title: string; /** Nome do bloco no tour dos filtros. */ tour?: string; children: ReactNode }) {
   const id = useId()
   return (
-    <div role="group" aria-labelledby={id} className="min-w-0 space-y-2">
+    <div role="group" aria-labelledby={id} data-tour={tour} className="min-w-0 space-y-2">
       <div className="flex h-8 items-center gap-2">
         <h3 id={id} className="text-sm font-extrabold tracking-wide text-foreground uppercase">
           {title}
@@ -44,14 +44,14 @@ export function MoreFilters() {
   return (
     <div className="@container">
       <div className="grid gap-x-6 gap-y-4 @md:grid-cols-2 @4xl:grid-cols-4">
-        <Block title={t.filters.when}>
+        <Block title={t.filters.when} tour="when">
           <HoursSlider hours={extras.hours} onCommit={(hours) => setExtras({ hours })} />
           <div {...track('filters.class', extras.withClass ? 'any' : 'only')}>
             <Switch checked={extras.withClass} onChange={(withClass) => setExtras({ withClass })} label={t.filters.withClass} />
           </div>
         </Block>
 
-        <Block title={t.filters.price}>
+        <Block title={t.filters.price} tour="price">
           <PriceSlider maxPrice={extras.maxPrice} onCommit={(maxPrice) => setExtras({ maxPrice })} />
           <div {...track('filters.price-unknown', extras.hideUnknownPrice ? 'show' : 'hide')}>
             <Switch
@@ -64,7 +64,7 @@ export function MoreFilters() {
 
         <RegionBlock regions={extras.regions} onChange={(regions) => setExtras({ regions })} />
 
-        <Block title={t.filters.distance}>
+        <Block title={t.filters.distance} tour="distance">
           <DistanceSlider
             maxKm={extras.maxKm}
             onCommit={(maxKm) => {
@@ -110,7 +110,7 @@ function RegionBlock({ regions, onChange }: { regions: Region[]; onChange: (regi
   const toggle = (region: Region) => onChange(regions.includes(region) ? regions.filter((value) => value !== region) : [...regions, region])
 
   return (
-    <Block title={t.filters.area}>
+    <Block title={t.filters.area} tour="area">
       <div className="flex flex-wrap gap-2">
         {REGIONS.map((region) => (
           <ToggleChip

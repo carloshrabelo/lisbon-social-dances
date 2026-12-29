@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { TOUR_DONE, TOUR_KEY } from './src/features/tour/tourWindow'
 
 /**
  * Testes de ponta a ponta (`pnpm e2e`), em `e2e/`. Rodam contra o `pnpm dev` com o mock (dados fixos, sem chave
@@ -20,6 +21,11 @@ export default defineConfig({
     timezoneId: 'Europe/Lisbon',
     // Sem as animações decorativas (fade dos detalhes do evento): o axe mede as cores no estado final.
     reducedMotion: 'reduce',
+    // Sem o tour dos filtros, que cobre a página (e2e/tour.spec.ts o liga).
+    storageState: {
+      cookies: [],
+      origins: [{ origin: `http://localhost:${PORT}`, localStorage: [{ name: TOUR_KEY, value: TOUR_DONE }] }],
+    },
     trace: 'retain-on-failure',
     ...(CI ? {} : { channel: 'chrome' }),
   },

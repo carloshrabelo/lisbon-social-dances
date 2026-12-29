@@ -292,6 +292,8 @@ Os itens que dependem do domínio (`SITE_URL`, `robots.txt`, Google Search Conso
 
 #### Pendente
 
+- [ ] **Remover o tour das novidades** a partir de 19/01/2027 (ele para sozinho depois do dia 18): a lista do que apagar
+  está em `src/features/tour/tourWindow.ts`.
 - [x] **JSON-LD dos eventos**: `image`, `organizer`, `performer`, `endDate` e `offers` entraram em 27/12; desde 28/12,
   evento sem local no calendário fica sem `Event` (o Google exige `location`). `availability: InStock` é suposto para eventos com preço
   e não cancelados (o calendário não diz se ainda há ingresso).

@@ -55,7 +55,7 @@
 - **Distance** to each event, once the user allows location access.
 - **"Now" badge** on the card of events in progress.
 - **Cancelled and postponed events** flagged from the calendar title.
-- **Export** (floating button on the list, hidden while the page scrolls): image of the focused day, image of the week (that day plus the next 6) or the week as text, with the same style filters as the list. On mobile it opens the system share sheet; on desktop it downloads the PNG or copies the text.
+- **Export** (floating button on the list, hidden while the page scrolls): image of the focused day, image of the week (that day plus the next 6) or the week as text, with the same filters as the list. On mobile it opens the system share sheet; on desktop it downloads the PNG or copies the text.
 - **Light and dark theme** (follows the system or set manually).
 - **Portuguese (pt-BR) and English (en-US)**: the language comes from the browser (any `pt-*` → pt-BR; everything else → en-US) or is chosen in About. Dates, times, distances and lists are formatted with `Intl`.
 - **Add to calendar** without signing in (prefilled Google Calendar or an `.ics` for Apple/Outlook) and **change alerts** for added events (time, venue, cancellation), stored on the device.

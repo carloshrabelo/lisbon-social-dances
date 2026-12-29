@@ -53,6 +53,10 @@ export type TrackId =
   | 'filters.distance' // value: máximo em km (ou any)
   | 'filters.class' // value: only | any
   | 'filters.location'
+  // Tour das novidades dos filtros. value: número do passo
+  | 'tour.next'
+  | 'tour.back'
+  | 'tour.close'
   // Eventos
   | 'event.open' // value: slug
   | 'event.card-add-to-calendar' // value: slug

@@ -37,6 +37,7 @@ export const ENTRIES = [
   'components/ui/time-field.tsx',
   'components/ui/toggle-group.tsx',
   'components/ui/tooltip.tsx',
+  'components/ui/tour.tsx',
   'lib/utils.ts',
 ]
 

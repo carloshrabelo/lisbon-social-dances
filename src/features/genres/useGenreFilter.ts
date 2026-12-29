@@ -27,8 +27,9 @@ export function useGenreFilter() {
         else params.delete(GENRES_PARAM)
         target = { pathname, search: toSearchString(params) }
       }
-      // Filtro não cria entrada no histórico nem rola a página.
-      void navigate(target, { replace: true, preventScrollReset: true })
+      // Filtro não cria entrada no histórico nem rola a página. flushSync: a tela muda junto com a URL (sem ele, um
+      // segundo toque rápido num aparelho lento partia do filtro antigo e se perdia).
+      void navigate(target, { replace: true, preventScrollReset: true, flushSync: true })
     },
     [navigate, pathname, search, locale],
   )

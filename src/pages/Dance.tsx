@@ -22,6 +22,8 @@ import { useFeedCount } from '../features/events/useFeedCount'
 import { MapPanel } from '../features/map/MapPanel'
 import { useMediaQuery, XL_QUERY } from '../puniui/hooks/use-media-query'
 import { MD_QUERY } from '../lib/breakpoints'
+import { FilterTour } from '../features/tour/FilterTour'
+import { useFilterTour } from '../features/tour/useFilterTour'
 import { SidebarPortal } from '../layouts/SidebarSlot'
 import { DanceHead } from '../seo/DanceHead'
 import { useI18n } from '../i18n/useI18n'
@@ -30,6 +32,9 @@ import { Button } from '../puniui/components/ui/button'
 import { ChangesBanner } from '../features/tracking/ChangesBanner'
 import { OfflineBanner } from '../components/OfflineBanner'
 import { track } from '../analytics/track'
+
+/** Durante o tour, o clique no card dele é "fora" do painel de filtros, mas não o fecha. */
+const keepFilters = () => {}
 
 /**
  * Rota "/" — eventos de dança; também as páginas de estilo (/bachata/) e as versões em inglês (/en/…). Um feed
@@ -105,10 +110,23 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
 
   // Com o tema externo (site embutido no iframe da rádio): sem os atalhos de dia nem o botão de exportar.
   const embedded = isAcucarPalette()
+  // Tour das novidades, com a lista já carregada.
+  const tour = useFilterTour(!embedded && !selectedSlug && !filtersOpen && feedCount > 0)
+  const touring = tour.step !== null
   const shortcuts = embedded ? null : <DayShortcuts today={today} activeDay={activeDay} onSelect={selectDay} />
 
   return (
     <div className="flex gap-6">
+      {tour.step !== null && (
+        <FilterTour
+          step={tour.step}
+          filtersId={filtersId}
+          sheet={!isXl}
+          onStep={tour.setStep}
+          onPanel={setFiltersOpen}
+          onClose={tour.end}
+        />
+      )}
       <DanceHead startDate={startDate} selectedSlug={selectedSlug} genres={genres} />
       {/* Tablet: a lista vai até 26rem (416px) e o mapa fica com o resto; a lista só encolhe se o mapa
           ficar com menos de 16rem. A partir de `xl`, a lista ocupa o resto e o mapa tem largura fixa. */}
@@ -137,14 +155,18 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
           />
 
           {/* A partir de `xl`: popover logo abaixo da faixa de dias. */}
-          {isXl && filtersOpen && <GenreFilterPopover id={filtersId} onClose={closeFilters} />}
+          {isXl && filtersOpen && <GenreFilterPopover id={filtersId} onClose={touring ? keepFilters : closeFilters} />}
 
           {/* Até 1279px: os filtros abrem num drawer que sobe de baixo. */}
           {!isXl && filtersOpen && (
             <BottomSheet
               id={filtersId}
               label={t.filters.title}
-              onClose={() => setFiltersOpen(false)}
+              onClose={() => {
+                setFiltersOpen(false)
+                // Fechado pelo navegador (gesto de voltar) no meio do tour.
+                if (touring) tour.end()
+              }}
               footer={(close) => (
                 <Button {...track('filters.done')} className="w-full" onClick={close}>
                   {t.filters.done(feedCount)}
@@ -169,7 +191,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
 
         {/* Botão flutuante no canto da lista: exporta o dia em foco ou a semana a partir dele, com os filtros. */}
         {/* Escondido com os filtros abertos: no desktop ficava por cima do preço, no painel. */}
-        {!embedded && !filtersOpen && <WeekShotButton start={activeDay} genres={genres} matches={filter.matches} />}
+        {!embedded && !filtersOpen && <WeekShotButton start={activeDay} genres={genres} matches={filter.matches} pinned={touring} />}
       </div>
 
       {/* A partir de `md` (tablet): coluna do mapa. A partir de `xl`, ela divide o espaço com os detalhes

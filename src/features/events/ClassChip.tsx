@@ -20,7 +20,7 @@ export function ClassChip({ event }: { event: DanceEvent }) {
       ? undefined
       : formatTime(new Date(lisbonMidnight(lisbonDate(event.start)).getTime() + hint.startMinutes * 60_000), locale)
   return (
-    <span title={hint.snippet}>
+    <span title={hint.snippet} data-tour="class">
       <Chip colorClassName="bg-primary/10 text-primary-ink">{`🎓 ${time ? t.event.classIncludedAt(time) : t.event.classIncluded}`}</Chip>
     </span>
   )

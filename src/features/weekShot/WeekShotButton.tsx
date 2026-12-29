@@ -74,10 +74,13 @@ export function WeekShotButton({
   start,
   genres,
   matches,
+  pinned = false,
 }: {
   start: IsoDate
   genres: readonly GenreFilterValue[]
   matches: (event: DanceEvent) => boolean
+  /** Não se esconde enquanto a página rola (o tour aponta para ele). */
+  pinned?: boolean
 }) {
   const { t, locale } = useI18n()
   const queryClient = useQueryClient()
@@ -87,7 +90,7 @@ export function WeekShotButton({
   const [copied, setCopied] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   // Some enquanto a página rola, para não tapar a lista (não some aberto nem gerando a imagem).
-  const hidden = useScrolling() && !busy && !open
+  const hidden = useScrolling() && !busy && !open && !pinned
 
   // Menu aberto: fecha com Esc ou com um toque fora dele.
   const make = async (shot: Shot) => {

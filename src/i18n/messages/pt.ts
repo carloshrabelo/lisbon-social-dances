@@ -158,6 +158,38 @@ export const pt = {
     useLocation: 'Usar minha localização',
     withClass: 'Somente com aula incluída',
   },
+  /** Tour das novidades dos filtros (features/tour). */
+  tour: {
+    classTag: {
+      title: 'Nova tag: Aula incluída',
+      description:
+        'Quando a descrição do evento indica que há aula, o card mostra a tag “🎓 Aula incluída”, com o horário se ele estiver lá. A leitura é automática: confirme nos detalhes do evento.',
+    },
+    exportWeek: {
+      title: 'Exportar a semana',
+      description: 'Compartilhe a agenda da semana em imagem ou em texto, ou só a imagem do dia. Vai só o que passa pelos seus filtros.',
+    },
+    intro: {
+      title: 'Novos filtros',
+      description: 'Agora você também filtra a agenda por horário, aula incluída, preço, região e distância.',
+    },
+    when: { title: 'Horário e aula', description: 'Escolha a que horas a festa começa ou veja só as que têm aula incluída.' },
+    price: {
+      title: 'Preço',
+      description:
+        'Escolha até quanto quer pagar. O preço também é lido automaticamente da descrição e pode falhar: confirme nos detalhes. Os eventos sem preço informado continuam na lista, a não ser que você desligue a opção.',
+    },
+    area: { title: 'Onde', description: 'Marque uma ou mais regiões. Sem nenhuma marcada, aparece toda a Grande Lisboa.' },
+    outside: {
+      title: 'Fora de Lisboa',
+      description: 'Os eventos fora da Grande Lisboa agora vêm escondidos. Para ver todos, ligue “Mostrar eventos fora de Lisboa”.',
+    },
+    next: 'Próximo',
+    back: 'Voltar',
+    finish: 'Entendi',
+    close: 'Fechar o tour',
+    step: (step: number, total: number) => `${step} de ${total}`,
+  },
   location: {
     show: 'Ver distâncias',
     locating: 'Localizando…',

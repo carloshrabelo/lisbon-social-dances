@@ -147,6 +147,35 @@ export const en: Messages = {
     useLocation: 'Use my location',
     withClass: 'Only with a class included',
   },
+  tour: {
+    classTag: {
+      title: 'New tag: Class included',
+      description:
+        'When the event description mentions a class, the card shows the “🎓 Class included” tag, with the time if it is there. This is detected automatically: check the event details to confirm.',
+    },
+    exportWeek: {
+      title: 'Export the week',
+      description:
+        'Share the week’s agenda as an image or as text, or just the image of the day. It includes only what matches your filters.',
+    },
+    intro: { title: 'New filters', description: 'You can now also filter by time, class included, price, area and distance.' },
+    when: { title: 'Time and class', description: 'Choose when the party starts, or see only the ones with a class included.' },
+    price: {
+      title: 'Price',
+      description:
+        'Choose the most you want to pay. The price is also read automatically from the description and can be wrong: check the event details. Events with no price given stay in the list unless you turn that option off.',
+    },
+    area: { title: 'Where', description: 'Select one or more areas. With none selected, you see all of Greater Lisbon.' },
+    outside: {
+      title: 'Outside Lisbon',
+      description: 'Events outside Greater Lisbon are now hidden. To see them all, turn on “Show events outside Lisbon”.',
+    },
+    next: 'Next',
+    back: 'Back',
+    finish: 'Got it',
+    close: 'Close the tour',
+    step: (step, total) => `${step} of ${total}`,
+  },
   location: {
     show: 'Show distances',
     locating: 'Locating…',

@@ -37,7 +37,8 @@ export function BottomSheet({ id, label, onClose, children, footer, className }:
       }}
       className={cn(
         'fixed inset-x-0 top-auto bottom-0 m-0 flex max-h-[85dvh] w-full max-w-none flex-col rounded-t-2xl bg-card p-0 pb-[env(safe-area-inset-bottom)] text-card-foreground shadow-xl transition-transform duration-300 ease-out backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-300 md:mx-auto md:max-w-2xl',
-        visible ? 'translate-y-0 backdrop:opacity-100' : 'translate-y-full backdrop:opacity-0',
+        // translate-none, not translate-y-0: a translate makes the dialog the box that fixed layers inside it are placed in.
+        visible ? 'translate-none backdrop:opacity-100' : 'translate-y-full backdrop:opacity-0',
         className,
       )}
     >

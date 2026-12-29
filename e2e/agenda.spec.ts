@@ -180,9 +180,17 @@ test('desktop: clicar num pino do mapa rola a lista até o card do evento', asyn
   // Cada pino de um evento só (os de vários abrem uma lista no mapa).
   let opened = 0
   for (let index = 0; index < (await pins.count()); index++) {
+    const before = page.url()
     await pins.nth(index).dispatchEvent('click')
+    // Pino de um evento só: a URL passa a ser a dele (o CI pode demorar).
+    const changed = await page
+      .waitForURL((url) => url.href !== before, { timeout: 3000 })
+      .then(
+        () => true,
+        () => false,
+      )
+    if (!changed) continue
     const card = page.locator('[data-event]:has([aria-current="true"])').first()
-    if (!(await card.count())) continue
     opened++
     await expect(card).toBeInViewport({ ratio: 0.9 })
     // O mapa continua no mesmo dia.

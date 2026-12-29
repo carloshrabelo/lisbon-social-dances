@@ -5,10 +5,11 @@ import { Card } from '../../puniui/components/ui/card'
 import { Chip } from '../../puniui/components/ui/chip'
 import { ClassChip } from './ClassChip'
 import { useIncludedClass } from './useIncludedClass'
-import { genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
+import { compactChipProps, genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
 import { Skeleton } from '../../puniui/components/ui/skeleton'
 import { Tooltip } from '../../puniui/components/ui/tooltip'
 import type { DanceEvent } from '../../domain/event'
+import { compactGenres } from '../../domain/compactGenres'
 import { visibleGenres } from '../../domain/genres'
 import { EventDistance } from '../location/EventDistance'
 import { eventFocus, useEventFocus } from './eventFocusStore'
@@ -34,8 +35,11 @@ const ICON_LINK =
 type Props = {
   event: DanceEvent
   onOpen: (slug: string) => void
-  /** Título em no máximo 2 linhas, com reticências (carrossel do mapa: cards da mesma altura). */
-  clampTitle?: boolean
+  /**
+   * Card do carrossel do mapa, onde todos têm a altura do maior: título em no máximo 2 linhas, com reticências, e os
+   * estilos agrupados (SBK, Latinas).
+   */
+  compact?: boolean
 }
 
 /**
@@ -44,7 +48,7 @@ type Props = {
  * O link do calendário fica por cima e continua clicável.
  * Seleção e hover vêm do eventFocusStore (fonte única, compartilhada com o mapa).
  */
-export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = false }: Props) {
+export const EventCard = memo(function EventCard({ event, onOpen, compact = false }: Props) {
   const { t, locale } = useI18n()
   const localized = useLocalizedPath()
   // Só este card re-renderiza quando a seleção ou o hover dele mudam.
@@ -74,7 +78,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
       {/* Cabeçalho: o título usa a largura toda e só a 1ª linha desvia do botão do calendário (um
           espaço flutuante dentro do título reserva o lugar; o botão fica por cima, absoluto no canto).
           Sem line-clamp na lista: o overflow:hidden dele faria o título inteiro desviar do espaço. No mapa
-          (`clampTitle`), 2 linhas com reticências. */}
+          (`compact`), 2 linhas com reticências. */}
       <header>
         <h3 className="text-lg font-semibold">
           <Link
@@ -93,7 +97,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
               event.status === 'cancelled' ? 'line-through decoration-2' : ''
             }`}
           >
-            {clampTitle ? (
+            {compact ? (
               // Com reticências o espaço flutuante não funciona (o bloco cortado desvia dele por inteiro):
               // as 2 linhas deixam o lugar do ícone (pr-6) e o título completo fica no `title`.
               <span title={event.title} className="line-clamp-2 pr-6 break-words">
@@ -119,7 +123,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
             de toque de 44px sobra para o padding do card: top-2 = 16 + 14 − 22; right-1 = 16 − 12. */}
         <div className="absolute top-2 right-1 z-10 flex items-center gap-2">
           {/* "Aula incluída" ao lado do calendário (no carrossel do mapa, com as tags). */}
-          {!clampTitle && <ClassChip event={event} />}
+          {!compact && <ClassChip event={event} />}
           {/* Tooltip visível: o ícone sozinho não é óbvio para todo mundo. */}
           <Tooltip label={t.event.addToCalendar} className="z-10">
             {/* Google Agenda já preenchido; no iPhone, baixa o .ics (Calendário do iOS). */}
@@ -174,9 +178,11 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
         <div className="flex min-w-0 flex-1 flex-wrap gap-2">
           {event.status ? <EventStatusBadge status={event.status} /> : timing === 'ended' && <EventStatusBadge status="ended" />}
           {event.genres.length > 0
-            ? visibleGenres(event.genres).map((genre) => <Chip key={genre} {...genreChipProps(genre)} />)
+            ? compact
+              ? compactGenres(event.genres).map((tag) => <Chip key={tag} {...compactChipProps(tag)} />)
+              : visibleGenres(event.genres).map((genre) => <Chip key={genre} {...genreChipProps(genre)} />)
             : event.rawTag && <Chip colorClassName={OTHER_COLOR_CLASSES}>{event.rawTag}</Chip>}
-          {clampTitle && <ClassChip event={event} />}
+          {compact && <ClassChip event={event} />}
         </div>
         <EventDistance venue={event.venue} />
       </div>

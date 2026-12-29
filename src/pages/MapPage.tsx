@@ -260,7 +260,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
                     event.slug === active ? 'ring-2 ring-primary' : 'opacity-85'
                   }`}
                 >
-                  <EventCard event={event} onOpen={openEvent} clampTitle />
+                  <EventCard event={event} onOpen={openEvent} compact />
                   {!located && <span className="sr-only">{t.mapPage.noLocation}</span>}
                 </li>
               )

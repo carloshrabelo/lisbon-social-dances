@@ -1,3 +1,4 @@
+import type { GenreCombo } from '../../domain/compactGenres'
 import { GENRE_EMOJI, type Genre } from '../../domain/genres'
 
 /**
@@ -43,4 +44,15 @@ export const OTHER_COLOR_CLASSES = 'bg-genre-other text-genre-other-fg'
 /** Props do Chip/ToggleChip da PuniUI para um estilo: bandeira do conjunto (decorativa), nome e cor do estilo. */
 export function genreChipProps(genre: Genre) {
   return { icon: GENRE_EMOJI[genre], colorClassName: genreColorClasses(genre), children: genre }
+}
+
+/** Siglas (SBK, SBKZ): um degradê das cores dos estilos, na ordem das letras. */
+const COMBO_CLASSES: Record<GenreCombo, string> = {
+  SBK: 'bg-linear-to-r from-genre-salsa via-genre-bachata to-genre-kizomba text-white',
+  SBKZ: 'bg-linear-to-r from-genre-salsa from-10% via-genre-bachata via-35% to-genre-kizomba to-75% text-white',
+}
+
+/** Props do Chip para uma tag compacta (src/domain/compactGenres.ts): uma sigla, um conjunto ou um estilo. */
+export function compactChipProps(tag: Genre | GenreCombo) {
+  return tag === 'SBK' || tag === 'SBKZ' ? { colorClassName: COMBO_CLASSES[tag], children: tag } : genreChipProps(tag)
 }

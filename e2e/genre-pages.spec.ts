@@ -149,3 +149,13 @@ test('filtro de distância: a área aparece no mapa', async ({ page, context, is
   await expect(page.locator('.leaflet-container')).toBeVisible()
   await expect(page.locator('path.map-range')).toHaveCount(0)
 })
+
+test('no celular, só a lista de filtros rola: o painel não ganha uma segunda rolagem', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'no computador o painel é um popover')
+  await page.setViewportSize({ width: 412, height: 560 })
+  await openAgenda(page)
+  await tracked(page, 'filters.open').filter({ visible: true }).click()
+  const sheet = page.locator('dialog[open]')
+  await expect(sheet).toBeVisible()
+  expect(await sheet.evaluate((dialog) => dialog.scrollHeight - dialog.clientHeight)).toBe(0)
+})

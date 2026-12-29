@@ -46,7 +46,8 @@ export function BottomSheet({ id, label, onClose, children, footer, className }:
       <div aria-hidden="true" className="flex shrink-0 justify-center pt-2 pb-1">
         <span className="h-1 w-10 rounded-full bg-border" />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">{children}</div>
+      {/* relative: absolute content (sr-only text, for one) scrolls and is clipped here, instead of making the dialog scroll. */}
+      <div className="relative min-h-0 flex-1 overflow-y-auto px-4 pb-4">{children}</div>
       {footer && <div className="shrink-0 border-t border-border px-4 py-3">{footer(requestClose)}</div>}
     </dialog>
   )

@@ -15,6 +15,7 @@ describe('priceFromDescription', () => {
     'FREE TO ATTEND.',
     '🎟️ FREE COMMUNITY EVENT',
     '🎟️ FREE COMMUNITY',
+    '💜 Rolê Zouk — Social Aberta 💜',
   ])('entrada gratuita: %s', (text) => {
     expect(priceFromDescription(text)).toBe('Gratuito')
   })
@@ -27,6 +28,7 @@ describe('priceFromDescription', () => {
     'Free to attend until 22h',
     'Entrada 5€',
     'Dança livre a noite toda',
+    'Prática Social\n\nAberta a todo o mundo!',
     '',
   ])('não é gratuito: %s', (text) => {
     expect(priceFromDescription(text)).toBeUndefined()

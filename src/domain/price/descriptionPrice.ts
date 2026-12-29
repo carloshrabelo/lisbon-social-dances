@@ -24,6 +24,8 @@ const FREE_PHRASES: RegExp[] = [
   new RegExp(`\\bfree\\s+to\\s+attend\\b${NOT_PARTIAL}`, 'iu'),
   // "🎟️ FREE COMMUNITY EVENT"
   /\bfree\s+community\b/iu,
+  // "Rolê Zouk — Social Aberta": aberta a quem quiser, sem entrada. Não "Prática Social / Aberta a todo o mundo", que pode ser paga.
+  /\bsocial\s+aberta\b(?!\s+a\s)/iu,
 ]
 
 /**

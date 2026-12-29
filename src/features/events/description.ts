@@ -45,6 +45,9 @@ export function renderDescription(raw: string, labels: DescriptionLabels): strin
     FORBID_TAGS: ['style', 'img', 'iframe', 'form', 'input'],
   })
 
+  // Entrada que o DOMPurify não consegue processar: sem descrição.
+  if (!fragment) return ''
+
   linkifyTextNodes(fragment)
 
   for (const anchor of fragment.querySelectorAll('a')) {

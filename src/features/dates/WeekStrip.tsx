@@ -127,7 +127,7 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
       pill.style.opacity = item ? '1' : '0'
       if (!animate) {
         // Aplica a posição sem animação antes de devolver a transição.
-        void pill.offsetWidth
+        pill.getBoundingClientRect()
         pill.style.transition = ''
       }
     },

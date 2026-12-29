@@ -31,7 +31,8 @@ export function GrowIn({ from, children }: { from?: number; children: ReactNode 
     }
     element.style.overflow = 'hidden'
     element.style.height = `${from}px`
-    void element.offsetHeight
+    // Lê a medida para o navegador aplicar a altura inicial antes da transição.
+    element.getBoundingClientRect()
     element.style.transition = `height ${GROW_MS}ms var(--ease-spring)`
     element.style.height = `${target}px`
     // transitionend não chega se a aba estiver em segundo plano: o timer garante a volta ao auto.

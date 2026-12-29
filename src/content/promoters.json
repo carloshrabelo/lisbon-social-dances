@@ -885,23 +885,26 @@
       "bluesswinglidboa"
     ],
     "socials": {
-      "instagram": "https://www.instagram.com/bluesswinglisboa/"
+      "instagram": "https://www.instagram.com/bluesswinglisboa/",
+      "website": "https://bluesswinglisboa.com"
     },
     "venues": [
       "Centro Cultural de Cascais | Fundação D. Luís I",
       "Cais do Sodré Estação do",
       "Misturado",
-      "Time Out Market Lisboa"
+      "Time Out Market Lisboa",
+      "Flor de Lúpulo"
     ],
     "genres": [
       "Blues",
-      "Swing"
+      "Swing",
+      "Balboa"
     ],
-    "lastSeen": "2026-05-23",
+    "lastSeen": "2027-03-20",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 8
+    "eventCount": 16
   },
   "bota": {
     "role": "promoter",
@@ -957,11 +960,11 @@
       "Zouk",
       "Afro"
     ],
-    "lastSeen": "2026-12-26",
+    "lastSeen": "2027-01-01",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 62
+    "eventCount": 63
   },
   "bruno": {
     "role": "other",
@@ -2229,11 +2232,11 @@
       "Merengue",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-12-26",
+    "lastSeen": "2027-01-03",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 101
+    "eventCount": 102
   },
   "djkayy": {
     "role": "dj",
@@ -3694,11 +3697,11 @@
       "Zouk",
       "Afro"
     ],
-    "lastSeen": "2026-12-26",
+    "lastSeen": "2027-01-01",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 63
+    "eventCount": 64
   },
   "freedomdance.events": {
     "role": "other",
@@ -3719,11 +3722,11 @@
       "Zouk",
       "Afro"
     ],
-    "lastSeen": "2026-12-26",
+    "lastSeen": "2027-01-01",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 24
+    "eventCount": 25
   },
   "gabrieljwalsh": {
     "role": "other",
@@ -4957,11 +4960,11 @@
       "Merengue",
       "Urban Kiz"
     ],
-    "lastSeen": "2026-12-06",
+    "lastSeen": "2027-01-03",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 80
+    "eventCount": 81
   },
   "mariabonitafestival": {
     "role": "other",
@@ -5356,11 +5359,11 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-03-21",
+    "lastSeen": "2027-03-28",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 64
+    "eventCount": 65
   },
   "name:alexa": {
     "name": "Alexa",
@@ -7416,7 +7419,8 @@
       "Top Floor Club",
       "Udance Escola de Dança",
       "Hotel do Mar",
-      "Sociedade Instrução Musical de Porto Salvo"
+      "Sociedade Instrução Musical de Porto Salvo",
+      "Jazzy Dance Studios (Jazzy Santos)"
     ],
     "genres": [
       "Salsa",
@@ -7425,13 +7429,14 @@
       "Semba",
       "West Coast Swing",
       "Tango",
-      "Afro"
+      "Afro",
+      "Latinas"
     ],
-    "lastSeen": "2026-08-16",
+    "lastSeen": "2027-01-03",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 11
+    "eventCount": 12
   },
   "name:husky": {
     "name": "Husky",
@@ -9244,11 +9249,11 @@
     "genres": [
       "Tango"
     ],
-    "lastSeen": "2027-03-05",
+    "lastSeen": "2027-03-28",
     "sources": [
       "tangolx"
     ],
-    "eventCount": 18
+    "eventCount": 19
   },
   "name:nelson alves \"el turco\"": {
     "name": "Nelson Alves \"El Turco\"",
@@ -13517,11 +13522,11 @@
       "Semba",
       "Zouk"
     ],
-    "lastSeen": "2026-12-26",
+    "lastSeen": "2027-01-01",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 20
+    "eventCount": 21
   },
   "thaynatrovick": {
     "role": "other",

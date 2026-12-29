@@ -59,6 +59,15 @@ describe('InstallBanner', () => {
     expect(banner()).toBeNull()
   })
 
+  it('não aparece em /install, que já explica como instalar, nem pelo link de instalação', () => {
+    install.requested = true
+    renderAfterDelay('/install')
+    expect(banner()).toBeNull()
+    cleanup()
+    renderAfterDelay('/en/install/')
+    expect(banner()).toBeNull()
+  })
+
   it('não aparece com o tema externo (site embutido no iframe da rádio)', () => {
     document.documentElement.dataset.palette = 'acucar'
     renderAfterDelay()

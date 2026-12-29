@@ -273,6 +273,7 @@ export const pt = {
       'Práticas, festas e festivais de salsa, bachata, kizomba, forró, swing e outros estilos em Lisboa, com mapa e filtros por estilo.',
     eventTitle: (title: string, day: string) => `${title} · ${day} — Lisbon Dance`,
     eventNotFoundTitle: 'Evento não encontrado — Lisbon Dance',
+    installTitle: 'Instalar o app no celular — Lisbon Dance',
     infoTitle: 'Sobre a agenda de dança social em Lisboa — Lisbon Dance',
     communityTitle: 'Comunidade de dança em Lisboa: grupos e calendários — Lisbon Dance',
     communityDescription: 'Outros calendários de dança, grupos do WhatsApp e perfis da comunidade de dança em Lisboa.',
@@ -445,6 +446,45 @@ export const pt = {
     gotIt: 'Entendi',
     installInApp: 'Este navegador não instala apps. No menu dele, toque em abrir no navegador (Chrome ou Safari) para continuar.',
     installMenu: 'No menu do navegador (⋮), toque em “Instalar app” ou “Adicionar à tela inicial”.',
+  },
+  install: {
+    nav: 'Instalar',
+    heading: 'Instale o Lisbon Dance no celular',
+    intro:
+      'Ao aceitar a instalação, você ganha um ícone do Lisbon Dance na tela inicial do celular. É só tocar nele para abrir a agenda em tela cheia, como se fosse um app.',
+    perks: [
+      'É grátis e não passa por loja de aplicativos.',
+      'Abre sem internet, com os eventos já salvos no aparelho.',
+      'Para remover, é como qualquer outro app.',
+    ],
+    imageAlt: 'Dois celulares: num, o ícone do Lisbon Dance na tela inicial; no outro, a agenda aberta em tela cheia, como um app.',
+    how: 'Como instalar',
+    confirm: 'O navegador vai pedir uma confirmação: é só aceitar.',
+    installed: 'Procure o ícone do Lisbon Dance no seu aparelho e abra a agenda por ele.',
+    desktopTitle: 'No computador',
+    desktop: [
+      [
+        'Chrome',
+        'clique no ícone de instalar, no fim da barra de endereço; ou no menu ⋮, “Transmitir, salvar e compartilhar” → “Instalar página como app”.',
+      ],
+      ['Edge', 'no menu ⋯, “Aplicativos” → “Instalar este site como um aplicativo”.'],
+      ['Safari (Mac)', 'no menu Arquivo, “Adicionar ao Dock”.'],
+    ],
+    desktopNote: 'Em outro navegador, como o Firefox, abra a página num desses.',
+    onPhone: 'Para instalar no celular, abra nele:',
+    iosTitle: 'No iPhone ou iPad',
+    ios: [
+      'Abra esta página no Safari.',
+      'Toque em Compartilhar (o quadrado com a seta para cima). Se ele não aparecer, toque em “⋯” e procure lá.',
+      'Role a lista e escolha “Adicionar à Tela de Início”.',
+      'Se aparecer “Abrir como App da Web”, deixe ligado: é o que faz abrir em tela cheia.',
+      'Toque em “Adicionar”.',
+    ],
+    iosNote:
+      'No Chrome do iPhone, o Compartilhar fica na barra de endereço, e o resto é igual. Dentro do Instagram ou de outro app não funciona: abra o link no Safari.',
+    androidTitle: 'No Android',
+    android: ['Abra o menu do navegador (⋮).', 'Toque em “Instalar app” ou “Adicionar à tela inicial”.', 'Confirme a instalação.'],
+    open: 'Ver a agenda',
   },
   schools: { soon: 'Em breve', text: 'A lista de escolas de dança ainda está sendo preparada.' },
   errors: {

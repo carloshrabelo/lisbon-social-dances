@@ -16,8 +16,8 @@ const pwaInDev = process.env.PWA_DEV === 'true'
 // URL pública, para canonical, Open Graph e sitemap (precisam ser absolutas).
 const siteUrl = process.env.SITE_URL ?? (process.env.GITHUB_PAGES ? 'https://lisbondance.com/' : 'http://localhost:4173/')
 
-/** Rotas públicas fixas (agenda, mapa, comunidade e Sobre). Escolas está oculta e fica de fora. */
-const PUBLIC_ROUTES = ['', 'map/', 'community/', 'about/']
+/** Rotas públicas fixas (agenda, mapa, comunidade, Sobre e instalar). Escolas está oculta e fica de fora. */
+const PUBLIC_ROUTES = ['', 'map/', 'community/', 'about/', 'install/']
 
 /**
  * SEO estático (lido por buscadores e redes sociais sem executar JavaScript):

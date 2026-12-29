@@ -52,6 +52,7 @@ const SCREENS = [
   '/en/',
   '/community',
   '/about',
+  '/install',
   '/guide/',
   '/venue/mirage-lounge/',
   '/schools',

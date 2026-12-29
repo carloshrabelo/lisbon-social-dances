@@ -217,7 +217,7 @@ ${venuesNav(siteUrl, lang)}
   return withBody(withHead(template, guideHead({ siteUrl, lang })), body)
 }
 
-/** Páginas fixas (mapa, comunidade, sobre, escolas): o <head> da página; o conteúdo vem do app. */
+/** Páginas fixas (mapa, comunidade, sobre, instalar, escolas): o <head> da página; o conteúdo vem do app. */
 const STATIC_PAGES = {
   'map/': (t: (typeof MESSAGES)['pt-BR']) => ({ title: t.seo.mapTitle, description: t.seo.mapDescription, heading: t.nav.map }),
   'community/': (t: (typeof MESSAGES)['pt-BR']) => ({
@@ -226,6 +226,11 @@ const STATIC_PAGES = {
     heading: t.nav.community,
   }),
   'about/': (t: (typeof MESSAGES)['pt-BR']) => ({ title: t.seo.infoTitle, description: t.seo.infoDescription, heading: t.nav.info }),
+  'install/': (t: (typeof MESSAGES)['pt-BR']) => ({
+    title: t.seo.installTitle,
+    description: t.install.intro,
+    heading: t.install.heading,
+  }),
   'schools/': (t: (typeof MESSAGES)['pt-BR']) => ({ title: t.seo.schoolsTitle, description: t.schools.text, heading: t.nav.schools }),
 }
 export type StaticPagePath = keyof typeof STATIC_PAGES

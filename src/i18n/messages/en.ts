@@ -258,6 +258,7 @@ export const en: Messages = {
       'Salsa, bachata, kizomba, forró, swing and other social dance practices, parties and festivals in Lisbon, with a map and style filters.',
     eventTitle: (title, day) => `${title} · ${day} — Lisbon Dance`,
     eventNotFoundTitle: 'Event not found — Lisbon Dance',
+    installTitle: 'Install the app on your phone — Lisbon Dance',
     infoTitle: 'About the social dance calendar in Lisbon — Lisbon Dance',
     communityTitle: 'Lisbon dance community: groups and calendars — Lisbon Dance',
     communityDescription: 'Other dance calendars, WhatsApp groups and profiles of the dance community in Lisbon.',
@@ -420,6 +421,45 @@ export const en: Messages = {
     gotIt: 'Got it',
     installInApp: 'This browser can’t install apps. In its menu, tap open in browser (Chrome or Safari) to continue.',
     installMenu: 'In the browser menu (⋮), tap “Install app” or “Add to Home screen”.',
+  },
+  install: {
+    nav: 'Install',
+    heading: 'Install Lisbon Dance on your phone',
+    intro:
+      'When you accept the installation, you get a Lisbon Dance icon on your phone’s home screen. Tap it to open the calendar full screen, just like an app.',
+    perks: [
+      'It’s free, with no app store involved.',
+      'Opens without internet, with the events already saved on your device.',
+      'You can remove it like any other app.',
+    ],
+    imageAlt: 'Two phones: one with the Lisbon Dance icon on the home screen, the other with the calendar open full screen, like an app.',
+    how: 'How to install',
+    confirm: 'Your browser will ask you to confirm: just accept.',
+    installed: 'Look for the Lisbon Dance icon on your device and open the calendar from it.',
+    desktopTitle: 'On a computer',
+    desktop: [
+      [
+        'Chrome',
+        'click the install icon at the end of the address bar; or in the ⋮ menu, “Cast, save, and share” → “Install page as app”.',
+      ],
+      ['Edge', 'in the ⋯ menu, “Apps” → “Install this site as an app”.'],
+      ['Safari (Mac)', 'in the File menu, “Add to Dock”.'],
+    ],
+    desktopNote: 'In another browser, such as Firefox, open the page in one of these.',
+    onPhone: 'To install it on your phone, open this there:',
+    iosTitle: 'On iPhone or iPad',
+    ios: [
+      'Open this page in Safari.',
+      'Tap Share (the square with an arrow pointing up). If you can’t see it, tap “⋯” and look there.',
+      'Scroll down the list and choose “Add to Home Screen”.',
+      'If you see “Open as Web App”, leave it on: that’s what makes it open full screen.',
+      'Tap “Add”.',
+    ],
+    iosNote:
+      'In Chrome on iPhone, Share is in the address bar, and the rest is the same. It doesn’t work inside Instagram or other apps: open the link in Safari.',
+    androidTitle: 'On Android',
+    android: ['Open the browser menu (⋮).', 'Tap “Install app” or “Add to Home screen”.', 'Confirm the installation.'],
+    open: 'See the calendar',
   },
   schools: { soon: 'Coming soon', text: 'The list of dance schools is still being prepared.' },
   errors: {

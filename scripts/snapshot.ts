@@ -1,7 +1,7 @@
 // Depois do prerender: põe no HTML de cada página o retrato do app já montado (o DOM do #root), para o primeiro
 // paint já ser o app, e não uma lista de texto que pisca quando o React monta (src/main.tsx só troca o retrato
 // pelo app quando a página está pronta).
-//   - agenda e páginas de estilo, comunidade, sobre, escolas, guia e locais: o retrato de cada uma, nas duas línguas;
+//   - agenda e páginas de estilo, comunidade, sobre, instalar, escolas, guia e locais: o retrato de cada uma, nas duas línguas;
 //   - páginas de evento: o retrato da agenda da língua (o app abre os detalhes por cima ao montar);
 //   - mapa: fica sem retrato (o Leaflet não sai num HTML estático).
 // O bloco do prerender (lista de eventos com links e os links dos estilos) continua no HTML, só para leitores
@@ -19,7 +19,7 @@ const SCREENS = 2
 const LANGS = { pt: { prefix: '', locale: 'pt-BR' }, en: { prefix: 'en/', locale: 'en-US' } } as const
 type Lang = keyof typeof LANGS
 // Páginas com retrato próprio, além da agenda e dos estilos (as pastas com index.html na raiz do dist).
-const STATIC_PAGES = ['community/', 'about/', 'schools/', 'guide/']
+const STATIC_PAGES = ['community/', 'about/', 'install/', 'schools/', 'guide/']
 // Fora da raiz: páginas de outras línguas, de evento, do mapa, redirecionamentos antigos e assets.
 const NOT_LISTING = new Set([
   'en',

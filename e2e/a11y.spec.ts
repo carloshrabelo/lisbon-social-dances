@@ -49,8 +49,8 @@ for (const { name, scheme, query } of VARIANTS) {
       await expectNoViolations(page)
     })
 
-    test('guia e página de local', async ({ page }) => {
-      for (const path of ['/guide/', '/en/venue/mirage-lounge/']) {
+    test('guia, página de local e instalar', async ({ page }) => {
+      for (const path of ['/guide/', '/en/venue/mirage-lounge/', '/install/']) {
         await page.goto(`${path}${query}`)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
         await expectNoViolations(page)

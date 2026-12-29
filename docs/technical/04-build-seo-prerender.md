@@ -70,7 +70,7 @@ seguinte (`agendaToday`); depois, o link passa para a próxima, se já houver um
 
 ## Sitemap
 
-- Rotas fixas (`/`, `map/`, `community/`, `about/`), estilos, guia, locais e **só os eventos futuros**.
+- Rotas fixas (`/`, `map/`, `community/`, `about/`, `install/`), estilos, guia, locais e **só os eventos futuros**.
 - `lastmod` de cada evento = a última alteração no calendário (`updated` da API, no fuso de Lisboa). Sem ela, a data
   de hoje.
 

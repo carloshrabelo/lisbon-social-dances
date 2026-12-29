@@ -132,6 +132,7 @@ pnpm dev
 | `pnpm e2e` | Testes de ponta a ponta (Playwright, em `e2e/`): fluxos principais no celular e no desktop, com o mock. Sobe o `pnpm dev` sozinho; localmente usa o Chrome instalado. Roda no CI antes do build. |
 | `pnpm a11y` | Só a parte de acessibilidade do `e2e` (axe-core, WCAG 2.1 AA + boas práticas) nas telas principais, nos dois temas. |
 | `pnpm screenshots [telas]` | Refaz os prints do README com o mock (sexta às 18:00): pt-BR em `docs/screenshots`, en-US em `docs/screenshots/en`. Sobe o próprio Vite. |
+| `pnpm install:image` | Refaz a imagem da página `/install` (`src/assets/install`) com os prints do app. |
 | `pnpm visual:diff` | Diferença visual entre duas versões (`--old main --new local` por padrão; aceita branch, tag ou commit): fotografa as mesmas telas nas duas, compara pixel a pixel e gera um relatório com antes, depois e diff em `.cache/visual-diff/`. Opções: `--only`, `--locale en-US`, `--fresh`, `--min-pixels`, `--no-open`. |
 | `pnpm generate-pwa-assets` | Gera os ícones do PWA a partir de `docs/assets/logo_new.png` (as logos antigas ficam como `*_legacy`). |
 | `pnpm promoters:update` | Atualiza `src/content/promoters.json` a partir do cache dos eventos (roda também na Action diária). |
@@ -169,7 +170,7 @@ src/
   seo/         <head> por página, JSON-LD, páginas estáticas (prerender)
   analytics/   rastreamento de cliques (data-track) e GoatCounter
   components/  layout (header, sidebar, bottom nav) e componentes base (Chip, Card, Button…)
-  pages/       Dança (/ e /event/<slug>/), Mapa (/map, celular), Comunidade (/community), Sobre (/about), Escolas (/schools, oculta)
+  pages/       Dança (/ e /event/<slug>/), Mapa (/map, celular), Comunidade (/community), Sobre (/about), Instalar (/install), Escolas (/schools, oculta)
     lab/       laboratório (/lab, sem link): registry.ts gera rotas e índice; create/ (servida em /new), review/ (servida em /review), people/, data/, design/
 scripts/       events-cache.ts, events-swr.ts, prerender.ts, venues-check.ts, promoters-update.ts (lib/: início comum e cache)
 e2e/           testes de ponta a ponta e acessibilidade (Playwright)
@@ -236,7 +237,7 @@ Para corrigir um ponto, edite as coordenadas no `venues.json`: a busca automáti
 
 - Tags fixas no `index.html` (lidas por buscadores e redes sociais sem JavaScript): título, descrição, canonical, `hreflang`, Open Graph e Twitter Card com `public/og-image.jpg`. Cada evento por vir tem a própria imagem de compartilhamento, desenhada no build (`src/seo/ogCard.ts`, `scripts/og-images.ts`); no link fixo de uma série, sem a data.
 - `<head>` dinâmico por página (`src/seo/`): título e descrição próprios, canonical, `noindex` para 404 e eventos inexistentes, e Schema.org em JSON-LD (`ItemList` na agenda, `DanceEvent` no evento aberto).
-- No build: `sitemap.xml`, `robots.txt` e uma cópia do `index.html` por rota fixa (`map/`, `community/`, `about/`), para `/about` responder 200 no GitHub Pages em vez de cair no 404.
+- No build: `sitemap.xml`, `robots.txt` e uma cópia do `index.html` por rota fixa (`map/`, `community/`, `about/`, `install/`), para `/about` responder 200 no GitHub Pages em vez de cair no 404.
 - Páginas estáticas (SSG, `scripts/prerender.ts` depois do `vite build`): uma por evento em `event/<slug>/index.html` (de ontem a 90 dias à frente, o período do cache), com título, descrição, canonical, Open Graph, JSON-LD, o conteúdo do evento no HTML e a janela de eventos que o feed vai abrir (a mesma do `eventsLoader`: a de hoje, ou a que começa no dia do evento), para os detalhes aparecerem sem skeleton; a agenda (`index.html`) traz a lista dos próximos eventos com links; o `sitemap.xml` inclui os eventos futuros, com `lastmod` = última alteração do evento no calendário. No navegador, o React substitui esse conteúdo pelo app. O deploy roda todo dia para as páginas acompanharem o calendário. Os eventos vêm do cache (`pnpm events:cache`); se a API falhar, do cache publicado no deploy anterior; sem nenhum, saem só as páginas fixas.
 - Slug do evento: dia de Lisboa + título + hash curto do id do Google (`src/domain/slug.ts`), sempre o mesmo para o mesmo evento. Links antigos (`?event=<id>`) são redirecionados para o novo endereço.
 - Limitações do GitHub Pages: não há redirecionamento 301 (evento removido recebe `noindex` e aponta para a agenda).

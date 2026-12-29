@@ -14,7 +14,7 @@ const SHOW_AFTER_MS = 8000
  * Aviso de que o app pode ser instalado. Com o convite do navegador (Chrome, Edge, Samsung Internet),
  * o botão abre a instalação nativa; no iPhone/iPad (sem convite), mostra o caminho pelo Compartilhar.
  * Não aparece se o app já está instalado, se o navegador não permite instalar (ex.: Firefox desktop),
- * em Sobre (que já tem o card de instalação), com o tema externo (site embutido no iframe da rádio, com
+ * em /install, em Sobre (que já tem o card de instalação), com o tema externo (site embutido no iframe da rádio, com
  * ?external_theme) nem durante 30 dias depois de dispensado. Pelo link de instalação (?install), aparece na hora,
  * em qualquer página e mesmo se já dispensado.
  */
@@ -30,7 +30,8 @@ export default function InstallBanner() {
     return () => clearTimeout(timer)
   }, [])
 
-  if (!mode || isAcucarPalette()) return null
+  // A página /install já explica e oferece a instalação.
+  if (!mode || isAcucarPalette() || /^(\/en)?\/install\/?$/.test(pathname)) return null
   if (!requested && (!ready || pathname.startsWith('/about'))) return null
 
   return (

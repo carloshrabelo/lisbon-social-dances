@@ -59,6 +59,7 @@ flowchart LR
   ROOT --> MAP["/map — mapa (celular)"]
   ROOT --> COMM["/community"]
   ROOT --> ABOUT["/about"]
+  ROOT --> INSTALL["/install — como instalar o app"]
   ROOT --> SCHOOLS["/schools"]
   ROOT --> REVIEW["/review — revisão, parte do lab (sem link, noindex)"]
   ROOT --> LAB["/lab/* — ferramentas (sem link, noindex)"]

@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'no
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, chromium, type Page } from '@playwright/test'
+import { TOUR_DONE, TOUR_KEY } from '../../src/features/tour/tourWindow.ts'
 
 export type Locale = 'pt-BR' | 'en-US'
 
@@ -130,7 +131,8 @@ async function newPage(browser: Browser, locale: Locale, { mobile, dark = false,
     reducedMotion: 'reduce',
   })
   await context.addInitScript(
-    ([locale, dark, flags]) => {
+    ([locale, dark, flags, tourKey, tourDone]) => {
+      localStorage.setItem(tourKey, tourDone)
       localStorage.setItem('locale', locale)
       if (dark) localStorage.setItem('theme', 'dark')
       localStorage.setItem('install-prompt-dismissed', String(Date.now()))
@@ -142,7 +144,7 @@ async function newPage(browser: Browser, locale: Locale, { mobile, dark = false,
         document.head.append(style)
       })
     },
-    [locale, dark, flags] as const,
+    [locale, dark, flags, TOUR_KEY, TOUR_DONE] as const,
   )
   await context.route(/^https:\/\/tile\.openstreetmap\.org\//, async (route) => {
     const file = join(TILES_CACHE, new URL(route.request().url()).pathname)

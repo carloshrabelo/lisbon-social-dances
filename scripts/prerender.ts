@@ -24,7 +24,7 @@ import type { DatesModule, IsoDate, OgCard, ScriptEvent } from './lib/types.ts'
 type PageLang = 'pt' | 'en'
 type GenrePage = { slug: string; filter: string }
 type VenuePage = { slug: string }
-type StaticPagePath = 'map/' | 'community/' | 'about/' | 'schools/'
+type StaticPagePath = 'map/' | 'community/' | 'about/' | 'install/' | 'schools/'
 
 type PrerenderModule = {
   PAGE_LANGS: readonly PageLang[]
@@ -56,9 +56,9 @@ type PrerenderModule = {
 
 const outDir = join(root, 'dist')
 const siteUrl = process.env.SITE_URL ?? (process.env.GITHUB_PAGES ? 'https://lisbondance.com/' : 'http://localhost:4173/')
-const PUBLIC_ROUTES = ['', 'map/', 'community/', 'about/']
+const PUBLIC_ROUTES = ['', 'map/', 'community/', 'about/', 'install/']
 // Páginas fixas com <head> próprio (Escolas, oculta, sai com noindex e fica fora do sitemap).
-const STATIC_PAGES: StaticPagePath[] = ['map/', 'community/', 'about/', 'schools/']
+const STATIC_PAGES: StaticPagePath[] = ['map/', 'community/', 'about/', 'install/', 'schools/']
 // Rotas antigas, em português → novas: páginas que só redirecionam (links já compartilhados).
 const LEGACY_ROUTES: Record<string, string> = { 'mapa/': 'map/', 'comunidade/': 'community/', 'info/': 'about/', 'escolas/': 'schools/' }
 // Eventos de ontem ainda estão no cache (a madrugada); os mais antigos, até 30 dias, vêm de um arquivo à parte
@@ -71,6 +71,7 @@ const STATIC_PAGE_CODE: Record<StaticPagePath, string[]> = {
   'map/': ['src/pages/MapPage.tsx', 'src/features/map/EventsMap.tsx'],
   'community/': ['src/pages/Community.tsx'],
   'about/': ['src/pages/Info.tsx'],
+  'install/': ['src/pages/Install.tsx'],
   'schools/': ['src/pages/Schools.tsx'],
 }
 const DAYS_AFTER = 90

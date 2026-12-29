@@ -67,6 +67,12 @@ function pageRoutes(lang: 'pt' | 'en'): RouteObject[] {
       lazy: { Component: async () => (await import('./pages/VenuePage')).default },
     },
     {
+      // Link para mandar a alguém: o que é instalar o app e como fazer no aparelho da pessoa.
+      path: 'install',
+      handle: { title: (t) => t.install.nav, ownHeading: true } satisfies RouteHandle,
+      lazy: { Component: async () => (await import('./pages/Install')).default },
+    },
+    {
       path: 'about',
       handle: { title: (t) => t.nav.info } satisfies RouteHandle,
       lazy: { Component: async () => (await import('./pages/Info')).default },

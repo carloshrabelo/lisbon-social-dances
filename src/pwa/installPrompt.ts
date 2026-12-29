@@ -124,6 +124,20 @@ export function useInstallPrompt() {
   return { prompt, installed }
 }
 
+/**
+ * Como instalar neste aparelho, para a página /install: com o convite do navegador ('prompt'), pelo Compartilhar do
+ * iPhone ('ios'), pelo menu do navegador no Android ('menu'), só em outro navegador ('in-app'), já instalado, ou 'other'
+ * (computador sem convite). Ao contrário do aviso, não depende de ter sido dispensado.
+ */
+export function useInstallMode(): 'installed' | 'prompt' | 'in-app' | 'ios' | 'menu' | 'other' {
+  const { prompt, installed } = useInstallPrompt()
+  if (installed) return 'installed'
+  if (prompt) return 'prompt'
+  if (isInAppBrowser()) return 'in-app'
+  if (isIOS()) return 'ios'
+  return isAndroid() ? 'menu' : 'other'
+}
+
 /** A pessoa chegou pelo link de instalação (?install) e ainda não respondeu ao aviso. */
 export const useInstallRequested = () => useInstallStore((state) => state.requested)
 

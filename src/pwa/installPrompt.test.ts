@@ -62,3 +62,26 @@ describe('link de instalação (?install)', () => {
     expect((await open('/', ANDROID)).hook.current).toBeNull()
   })
 })
+
+describe('como instalar neste aparelho (página /install)', () => {
+  const modeOf = async (userAgent: string) => {
+    const { useInstallMode } = await open('/install/', userAgent)
+    return renderHook(() => useInstallMode()).result
+  }
+
+  it('segue o aparelho, mesmo com o aviso já dispensado', async () => {
+    localStorage.setItem('install-prompt-dismissed', String(Date.now()))
+    expect((await modeOf(IPHONE)).current).toBe('ios')
+    expect((await modeOf(IPHONE_WEBVIEW)).current).toBe('in-app')
+    expect((await modeOf(DESKTOP)).current).toBe('other')
+  })
+
+  it('no Android, o menu até o convite chegar; depois de instalar, instalado', async () => {
+    const mode = await modeOf(ANDROID)
+    expect(mode.current).toBe('menu')
+    act(() => void window.dispatchEvent(new Event('beforeinstallprompt')))
+    expect(mode.current).toBe('prompt')
+    act(() => void window.dispatchEvent(new Event('appinstalled')))
+    expect(mode.current).toBe('installed')
+  })
+})

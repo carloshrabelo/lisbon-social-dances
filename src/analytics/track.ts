@@ -53,10 +53,12 @@ export type TrackId =
   | 'filters.distance' // value: máximo em km (ou any)
   | 'filters.class' // value: only | any
   | 'filters.location'
-  // Tour das novidades dos filtros. value: número do passo
-  | 'tour.next'
-  | 'tour.back'
-  | 'tour.close'
+  // Tour das novidades. Quem viu = start; foi até o fim = finish; fechou antes = close; o resto saiu da página.
+  | 'tour.start'
+  | 'tour.next' // value: passo em que estava
+  | 'tour.back' // value: passo em que estava
+  | 'tour.finish'
+  | 'tour.close' // value: passo em que fechou (botão, Esc ou "voltar")
   // Eventos
   | 'event.open' // value: slug
   | 'event.card-add-to-calendar' // value: slug
@@ -192,15 +194,44 @@ export function track(id: TrackId, value?: string | number) {
 export type TrackedClick = { id: TrackId; value?: string; path: string }
 
 /**
- * Chama `send` a cada clique num elemento com `data-track` (ou dentro dele). Fase de captura: pega
- * também cliques que componentes param a propagação (popovers, mapa). Devolve a função que desliga.
+ * Ações contadas pelo código (`reportAction`), quando acontecem, e não pelo clique: arrastar um slider no celular ou
+ * mexer nele pelo teclado não gera clique, tocar no texto de um switch gera dois, e o tour também termina com Esc.
+ * Os elementos continuam com `data-track` (o nome da ação), mas o clique neles não conta.
+ */
+const REPORTED: ReadonlySet<TrackId> = new Set([
+  'filters.time',
+  'filters.price',
+  'filters.price-unknown',
+  'filters.distance',
+  'filters.class',
+  'filters.outside',
+  'tour.start',
+  'tour.finish',
+  'tour.close',
+])
+
+const reportListeners = new Set<(action: TrackedClick) => void>()
+
+/** Conta uma ação de REPORTED. */
+export function reportAction(id: TrackId, value?: string | number) {
+  const action = { id, value: value === undefined ? undefined : String(value), path: window.location.pathname }
+  for (const listener of reportListeners) listener(action)
+}
+
+/**
+ * Chama `send` a cada clique num elemento com `data-track` (ou dentro dele) e a cada `reportAction`. Fase de captura:
+ * pega também cliques que componentes param a propagação (popovers, mapa). Devolve a função que desliga.
  */
 export function onTrackedClick(send: (click: TrackedClick) => void): () => void {
   const listener = (event: MouseEvent) => {
     const element = (event.target as Element | null)?.closest?.<HTMLElement>('[data-track]')
-    if (!element) return
+    if (!element || REPORTED.has(element.dataset.track as TrackId)) return
     send({ id: element.dataset.track as TrackId, value: element.dataset.trackValue, path: window.location.pathname })
   }
   document.addEventListener('click', listener, true)
-  return () => document.removeEventListener('click', listener, true)
+  reportListeners.add(send)
+  return () => {
+    document.removeEventListener('click', listener, true)
+    reportListeners.delete(send)
+  }
 }

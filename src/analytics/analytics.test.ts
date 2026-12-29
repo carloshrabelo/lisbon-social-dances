@@ -9,6 +9,11 @@ describe('actionNames', () => {
     ])
   })
 
+  it('tour fechado: o total e em que passo', () => {
+    expect(actionNames('tour.close', '5')).toEqual(['tour.close', 'tour.close/5'])
+    expect(actionNames('tour.finish')).toEqual(['tour.finish'])
+  })
+
   it('os outros cliques: só o detalhe (ou o nome, sem valor)', () => {
     expect(actionNames('filters.genre', 'Salsa')).toEqual(['filters.genre/Salsa'])
     expect(actionNames('filters.clear')).toEqual(['filters.clear'])

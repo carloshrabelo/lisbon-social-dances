@@ -165,7 +165,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
               onClose={() => {
                 setFiltersOpen(false)
                 // Fechado pelo navegador (gesto de voltar) no meio do tour.
-                if (touring) tour.end()
+                if (touring) tour.end(false)
               }}
               footer={(close) => (
                 <Button {...track('filters.done')} className="w-full" onClick={close}>

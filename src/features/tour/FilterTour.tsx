@@ -17,7 +17,7 @@ type Props = {
   onStep: (step: number) => void
   /** Abre ou fecha o painel de filtros. */
   onPanel: (open: boolean) => void
-  onClose: () => void
+  onClose: (finished: boolean) => void
 }
 
 const block = (name: string) => () => document.querySelector<HTMLElement>(`[data-tour="${name}"]`)
@@ -64,10 +64,10 @@ export function FilterTour({ step, filtersId, sheet, onStep, onPanel, onClose }:
   const tag = useCallback<TrackTag>(
     (element) => {
       const value = String(step + 1)
-      if (element.hasAttribute('data-tour-primary')) return { id: 'tour.next', value }
+      if (element.hasAttribute('data-tour-primary')) return step === steps.length - 1 ? { id: 'tour.finish' } : { id: 'tour.next', value }
       return { id: element.getAttribute('aria-label') === t.tour.close ? 'tour.close' : 'tour.back', value }
     },
-    [step, t],
+    [step, steps, t],
   )
   useTrackTags(body, '.filter-tour button', tag)
 
@@ -76,7 +76,7 @@ export function FilterTour({ step, filtersId, sheet, onStep, onPanel, onClose }:
       open
       current={step}
       onChange={go}
-      onClose={onClose}
+      onClose={(reason) => onClose(reason === 'finish')}
       steps={steps}
       nextText={t.tour.next}
       prevText={t.tour.back}

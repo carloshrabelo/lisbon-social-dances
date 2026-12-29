@@ -22,6 +22,8 @@ flowchart LR
 |---|---|---|
 | Página vista | `/`, `/event/<slug>/`, `/about` | A cada troca de rota (SPA: `no_onload`) |
 | Clique | `filters.genre/Salsa`, `dates.strip-day/2026-11-26` | Elementos com `data-track` (`src/analytics/track.ts`) |
+| Mudança nos filtros | `filters.time/18-22`, `filters.outside/show` | Sliders e switches: quando o valor muda (`reportAction`), não a cada clique |
+| Tour das novidades | `tour.start`, `tour.finish`, `tour.close` (total) e `tour.close/5` (passo) | Quantos viram, foram até o fim ou fecharam antes |
 | Evento aberto | `event.open` (total) e `event.open/<slug>` (qual) | Os dois: quantos e quais |
 | Visita | `visit.new`, `visit.return`, `visit.count/3-5`, `visit.gap/2-7d` | Uma vez por dia por aparelho |
 

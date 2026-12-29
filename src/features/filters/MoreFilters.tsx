@@ -1,6 +1,6 @@
 import { CrosshairIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
-import { track } from '../../analytics/track'
+import { reportAction, track } from '../../analytics/track'
 import { HOUR_MAX, HOUR_MIN, hourRange, type HourRange, KM_MAX, KM_MIN, PRICE_MAX } from '../../domain/eventFilter'
 import { type Region, REGIONS } from '../../domain/region'
 import { useI18n } from '../../i18n/useI18n'
@@ -34,8 +34,8 @@ function Block({ title, tour, children }: { title: string; /** Nome do bloco no 
 /**
  * Filtros além dos estilos, abaixo deles no painel, em quatro blocos: horário e aula, preço, onde (regiões da Grande Lisboa) e distância
  * do usuário (com o switch do que é fora de Lisboa). Um por linha no celular, 2 × 2 ou lado a lado conforme a largura do painel (container query); na mesma
- * linha, slider fica com slider e switch com switch. O slider e o switch da PuniUI não recebem `data-track`, então o
- * rastreamento fica num wrapper (o clique sobe até ele).
+ * linha, slider fica com slider e switch com switch. O slider e o switch da PuniUI não recebem `data-track`: o nome
+ * fica num wrapper, e a mudança é contada por `reportAction` (ver REPORTED em track.ts).
  */
 export function MoreFilters() {
   const { t } = useI18n()
@@ -45,18 +45,40 @@ export function MoreFilters() {
     <div className="@container">
       <div className="grid gap-x-6 gap-y-4 @md:grid-cols-2 @4xl:grid-cols-4">
         <Block title={t.filters.when} tour="when">
-          <HoursSlider hours={extras.hours} onCommit={(hours) => setExtras({ hours })} />
+          <HoursSlider
+            hours={extras.hours}
+            onCommit={(hours) => {
+              reportAction('filters.time', hours?.join('-') ?? 'any')
+              setExtras({ hours })
+            }}
+          />
           <div {...track('filters.class', extras.withClass ? 'any' : 'only')}>
-            <Switch checked={extras.withClass} onChange={(withClass) => setExtras({ withClass })} label={t.filters.withClass} />
+            <Switch
+              checked={extras.withClass}
+              onChange={(withClass) => {
+                reportAction('filters.class', withClass ? 'only' : 'any')
+                setExtras({ withClass })
+              }}
+              label={t.filters.withClass}
+            />
           </div>
         </Block>
 
         <Block title={t.filters.price} tour="price">
-          <PriceSlider maxPrice={extras.maxPrice} onCommit={(maxPrice) => setExtras({ maxPrice })} />
+          <PriceSlider
+            maxPrice={extras.maxPrice}
+            onCommit={(maxPrice) => {
+              reportAction('filters.price', maxPrice ?? 'any')
+              setExtras({ maxPrice })
+            }}
+          />
           <div {...track('filters.price-unknown', extras.hideUnknownPrice ? 'show' : 'hide')}>
             <Switch
               checked={!extras.hideUnknownPrice}
-              onChange={(show) => setExtras({ hideUnknownPrice: !show })}
+              onChange={(show) => {
+                reportAction('filters.price-unknown', show ? 'show' : 'hide')
+                setExtras({ hideUnknownPrice: !show })
+              }}
               label={t.filters.showUnknownPrice}
             />
           </div>
@@ -68,6 +90,7 @@ export function MoreFilters() {
           <DistanceSlider
             maxKm={extras.maxKm}
             onCommit={(maxKm) => {
+              reportAction('filters.distance', maxKm ?? 'any')
               // A distância precisa da localização: pede na hora (só pergunta se o navegador ainda não sabe).
               if (maxKm !== undefined && location.status !== 'granted') requestLocation()
               setExtras({ maxKm })
@@ -96,7 +119,14 @@ export function MoreFilters() {
             </div>
           )}
           <div {...track('filters.outside', extras.outside ? 'hide' : 'show')}>
-            <Switch checked={extras.outside} onChange={(outside) => setExtras({ outside })} label={t.filters.outside} />
+            <Switch
+              checked={extras.outside}
+              onChange={(outside) => {
+                reportAction('filters.outside', outside ? 'show' : 'hide')
+                setExtras({ outside })
+              }}
+              label={t.filters.outside}
+            />
           </div>
         </Block>
       </div>

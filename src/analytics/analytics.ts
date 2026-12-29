@@ -69,11 +69,11 @@ export function trackVisit() {
 }
 
 /** Cliques contados também sem o valor: o painel mostra o total pronto, além do detalhe por valor. */
-const WITH_TOTAL: ReadonlySet<TrackId> = new Set(['event.open'])
+const WITH_TOTAL: ReadonlySet<TrackId> = new Set(['event.open', 'tour.close'])
 
 /**
  * Nomes dos eventos de um clique: "<id>/<valor>" (ou só "<id>"); nos de WITH_TOTAL, também "<id>"
- * (ex.: "event.open" para quantos eventos foram abertos e "event.open/<slug>" para quais).
+ * (ex.: "tour.close" para quantos fecharam o tour e "tour.close/5" para em que passo; "event.open" para quantos eventos foram abertos e "event.open/<slug>" para quais).
  */
 export function actionNames(id: TrackId, value?: string): string[] {
   if (!value) return [id]

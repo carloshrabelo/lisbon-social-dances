@@ -11,6 +11,7 @@ import {
   writeFilters,
 } from '../../domain/eventFilter'
 import { GENRES_PARAM, type GenreFilterValue, matchesGenres, toSearchString } from '../../domain/genreFilter'
+import { useLiveLocation } from '../../hooks/useLiveLocation'
 import { useI18n } from '../../i18n/useI18n'
 import { isListingPath, listingLocation, selectedGenres } from '../genres/listingLocation'
 import { distanceKm } from '../location/distance'
@@ -44,6 +45,7 @@ export type FeedFilter = {
 export function useEventFilter() {
   const { pathname, search } = useLocation()
   const navigate = useNavigate()
+  const liveLocation = useLiveLocation()
   const location = useUserLocation()
   const userCoords = location.status === 'granted' ? location.coords : undefined
   const { locale } = useI18n()
@@ -71,22 +73,28 @@ export function useEventFilter() {
 
   const replaceSearch = useCallback(
     (change: (params: URLSearchParams) => void) => {
+      const { pathname, search } = liveLocation()
       const params = new URLSearchParams(search)
       change(params)
-      // Filtro não cria entrada no histórico nem rola a página. flushSync: a tela muda junto com a URL (sem ele, um
-      // segundo toque rápido num aparelho lento partia do filtro antigo e se perdia).
-      void navigate({ pathname, search: toSearchString(params) }, { replace: true, preventScrollReset: true, flushSync: true })
+      // Filtro não cria entrada no histórico nem rola a página.
+      void navigate({ pathname, search: toSearchString(params) }, { replace: true, preventScrollReset: true })
     },
-    [navigate, pathname, search],
+    [navigate, liveLocation],
   )
 
+  /** Muda alguns filtros; com uma função, a partir do valor atual (somar ou tirar uma região). */
   const setExtras = useCallback(
-    (change: Partial<EventFilters>) => replaceSearch((params) => writeFilters(params, { ...extras, ...change })),
-    [extras, replaceSearch],
+    (change: Partial<EventFilters> | ((extras: EventFilters) => Partial<EventFilters>)) =>
+      replaceSearch((params) => {
+        const extras = parseFilters(params)
+        writeFilters(params, { ...extras, ...(typeof change === 'function' ? change(extras) : change) })
+      }),
+    [replaceSearch],
   )
 
   /** Volta ao padrão: estilos e outros filtros. Numa página de estilo, volta para a agenda (/ ou /en/). */
   const clearAll = useCallback(() => {
+    const { pathname, search } = liveLocation()
     const params = new URLSearchParams(search)
     for (const name of FILTER_PARAMS) params.delete(name)
     let target: { pathname: string; search: string }
@@ -95,8 +103,8 @@ export function useEventFilter() {
       params.delete(GENRES_PARAM)
       target = { pathname, search: toSearchString(params) }
     }
-    void navigate(target, { replace: true, preventScrollReset: true, flushSync: true })
-  }, [navigate, pathname, search, locale])
+    void navigate(target, { replace: true, preventScrollReset: true })
+  }, [navigate, liveLocation, locale])
 
   /** Distância escolhida, mas sem a localização do usuário: o filtro ainda não vale. */
   const needsLocation = extras.maxKm !== undefined && !userCoords

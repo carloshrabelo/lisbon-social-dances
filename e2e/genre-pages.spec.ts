@@ -79,6 +79,7 @@ test('outros filtros ficam na query: a página de estilo continua, o canonical n
   const onlyClasses = page.getByRole('switch', { name: 'Somente com aula incluída' }).filter({ visible: true })
   await onlyClasses.press('Space')
   await expect(page).toHaveURL(/class=1/)
+  await expect(onlyClasses).toBeChecked()
   await onlyClasses.press('Space')
   await expect(page).not.toHaveURL(/class=1/)
 
@@ -93,6 +94,7 @@ test('outros filtros ficam na query: a página de estilo continua, o canonical n
   await expect(outside).not.toBeChecked()
   await outside.press('Space')
   await expect(page).toHaveURL(/outside=1/)
+  await expect(outside).toBeChecked()
   await outside.press('Space')
   await expect(page).not.toHaveURL(/outside=1/)
 

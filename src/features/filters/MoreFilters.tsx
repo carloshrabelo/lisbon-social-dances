@@ -84,7 +84,14 @@ export function MoreFilters() {
           </div>
         </Block>
 
-        <RegionBlock regions={extras.regions} onChange={(regions) => setExtras({ regions })} />
+        <RegionBlock
+          regions={extras.regions}
+          onToggle={(region) =>
+            setExtras(({ regions }) => ({
+              regions: regions.includes(region) ? regions.filter((value) => value !== region) : [...regions, region],
+            }))
+          }
+        />
 
         <Block title={t.filters.distance} tour="distance">
           <DistanceSlider
@@ -135,9 +142,8 @@ export function MoreFilters() {
 }
 
 /** Onde: as regiões da Grande Lisboa. Nenhuma marcada (como vem) = todas. */
-function RegionBlock({ regions, onChange }: { regions: Region[]; onChange: (regions: Region[]) => void }) {
+function RegionBlock({ regions, onToggle }: { regions: Region[]; onToggle: (region: Region) => void }) {
   const { t } = useI18n()
-  const toggle = (region: Region) => onChange(regions.includes(region) ? regions.filter((value) => value !== region) : [...regions, region])
 
   return (
     <Block title={t.filters.area} tour="area">
@@ -148,7 +154,7 @@ function RegionBlock({ regions, onChange }: { regions: Region[]; onChange: (regi
             {...track('filters.area', region)}
             colorClassName={SELECTED}
             pressed={regions.includes(region)}
-            onClick={() => toggle(region)}
+            onClick={() => onToggle(region)}
           >
             {t.filters.regions[region]}
           </ToggleChip>

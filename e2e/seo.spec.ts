@@ -59,3 +59,39 @@ test('local que não existe: página não encontrada, sem indexar', async ({ pag
   await page.goto('/venue/nao-existe/')
   await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/)
 })
+
+test('lab: endereço das páginas fora do menu; em Sobre, não', async ({ page }) => {
+  await page.goto('/lab')
+  await expect(tracked(page, 'lab.extra-page', '/guide/')).toHaveCount(1)
+  await tracked(page, 'lab.extra-page', '/venue/giro-dancas/').click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Giro Danças')
+  await page.goto('/about')
+  await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible()
+  await expect(page.getByText('Páginas fora do menu')).toHaveCount(0)
+})
+
+test('evento semanal: o link fixo abre a próxima edição, e abrir pela agenda leva a ele', async ({ page }) => {
+  await page.goto('/event/festa-mirage/')
+  await expect(page.getByRole('heading', { level: 2, name: 'Festa Mirage' })).toBeVisible()
+  await expect(page).toHaveURL(/\/event\/festa-mirage\/$/)
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', /\/event\/festa-mirage\/$/)
+
+  await openAgenda(page)
+  const cards = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Festa Mirage' }) })
+  await cards.first().locator('[data-track="event.open"]').click()
+  await expect(page).toHaveURL(/\/event\/(festa-mirage|\d{4}-\d{2}-\d{2}-festa-mirage-\w+)\/$/)
+})
+
+test('lab: eventos recorrentes em abas, com os detalhes num drawer', async ({ page }) => {
+  await page.goto('/lab/recurring')
+  await page.getByRole('button', { name: 'Festa Mirage' }).click()
+  const drawer = page.getByRole('dialog', { name: 'Festa Mirage' })
+  await expect(drawer).toBeVisible()
+  await expect(page).toHaveURL(/\/lab\/recurring\?e=/)
+  await page.keyboard.press('Escape')
+  await expect(drawer).toBeHidden()
+
+  await page.getByRole('tab', { name: 'Sem link fixo' }).click()
+  await expect(page).toHaveURL(/\/lab\/recurring\/no-link$/)
+  await expect(page.getByRole('heading', { level: 2, name: /^Repetidos sem link fixo/ })).toBeVisible()
+})

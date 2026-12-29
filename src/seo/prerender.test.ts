@@ -172,6 +172,20 @@ describe('renderHomePage / renderSitemap', () => {
     )
   })
 
+  it('série: uma entrada no link fixo, e as edições futuras com o canonical nele', () => {
+    const next = { ...event, start: new Date('2099-01-04T20:00:00Z'), end: new Date('2099-01-04T23:00:00Z'), series: 'samba-fixo' }
+    const later = {
+      ...next,
+      slug: '2099-01-11-samba-fixo-x',
+      start: new Date('2099-01-11T20:00:00Z'),
+      end: new Date('2099-01-11T23:00:00Z'),
+    }
+    const xml = renderSitemap(site, [''], [next, later], '2099-01-01')
+    expect(xml.split(`<loc>${site}event/samba-fixo/</loc>`)).toHaveLength(2)
+    expect(xml).not.toContain(later.slug)
+    expect(renderEventPage(template, later, site)).toContain(`<link rel="canonical" href="${site}event/samba-fixo/" />`)
+  })
+
   it('lastmod do evento: a última alteração no calendário (sem ela, o dia do build)', () => {
     const changed = { ...event, updated: new Date('2026-11-10T23:30:00Z') } // 10/11 23:30 UTC = 10/11 em Lisboa
     const xml = renderSitemap(site, [''], [changed, { ...event, slug: 'outro' }], '2026-11-17')

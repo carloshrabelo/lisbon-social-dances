@@ -11,6 +11,8 @@ export type ScriptEvent = {
   /** Calendário de onde veio (pasdedeux, tangolx, tradicionais). */
   source: string
   slug: string
+  /** Link fixo, na próxima edição de uma série (src/domain/series.ts). */
+  pageSlug?: string
   start: Date
   end: Date
   venue?: { location: string; name: string }

@@ -98,6 +98,7 @@ export type TrackId =
   | 'errors.reload'
   // Lab (ferramentas internas, ff:editor)
   | 'lab.tool' // value: rota da ferramenta (cards e contagens do índice, links entre ferramentas)
+  | 'lab.extra-page' // value: rota (páginas fora do menu, no índice)
   | 'lab.tab' // value: rota da aba no cabeçalho
   | 'lab.flag' // value: nome da flag
   | 'lab.calendars' // value: id do calendário | show | hide

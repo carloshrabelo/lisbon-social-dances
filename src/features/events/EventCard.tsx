@@ -3,7 +3,7 @@ import { CalendarPlusIcon, ClockIcon, MapPinIcon, TicketIcon } from '@phosphor-i
 import { Card } from '../../puniui/components/ui/card'
 import { Chip } from '../../puniui/components/ui/chip'
 import { ClassChip } from './ClassChip'
-import { useClassBefore } from './useClassBefore'
+import { useIncludedClass } from './useIncludedClass'
 import { genreChipProps, OTHER_COLOR_CLASSES } from '../../components/ui/genreColors'
 import { Skeleton } from '../../puniui/components/ui/skeleton'
 import { Tooltip } from '../../puniui/components/ui/tooltip'
@@ -47,7 +47,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
   const hover = () => eventFocus.hover([event.id], 'list')
   const unhover = () => eventFocus.unhover('list')
   const timing = eventTiming(event, useNow())
-  const classBefore = useClassBefore(event)
+  const includedClass = useIncludedClass(event)
   // "Agora" antes do título (o encerrado e o cancelado/adiado ficam com as tags, embaixo).
   const live = !event.status && timing === 'live' && (
     <EventStatusBadge status="live" small className="relative -top-0.5 mr-2 align-middle" />
@@ -91,7 +91,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
                 {/* Reserva só o lugar do ícone (20px + 4px), na 1ª linha (28px de altura); com a tag de aula ao lado
                     do ícone, uma cópia invisível dela reserva também a largura da tag. */}
                 <span aria-hidden="true" className="invisible float-right ml-1 flex h-7 items-center gap-2">
-                  {classBefore && <ClassChip event={event} />}
+                  {includedClass && <ClassChip event={event} />}
                   <span className="w-5" />
                 </span>
                 {live}
@@ -104,7 +104,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
             o card todo). O ícone (20px) fica alinhado à borda do conteúdo e centrado na 1ª linha; a área
             de toque de 44px sobra para o padding do card: top-2 = 16 + 14 − 22; right-1 = 16 − 12. */}
         <div className="absolute top-2 right-1 z-10 flex items-center gap-2">
-          {/* Flag classes: "Aula antes" ao lado do calendário (no carrossel do mapa, com as tags). */}
+          {/* "Aula incluída" ao lado do calendário (no carrossel do mapa, com as tags). */}
           {!clampTitle && <ClassChip event={event} />}
           {/* Tooltip visível: o ícone sozinho não é óbvio para todo mundo. */}
           <Tooltip label={t.event.addToCalendar} className="z-10">

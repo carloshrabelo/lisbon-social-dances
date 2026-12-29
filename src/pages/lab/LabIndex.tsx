@@ -2,8 +2,10 @@ import {
   ArrowsOutIcon,
   CalendarPlusIcon,
   CaretRightIcon,
+  RepeatIcon,
   ExportIcon,
   GearIcon,
+  LinkSimpleIcon,
   ToggleRightIcon,
   WrenchIcon,
   ListChecksIcon,
@@ -19,6 +21,8 @@ import {
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Card } from '../../puniui/components/ui/card'
+import { EXTRA_PAGES } from './extraPages'
+import { ExtraPagesPanel } from './ExtraPagesPanel'
 import { FeatureFlagsPanel } from './FeatureFlagsPanel'
 import { type LabCount, useLabCounts } from './labCounts'
 import { LAB_SECTIONS, LAB_TOOLS, type LabSectionId, type LabToolPath } from './registry'
@@ -28,6 +32,7 @@ import { track } from '../../analytics/track'
 const ICONS: Record<LabToolPath, Icon> = {
   '/new': CalendarPlusIcon,
   '/review': ListChecksIcon,
+  '/lab/recurring': RepeatIcon,
   '/lab/people': UsersIcon,
   '/lab/venues': MapPinIcon,
   '/lab/prices': TagIcon,
@@ -47,7 +52,7 @@ const code = 'rounded bg-muted px-1'
 /**
  * Índice do laboratório (/lab, público mas sem link no app): as ferramentas de registry.ts por seção, em grade.
  * Primeiro as feature flags; depois a manutenção do calendário, com o que falta corrigir em cada card, as decisões
- * de design e, por último, a configuração. Sem i18n: não é para o público.
+ * de design, as páginas públicas fora do menu e, por último, a configuração. Sem i18n: não é para o público.
  */
 export default function LabIndex() {
   const counts = useLabCounts()
@@ -70,6 +75,13 @@ export default function LabIndex() {
           </ul>
         </Section>
       ))}
+      <Section
+        icon={LinkSimpleIcon}
+        title={`Páginas fora do menu (${EXTRA_PAGES.length})`}
+        description="O guia e os locais: públicas e no Google, mas sem item no menu do app."
+      >
+        <ExtraPagesPanel />
+      </Section>
       <Section icon={GearIcon} title="Configuração" description="Acesso ao Lab e a atualização dos dados.">
         <div className="space-y-6">
           <section className="space-y-2 text-sm text-muted-foreground">

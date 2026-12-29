@@ -1,5 +1,6 @@
 // Gera as páginas estáticas depois do `vite build` (SEO sem servidor: GitHub Pages):
 //   dist/event/<slug>/index.html  — uma por evento (de 30 dias atrás a 90 à frente)
+//   dist/event/<série>/index.html  — link fixo dos eventos que se repetem: a próxima edição (src/domain/series.ts)
 //   dist/index.html                — agenda com a lista dos próximos eventos
 //   dist/guide/, venue/<local>/     — guia e páginas de local (src/domain/venuePages.ts)
 //   dist/<estilo>/index.html       — uma por página de estilo (src/domain/genrePages.ts), com os eventos dela
@@ -30,6 +31,7 @@ type PrerenderModule = {
   contentRoutes: () => string[]
   VENUE_PAGES: readonly VenuePage[]
   UPCOMING_DAYS: number
+  withPageSlugs: (events: ScriptEvent[]) => ScriptEvent[]
   legacyEventPagePath: (event: ScriptEvent) => string
   renderRedirectPage: (url: string) => string
   loadEvents: (from: IsoDate, to: IsoDate) => Promise<ScriptEvent[]>
@@ -90,6 +92,7 @@ try {
     renderStaticPage,
     renderSitemap,
     renderVenuePage,
+    withPageSlugs,
   } = await app.load<PrerenderModule>('/src/seo/prerender.ts')
   const { GENRE_PAGES } = await app.load<{ GENRE_PAGES: readonly GenrePage[] }>('/src/domain/genrePages.ts')
   const { addDays, todayIso } = await app.load<DatesModule>('/src/lib/dates.ts')
@@ -121,6 +124,8 @@ try {
     console.warn(`prerender: eventos indisponíveis (${error instanceof Error ? error.message : String(error)}); só páginas fixas.`)
   }
 
+  events = withPageSlugs(events)
+
   const writePage = (path: string, html: string) => {
     mkdirSync(join(outDir, path), { recursive: true })
     writeFileSync(join(outDir, path, 'index.html'), html)
@@ -151,8 +156,11 @@ try {
     // do evento quando ele cai fora da primeira janela.
     const day = slugDate(event.slug) ?? agendaStart
     const start = day >= agendaStart && day < addDays(agendaStart, WINDOW_DAYS) ? agendaStart : day
-    for (const lang of PAGE_LANGS)
-      writePage(eventPagePath(event, lang), withWindow(preload(renderEventPage(template, event, siteUrl, lang), DANCE), start))
+    for (const lang of PAGE_LANGS) {
+      const html = withWindow(preload(renderEventPage(template, event, siteUrl, lang), DANCE), start)
+      writePage(eventPagePath(event, lang), html)
+      if (event.pageSlug) writePage(eventPagePath({ ...event, slug: event.pageSlug }, lang), html)
+    }
     writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}${eventPagePath(event)}`))
   }
   // Já passaram: sem a janela de eventos embutida (o cache não tem esses dias).
@@ -194,9 +202,10 @@ try {
   }
   if (cache) console.log(`prerender: janelas de eventos embutidas no HTML (${windowScripts.size} dias de início).`)
   const routes = [...PUBLIC_ROUTES, ...genreRoutes(), ...contentRoutes()]
-  writeFileSync(join(outDir, 'sitemap.xml'), renderSitemap(siteUrl, routes, upcoming, today))
+  const sitemap = renderSitemap(siteUrl, routes, upcoming, today)
+  writeFileSync(join(outDir, 'sitemap.xml'), sitemap)
 
-  const sitemapUrls = (routes.length + upcoming.length) * PAGE_LANGS.length
+  const sitemapUrls = sitemap.split('<loc>').length - 1
   console.log(
     `prerender: ${events.length} eventos e ${past.length} já passados (uma página por idioma); páginas fixas, de estilo e de local: ${pages.pt} em português, ${pages.en} em inglês; ${sitemapUrls} URLs no sitemap.`,
   )

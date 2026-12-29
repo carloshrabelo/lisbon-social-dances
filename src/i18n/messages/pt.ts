@@ -84,7 +84,7 @@ export const pt = {
     loading: 'Carregando evento…',
     notFound: 'Evento não encontrado nas datas carregadas.',
     allDay: 'Dia inteiro',
-    classBefore: 'Aula antes',
+    classIncluded: 'Aula incluída',
     cancelled: 'Cancelado',
     postponed: 'Adiado',
   },
@@ -343,7 +343,7 @@ export const pt = {
     firstTime: 'A primeira vez',
     tips: [
       'Dá para ir sem par: nas festas sociais é comum trocar de par ao longo da noite, e qualquer pessoa pode convidar.',
-      'Se está começando, procure um evento com aula antes da festa. Quando há aula, ela costuma estar na descrição do evento.',
+      'Se está começando, procure um evento com aula antes da festa. Os que têm aula mostram a tag “Aula incluída”.',
       'Dizer "não, obrigado" a um convite é normal, e ouvir também.',
       'Confira o dia, o horário e o preço na página do evento antes de sair: a agenda muda toda semana.',
     ],

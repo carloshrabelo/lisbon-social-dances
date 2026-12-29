@@ -4,10 +4,12 @@ import { Link, useParams } from 'react-router'
 import { track } from '../analytics/track'
 import { upcomingQueryOptions } from '../api/upcomingEvents'
 import { visibleGenres } from '../domain/genres'
+import { pageSlugOf } from '../domain/series'
 import { type VenuePage as VenuePageData, venuePageBySlug, venuePageFor } from '../domain/venuePages'
 import { CONTENT_LINK } from '../features/content/contentLink'
 import { VenuePageList } from '../features/content/PageLinks'
 import { formatDayHeading, formatTimeRange } from '../features/events/format'
+import { eventPath } from '../features/events/useSelectedEvent'
 import { useNow } from '../hooks/useNow'
 import { useI18n } from '../i18n/useI18n'
 import { useLocalizedPath } from '../i18n/useLocalizedPath'
@@ -61,7 +63,7 @@ function Venue({ page }: { page: VenuePageData }) {
           <ul className="divide-y divide-border">
             {events.map((event) => (
               <li key={event.id} className="space-y-0.5 py-3 first:pt-0 last:pb-0">
-                <Link {...track('event.open', event.slug)} to={localized(`/event/${event.slug}/`)} className={CONTENT_LINK}>
+                <Link {...track('event.open', event.slug)} to={localized(eventPath(pageSlugOf(event)))} className={CONTENT_LINK}>
                   {event.title}
                 </Link>
                 <p className="text-sm">

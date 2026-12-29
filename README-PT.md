@@ -193,7 +193,6 @@ Recursos extras, escondidos do público, ficam atrás de flags no `localStorage`
 | Flag | O que mostra |
 | --- | --- |
 | `editor` | No header, o link **Criar evento** (o formulário em /new). Nos detalhes do evento, abaixo de "Abrir no mapa": **Edit** (o formulário com o evento), **Duplicate** (o formulário com uma cópia) e **Calendar** (o evento original no Google Agenda). |
-| `classes` | No card e nos detalhes, a tag **Aula antes** quando a descrição tem aula ou workshop com horário antes da festa (ou abrindo a noite). Os casos duvidosos ficam em /review/classes. |
 | `lab` | **Lab** no menu (barra de baixo no celular, barra lateral no desktop) em qualquer página, não só dentro do /lab. |
 
 | Switch no /lab | `ff:editor` nos detalhes |

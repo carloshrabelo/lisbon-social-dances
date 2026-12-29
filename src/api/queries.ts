@@ -1,7 +1,8 @@
 import { type InfiniteData, infiniteQueryOptions } from '@tanstack/react-query'
 import { type DanceEvent, toDanceEvent } from '../domain/event'
 import { EMPTY_WINDOWS_TO_STOP, WINDOW_DAYS } from './config'
-import { addDays, type IsoDate, lisbonMidnight } from '../lib/dates'
+import { withPageSlugs } from '../domain/series'
+import { addDays, agendaToday, type IsoDate, lisbonMidnight } from '../lib/dates'
 import type { GCalEvent } from '../domain/gcal'
 import { fetchEvents } from './googleCalendar'
 
@@ -21,10 +22,13 @@ export type DanceEventsPage = {
 
 // Fora da função para manter a referência estável e o TanStack memoizar o resultado.
 function selectDanceEvents(data: InfiniteData<EventsPage, IsoDate>): InfiniteData<DanceEventsPage, IsoDate> {
-  return {
-    ...data,
-    pages: data.pages.map(({ start, end, items }) => ({ start, end, events: items.map(toDanceEvent) })),
-  }
+  const pages = data.pages.map(({ start, end, items }) => ({ start, end, events: items.map(toDanceEvent) }))
+  // Feed que começa depois de hoje (?date=): a primeira edição de uma série nele pode não ser a próxima.
+  if (!pages[0] || pages[0].start > agendaToday()) return { ...data, pages }
+  // Link fixo só na próxima edição de cada série, contando todas as janelas.
+  const linked = withPageSlugs(pages.flatMap(({ events }) => events))
+  let from = 0
+  return { ...data, pages: pages.map((page) => ({ ...page, events: linked.slice(from, (from += page.events.length)) })) }
 }
 
 /** Feed de eventos a partir de startDate, em janelas de 2 semanas. */

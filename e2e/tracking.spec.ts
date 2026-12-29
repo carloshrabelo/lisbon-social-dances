@@ -64,6 +64,8 @@ const SCREENS = [
   '/new',
   '/lab/people',
   '/lab/venues',
+  '/lab/recurring',
+  '/lab/recurring/no-link',
   '/lab/prices',
   '/lab/week-shot',
   '/lab/icons',

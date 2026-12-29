@@ -12,6 +12,7 @@ import { WeekStrip } from '../features/dates/WeekStrip'
 import { EventCard } from '../features/events/EventCard'
 import { eventFocus } from '../features/events/eventFocusStore'
 import { useDayEvents } from '../features/events/useDayEvents'
+import { usePageSlug } from '../features/events/useEventBySlug'
 import { eventPath } from '../features/events/useSelectedEvent'
 import { localizedPath, splitLocalePath } from '../i18n/localePath'
 import { useLocalizedPath } from '../i18n/useLocalizedPath'
@@ -51,6 +52,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
   const { t } = useI18n()
   const navigate = useNavigate()
   const localized = useLocalizedPath()
+  const pageSlug = usePageSlug(startDate)
   const [searchParams, setSearchParams] = useSearchParams()
   const { selected: genres } = useGenreFilter()
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -154,9 +156,9 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
     (slug: string) => {
       const params = new URLSearchParams(searchParams)
       params.delete(DAY_PARAM)
-      void navigate({ pathname: localized(eventPath(slug)), search: toSearchString(params) }, { state: { openedFromList: true } })
+      void navigate({ pathname: localized(eventPath(pageSlug(slug))), search: toSearchString(params) }, { state: { openedFromList: true } })
     },
-    [navigate, searchParams, localized],
+    [navigate, searchParams, localized, pageSlug],
   )
 
   return (

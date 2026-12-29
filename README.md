@@ -193,7 +193,6 @@ Extra features, hidden from the public, sit behind flags in `localStorage` (key 
 | Flag | What it shows |
 | --- | --- |
 | `editor` | In the header, the **Create event** link (the form at /new). In the event details, below "Open in maps": **Edit** (the form with the event), **Duplicate** (the form with a copy) and **Calendar** (the original event in Google Calendar). |
-| `classes` | On the card and in the details, the **Class first** tag when the description has a class or workshop with a time before the party (or opening the night). Doubtful cases go to /review/classes. |
 | `lab` | **Lab** in the menu (bottom bar on mobile, sidebar on desktop) on any page, not only inside /lab. |
 
 | Switch in /lab | `ff:editor` in the details |

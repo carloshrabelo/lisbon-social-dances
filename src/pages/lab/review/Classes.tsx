@@ -28,7 +28,7 @@ const CERTAINTY: Record<ClassCertainty, { label: string; className: string }> = 
 
 /**
  * Aba "Aulas" da revisão (/review/classes): eventos do período com aula ou workshop na descrição (src/domain/classes.ts).
- * "Tem aula" vira a tag "Aula antes" no card (flag classes); "Talvez" só cita aula ou workshop, sem horário, e pede
+ * "Tem aula" vira a tag "Aula incluída" no card; "Talvez" só cita aula ou workshop, sem horário, e pede
  * uma olhada: corrigir a descrição no calendário ou o detector.
  */
 export default function Classes() {

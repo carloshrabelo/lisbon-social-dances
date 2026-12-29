@@ -4,6 +4,7 @@ import { useEventsInRange } from '../../features/range/useEventsInRange'
 import { useCalendarPreference } from './components/useCalendarPreference'
 import { priceRows } from './data/priceRows'
 import { DIRECTORY, DUPLICATES as PEOPLE_DUPLICATES, hasNetwork } from './people/peopleData'
+import { recurringRows } from './recurring/recurringRows'
 import type { LabToolPath } from './registry'
 import { DEFAULT_REVIEW_SOURCES } from './review/reviewSources'
 import { DUPLICATES as VENUE_DUPLICATES, MISSING, PLACES } from './venues/venueData'
@@ -25,7 +26,10 @@ export function useLabCounts(): Partial<Record<LabToolPath, LabCount[]>> {
   const fromEvents = useMemo(() => {
     if (!query.data) return undefined
     const events = query.data.filter((event) => sources.includes(event.source))
+    const recurring = recurringRows(query.data)
     return {
+      series: recurring.series.length,
+      manual: recurring.manual.length,
       noPrice: events.filter((event) => !event.price).length,
       noVenue: events.filter((event) => !event.venue).length,
       classesMaybe: events.filter((event) => classHint(event)?.certainty === 'maybe').length,
@@ -38,6 +42,10 @@ export function useLabCounts(): Partial<Record<LabToolPath, LabCount[]>> {
       { label: 'sem preço', value: fromEvents?.noPrice, todo: true, to: '/review/no-price' },
       { label: 'sem local', value: fromEvents?.noVenue, todo: true, to: '/review/no-venue' },
       { label: 'talvez com aula', value: fromEvents?.classesMaybe, todo: true, to: '/review/classes' },
+    ],
+    '/lab/recurring': [
+      { label: 'com link fixo', value: fromEvents?.series },
+      { label: 'sem link fixo', value: fromEvents?.manual, todo: true, to: '/lab/recurring/no-link' },
     ],
     '/lab/people': [
       { label: 'pessoas', value: DIRECTORY.length },

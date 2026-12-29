@@ -102,6 +102,33 @@ export const LAB_TOOLS = [
     ],
   },
   {
+    path: '/lab/recurring',
+    section: 'calendar',
+    title: 'Eventos recorrentes',
+    description: 'Eventos que se repetem e o link fixo de cada um',
+    load: () => import('./recurring/RecurringLayout'),
+    card: {
+      title: 'Eventos recorrentes',
+      description: 'Quais se repetem, o link fixo de cada um e os que ainda não têm.',
+    },
+    tabs: [
+      {
+        path: '/lab/recurring',
+        label: 'Com link fixo',
+        title: 'Eventos recorrentes',
+        description: 'Eventos que se repetem e o link fixo de cada um',
+        load: () => import('./recurring/FixedLink'),
+      },
+      {
+        path: '/lab/recurring/no-link',
+        label: 'Sem link fixo',
+        title: 'Repetidos sem link fixo',
+        description: 'Eventos com o mesmo título, sem repetição no Google Agenda',
+        load: () => import('./recurring/NoFixedLink'),
+      },
+    ],
+  },
+  {
     path: '/lab/people',
     section: 'calendar',
     title: 'Pessoas',

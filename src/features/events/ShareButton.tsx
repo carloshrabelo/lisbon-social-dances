@@ -1,10 +1,13 @@
 import { CheckIcon, ShareFatIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 import { Button } from '../../puniui/components/ui/button'
 import type { DanceEvent } from '../../domain/event'
+import { pageSlugOf } from '../../domain/series'
 import { useI18n } from '../../i18n/useI18n'
 import { eventUrl } from '../../seo/useDocumentHead'
 import { shareText } from './shareText'
+import { slugFromPath } from './useSelectedEvent'
 import { track } from '../../analytics/track'
 import { copyText } from '../../lib/clipboard'
 
@@ -20,6 +23,9 @@ export function ShareButton({
   /** Só o ícone (texto para leitor de tela e tooltip). */ iconOnly?: boolean
 }) {
   const { t, locale } = useI18n()
+  // Aberto pelo link fixo da série: compartilha ele, também quando o feed começa no dia do evento (os mensais).
+  const slugInUrl = slugFromPath(useLocation().pathname)
+  const linkSlug = event.series && slugInUrl === event.series ? event.series : pageSlugOf(event)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -29,7 +35,7 @@ export function ShareButton({
   }, [copied])
 
   const share = async () => {
-    const url = eventUrl(event.slug)
+    const url = eventUrl(linkSlug)
     const text = shareText(event, url, locale)
 
     if (navigator.share) {

@@ -24,7 +24,6 @@ export function initialEventsScript(data: InitialEvents): string {
 function readInitialEvents(): InitialEvents | undefined {
   const element = typeof document === 'undefined' ? null : document.getElementById(ELEMENT_ID)
   if (!element?.textContent) return undefined
-  element.remove() // uma vez só: as próximas navegações já têm os dados na query
   try {
     const data = JSON.parse(element.textContent) as InitialEvents
     return typeof data.generatedAt === 'string' && Array.isArray(data.page?.items) ? data : undefined
@@ -40,6 +39,10 @@ function readInitialEvents(): InitialEvents | undefined {
 export function seedInitialEvents(queryClient: QueryClient, startDate: IsoDate) {
   const initial = readInitialEvents()
   const { queryKey } = eventsInfiniteQueryOptions(startDate)
-  if (!initial || initial.page.start !== startDate || queryClient.getQueryData(queryKey)) return
+  if (!initial || initial.page.start !== startDate) return
+  // Uma vez só: as próximas navegações já têm os dados na query. De outro dia, fica: o loader pode ainda ir para ele
+  // (link fixo de um evento mensal, ver eventsLoader).
+  document.getElementById(ELEMENT_ID)?.remove()
+  if (queryClient.getQueryData(queryKey)) return
   queryClient.setQueryData(queryKey, { pages: [initial.page], pageParams: [startDate] }, { updatedAt: Date.parse(initial.generatedAt) })
 }

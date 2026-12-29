@@ -11,6 +11,7 @@ import { matchesGenres } from '../domain/genreFilter'
 import { GENRE_PAGES, type GenrePage, genrePageFor, type GenrePageSlug } from '../domain/genrePages'
 import { visibleGenres } from '../domain/genres'
 import { listingFacts, type VenueRef, weekdayFacts } from '../domain/listingFacts'
+import { canonicalSlugOf } from '../domain/series'
 import { VENUE_PAGES, type VenuePage, venuePageFor } from '../domain/venuePages'
 import { formatDayHeading, formatTimeRange } from '../features/events/format'
 import { LOCALE_OF, type PageLang } from '../i18n/localePath'
@@ -29,7 +30,17 @@ import {
   type PageHead,
   venueHead,
 } from './pageHeads'
-import { alternatesOf, genreSitePath, GUIDE_SITE_PATH, HREFLANG, OG_LOCALE, pageUrl, type SitePath, venueSitePath } from './urls'
+import {
+  alternatesOf,
+  eventSitePath,
+  genreSitePath,
+  GUIDE_SITE_PATH,
+  HREFLANG,
+  OG_LOCALE,
+  pageUrl,
+  type SitePath,
+  venueSitePath,
+} from './urls'
 
 /** Idiomas de todas as páginas. */
 export const PAGE_LANGS: readonly PageLang[] = ['pt', 'en']
@@ -51,6 +62,7 @@ export const genreRoutes = (): SitePath[] => GENRE_PAGES.map(({ slug }) => genre
 /** Caminhos do guia e das páginas de local ('venue/giro-dancas/'), para o sitemap. */
 export const contentRoutes = (): SitePath[] => [GUIDE_SITE_PATH, ...VENUE_PAGES.map(({ slug }) => venueSitePath(slug))]
 
+export { withPageSlugs } from '../domain/series'
 export { UPCOMING_DAYS } from '../api/upcomingEvents'
 export { VENUE_PAGES } from '../domain/venuePages'
 
@@ -241,7 +253,11 @@ export function renderSitemap(siteUrl: string, routes: readonly SitePath[], even
   }
   const urls = [
     ...routes.flatMap((route) => entries(route, today, 'daily')),
-    ...events.flatMap((event) => entries(eventPagePath(event), event.updated ? lisbonDate(event.updated) : today, 'weekly')),
+    // Uma entrada por série, no link fixo (muda a cada edição: `lastmod` é o dia do build); o resto, uma por evento.
+    ...[...new Set(events.flatMap(({ series }) => series ?? []))].flatMap((series) => entries(eventSitePath(series), today, 'daily')),
+    ...events
+      .filter((event) => canonicalSlugOf(event) === event.slug)
+      .flatMap((event) => entries(eventPagePath(event), event.updated ? lisbonDate(event.updated) : today, 'weekly')),
   ]
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

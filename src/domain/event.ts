@@ -6,6 +6,7 @@ import { GENRES, type Genre } from './genres'
 import { genresInText, genresInTitleWords } from './parseGenres'
 import { priceFromDescription } from './price/descriptionPrice'
 import { type EventStatus, parseSummary } from './parseSummary'
+import { displayTitle, seriesSlug } from './series'
 import { eventSlug } from './slug'
 import { htmlToText } from '../lib/text'
 import { locationFromDescription } from './venueFromDescription'
@@ -26,6 +27,10 @@ export type DanceEvent = {
   id: string
   /** Parte da URL do evento: /event/<slug>/ (ver domain/slug.ts). */
   slug: string
+  /** Slug fixo da série, se o evento se repete no calendário (ver domain/series.ts). */
+  series?: string
+  /** Slug do link, quando não é o do dia: o fixo, na próxima edição de uma série (withPageSlugs). */
+  pageSlug?: string
   /** Marcado no título do calendário como cancelado ou adiado. */
   status?: EventStatus
   title: string
@@ -66,11 +71,15 @@ export function toDanceEvent(event: GCalEvent): DanceEvent {
   // A tag do título vale inteira, também a composta ("Afro-Latinas" → Latinas e Afro, mesmo sem Kizomba no texto).
   const genres = GENRES.filter((genre) => tagGenres.includes(genre) || textGenres.includes(genre))
 
+  const series = seriesSlug(title, event.recurringEventId)
+
   return {
     id: event.id,
+    // Com o título do calendário, não o de exibição: os links já compartilhados não mudam.
     slug: eventSlug({ id: event.id, title, start: toDate(event.start) }),
+    ...(series ? { series } : {}),
     ...(status ? { status } : {}),
-    title,
+    title: displayTitle(title),
     genres,
     rawTag,
     ...(price ? { price } : {}),

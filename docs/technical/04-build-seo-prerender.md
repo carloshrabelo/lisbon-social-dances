@@ -44,6 +44,19 @@ flowchart TB
 - **Sem local no calendário:** a página sai sem `DanceEvent` no JSON-LD (o Google exige `location`).
 - **Links antigos** (`/evento/<slug>`): uma página que redireciona para `/event/<slug>/`.
 
+## Link fixo dos eventos que se repetem
+
+`/event/forro-da-liberdade/` mostra sempre a próxima edição (`src/domain/series.ts`). A do dia vale até as 05:00 da manhã
+seguinte (`agendaToday`); depois, o link passa para a próxima.
+
+- **Quais eventos:** as séries do Google Agenda (`recurringEventId`) e as de `KNOWN_SERIES`, criadas um evento de cada vez
+  (DanSunday, que aparece só com o nome, e UDance Social Set). O slug vem do título: mudar o título muda o link. A lista está em
+  `/lab/recurring`.
+- **No app:** a virada acontece na hora. Se a próxima edição não está na primeira janela (mensais), o loader acha o dia dela.
+- **No HTML do build:** vale a edição do último deploy, até o próximo.
+- **SEO:** as edições futuras têm o canonical no link fixo, e o sitemap tem uma entrada por série.
+- **"Adicionar à agenda"** continua com o link do dia. Série sem próxima edição em 90 dias fica sem a página fixa.
+
 ## Páginas de conteúdo
 
 - **Estilo** (`/bachata/`): além da introdução, um resumo calculado da primeira janela da agenda (quantos eventos, em que

@@ -96,7 +96,9 @@ test('abrir e fechar os detalhes: URL do evento, título e "Abrir no mapa" fixos
     .replace(/^Agora/, '')
     .trim()
   await card.click()
-  await expect(page).toHaveURL(new RegExp(`/event/${slug}/`))
+  // A próxima edição de um evento recorrente abre no link fixo: o mesmo slug, sem o dia e o hash.
+  const fixed = slug!.replace(/^\d{4}-\d{2}-\d{2}-(.+)-\w+$/, '$1')
+  await expect(page).toHaveURL(new RegExp(`/event/(${slug}|${fixed})/`))
   const heading = page.getByRole('heading', { level: 2, name: title })
   await expect(heading).toBeVisible()
   await expect(page.getByText('Detalhes do evento')).toHaveCount(0)

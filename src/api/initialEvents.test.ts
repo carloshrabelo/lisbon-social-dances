@@ -47,6 +47,9 @@ describe('initialEvents', () => {
     const client = new QueryClient()
     seedInitialEvents(client, '2026-11-25')
     expect(client.getQueryData(['events', '2026-11-25'])).toBeUndefined()
+    // Continua no HTML: o loader ainda pode ir para o dia dela (link fixo de um evento mensal).
+    seedInitialEvents(client, '2026-11-24')
+    expect(client.getQueryData(key)).toBeDefined()
   })
 
   it('query já com dados (ex.: cache do aparelho): não sobrescreve', () => {

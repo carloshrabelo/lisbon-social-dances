@@ -2,6 +2,7 @@ import { APP_NAME } from '../app'
 import type { DanceEvent } from '../domain/event'
 import { type GenrePage, genrePageFor, type GenrePageSlug } from '../domain/genrePages'
 import { visibleGenres } from '../domain/genres'
+import { canonicalSlugOf, pageSlugOf } from '../domain/series'
 import type { VenuePage } from '../domain/venuePages'
 import { formatDayHeading, formatTimeRange } from '../features/events/format'
 import { LOCALE_OF, type PageLang } from '../i18n/localePath'
@@ -35,8 +36,8 @@ type Context = { siteUrl: string; lang: PageLang }
 
 const textsOf = (lang: PageLang) => MESSAGES[LOCALE_OF[lang]]
 
-/** URL de um evento no idioma da página. */
-export const eventPageUrl = ({ siteUrl, lang }: Context, event: DanceEvent) => pageUrl(siteUrl, eventSitePath(event.slug), lang)
+/** URL de um evento no idioma da página (o link fixo, na próxima edição de uma série). */
+export const eventPageUrl = ({ siteUrl, lang }: Context, event: DanceEvent) => pageUrl(siteUrl, eventSitePath(pageSlugOf(event)), lang)
 
 /** ItemList dos eventos com local; nada se não há nenhum (uma lista vazia seria um erro para o Google). */
 const eventList = (context: Context, events: readonly DanceEvent[]) =>
@@ -141,7 +142,9 @@ export function eventSummary(event: DanceEvent, lang: PageLang): { day: string; 
 export function eventHead(context: Context, event: DanceEvent): PageHead {
   const { siteUrl, lang } = context
   const { day, description } = eventSummary(event, lang)
-  const url = eventPageUrl(context, event)
+  // Edições futuras de uma série apontam para o link fixo dela (ver domain/series.ts).
+  const path = eventSitePath(canonicalSlugOf(event))
+  const url = pageUrl(siteUrl, path, lang)
   // O primeiro estilo do evento que tem página (Salsa Cubana conta como Salsa).
   const page = visibleGenres(event.genres)
     .map((genre) => genrePageFor(genre))
@@ -150,7 +153,7 @@ export function eventHead(context: Context, event: DanceEvent): PageHead {
     title: textsOf(lang).seo.eventTitle(event.title, day),
     description,
     canonical: url,
-    alternates: alternatesOf(siteUrl, eventSitePath(event.slug)),
+    alternates: alternatesOf(siteUrl, path),
     lang,
     jsonLd: jsonLdGraph([
       ...(hasJsonLd(event) ? [eventJsonLd(event, url, siteUrl)] : []),

@@ -4,9 +4,11 @@ import { canonicalGenresSearch, GENRES_PARAM, toSearchString } from '../domain/g
 import { isListingPath, listingLocation, selectedGenres } from '../features/genres/listingLocation'
 import { localeForPath } from '../i18n/locale'
 import { slugDate } from '../domain/slug'
+import { nextOccurrence } from '../domain/series'
 import { WINDOW_DAYS } from './config'
-import { addDays, agendaToday, type IsoDate, isIsoDate } from '../lib/dates'
+import { addDays, agendaToday, type IsoDate, isIsoDate, lisbonDate } from '../lib/dates'
 import { seedInitialEvents } from './initialEvents'
+import { findNextOccurrence } from './nextOccurrence'
 import { seedSwrEvents } from './swrEvents'
 import { eventsInfiniteQueryOptions } from './queries'
 import { queryClient } from './queryClient'
@@ -22,7 +24,7 @@ export type EventsLoaderData = {
  * Começa a buscar a primeira janela sem esperar por ela: a página abre na hora
  * e as áreas que dependem dos eventos mostram skeleton (Suspense).
  */
-export function eventsLoader({ request, params }: LoaderFunctionArgs): EventsLoaderData | Response {
+export function eventsLoader({ request, params }: LoaderFunctionArgs): EventsLoaderData | Response | Promise<EventsLoaderData | Response> {
   const url = new URL(request.url)
   const path = appPath(url.pathname)
 
@@ -58,6 +60,18 @@ export function eventsLoader({ request, params }: LoaderFunctionArgs): EventsLoa
   // Eventos de até 2 horas atrás (cron): aparecem antes da API, que os substitui quando responder.
   void seedSwrEvents(queryClient, startDate)
 
+  // Link fixo de uma série (/event/forro-da-liberdade/): quase sempre a próxima edição está na primeira janela. Se
+  // não está nos dados que já chegaram, procura o dia dela, e o feed começa nele quando cai mais à frente (mensais).
+  const series = params.slug
+  if (series && !day && !isIsoDate(param) && !cachedOccurrence(startDate, series, today)) {
+    return findNextOccurrence(series, today).then((event) => {
+      const next = event && lisbonDate(event.start)
+      if (!next || inFirstWindow(next, startDate)) return { startDate, today }
+      url.searchParams.set('date', next)
+      return replace(`${path}${toSearchString(url.searchParams)}`)
+    })
+  }
+
   return { startDate, today }
 }
 
@@ -68,6 +82,12 @@ function appPath(pathname: string): string {
 }
 
 const inFirstWindow = (day: IsoDate, startDate: IsoDate) => day >= startDate && day < addDays(startDate, WINDOW_DAYS)
+
+/** A próxima edição da série já está no feed em cache? */
+function cachedOccurrence(startDate: IsoDate, series: string, today: IsoDate) {
+  const data = queryClient.getQueryData(eventsInfiniteQueryOptions(startDate).queryKey)
+  return nextOccurrence(data?.pages.flatMap((page) => page.items.map(toDanceEvent)) ?? [], series, today)
+}
 
 /** O evento já está no feed em cache (ex.: aberto pela lista depois de rolar algumas semanas)? */
 function isCached(startDate: IsoDate, slug: string): boolean {

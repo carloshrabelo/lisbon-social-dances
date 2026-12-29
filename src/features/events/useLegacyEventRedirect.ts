@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import type { IsoDate } from '../../lib/dates'
 import { GENRES_PARAM, genresToParam, toSearchString } from '../../domain/genreFilter'
+import { pageSlugOf } from '../../domain/series'
 import { selectedGenres } from '../genres/listingLocation'
 import { useEventBySlug } from './useEventBySlug'
 import { useLocalizedPath } from '../../i18n/useLocalizedPath'
@@ -31,6 +32,6 @@ export function useLegacyEventRedirect(startDate: IsoDate) {
     }
     const genres = genresToParam(selectedGenres(location.pathname, location.search))
     if (genres) params.set(GENRES_PARAM, genres)
-    void navigate({ pathname: localized(eventPath(event.slug)), search: toSearchString(params) }, { replace: true })
+    void navigate({ pathname: localized(eventPath(pageSlugOf(event))), search: toSearchString(params) }, { replace: true })
   }, [legacyId, event, location.pathname, location.search, navigate, localized])
 }

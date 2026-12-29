@@ -75,7 +75,7 @@ export const en: Messages = {
     loading: 'Loading event…',
     notFound: 'Event not found in the loaded dates.',
     allDay: 'All day',
-    classBefore: 'Class first',
+    classIncluded: 'Class included',
     cancelled: 'Cancelled',
     postponed: 'Postponed',
   },
@@ -323,7 +323,7 @@ export const en: Messages = {
     firstTime: 'Your first time',
     tips: [
       'You can go without a partner: at socials people usually change partners through the night, and anyone can ask for a dance.',
-      'If you are starting out, look for an event with a class before the party. When there is one, it is usually in the event description.',
+      'If you are starting out, look for an event with a class before the party. Events with one show the “Class included” tag.',
       'Saying "no, thank you" to an invitation is fine, and so is hearing it.',
       'Check the day, time and price on the event page before you leave: the listings change every week.',
     ],

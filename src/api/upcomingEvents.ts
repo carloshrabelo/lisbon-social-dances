@@ -1,6 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import type { DanceEvent } from '../domain/event'
-import { addDays, type IsoDate, todayIso } from '../lib/dates'
+import { withPageSlugs } from '../domain/series'
+import { addDays, agendaToday, type IsoDate } from '../lib/dates'
 import { loadEvents } from './loadEvents'
 import { queryClient } from './queryClient'
 
@@ -11,10 +12,11 @@ export const UPCOMING_DAYS = 28
 const MAX_WAIT_MS = 3000
 
 /** Eventos de hoje às próximas quatro semanas (páginas de local e guia). */
-export const upcomingQueryOptions = (today: IsoDate = todayIso()) =>
+export const upcomingQueryOptions = (today: IsoDate = agendaToday()) =>
   queryOptions({
     queryKey: ['upcoming', today],
-    queryFn: ({ signal }): Promise<DanceEvent[]> => loadEvents(today, addDays(today, UPCOMING_DAYS), signal),
+    queryFn: async ({ signal }): Promise<DanceEvent[]> =>
+      withPageSlugs(await loadEvents(today, addDays(today, UPCOMING_DAYS), signal), today),
     staleTime: 10 * 60_000,
   })
 

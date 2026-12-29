@@ -7,6 +7,7 @@ import { WeekStrip } from '../features/dates/WeekStrip'
 import { eventFocus, useEventFocus } from '../features/events/eventFocusStore'
 import { EventFeed } from '../features/events/EventFeed'
 import { EventDetailsDrawer, EventDetailsPanel } from '../features/events/SelectedEventView'
+import { useEventBySlug, usePageSlug } from '../features/events/useEventBySlug'
 import { useLegacyEventRedirect } from '../features/events/useLegacyEventRedirect'
 import { useSelectedEvent } from '../features/events/useSelectedEvent'
 import { GenreFilter } from '../features/genres/GenreFilter'
@@ -54,7 +55,12 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
   }, [])
   const { selected: genres } = useGenreFilter()
   const feedCount = useFeedCount(startDate, genres)
-  const { selectedSlug: selectedInUrl, open, close } = useSelectedEvent()
+  const { selectedSlug: slugInUrl, open: openSlug, close } = useSelectedEvent()
+  // Link fixo de uma série (/event/forro-da-liberdade/) → a edição que ele mostra agora; lista, mapa e detalhes só
+  // conhecem o slug do dia. O contrário ao abrir: a próxima edição de uma série vai para o link fixo.
+  const selectedInUrl = useEventBySlug(startDate, slugInUrl)?.slug ?? slugInUrl
+  const pageSlug = usePageSlug(startDate)
+  const open = useCallback((slug: string) => openSlug(pageSlug(slug)), [openSlug, pageSlug])
   useLegacyEventRedirect(startDate)
 
   // A URL (/event/<slug>/) guarda a seleção; o eventFocusStore é a fonte única que lista, mapa e

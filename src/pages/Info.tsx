@@ -11,6 +11,7 @@ import { formatDateTime } from '../features/events/format'
 import { useI18n } from '../i18n/useI18n'
 import { useLocalizedPath } from '../i18n/useLocalizedPath'
 import { useOnline } from '../lib/useOnline'
+import { useInstallPrompt } from '../pwa/installPrompt'
 import { useDocumentHead } from '../seo/useDocumentHead'
 import { usePageSeo } from '../seo/usePageSeo'
 import { track } from '../analytics/track'
@@ -18,6 +19,7 @@ import { track } from '../analytics/track'
 /** Rota "/about": o que é, de onde vêm os eventos, preferências e instalar. */
 export default function Info() {
   const online = useOnline()
+  const { installed } = useInstallPrompt()
   const { t, locale } = useI18n()
   const seo = usePageSeo()
   const localized = useLocalizedPath()
@@ -64,9 +66,16 @@ export default function Info() {
             {t.info.thanks[0]} <ExternalLink href="https://www.instagram.com/ateterca/">@ateterca</ExternalLink> {t.info.thanks[1]}
           </span>
         </p>
-        <Link {...track('content.guide')} to={localized('/guide/')} className={buttonVariants({ variant: 'secondary' })}>
-          {t.guide.open}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link {...track('content.guide')} to={localized('/guide/')} className={buttonVariants({ variant: 'secondary' })}>
+            {t.guide.open}
+          </Link>
+          {!isAcucarPalette() && !installed && (
+            <Link {...track('content.install')} to={localized('/install/')} className={buttonVariants({ variant: 'secondary' })}>
+              {t.info.install}
+            </Link>
+          )}
+        </div>
         <h3 className="pt-1 text-sm font-bold text-muted-foreground">{t.info.sources}</h3>
         <ul className="space-y-2">
           {sources.map(({ label, link, by }) => (

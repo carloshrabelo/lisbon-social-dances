@@ -107,6 +107,7 @@ export type TrackId =
   | 'content.venue' // value: slug do local
   | 'content.style' // value: slug do estilo
   | 'content.guide'
+  | 'content.install'
   | 'content.map' // value: slug do local (abre no Google Maps)
   // Erros
   | 'not-found.link' // value: rota

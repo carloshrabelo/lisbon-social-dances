@@ -1,11 +1,18 @@
 import { useCallback, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import type { DanceEvent } from '../../domain/event'
-import { activeFilterCount, type EventFilters, FILTER_PARAMS, matchesFilters, parseFilters, writeFilters } from '../../domain/eventFilter'
+import {
+  activeFilterCount,
+  type EventFilters,
+  FILTER_PARAMS,
+  isDefault,
+  matchesFilters,
+  parseFilters,
+  writeFilters,
+} from '../../domain/eventFilter'
 import { GENRES_PARAM, type GenreFilterValue, matchesGenres, toSearchString } from '../../domain/genreFilter'
 import { useI18n } from '../../i18n/useI18n'
 import { isListingPath, listingLocation, selectedGenres } from '../genres/listingLocation'
-import { useNow } from '../../hooks/useNow'
 import { distanceKm } from '../location/distance'
 import { useUserLocation } from '../location/userLocation'
 
@@ -15,17 +22,22 @@ export type FeedFilter = {
   extras: EventFilters
   /** Estilos marcados + outros filtros ligados (o número no botão de filtros). */
   activeCount: number
+  /** Fora os estilos, nada além do padrão (que só esconde o que é fora de Lisboa) filtra. */
+  onlyGenres: boolean
+  /** Há algo diferente do padrão para o "Limpar" desfazer. */
+  canClear: boolean
   /** Muda quando o filtro muda (recomeça a contagem da busca automática). */
   key: string
   matches: (event: DanceEvent) => boolean
+  /** Só ficou de fora por ser longe da Grande Lisboa (o botão "+N fora de Lisboa" do mapa). */
+  hiddenOutside: (event: DanceEvent) => boolean
 }
 
 /**
  * Lê os filtros da URL (os estilos: a página de estilo e/ou ?genres=, ver listingLocation; e os de
- * src/domain/eventFilter.ts) e monta o teste de cada evento, com a hora atual (filtro "Agora", atualizado a cada
- * minuto) e a localização do usuário (raio em km).
+ * src/domain/eventFilter.ts) e monta o teste de cada evento com a localização do usuário (distância).
  *
- * Os outros filtros ficam só na query (?now, ?time, ?price, ?noprice, ?near, ?class) e não mudam a página: em
+ * Os outros filtros ficam só na query (?time, ?price, ?noprice, ?where, ?near, ?outside, ?class) e não mudam a página: em
  * /bachata/?price=10 continua a página de Bachata. O canonical é sempre o da página (agenda ou estilo), sem a query
  * (DanceHead), então nenhuma combinação de filtros vira URL indexável.
  */
@@ -34,25 +46,28 @@ export function useEventFilter() {
   const navigate = useNavigate()
   const location = useUserLocation()
   const userCoords = location.status === 'granted' ? location.coords : undefined
-  const clock = useNow()
   const { locale } = useI18n()
 
   const { genres, extras } = useMemo(() => {
     return { genres: selectedGenres(pathname, search), extras: parseFilters(new URLSearchParams(search)) }
   }, [pathname, search])
-  // O relógio só entra no filtro quando "Agora" está ligado (senão, nada muda a cada minuto).
-  const now = extras.now ? clock : 0
 
   const filter = useMemo((): FeedFilter => {
-    const context = { now, userCoords, distanceKm }
+    const context = { userCoords, distanceKm }
+    const matches = (event: DanceEvent) => matchesGenres(event.genres, genres) && matchesFilters(event, extras, context)
+    const withOutside = { ...extras, outside: true }
     return {
       genres,
       extras,
       activeCount: genres.length + activeFilterCount(extras),
-      key: `${genres.join(',')}|${JSON.stringify(extras)}|${userCoords ? `${userCoords.lat},${userCoords.lng}` : ''}|${now}`,
-      matches: (event) => matchesGenres(event.genres, genres) && matchesFilters(event, extras, context),
+      onlyGenres: activeFilterCount(withOutside) === 0,
+      canClear: genres.length > 0 || !isDefault(extras),
+      key: `${genres.join(',')}|${JSON.stringify(extras)}|${userCoords ? `${userCoords.lat},${userCoords.lng}` : ''}`,
+      matches,
+      hiddenOutside: (event) =>
+        !extras.outside && matchesGenres(event.genres, genres) && matchesFilters(event, withOutside, context) && !matches(event),
     }
-  }, [genres, extras, now, userCoords])
+  }, [genres, extras, userCoords])
 
   const replaceSearch = useCallback(
     (change: (params: URLSearchParams) => void) => {
@@ -69,7 +84,7 @@ export function useEventFilter() {
     [extras, replaceSearch],
   )
 
-  /** Desliga tudo: estilos e outros filtros. Numa página de estilo, volta para a agenda (/ ou /en/). */
+  /** Volta ao padrão: estilos e outros filtros. Numa página de estilo, volta para a agenda (/ ou /en/). */
   const clearAll = useCallback(() => {
     const params = new URLSearchParams(search)
     for (const name of FILTER_PARAMS) params.delete(name)
@@ -82,8 +97,8 @@ export function useEventFilter() {
     void navigate(target, { replace: true, preventScrollReset: true })
   }, [navigate, pathname, search, locale])
 
-  /** Raio em km escolhido, mas sem a localização do usuário: o filtro ainda não vale. */
-  const needsLocation = (extras.area === '5' || extras.area === '15') && !userCoords
+  /** Distância escolhida, mas sem a localização do usuário: o filtro ainda não vale. */
+  const needsLocation = extras.maxKm !== undefined && !userCoords
 
   return { ...filter, filter, setExtras, clearAll, needsLocation, location }
 }

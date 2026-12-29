@@ -125,23 +125,38 @@ export const pt = {
     close: 'Fechar filtros',
     done: (count: number) => (count === 0 ? 'Ver eventos' : count === 1 ? 'Ver 1 evento' : `Ver ${count} eventos`),
     other: 'Outros',
-    when: 'Quando',
-    now: 'Agora',
-    time: { day: 'De dia (até 18h)', evening: 'Fim de tarde (18h–22h)', night: 'Noite (22h–5h)' } as Record<
-      'day' | 'evening' | 'night',
-      string
-    >,
+    when: 'Horário e aula',
+    startTime: 'Hora de início',
+    from: 'a partir de',
+    until: 'até',
+    hour: (hour: number) => `${hour % 24}h`,
+    /** Intervalo da hora de início; `undefined` = ponta aberta. */
+    hours: (from: number | undefined, to: number | undefined): string => {
+      const hour = (value: number) => `${value % 24}h`
+      if (from !== undefined && to !== undefined) return `${hour(from)} – ${hour(to)}`
+      return from !== undefined ? `A partir das ${hour(from)}` : to !== undefined ? `Até ${hour(to)}` : 'Qualquer horário'
+    },
     price: 'Preço',
     maxPrice: 'Preço máximo',
     priceValue: (max: number | undefined) =>
       max === undefined ? 'Qualquer valor' : max === 0 ? 'Só grátis ou contribuição' : `Até ${max}€`,
     showUnknownPrice: 'Mostrar eventos sem preço informado',
     area: 'Onde',
-    areas: { '5': 'Até 5 km', '15': 'Até 15 km', south: 'Margem Sul' } as Record<'5' | '15' | 'south', string>,
+    regions: {
+      lisbon: 'Lisboa',
+      south: 'Margem Sul',
+      cascais: 'Cascais',
+      sintra: 'Sintra',
+      odivelas: 'Odivelas',
+      ericeira: 'Ericeira',
+    } as Record<'lisbon' | 'south' | 'cascais' | 'sintra' | 'odivelas' | 'ericeira', string>,
+    distance: 'Distância',
+    maxDistance: 'Distância máxima',
+    outside: 'Mostrar eventos fora de Lisboa',
+    distanceValue: (km: number | undefined) => (km === undefined ? 'Qualquer distância' : `Até ${km} km`),
     needsLocation: 'Para filtrar por distância, permita a sua localização.',
     useLocation: 'Usar minha localização',
-    classTitle: 'Aula',
-    withClass: 'Com aula incluída',
+    withClass: 'Somente com aula incluída',
   },
   location: {
     show: 'Ver distâncias',

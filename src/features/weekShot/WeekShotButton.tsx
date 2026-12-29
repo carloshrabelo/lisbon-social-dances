@@ -1,6 +1,7 @@
 import { ChatTextIcon, ExportIcon, ImageSquareIcon, ImagesIcon, XIcon } from '@phosphor-icons/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { DanceEvent } from '../../domain/event'
 import type { GenreFilterValue } from '../../domain/genreFilter'
 import { useI18n } from '../../i18n/useI18n'
 import type { IsoDate } from '../../lib/dates'
@@ -66,10 +67,18 @@ async function deliverText(text: string): Promise<boolean> {
 
 /**
  * Botão flutuante da agenda (o SpeedDial da PuniUI): abre um menu com a imagem do dia em foco na faixa de dias (`start`) e a da semana
- * (dele até 6 dias depois), com os mesmos filtros de gênero da agenda. Busca os dias direto da API (a lista pode não
+ * (dele até 6 dias depois), com os mesmos filtros da agenda. Busca os dias direto da API (a lista pode não
  * ter carregado todos).
  */
-export function WeekShotButton({ start, genres }: { start: IsoDate; genres: readonly GenreFilterValue[] }) {
+export function WeekShotButton({
+  start,
+  genres,
+  matches,
+}: {
+  start: IsoDate
+  genres: readonly GenreFilterValue[]
+  matches: (event: DanceEvent) => boolean
+}) {
   const { t, locale } = useI18n()
   const queryClient = useQueryClient()
   const [busy, setBusy] = useState(false)
@@ -86,7 +95,7 @@ export function WeekShotButton({ start, genres }: { start: IsoDate; genres: read
     setBusy(true)
     try {
       const count = shotDays(shot)
-      const events = await loadShotEvents(queryClient, start, count)
+      const events = (await loadShotEvents(queryClient, start, count)).filter(matches)
       if (shot === 'text') {
         if (await deliverText(shotText(events, genres, start, count))) {
           setCopied(true)

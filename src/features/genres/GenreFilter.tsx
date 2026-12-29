@@ -25,8 +25,8 @@ const STANDALONE = FILTER_VALUES.filter((value) => !GROUPED.has(value))
  */
 export function GenreFilter({ plain = false, boxed = false }: { plain?: boolean; boxed?: boolean } = {}) {
   const { selected, toggle, toggleAll, clear } = useGenreFilter()
-  const { activeCount, clearAll } = useEventFilter()
-  // Na agenda, o título conta e o "Limpar" desliga também os outros filtros; na prévia do exportar (boxed), só estilos.
+  const { activeCount, canClear, clearAll } = useEventFilter()
+  // Na agenda, o título conta e o "Limpar" volta também os outros filtros ao padrão; na prévia do exportar (boxed), só estilos.
   const count = boxed ? selected.length : activeCount
   const onClear = boxed ? clear : clearAll
   // "boxed" (prévia do exportar, no Lab): cada família num box, como um botão grande, lado a lado; clicar no box (fora
@@ -43,7 +43,7 @@ export function GenreFilter({ plain = false, boxed = false }: { plain?: boolean;
           {t.filters.title}
           {count > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(count)}</span>}
         </h2>
-        {count > 0 && (
+        {(boxed ? count > 0 : canClear) && (
           <button
             type="button"
             {...track('filters.clear')}

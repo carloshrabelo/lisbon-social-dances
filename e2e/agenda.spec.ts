@@ -167,3 +167,26 @@ test('desktop: detalhes expandidos na tela toda, e de volta ao painel; no celula
   await tracked(page, 'event.open').first().click()
   await expect(tracked(page, 'event.expand', 'expand')).toBeVisible()
 })
+
+test('desktop: clicar num pino do mapa rola a lista até o card do evento', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'no celular o mapa é outra página')
+  // Janela baixa: os cards do fim do dia ficam fora da tela.
+  await page.setViewportSize({ width: 1280, height: 480 })
+  await openAgenda(page)
+  const day = await page.locator('[data-day]').first().getAttribute('data-day')
+  const pins = page.locator('[data-track="map.pin"]')
+  await expect(pins.first()).toBeAttached()
+
+  // Cada pino de um evento só (os de vários abrem uma lista no mapa).
+  let opened = 0
+  for (let index = 0; index < (await pins.count()); index++) {
+    await pins.nth(index).dispatchEvent('click')
+    const card = page.locator('[data-event]:has([aria-current="true"])').first()
+    if (!(await card.count())) continue
+    opened++
+    await expect(card).toBeInViewport({ ratio: 0.9 })
+    // O mapa continua no mesmo dia.
+    await expect(page.locator('[data-day]').first()).toHaveAttribute('data-day', day ?? '')
+  }
+  expect(opened).toBeGreaterThan(0)
+})

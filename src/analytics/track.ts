@@ -45,12 +45,13 @@ export type TrackId =
   | 'feed.load-more'
   | 'feed.search-more'
   | 'feed.retry'
-  | 'filters.now'
-  | 'filters.time' // value: day | evening | night
+  | 'filters.time' // value: 18-22 (ou any)
   | 'filters.price' // value: máximo em euros (ou any)
   | 'filters.price-unknown' // value: show | hide
-  | 'filters.area' // value: 5 | 15 | south
-  | 'filters.class'
+  | 'filters.area' // value: lisbon | south | cascais | sintra | odivelas | ericeira
+  | 'filters.outside' // value: show | hide
+  | 'filters.distance' // value: máximo em km (ou any)
+  | 'filters.class' // value: only | any
   | 'filters.location'
   // Eventos
   | 'event.open' // value: slug

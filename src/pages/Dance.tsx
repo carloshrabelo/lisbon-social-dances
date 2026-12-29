@@ -42,7 +42,7 @@ export default function Dance() {
 
 function DanceFeed({ startDate, today }: EventsLoaderData) {
   const stickyRef = useRef<HTMLDivElement>(null)
-  const { activeDay, selectDay } = useDayNavigation(startDate, stickyRef)
+  const { activeDay, selectDay, scrollToEvent } = useDayNavigation(startDate, stickyRef)
   // Altura da barra fixa (atalhos, faixa de dias e filtros), para os títulos dos dias fixarem logo abaixo.
   useEffect(() => {
     const bar = stickyRef.current
@@ -53,7 +53,8 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
     observer.observe(bar)
     return () => observer.disconnect()
   }, [])
-  const { filter } = useEventFilter()
+  const { filter, setExtras } = useEventFilter()
+  const showOutside = () => setExtras({ outside: true })
   const { genres } = filter
   const feedCount = useFeedCount(startDate, filter.matches)
   const { selectedSlug: slugInUrl, open: openSlug, close } = useSelectedEvent()
@@ -79,14 +80,16 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
     },
     [open],
   )
+  const isXl = useMediaQuery(XL_QUERY)
   const openFromMap = useCallback(
     (slug: string) => {
       eventFocus.willSelectFrom('map', slug)
       open(slug)
+      // Desktop: a lista continua ao lado e mostra o card (abaixo de `xl`, os detalhes a cobrem).
+      if (isXl) scrollToEvent(slug)
     },
-    [open],
+    [open, isXl, scrollToEvent],
   )
-  const isXl = useMediaQuery(XL_QUERY)
   const isMd = useMediaQuery(MD_QUERY)
   const { t } = useI18n()
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -166,7 +169,7 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
 
         {/* Botão flutuante no canto da lista: exporta o dia em foco ou a semana a partir dele, com os filtros. */}
         {/* Escondido com os filtros abertos: no desktop ficava por cima do preço, no painel. */}
-        {!embedded && !filtersOpen && <WeekShotButton start={activeDay} genres={genres} />}
+        {!embedded && !filtersOpen && <WeekShotButton start={activeDay} genres={genres} matches={filter.matches} />}
       </div>
 
       {/* A partir de `md` (tablet): coluna do mapa. A partir de `xl`, ela divide o espaço com os detalhes
@@ -189,7 +192,8 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
               key="map"
               startDate={startDate}
               day={activeDay}
-              matches={filter.matches}
+              filter={filter}
+              onShowOutside={showOutside}
               onOpenEvent={openFromMap}
               className={!isXl || !selectedSlug ? 'flex-1' : fromList ? 'grow basis-0' : 'grow-2 basis-0'}
             />

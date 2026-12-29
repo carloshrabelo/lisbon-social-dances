@@ -1,7 +1,8 @@
 import { CrosshairIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { track } from '../../analytics/track'
-import { AREAS, PRICE_MAX, TIME_SLOTS } from '../../domain/eventFilter'
+import { HOUR_MAX, HOUR_MIN, hourRange, type HourRange, KM_MAX, KM_MIN, PRICE_MAX } from '../../domain/eventFilter'
+import { type Region, REGIONS } from '../../domain/region'
 import { useI18n } from '../../i18n/useI18n'
 import { ToggleChip } from '../../puniui/components/ui/chip'
 import { Slider } from '../../puniui/components/ui/slider'
@@ -11,68 +12,46 @@ import { useEventFilter } from './useEventFilter'
 
 /** Chip marcado na cor da marca (não é um estilo). */
 const SELECTED = 'bg-primary text-primary-foreground'
-/** "Agora": o verde do selo dos eventos em andamento. */
-const LIVE = 'bg-genre-green text-genre-green-fg'
 /** Espera o slider parar antes de mudar a URL (cada mudança refaz a lista). */
-const PRICE_COMMIT_MS = 250
+const COMMIT_MS = 250
 
-/** Título do bloco com uma linha até o fim, como os conjuntos de estilos. */
-function BlockTitle({ id, children }: { id: string; children: ReactNode }) {
+/** Um bloco de filtros: o título, com uma linha até o fim como nos conjuntos de estilos, e os controles. */
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  const id = useId()
   return (
-    <div className="flex h-8 items-center gap-2">
-      <h3 id={id} className="text-sm font-extrabold tracking-wide text-foreground uppercase">
-        {children}
-      </h3>
-      <span aria-hidden="true" className="h-px flex-1 bg-border" />
+    <div role="group" aria-labelledby={id} className="min-w-0 space-y-2">
+      <div className="flex h-8 items-center gap-2">
+        <h3 id={id} className="text-sm font-extrabold tracking-wide text-foreground uppercase">
+          {title}
+        </h3>
+        <span aria-hidden="true" className="h-px flex-1 bg-border" />
+      </div>
+      {children}
     </div>
   )
 }
 
 /**
- * Filtros além dos estilos, abaixo deles no painel de filtros: quando (agora, faixa de horário), preço máximo (slider,
- * com o switch dos eventos sem preço), onde (raio a partir do usuário ou Margem Sul) e aula incluída.
- * Em painel largo, os blocos ficam lado a lado (container query). Componentes da PuniUI; o slider e o switch não
- * recebem `data-track`, então o rastreamento fica num wrapper (o clique sobe até ele).
+ * Filtros além dos estilos, abaixo deles no painel, em quatro blocos: horário e aula, preço, onde (regiões da Grande Lisboa) e distância
+ * do usuário (com o switch do que é fora de Lisboa). Um por linha no celular, 2 × 2 ou lado a lado conforme a largura do painel (container query); na mesma
+ * linha, slider fica com slider e switch com switch. O slider e o switch da PuniUI não recebem `data-track`, então o
+ * rastreamento fica num wrapper (o clique sobe até ele).
  */
 export function MoreFilters() {
   const { t } = useI18n()
   const { extras, setExtras, needsLocation, location } = useEventFilter()
-  const ids = { when: useId(), price: useId(), area: useId(), withClass: useId() }
 
   return (
     <div className="@container">
       <div className="grid gap-x-6 gap-y-4 @md:grid-cols-2 @4xl:grid-cols-4">
-        <div role="group" aria-labelledby={ids.when} className="min-w-0 space-y-2">
-          <BlockTitle id={ids.when}>{t.filters.when}</BlockTitle>
-          <div className="flex flex-wrap gap-2">
-            <ToggleChip
-              {...track('filters.now')}
-              colorClassName={LIVE}
-              pressed={extras.now}
-              onClick={() => setExtras({ now: !extras.now })}
-            >
-              {t.filters.now}
-            </ToggleChip>
-            {TIME_SLOTS.map((slot) => (
-              <ToggleChip
-                key={slot}
-                {...track('filters.time', slot)}
-                colorClassName={SELECTED}
-                pressed={extras.times.includes(slot)}
-                onClick={() =>
-                  setExtras({
-                    times: extras.times.includes(slot) ? extras.times.filter((value) => value !== slot) : [...extras.times, slot],
-                  })
-                }
-              >
-                {t.filters.time[slot]}
-              </ToggleChip>
-            ))}
+        <Block title={t.filters.when}>
+          <HoursSlider hours={extras.hours} onCommit={(hours) => setExtras({ hours })} />
+          <div {...track('filters.class', extras.withClass ? 'any' : 'only')}>
+            <Switch checked={extras.withClass} onChange={(withClass) => setExtras({ withClass })} label={t.filters.withClass} />
           </div>
-        </div>
+        </Block>
 
-        <div role="group" aria-labelledby={ids.price} className="min-w-0 space-y-2">
-          <BlockTitle id={ids.price}>{t.filters.price}</BlockTitle>
+        <Block title={t.filters.price}>
           <PriceSlider maxPrice={extras.maxPrice} onCommit={(maxPrice) => setExtras({ maxPrice })} />
           <div {...track('filters.price-unknown', extras.hideUnknownPrice ? 'show' : 'hide')}>
             <Switch
@@ -81,28 +60,19 @@ export function MoreFilters() {
               label={t.filters.showUnknownPrice}
             />
           </div>
-        </div>
+        </Block>
 
-        <div role="group" aria-labelledby={ids.area} className="min-w-0 space-y-2">
-          <BlockTitle id={ids.area}>{t.filters.area}</BlockTitle>
-          <div className="flex flex-wrap gap-2">
-            {AREAS.map((area) => (
-              <ToggleChip
-                key={area}
-                {...track('filters.area', area)}
-                colorClassName={SELECTED}
-                pressed={extras.area === area}
-                onClick={() => {
-                  const next = extras.area === area ? undefined : area
-                  // O raio precisa da localização: pede na hora (só pergunta se o navegador ainda não sabe).
-                  if (next === '5' || next === '15') requestLocation()
-                  setExtras({ area: next })
-                }}
-              >
-                {t.filters.areas[area]}
-              </ToggleChip>
-            ))}
-          </div>
+        <RegionBlock regions={extras.regions} onChange={(regions) => setExtras({ regions })} />
+
+        <Block title={t.filters.distance}>
+          <DistanceSlider
+            maxKm={extras.maxKm}
+            onCommit={(maxKm) => {
+              // A distância precisa da localização: pede na hora (só pergunta se o navegador ainda não sabe).
+              if (maxKm !== undefined && location.status !== 'granted') requestLocation()
+              setExtras({ maxKm })
+            }}
+          />
           {needsLocation && (
             <div role="status" className="space-y-1 text-sm text-muted-foreground">
               <p>
@@ -125,60 +95,133 @@ export function MoreFilters() {
               )}
             </div>
           )}
-        </div>
-
-        <div role="group" aria-labelledby={ids.withClass} className="min-w-0 space-y-2">
-          <BlockTitle id={ids.withClass}>{t.filters.classTitle}</BlockTitle>
-          <div className="flex flex-wrap gap-2">
-            <ToggleChip
-              {...track('filters.class')}
-              colorClassName={SELECTED}
-              pressed={extras.withClass}
-              onClick={() => setExtras({ withClass: !extras.withClass })}
-            >
-              {`🎓 ${t.filters.withClass}`}
-            </ToggleChip>
+          <div {...track('filters.outside', extras.outside ? 'hide' : 'show')}>
+            <Switch checked={extras.outside} onChange={(outside) => setExtras({ outside })} label={t.filters.outside} />
           </div>
-        </div>
+        </Block>
       </div>
     </div>
   )
 }
 
-/**
- * Preço máximo de 0 (só grátis ou contribuição voluntária) a PRICE_MAX (qualquer valor), no Slider da PuniUI. O valor
- * aparece na hora; a URL muda quando o slider para.
- */
-function PriceSlider({ maxPrice, onCommit }: { maxPrice: number | undefined; onCommit: (maxPrice: number | undefined) => void }) {
+/** Onde: as regiões da Grande Lisboa. Nenhuma marcada (como vem) = todas. */
+function RegionBlock({ regions, onChange }: { regions: Region[]; onChange: (regions: Region[]) => void }) {
   const { t } = useI18n()
-  const [value, setValue] = useState(maxPrice ?? PRICE_MAX)
-  // Valor de fora (Limpar, outro painel de filtro): o slider acompanha.
-  const [synced, setSynced] = useState(maxPrice)
-  if (synced !== maxPrice) {
-    setSynced(maxPrice)
-    setValue(maxPrice ?? PRICE_MAX)
+  const toggle = (region: Region) => onChange(regions.includes(region) ? regions.filter((value) => value !== region) : [...regions, region])
+
+  return (
+    <Block title={t.filters.area}>
+      <div className="flex flex-wrap gap-2">
+        {REGIONS.map((region) => (
+          <ToggleChip
+            key={region}
+            {...track('filters.area', region)}
+            colorClassName={SELECTED}
+            pressed={regions.includes(region)}
+            onClick={() => toggle(region)}
+          >
+            {t.filters.regions[region]}
+          </ToggleChip>
+        ))}
+      </div>
+    </Block>
+  )
+}
+
+/**
+ * Valor de um slider que aparece na hora mas só vale (muda a URL) quando ele para. `committed` é o valor da URL: se muda
+ * por fora (Limpar, outro painel de filtro), o slider acompanha.
+ */
+function useSliderValue<T>(committed: T, onCommit: (value: T) => void) {
+  const [value, setValue] = useState(committed)
+  const [synced, setSynced] = useState(JSON.stringify(committed))
+  if (synced !== JSON.stringify(committed)) {
+    setSynced(JSON.stringify(committed))
+    setValue(committed)
   }
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
+  const change = (next: T) => {
+    setValue(next)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => onCommit(next), COMMIT_MS)
+  }
+  return [value, change] as const
+}
 
+/** Hora de início do evento, de HOUR_MIN a HOUR_MAX, com pelo menos uma hora entre as duas pontas. */
+function HoursSlider({ hours, onCommit }: { hours: HourRange | undefined; onCommit: (hours: HourRange | undefined) => void }) {
+  const { t } = useI18n()
+  const [value, change] = useSliderValue(hours, onCommit)
+  const [from, to] = value ?? [HOUR_MIN, HOUR_MAX]
+
+  return (
+    <div {...track('filters.time', value ? value.join('-') : 'any')}>
+      {/* O texto do Slider mostra só as duas horas; aqui, as pontas abertas: "A partir das 18h", "Até 22h". */}
+      <div className="mb-1 flex items-baseline justify-between gap-3 text-sm text-muted-foreground">
+        <span>{t.filters.startTime}</span>
+        <span>{t.filters.hours(from === HOUR_MIN ? undefined : from, to === HOUR_MAX ? undefined : to)}</span>
+      </div>
+      <Slider
+        label={t.filters.startTime}
+        hideLabel
+        thumbLabels={[t.filters.from, t.filters.until]}
+        min={HOUR_MIN}
+        max={HOUR_MAX}
+        step={1}
+        value={[from, to]}
+        formatValue={t.filters.hour}
+        valueLabelDisplay="off"
+        className="max-w-none"
+        onChange={([nextFrom, nextTo]: [number, number]) => {
+          if (nextFrom < nextTo) change(hourRange(nextFrom, nextTo))
+        }}
+      />
+    </div>
+  )
+}
+
+/** Preço máximo de 0 (só grátis ou contribuição voluntária) a PRICE_MAX (qualquer valor), no Slider da PuniUI. */
+function PriceSlider({ maxPrice, onCommit }: { maxPrice: number | undefined; onCommit: (maxPrice: number | undefined) => void }) {
+  const { t } = useI18n()
+  const [value, change] = useSliderValue(maxPrice, onCommit)
   const toMax = (next: number) => (next >= PRICE_MAX ? undefined : next)
 
   return (
-    <div {...track('filters.price', value >= PRICE_MAX ? 'any' : value)}>
+    <div {...track('filters.price', value ?? 'any')}>
       <Slider
         label={<span className="font-normal text-muted-foreground">{t.filters.maxPrice}</span>}
         min={0}
         max={PRICE_MAX}
         step={1}
-        value={value}
+        value={value ?? PRICE_MAX}
         formatValue={(next) => t.filters.priceValue(toMax(next))}
         valueLabelDisplay="off"
         className="max-w-none"
-        onChange={(next: number) => {
-          setValue(next)
-          clearTimeout(timer.current)
-          timer.current = setTimeout(() => onCommit(toMax(next)), PRICE_COMMIT_MS)
-        }}
+        onChange={(next: number) => change(toMax(next))}
+      />
+    </div>
+  )
+}
+
+/** Distância máxima do usuário, de KM_MIN a KM_MAX (qualquer distância). */
+function DistanceSlider({ maxKm, onCommit }: { maxKm: number | undefined; onCommit: (maxKm: number | undefined) => void }) {
+  const { t } = useI18n()
+  const [value, change] = useSliderValue(maxKm, onCommit)
+  const toMax = (next: number) => (next >= KM_MAX ? undefined : next)
+
+  return (
+    <div {...track('filters.distance', value ?? 'any')}>
+      <Slider
+        label={<span className="font-normal text-muted-foreground">{t.filters.maxDistance}</span>}
+        min={KM_MIN}
+        max={KM_MAX}
+        step={1}
+        value={value ?? KM_MAX}
+        formatValue={(next) => t.filters.distanceValue(toMax(next))}
+        valueLabelDisplay="off"
+        className="max-w-none"
+        onChange={(next: number) => change(toMax(next))}
       />
     </div>
   )

@@ -41,7 +41,7 @@ type Props = {
  */
 export function GenreFilterPopover({ id, onClose }: Props) {
   const { selected, toggle, toggleAll } = useGenreFilter()
-  const { activeCount, clearAll } = useEventFilter()
+  const { activeCount, canClear, clearAll } = useEventFilter()
   const { t } = useI18n()
   const ref = useRef<HTMLElement>(null)
 
@@ -78,7 +78,7 @@ export function GenreFilterPopover({ id, onClose }: Props) {
           {t.filters.title}
           {activeCount > 0 && <span className="font-normal text-muted-foreground"> · {t.filters.active(activeCount)}</span>}
         </h2>
-        {activeCount > 0 && (
+        {canClear && (
           <button
             type="button"
             {...track('filters.clear')}
@@ -150,7 +150,7 @@ export function GenreFilterPopover({ id, onClose }: Props) {
         </div>
       </div>
 
-      <div className="border-t border-border pt-3">
+      <div className="pt-2">
         <MoreFilters />
       </div>
     </section>

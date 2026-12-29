@@ -12,6 +12,8 @@ const DAY_HEADINGS = '[data-day]'
  * trava e marcava o dia anterior quando a página não conseguia rolar até o dia (fim da lista).
  */
 const SCROLL_SETTLE_MS = 200
+/** Espaço entre o título do dia e o primeiro card (gap-3 da lista). */
+const CARD_GAP = 12
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -146,6 +148,25 @@ export function useDayNavigation(startDate: IsoDate, stickyRef: RefObject<HTMLEl
     [queryClient, setSearchParams, startDate, stickyRef, setActiveDay, setFocusedDay, releaseLock],
   )
 
+  /**
+   * Rola até o card do evento no dia ativo (pino clicado no mapa), se ele não está inteiro na tela. O card para logo
+   * abaixo do título do dia: o dia ativo continua o mesmo e o mapa não troca de eventos.
+   */
+  const scrollToEvent = useCallback(
+    (slug: string) => {
+      const heading = document.querySelector<HTMLElement>(`[data-day="${activeDay}"]`)
+      const cards = [...document.querySelectorAll<HTMLElement>(`[data-event="${CSS.escape(slug)}"]`)]
+      // Um evento de vários dias tem um card em cada um: o do dia ativo.
+      const card = cards.find((item) => heading && heading.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING) ?? cards.at(0)
+      if (!card) return
+      const covered = stuckBottom(stickyRef.current) + (heading?.offsetHeight ?? 0) + CARD_GAP
+      const { top, bottom } = card.getBoundingClientRect()
+      if (top >= covered - 1 && bottom <= window.innerHeight) return
+      window.scrollTo({ top: Math.max(0, window.scrollY + top - covered), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    },
+    [activeDay, stickyRef],
+  )
+
   // Voltando de outra página (ex.: mapa) sem ?date na URL: reabre no último dia em foco, não em hoje.
   // Só na montagem; espera o feed ter os cabeçalhos (o dia pode estar no meio da primeira janela).
   useEffect(() => {
@@ -177,5 +198,5 @@ export function useDayNavigation(startDate: IsoDate, stickyRef: RefObject<HTMLEl
     return () => observer.disconnect()
   }, [queryClient, selectDay, startDate])
 
-  return { activeDay, selectDay }
+  return { activeDay, selectDay, scrollToEvent }
 }

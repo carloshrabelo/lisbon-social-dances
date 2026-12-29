@@ -3,7 +3,7 @@ import L from 'leaflet'
 import { ScanIcon } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { CircleMarker, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap, useMapEvent, ZoomControl } from 'react-leaflet'
+import { Circle, CircleMarker, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap, useMapEvent, ZoomControl } from 'react-leaflet'
 import { genreColorClasses } from '../../components/ui/genreColors'
 import type { DanceEvent } from '../../domain/event'
 import { visibleGenres } from '../../domain/genres'
@@ -39,7 +39,13 @@ type Props = {
    * enquadrado e a seleção só destaca o pino.
    */
   focusSelected?: boolean
+  /** Filtro de distância: círculo em volta do usuário, em km. */
+  radiusKm?: number
+  /** Eventos fora de Lisboa: quantos o filtro escondeu e como mostrá-los; `shown`: já estão no mapa. */
+  outside?: OutsideEvents
 }
+
+type OutsideEvents = { shown: boolean; hidden: number; show: () => void }
 
 const DEFAULT_INSET = { top: 96, bottom: 40 }
 
@@ -54,6 +60,8 @@ export default function EventsMap({
   inset = DEFAULT_INSET,
   zoomPosition = 'bottomright',
   focusSelected = true,
+  radiusKm,
+  outside,
 }: Props) {
   const { t } = useI18n()
   const theme = useResolvedTheme()
@@ -70,15 +78,27 @@ export default function EventsMap({
       {/* Por padrão embaixo: em cima fica o resumo do dia. */}
       <ZoomControl position={zoomPosition} />
       <TrackZoom />
-      <FitControl position={zoomPosition} label={t.map.fit} places={places} userCoords={userCoords} inset={inset} />
+      <FitControl position={zoomPosition} label={t.map.fit} places={places} userCoords={userCoords} radiusKm={radiusKm} inset={inset} />
 
       <Pins places={places} selectedPlace={selectedPlace} onOpenEvent={onOpenEvent} />
       <OutsideControl
         places={places}
         userCoords={userCoords}
+        radiusKm={radiusKm}
         inset={inset}
+        events={outside}
         position={zoomPosition.startsWith('top') ? 'topleft' : 'bottomleft'}
       />
+
+      {/* Área do filtro de distância, na cor do "você está aqui"; não recebe cliques (os pinos ficam por cima). */}
+      {userCoords && radiusKm !== undefined && (
+        <Circle
+          center={[userCoords.lat, userCoords.lng]}
+          radius={radiusKm * 1000}
+          interactive={false}
+          pathOptions={{ className: 'map-range', color: '#2563eb', weight: 2, dashArray: '6 6', fillColor: '#2563eb', fillOpacity: 0.1 }}
+        />
+      )}
 
       {userCoords && (
         <CircleMarker
@@ -93,7 +113,7 @@ export default function EventsMap({
       {focusSelected && selectedPlace ? (
         <FocusPlace place={selectedPlace} offsetY={(inset.bottom - inset.top) / 2} />
       ) : (
-        <FitBounds places={places} userCoords={userCoords} inset={inset} />
+        <FitBounds places={places} userCoords={userCoords} radiusKm={radiusKm} inset={inset} lisbonOnly={!outside?.shown} />
       )}
     </MapContainer>
   )
@@ -295,7 +315,7 @@ function PlaceMarker({ place, selected, onOpenEvent }: { place: Place; selected:
   )
 }
 
-type FitProps = { places: Place[]; userCoords?: Coords; inset: Inset }
+type FitProps = { places: Place[]; userCoords?: Coords; radiusKm?: number; inset: Inset }
 
 /** Região de Lisboa (Sintra/Cascais a Setúbal/Vila Franca): o enquadramento inicial fica nela. */
 const LISBON_REGION = L.latLngBounds([38.45, -9.55], [39.05, -8.75])
@@ -305,11 +325,16 @@ const inLisbon = (place: Place) => LISBON_REGION.contains([place.coords.lat, pla
  * Mostra os pinos (e a posição do usuário, se houver). Com `lisbonOnly`, se houver pinos na região de
  * Lisboa, enquadra só eles: um evento no Porto não encolhe todos os outros (ver OutsideControl).
  */
-function fitAll(map: L.Map, { places, userCoords, inset }: FitProps, animate: boolean, lisbonOnly = false) {
+function fitAll(map: L.Map, { places, userCoords, radiusKm, inset }: FitProps, animate: boolean, lisbonOnly = false) {
   const local = places.filter(inLisbon)
   const shown = lisbonOnly && local.length > 0 ? local : places
   const points: L.LatLngTuple[] = shown.map((place) => [place.coords.lat, place.coords.lng])
   if (userCoords) points.push([userCoords.lat, userCoords.lng])
+  // Com o filtro de distância, o círculo inteiro aparece (os pinos filtrados ficam dentro dele).
+  if (userCoords && radiusKm !== undefined) {
+    const area = L.latLng(userCoords.lat, userCoords.lng).toBounds(radiusKm * 2000)
+    points.push([area.getSouth(), area.getWest()], [area.getNorth(), area.getEast()])
+  }
   if (points.length === 0) map.setView(LISBON, 11, { animate })
   else if (points.length === 1) map.setView(points[0], 14, { animate })
   // Margens maiores onde há algo por cima do mapa (resumo do dia, carrossel).
@@ -317,13 +342,13 @@ function fitAll(map: L.Map, { places, userCoords, inset }: FitProps, animate: bo
 }
 
 /** Enquadra os pinos sempre que mudam. */
-function FitBounds({ places, userCoords, inset }: FitProps) {
+function FitBounds({ places, userCoords, radiusKm, inset, lisbonOnly }: FitProps & { lisbonOnly: boolean }) {
   const map = useMap()
   const first = useRef(true)
   useEffect(() => {
-    fitAll(map, { places, userCoords, inset: { top: inset.top, bottom: inset.bottom } }, !first.current, true)
+    fitAll(map, { places, userCoords, radiusKm, inset: { top: inset.top, bottom: inset.bottom } }, !first.current, lisbonOnly)
     first.current = false
-  }, [map, places, userCoords, inset.top, inset.bottom])
+  }, [map, places, userCoords, radiusKm, lisbonOnly, inset.top, inset.bottom])
   return null
 }
 
@@ -362,18 +387,22 @@ function FitControl({ position, label, ...fit }: FitProps & { position: L.Contro
   )
 }
 
-/** Chip "+N fora de Lisboa" (no canto oposto ao zoom): enquadra todos os pinos, inclusive os de fora. */
-function OutsideControl({ position, ...fit }: FitProps & { position: L.ControlPosition }) {
+/**
+ * Chip "+N fora de Lisboa" (no canto oposto ao zoom): enquadra todos os pinos, inclusive os de fora, e mostra os que o
+ * filtro tinha escondido (o FitBounds enquadra de novo quando eles chegam).
+ */
+function OutsideControl({ position, events, ...fit }: FitProps & { position: L.ControlPosition; events?: OutsideEvents }) {
   const map = useMap()
   const { t } = useI18n()
-  const outside = fit.places.filter((place) => !inLisbon(place)).length
+  const hidden = events?.hidden ?? 0
+  const outside = fit.places.filter((place) => !inLisbon(place)).length + hidden
   const hasLocal = fit.places.some(inLisbon)
   const container = useMemo(() => {
     const div = L.DomUtil.create('div', 'leaflet-control')
     L.DomEvent.disableClickPropagation(div)
     return div
   }, [])
-  const visible = outside > 0 && hasLocal
+  const visible = !events?.shown && outside > 0 && (hasLocal || hidden > 0)
   useEffect(() => {
     if (!visible) return
     const control = new L.Control({ position })
@@ -391,6 +420,7 @@ function OutsideControl({ position, ...fit }: FitProps & { position: L.ControlPo
       onClick={() => {
         map.stop()
         fitAll(map, fit, true)
+        if (hidden > 0) events?.show()
       }}
       className="inline-flex h-9 cursor-pointer items-center rounded-xl border-2 border-b-4 border-border bg-card px-3 text-xs font-bold text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
     >

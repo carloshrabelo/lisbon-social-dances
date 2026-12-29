@@ -176,11 +176,7 @@ function EventFeedContent({
           image={<CalendarXIcon className="size-16 text-primary-ink/70" aria-hidden="true" />}
           description={
             <p className="max-w-sm font-bold text-foreground">
-              {filter.activeCount > genres.length
-                ? t.feed.emptyForFilters
-                : genres.length > 0
-                  ? t.feed.emptyForGenres(genreNames)
-                  : t.feed.emptyFromDate}
+              {!filter.onlyGenres ? t.feed.emptyForFilters : genres.length > 0 ? t.feed.emptyForGenres(genreNames) : t.feed.emptyFromDate}
             </p>
           }
         />
@@ -224,7 +220,7 @@ function EventFeedContent({
         <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
           <MagnifyingGlassIcon className="size-14 text-primary-ink/70" aria-hidden="true" />
           <p className="max-w-sm font-bold">
-            {filter.activeCount > genres.length
+            {!filter.onlyGenres || genres.length === 0
               ? (days.length === 0 ? t.feed.pausedNoneFiltered : t.feed.pausedNoOtherFiltered)(
                   formatDayInSentence(lastSearchedDay(data.pages, startDate), locale),
                 )

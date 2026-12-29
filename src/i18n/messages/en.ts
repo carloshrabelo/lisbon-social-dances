@@ -1,6 +1,9 @@
 import type { Messages } from './pt'
 
 /** Textos em inglês: as mesmas chaves do português (o tipo garante que nenhuma falte). */
+/** 18 → "6 PM"; 24 → "12 AM". */
+const hour12 = (hour: number) => `${hour % 12 || 12} ${hour % 24 < 12 ? 'AM' : 'PM'}`
+
 export const en: Messages = {
   nav: {
     main: 'Main navigation',
@@ -114,19 +117,35 @@ export const en: Messages = {
     close: 'Close filters',
     done: (count) => (count === 0 ? 'Show events' : count === 1 ? 'Show 1 event' : `Show ${count} events`),
     other: 'Other',
-    when: 'When',
-    now: 'Now',
-    time: { day: 'Daytime (before 6 PM)', evening: 'Early evening (6–10 PM)', night: 'Night (10 PM–5 AM)' },
+    when: 'Time and class',
+    startTime: 'Start time',
+    from: 'from',
+    until: 'until',
+    hour: hour12,
+    hours: (from, to) => {
+      if (from !== undefined && to !== undefined) return `${hour12(from)} – ${hour12(to)}`
+      return from !== undefined ? `From ${hour12(from)}` : to !== undefined ? `Until ${hour12(to)}` : 'Any time'
+    },
     price: 'Price',
     maxPrice: 'Maximum price',
     priceValue: (max) => (max === undefined ? 'Any price' : max === 0 ? 'Free or donation only' : `Up to €${max}`),
     showUnknownPrice: 'Show events without a price',
     area: 'Where',
-    areas: { '5': 'Within 5 km', '15': 'Within 15 km', south: 'South bank (Margem Sul)' },
+    regions: {
+      lisbon: 'Lisbon',
+      south: 'South bank',
+      cascais: 'Cascais',
+      sintra: 'Sintra',
+      odivelas: 'Odivelas',
+      ericeira: 'Ericeira',
+    },
+    distance: 'Distance',
+    maxDistance: 'Maximum distance',
+    outside: 'Show events outside Lisbon',
+    distanceValue: (km) => (km === undefined ? 'Any distance' : `Within ${km} km`),
     needsLocation: 'To filter by distance, allow access to your location.',
     useLocation: 'Use my location',
-    classTitle: 'Class',
-    withClass: 'Class included',
+    withClass: 'Only with a class included',
   },
   location: {
     show: 'Show distances',

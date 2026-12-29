@@ -56,6 +56,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
   return (
     <Card
       as="article"
+      data-event={event.slug}
       onMouseEnter={hover}
       onMouseLeave={unhover}
       onFocus={hover}

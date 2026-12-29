@@ -4,12 +4,11 @@ import type { DanceEvent, Venue } from './event'
 import {
   activeFilterCount,
   type EventFilters,
-  inSouthBank,
   matchesFilters,
   minPrice,
   NO_FILTERS,
   parseFilters,
-  timeSlot,
+  startsWithin,
   writeFilters,
 } from './eventFilter'
 
@@ -32,22 +31,51 @@ function event(overrides: Partial<DanceEvent> = {}): DanceEvent {
   }
 }
 
-// Sexta 18/12 às 23:00 em Lisboa (UTC+0 em dezembro), no Rossio.
-const context = { now: Date.parse('2026-12-18T23:00:00Z'), userCoords: { lat: 38.7139, lng: -9.1394 }, distanceKm }
+// Usuário no Rossio.
+const context = { userCoords: { lat: 38.7139, lng: -9.1394 }, distanceKm }
 const filters = (overrides: Partial<EventFilters>): EventFilters => ({ ...NO_FILTERS, ...overrides })
 
 describe('URL', () => {
   it('lê e grava os filtros, sem parâmetros inválidos', () => {
-    const params = new URLSearchParams('genres=salsa&time=night,day,foo&price=10&noprice=hide&near=5&now=1&class=1')
+    const params = new URLSearchParams('genres=salsa&time=18-22&price=10&noprice=hide&where=south,foo,lisbon&near=5&outside=1&class=1')
     const parsed = parseFilters(params)
-    expect(parsed).toEqual({ now: true, times: ['day', 'night'], maxPrice: 10, hideUnknownPrice: true, area: '5', withClass: true })
+    expect(parsed).toEqual({
+      hours: [18, 22],
+      maxPrice: 10,
+      hideUnknownPrice: true,
+      regions: ['lisbon', 'south'],
+      maxKm: 5,
+      outside: true,
+      withClass: true,
+    })
     expect(activeFilterCount(parsed)).toBe(7)
 
-    const out = new URLSearchParams('genres=salsa&time=evening')
+    const out = new URLSearchParams('genres=salsa&time=20-23')
     writeFilters(out, parsed)
-    expect(out.toString()).toBe('genres=salsa&time=day%2Cnight&now=1&price=10&noprice=hide&near=5&class=1')
+    expect(out.toString()).toBe('genres=salsa&time=18-22&price=10&noprice=hide&where=lisbon%2Csouth&near=5&outside=1&class=1')
     writeFilters(out, NO_FILTERS)
     expect(out.toString()).toBe('genres=salsa')
+  })
+
+  it('horário inválido, invertido ou no intervalo todo não filtra', () => {
+    for (const value of ['night', '22-18', '20-20', '3-20', '18-30', '12-24']) {
+      expect(parseFilters(new URLSearchParams(`time=${value}`)).hours).toBeUndefined()
+    }
+  })
+
+  it('padrão (Grande Lisboa inteira): nada na URL', () => {
+    expect(parseFilters(new URLSearchParams())).toEqual(NO_FILTERS)
+    expect(parseFilters(new URLSearchParams('where=foo')).regions).toEqual(NO_FILTERS.regions)
+    // O que é fora de Lisboa está escondido: um filtro ligado.
+    expect(activeFilterCount(NO_FILTERS)).toBe(1)
+    expect(activeFilterCount(filters({ outside: true }))).toBe(0)
+    const out = new URLSearchParams()
+    writeFilters(out, NO_FILTERS)
+    expect(out.toString()).toBe('')
+  })
+
+  it('distância no máximo do slider (ou fora da faixa) não filtra', () => {
+    for (const value of ['30', '0', 'south']) expect(parseFilters(new URLSearchParams(`near=${value}`)).maxKm).toBeUndefined()
   })
 
   it('preço no máximo do slider (ou fora da faixa) não filtra', () => {
@@ -57,15 +85,22 @@ describe('URL', () => {
   })
 })
 
-describe('timeSlot (hora de Lisboa)', () => {
-  it('dia até 17h59, fim de tarde das 18h às 21h59, noite das 22h às 4h59', () => {
-    expect(timeSlot(new Date('2026-12-18T16:30:00Z'))).toBe('day')
-    expect(timeSlot(new Date('2026-12-18T18:00:00Z'))).toBe('evening')
-    expect(timeSlot(new Date('2026-12-18T21:59:00Z'))).toBe('evening')
-    expect(timeSlot(new Date('2026-12-18T22:00:00Z'))).toBe('night')
-    expect(timeSlot(new Date('2026-12-19T01:00:00Z'))).toBe('night')
+describe('startsWithin (hora de Lisboa)', () => {
+  const at = (iso: string) => new Date(iso)
+
+  it('inclui as duas pontas', () => {
+    expect(startsWithin(at('2026-12-18T17:59:00Z'), [18, 22])).toBe(false)
+    expect(startsWithin(at('2026-12-18T18:00:00Z'), [18, 22])).toBe(true)
+    expect(startsWithin(at('2026-12-18T22:00:00Z'), [18, 22])).toBe(true)
+    expect(startsWithin(at('2026-12-18T22:30:00Z'), [18, 22])).toBe(false)
     // Horário de verão: 18h em Lisboa = 17h UTC.
-    expect(timeSlot(new Date('2026-07-10T17:00:00Z'))).toBe('evening')
+    expect(startsWithin(at('2026-07-10T17:00:00Z'), [18, 22])).toBe(true)
+  })
+
+  it('nas pontas do slider o lado fica aberto; a madrugada é da noite anterior', () => {
+    expect(startsWithin(at('2026-12-18T10:00:00Z'), [12, 18])).toBe(true)
+    expect(startsWithin(at('2026-12-19T01:00:00Z'), [22, 24])).toBe(true)
+    expect(startsWithin(at('2026-12-19T01:00:00Z'), [12, 18])).toBe(false)
   })
 })
 
@@ -84,38 +119,24 @@ describe('minPrice', () => {
   })
 })
 
-describe('inSouthBank', () => {
-  it('pelo código postal', () => {
-    expect(inSouthBank(venue('Casa Amarela, Estrada dos Álamos, 2810-144 Almada, Portugal'))).toBe(true)
-    expect(inSouthBank(venue('Split Sky Club, R. Guilherme Gomes Fernandes 13, 2900-633 Setúbal, Portugal'))).toBe(true)
-    expect(inSouthBank(venue('Mirage Lounge, R. Heróis de Chaimite 31, 2675-376 Odivelas, Portugal'))).toBe(false)
-  })
-
-  it('sem código postal, pelas coordenadas (Cascais e Évora ficam de fora)', () => {
-    expect(inSouthBank(venue('Recreios Desportivos da Trafaria', 38.672598, -9.231537))).toBe(true)
-    expect(inSouthBank(venue('Praça 1° de Maio, Costa da Caparica', 38.576667, -9.198149))).toBe(true)
-    expect(inSouthBank(venue('Évora', 38.570774, -7.909281))).toBe(false)
-    expect(inSouthBank(venue('Cascais', 38.6968, -9.4215))).toBe(false)
-    expect(inSouthBank(venue('Sem coordenadas'))).toBe(false)
-    expect(inSouthBank(undefined)).toBe(false)
-  })
-})
-
 describe('matchesFilters', () => {
-  it('sem filtros, tudo passa', () => {
+  it('fora da Grande Lisboa só com o switch; local desconhecido só sai com regiões escolhidas', () => {
+    const porto = event({ venue: venue('Largo S. Pedro 49, 4300-473 Porto') })
+    const unknown = event({ venue: venue('Local Secreto') })
+    expect(matchesFilters(porto, NO_FILTERS, context)).toBe(false)
+    expect(matchesFilters(porto, filters({ outside: true }), context)).toBe(true)
+    expect(matchesFilters(unknown, NO_FILTERS, context)).toBe(true)
+    expect(matchesFilters(unknown, filters({ regions: ['lisbon'] }), context)).toBe(false)
+  })
+
+  it('sem filtros, a Grande Lisboa passa', () => {
     expect(matchesFilters(event(), NO_FILTERS, context)).toBe(true)
   })
 
-  it('agora: só o que já começou e ainda não acabou', () => {
-    expect(matchesFilters(event(), filters({ now: true }), context)).toBe(true)
-    expect(matchesFilters(event({ start: new Date('2026-12-18T23:30:00Z') }), filters({ now: true }), context)).toBe(false)
-    expect(matchesFilters(event({ allDay: true }), filters({ now: true }), context)).toBe(false)
-  })
-
-  it('horário: qualquer faixa marcada; evento de dia inteiro não tem faixa', () => {
-    expect(matchesFilters(event(), filters({ times: ['night'] }), context)).toBe(true)
-    expect(matchesFilters(event(), filters({ times: ['day', 'evening'] }), context)).toBe(false)
-    expect(matchesFilters(event({ allDay: true }), filters({ times: ['day'] }), context)).toBe(false)
+  it('horário de início; evento de dia inteiro não tem hora', () => {
+    expect(matchesFilters(event(), filters({ hours: [22, 24] }), context)).toBe(true)
+    expect(matchesFilters(event(), filters({ hours: [12, 21] }), context)).toBe(false)
+    expect(matchesFilters(event({ allDay: true }), filters({ hours: [12, 21] }), context)).toBe(false)
   })
 
   it('preço máximo; sem preço passa a não ser que o toggle esconda', () => {
@@ -127,20 +148,22 @@ describe('matchesFilters', () => {
     expect(matchesFilters(event(), filters({ hideUnknownPrice: true }), context)).toBe(false)
   })
 
-  it('raio a partir do usuário; sem a localização dele, não filtra', () => {
+  it('distância a partir do usuário; sem a localização dele, não filtra', () => {
     const near = event({ venue: venue('Jardim Roque Gameiro', 38.7095, -9.1366) })
     const far = event({ venue: venue('Mirage Lounge', 38.7915, -9.1781) })
-    expect(matchesFilters(near, filters({ area: '5' }), context)).toBe(true)
-    expect(matchesFilters(far, filters({ area: '5' }), context)).toBe(false)
-    expect(matchesFilters(far, filters({ area: '15' }), context)).toBe(true)
-    expect(matchesFilters(event({ venue: venue('Sem coordenadas') }), filters({ area: '15' }), context)).toBe(false)
-    expect(matchesFilters(far, filters({ area: '5' }), { ...context, userCoords: undefined })).toBe(true)
+    expect(matchesFilters(near, filters({ maxKm: 5 }), context)).toBe(true)
+    expect(matchesFilters(far, filters({ maxKm: 5 }), context)).toBe(false)
+    expect(matchesFilters(far, filters({ maxKm: 15 }), context)).toBe(true)
+    expect(matchesFilters(event({ venue: venue('Sem coordenadas') }), filters({ maxKm: 15 }), context)).toBe(false)
+    expect(matchesFilters(far, filters({ maxKm: 5 }), { ...context, userCoords: undefined })).toBe(true)
   })
 
-  it('margem sul e aula antes', () => {
+  it('região (qualquer uma marcada) e aula incluída', () => {
     const almada = event({ venue: venue('Casa Amarela, Estrada dos Álamos, 2810-144 Almada, Portugal') })
-    expect(matchesFilters(almada, filters({ area: 'south' }), context)).toBe(true)
-    expect(matchesFilters(event(), filters({ area: 'south' }), context)).toBe(false)
+    expect(matchesFilters(almada, filters({ regions: ['south'] }), context)).toBe(true)
+    expect(matchesFilters(almada, filters({ regions: ['lisbon', 'south'] }), context)).toBe(true)
+    expect(matchesFilters(almada, filters({ regions: ['lisbon', 'cascais'] }), context)).toBe(false)
+    expect(matchesFilters(event(), filters({ regions: ['south'] }), context)).toBe(false)
     expect(matchesFilters(event({ description: '🕗 20:00 Aula de bachata' }), filters({ withClass: true }), context)).toBe(true)
     expect(matchesFilters(event({ description: 'Só festa' }), filters({ withClass: true }), context)).toBe(false)
   })

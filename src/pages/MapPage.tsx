@@ -54,7 +54,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
   const localized = useLocalizedPath()
   const pageSlug = usePageSlug(startDate)
   const [searchParams, setSearchParams] = useSearchParams()
-  const { filter } = useEventFilter()
+  const { filter, setExtras } = useEventFilter()
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filtersId = useId()
   const carouselTitleId = useId()
@@ -75,6 +75,7 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
   const day: IsoDate = isIsoDate(dayParam) && dayParam >= startDate ? dayParam : startDate
 
   const { events, isPending, isError, refetch, loadedEnd } = useDayEvents(startDate, day, filter.matches)
+  const { events: hiddenOutside } = useDayEvents(startDate, day, filter.hiddenOutside)
 
   /**
    * Busca de datas independente da agenda: dia dentro do que já foi carregado → só troca ?day=; antes
@@ -204,6 +205,8 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
             inset={{ top: 40, bottom: carouselHeight + 24 }}
             zoomPosition="topright"
             focusSelected={false}
+            radiusKm={filter.extras.maxKm}
+            outside={{ shown: filter.extras.outside, hidden: hiddenOutside.length, show: () => setExtras({ outside: true }) }}
           />
         </Suspense>
 

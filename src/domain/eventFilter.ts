@@ -1,51 +1,82 @@
 import { TIME_ZONE } from '../api/config'
 import { classHint } from './classes'
-import type { DanceEvent, Venue } from './event'
+import type { DanceEvent } from './event'
 import { labeledPrice } from './price/labeledPrice'
+import { type Region, regionOf, REGIONS } from './region'
 
-// Filtros além dos estilos, na URL como os gêneros (?time=evening,night&price=10&noprice=hide&near=5&now=1&class=1).
-// Entre categorias, todos valem juntos (E); dentro de "Horário", qualquer faixa marcada (OU).
+// Filtros além dos estilos, na URL como os gêneros (?time=18-22&price=10&noprice=hide&where=lisbon,south&near=5&outside=1&class=1).
+// Todos valem juntos (E); dentro de "Onde", qualquer região marcada (OU).
 
-/** Faixa de início do evento (hora de Lisboa): de dia (5h–17h59), fim de tarde (18h–21h59) e noite (22h–4h59). */
-export type TimeSlot = 'day' | 'evening' | 'night'
-export const TIME_SLOTS: readonly TimeSlot[] = ['day', 'evening', 'night']
+/**
+ * Intervalo da hora de início do evento (Lisboa), [de, até], incluindo as duas. Nas pontas do slider o lado fica aberto:
+ * em HOUR_MIN entra tudo o que começa antes; em HOUR_MAX (meia-noite), tudo o que começa depois.
+ */
+export type HourRange = readonly [from: number, to: number]
+export const HOUR_MIN = 12
+export const HOUR_MAX = 24
 
-/** Até 5 km ou 15 km da localização do usuário, ou na margem sul do Tejo. */
-export type Area = '5' | '15' | 'south'
-export const AREAS: readonly Area[] = ['5', '15', 'south']
+/** Limites do slider de distância, em km; no máximo, a distância não filtra. */
+export const KM_MIN = 1
+export const KM_MAX = 30
 
 /** Valor máximo do slider de preço; nele, o preço não filtra ("qualquer valor"). */
 export const PRICE_MAX = 30
 
 export type EventFilters = {
-  /** Só o que está acontecendo agora. */
-  now: boolean
-  times: TimeSlot[]
+  /** Hora de início; `undefined` = qualquer horário. */
+  hours?: HourRange
   /** Preço máximo em euros (0 = só grátis ou contribuição voluntária); `undefined` = qualquer valor. */
   maxPrice?: number
   /** Esconde os eventos sem preço informado (ou só "Pago", sem valor). */
   hideUnknownPrice: boolean
-  area?: Area
+  /** Regiões marcadas; nenhuma (o padrão) = a Grande Lisboa inteira. */
+  regions: Region[]
+  /** Mostra também o que é fora da Grande Lisboa (Porto, Évora…); por padrão, não. */
+  outside: boolean
+  /** Distância máxima do usuário, em km; `undefined` = qualquer distância. */
+  maxKm?: number
   /** Só com aula ou workshop incluído. */
   withClass: boolean
 }
 
-export const NO_FILTERS: EventFilters = { now: false, times: [], hideUnknownPrice: false, withClass: false }
+export const NO_FILTERS: EventFilters = { hideUnknownPrice: false, regions: [], outside: false, withClass: false }
 
-const PARAMS = { now: 'now', times: 'time', price: 'price', unknownPrice: 'noprice', area: 'near', withClass: 'class' } as const
+const PARAMS = {
+  hours: 'time',
+  price: 'price',
+  unknownPrice: 'noprice',
+  regions: 'where',
+  maxKm: 'near',
+  outside: 'outside',
+  withClass: 'class',
+} as const
 /** Nomes dos parâmetros da URL (para limpar todos de uma vez). */
 export const FILTER_PARAMS: readonly string[] = Object.values(PARAMS)
 
+/** "18-22" → [18, 22]; fora dos limites, invertido ou no intervalo todo, `undefined` (não filtra). */
+function parseHours(value: string | null): HourRange | undefined {
+  const match = value?.match(/^(\d{1,2})-(\d{1,2})$/)
+  return match ? hourRange(Number(match[1]), Number(match[2])) : undefined
+}
+
+/** Intervalo válido, com pelo menos uma hora; o intervalo todo é o mesmo que não filtrar. */
+export function hourRange(from: number, to: number): HourRange | undefined {
+  if (from < HOUR_MIN || to > HOUR_MAX || from >= to) return undefined
+  return from === HOUR_MIN && to === HOUR_MAX ? undefined : [from, to]
+}
+
 export function parseFilters(params: URLSearchParams): EventFilters {
-  const times = (params.get(PARAMS.times) ?? '').split(',').filter((value): value is TimeSlot => TIME_SLOTS.includes(value as TimeSlot))
+  const hours = parseHours(params.get(PARAMS.hours))
   const price = Number(params.get(PARAMS.price) ?? Number.NaN)
-  const area = params.get(PARAMS.area)
+  const where = params.get(PARAMS.regions)?.split(',') ?? []
+  const km = Number(params.get(PARAMS.maxKm) ?? Number.NaN)
   return {
-    now: params.get(PARAMS.now) === '1',
-    times: TIME_SLOTS.filter((slot) => times.includes(slot)),
+    ...(hours ? { hours } : {}),
     ...(Number.isInteger(price) && price >= 0 && price < PRICE_MAX ? { maxPrice: price } : {}),
     hideUnknownPrice: params.get(PARAMS.unknownPrice) === 'hide',
-    ...(AREAS.includes(area as Area) ? { area: area as Area } : {}),
+    regions: REGIONS.filter((region) => where.includes(region)),
+    outside: params.get(PARAMS.outside) === '1',
+    ...(Number.isInteger(km) && km >= KM_MIN && km < KM_MAX ? { maxKm: km } : {}),
     withClass: params.get(PARAMS.withClass) === '1',
   }
 }
@@ -53,34 +84,43 @@ export function parseFilters(params: URLSearchParams): EventFilters {
 /** Grava os filtros em `params` (os desligados saem da URL). */
 export function writeFilters(params: URLSearchParams, filters: EventFilters): void {
   const set = (name: string, value: string | undefined) => (value ? params.set(name, value) : params.delete(name))
-  set(PARAMS.now, filters.now ? '1' : undefined)
-  set(PARAMS.times, TIME_SLOTS.filter((slot) => filters.times.includes(slot)).join(','))
+  set(PARAMS.hours, filters.hours?.join('-'))
   set(PARAMS.price, filters.maxPrice === undefined ? undefined : String(filters.maxPrice))
   set(PARAMS.unknownPrice, filters.hideUnknownPrice ? 'hide' : undefined)
-  set(PARAMS.area, filters.area)
+  set(PARAMS.regions, REGIONS.filter((region) => filters.regions.includes(region)).join(','))
+  set(PARAMS.maxKm, filters.maxKm?.toString())
+  set(PARAMS.outside, filters.outside ? '1' : undefined)
   set(PARAMS.withClass, filters.withClass ? '1' : undefined)
 }
 
-/** Quantos filtros estão ligados (cada faixa de horário conta como um). */
+/** Os filtros como vêm de início (nada deles na URL). */
+export function isDefault(filters: EventFilters): boolean {
+  const params = new URLSearchParams()
+  writeFilters(params, filters)
+  return params.size === 0
+}
+
+/** Quantos filtros estão ligados (cada região conta como um). Esconder o que é fora de
+ * Lisboa conta, como esconder o que não tem preço: por padrão, há um filtro ligado. */
 export function activeFilterCount(filters: EventFilters): number {
   return (
-    Number(filters.now) +
-    filters.times.length +
+    Number(filters.hours !== undefined) +
     Number(filters.maxPrice !== undefined) +
     Number(filters.hideUnknownPrice) +
-    Number(filters.area !== undefined) +
+    filters.regions.length +
+    Number(!filters.outside) +
+    Number(filters.maxKm !== undefined) +
     Number(filters.withClass)
   )
 }
 
-const HOUR_IN_LISBON = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: 'numeric', hourCycle: 'h23' })
+const TIME_IN_LISBON = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 
-/** Faixa de início do evento, pela hora de Lisboa. */
-export function timeSlot(start: Date): TimeSlot {
-  const hour = Number(HOUR_IN_LISBON.format(start))
-  if (hour >= 22 || hour < 5) return 'night'
-  if (hour >= 18) return 'evening'
-  return 'day'
+/** O evento começa no intervalo. A madrugada (até as 5h) é da noite anterior, como na agenda: 1h conta como 25h. */
+export function startsWithin(start: Date, [from, to]: HourRange): boolean {
+  const [hour, minute] = TIME_IN_LISBON.format(start).split(':').map(Number)
+  const time = (hour < 5 ? hour + 24 : hour) + minute / 60
+  return (from === HOUR_MIN || time >= from) && (to === HOUR_MAX || time <= to)
 }
 
 const DONATION = /contribui[cç][aã]o|donativo|doa[cç][aã]o|donation|by donation|pay what you/iu
@@ -98,28 +138,13 @@ export function minPrice(price: string | undefined): number | undefined {
   return values.length ? Math.min(...values) : undefined
 }
 
-// Margem sul do Tejo: códigos postais 2800–2999 (Almada, Seixal, Barreiro, Moita, Montijo, Setúbal, Palmela, Sesimbra…).
-const POSTAL_CODE = /\b(\d{4})-\d{3}\b/u
-
-/** O local fica na margem sul do Tejo (pelo código postal; sem ele, pelas coordenadas). */
-export function inSouthBank(venue: Venue | undefined): boolean {
-  if (!venue) return false
-  const postal = venue.location.match(POSTAL_CODE)
-  if (postal) return Number(postal[1]) >= 2800 && Number(postal[1]) <= 2999
-  const { lat, lng } = venue
-  if (lat === undefined || lng === undefined) return false
-  // Ao sul do rio entre Almada e Setúbal; a longitude deixa de fora Cascais (oeste) e o Alentejo (leste).
-  return lat < 38.685 && lat > 38.4 && lng > -9.3 && lng < -8.7
-}
-
 type Coords = { lat: number; lng: number }
 
-/** O que o filtro precisa além do evento: a hora atual e a localização do usuário (se ele permitiu). */
-export type FilterContext = { now: number; userCoords?: Coords; distanceKm: (from: Coords, to: Coords) => number }
+/** O que o filtro precisa além do evento: a localização do usuário (se ele permitiu). */
+export type FilterContext = { userCoords?: Coords; distanceKm: (from: Coords, to: Coords) => number }
 
 export function matchesFilters(event: DanceEvent, filters: EventFilters, context: FilterContext): boolean {
-  if (filters.now && !(context.now >= event.start.getTime() && context.now < event.end.getTime() && !event.allDay)) return false
-  if (filters.times.length && (event.allDay || !filters.times.includes(timeSlot(event.start)))) return false
+  if (filters.hours && (event.allDay || !startsWithin(event.start, filters.hours))) return false
 
   if (filters.maxPrice !== undefined || filters.hideUnknownPrice) {
     const price = minPrice(event.price)
@@ -128,12 +153,16 @@ export function matchesFilters(event: DanceEvent, filters: EventFilters, context
     } else if (filters.maxPrice !== undefined && price > filters.maxPrice) return false
   }
 
-  if (filters.area === 'south' && !inSouthBank(event.venue)) return false
-  // Raio: sem a localização do usuário, ainda não filtra; sem coordenadas do local, o evento sai.
-  if ((filters.area === '5' || filters.area === '15') && context.userCoords) {
+  const region = regionOf(event.venue)
+  if (region === 'outside') {
+    if (!filters.outside) return false
+    // Local que não dá para situar ("Local secreto"): só sai quando há regiões escolhidas.
+  } else if (filters.regions.length > 0 && !(region && filters.regions.includes(region))) return false
+  // Distância: sem a localização do usuário, ainda não filtra; sem coordenadas do local, o evento sai.
+  if (filters.maxKm !== undefined && context.userCoords) {
     const { lat, lng } = event.venue ?? {}
     if (lat === undefined || lng === undefined) return false
-    if (context.distanceKm(context.userCoords, { lat, lng }) > Number(filters.area)) return false
+    if (context.distanceKm(context.userCoords, { lat, lng }) > filters.maxKm) return false
   }
 
   if (filters.withClass && classHint(event)?.certainty !== 'yes') return false

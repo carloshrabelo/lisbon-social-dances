@@ -55,7 +55,7 @@
 - **Distância** até cada evento, quando o usuário libera a localização.
 - **Selo "Agora"** no card dos eventos em andamento.
 - **Eventos cancelados e adiados** marcados a partir do título do calendário.
-- **Exportar** (botão flutuante da agenda, some enquanto a página rola): imagem do dia em foco, imagem da semana (dele até 6 dias depois) ou a semana em texto, com os mesmos filtros de estilo da agenda. No celular abre o compartilhar do sistema; no computador baixa o PNG ou copia o texto.
+- **Exportar** (botão flutuante da agenda, some enquanto a página rola): imagem do dia em foco, imagem da semana (dele até 6 dias depois) ou a semana em texto, com os mesmos filtros da agenda. No celular abre o compartilhar do sistema; no computador baixa o PNG ou copia o texto.
 - **Tema claro e escuro** (segue o sistema ou escolha manual).
 - **Português (pt-BR) e inglês (en-US)**: o idioma vem do navegador (qualquer `pt-*` → pt-BR; o resto → en-US) ou é escolhido em Sobre. Datas, horas, distâncias e listas são formatadas com `Intl`.
 - **Adicionar ao calendário** sem login (Google Agenda preenchido ou `.ics` para Apple/Outlook) e **aviso de mudanças** nos eventos adicionados (horário, local, cancelamento), guardados no aparelho.

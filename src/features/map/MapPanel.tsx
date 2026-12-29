@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo } from 'react'
-import type { DanceEvent } from '../../domain/event'
+import type { FeedFilter } from '../filters/useEventFilter'
 import { type IsoDate, lisbonDate } from '../../lib/dates'
 import { formatDayHeading, formatTimeRange } from '../events/format'
 import { useDayEvents } from '../events/useDayEvents'
@@ -16,16 +16,19 @@ type Props = {
   /** Dia ativo do feed: o mapa mostra os eventos dele. */
   day: IsoDate
   /** Filtro da agenda (o mesmo da lista). */
-  matches: (event: DanceEvent) => boolean
+  filter: FeedFilter
+  /** Liga o filtro "fora de Lisboa" (botão do mapa). */
+  onShowOutside: () => void
   onOpenEvent: (slug: string) => void
   /** Altura do painel (padrão: coluna inteira). */
   className?: string
 }
 
 /** Coluna do mapa (`md+`): pinos dos eventos do dia ativo, com o filtro de gêneros aplicado. */
-export function MapPanel({ startDate, day, matches, onOpenEvent, className = 'h-full' }: Props) {
+export function MapPanel({ startDate, day, filter, onShowOutside, onOpenEvent, className = 'h-full' }: Props) {
   const { t, locale } = useI18n()
-  const { events, isPending } = useDayEvents(startDate, day, matches)
+  const { events, isPending } = useDayEvents(startDate, day, filter.matches)
+  const { events: hiddenOutside } = useDayEvents(startDate, day, filter.hiddenOutside)
   // O evento aberto aparece no mapa mesmo se for de outro dia ou estiver fora do filtro.
   const selectedSlug = useEventFocus((state) => state.selectedSlug)
   const selected = useEventBySlug(startDate, selectedSlug)
@@ -75,7 +78,17 @@ export function MapPanel({ startDate, day, matches, onOpenEvent, className = 'h-
       </div>
 
       <Suspense fallback={<div aria-hidden="true" className="h-full w-full animate-pulse bg-neutral" />}>
-        <EventsMap events={mapEvents} onOpenEvent={onOpenEvent} />
+        <EventsMap
+          events={mapEvents}
+          onOpenEvent={onOpenEvent}
+          radiusKm={filter.extras.maxKm}
+          outside={{
+            shown: filter.extras.outside,
+            // O evento aberto já está no mapa, mesmo fora do filtro.
+            hidden: hiddenOutside.filter((event) => event.id !== selected?.id).length,
+            show: onShowOutside,
+          }}
+        />
       </Suspense>
     </section>
   )

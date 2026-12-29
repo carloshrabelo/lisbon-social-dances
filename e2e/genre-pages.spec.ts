@@ -58,25 +58,53 @@ test('a URL marca o chip: /?genres=salsa vai para /salsa/', async ({ page }) => 
 })
 
 test('outros filtros ficam na query: a página de estilo continua, o canonical não muda e limpar volta a /', async ({ page }) => {
-  await openAgenda(page, '/?genres=bachata&time=night')
+  await openAgenda(page, '/?genres=bachata&time=22-24')
   // O redirecionamento para a página do estilo leva os outros filtros junto.
-  await expect(page).toHaveURL(/\/bachata\/\?time=night$/)
+  await expect(page).toHaveURL(/\/bachata\/\?time=22-24$/)
   await tracked(page, 'filters.open').filter({ visible: true }).click()
-  await expect(tracked(page, 'filters.time', 'night').filter({ visible: true })).toHaveAttribute('aria-pressed', 'true')
+  const from = page.getByRole('slider', { name: 'Hora de início, a partir de' }).filter({ visible: true })
+  await expect(from).toHaveAttribute('aria-valuetext', '22h')
+  await from.press('ArrowLeft')
+  await expect(page).toHaveURL(/\/bachata\/\?time=21-24$/)
 
-  await tracked(page, 'filters.now').filter({ visible: true }).click()
-  await expect(page).toHaveURL(/\/bachata\/\?(.*&)?now=1/)
+  // As regiões vêm desmarcadas (a Grande Lisboa inteira).
+  await expect(tracked(page, 'filters.area', 'lisbon').filter({ visible: true })).toHaveAttribute('aria-pressed', 'false')
+  await tracked(page, 'filters.area', 'lisbon').filter({ visible: true }).click()
+  await expect(page).toHaveURL(/\/bachata\/\?(.*&)?where=lisbon/)
   expect(await head(page, 'link[rel="canonical"]', 'href')).toMatch(/\/bachata\/$/)
-  // O botão de filtros conta o estilo e os outros dois.
-  await expect(tracked(page, 'filters.open').filter({ visible: true })).toContainText('3')
+  // O botão de filtros conta o estilo, os outros dois e o que é fora de Lisboa, escondido por padrão.
+  await expect(tracked(page, 'filters.open').filter({ visible: true })).toContainText('4')
+
+  // Só com aula: liga e desliga na URL.
+  const onlyClasses = page.getByRole('switch', { name: 'Somente com aula incluída' }).filter({ visible: true })
+  await onlyClasses.press('Space')
+  await expect(page).toHaveURL(/class=1/)
+  await onlyClasses.press('Space')
+  await expect(page).not.toHaveURL(/class=1/)
+
+  // Onde: as regiões somam, e a distância fica à parte.
+  const area = (value: string) => tracked(page, 'filters.area', value).filter({ visible: true })
+  await area('south').click()
+  await expect(page).toHaveURL(/where=lisbon(,|%2C)south/)
+  await page.getByRole('slider', { name: 'Distância máxima' }).filter({ visible: true }).press('PageDown')
+  await expect(page).toHaveURL(/near=\d+/)
+
+  const outside = page.getByRole('switch', { name: 'Mostrar eventos fora de Lisboa' }).filter({ visible: true })
+  await expect(outside).not.toBeChecked()
+  await outside.press('Space')
+  await expect(page).toHaveURL(/outside=1/)
+  await outside.press('Space')
+  await expect(page).not.toHaveURL(/outside=1/)
 
   // Outro estilo: vai para a agenda com os dois estilos e mantém os outros filtros.
   await tracked(page, 'filters.genre', 'Zouk').filter({ visible: true }).click()
   await expect(page).toHaveURL(/\/\?.*genres=/)
-  await expect(page).toHaveURL(/now=1/)
+  await expect(page).toHaveURL(/where=lisbon/)
 
   await tracked(page, 'filters.clear').filter({ visible: true }).click()
   await expect(page).toHaveURL(/:\d+\/$/)
+  // De volta ao padrão: nada para limpar.
+  await expect(tracked(page, 'filters.clear').filter({ visible: true })).toHaveCount(0)
 })
 
 test('/en/zouk/ em inglês: lang, título, canonical, hreflang e JSON-LD', async ({ page }) => {
@@ -108,4 +136,14 @@ test('a agenda tem WebSite, Organization e ItemList', async ({ page }) => {
   await openAgenda(page)
   const types = (await jsonLdNodes(page)).map((node) => node['@type'])
   expect(types).toEqual(expect.arrayContaining(['WebSite', 'Organization', 'ItemList']))
+})
+
+test('filtro de distância: a área aparece no mapa', async ({ page, context, isMobile }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 38.7139, longitude: -9.1394 })
+  await page.goto(isMobile ? '/map?near=5' : '/?near=5')
+  await expect(page.locator('path.map-range')).toBeVisible()
+  await page.goto(isMobile ? '/map' : '/')
+  await expect(page.locator('.leaflet-container')).toBeVisible()
+  await expect(page.locator('path.map-range')).toHaveCount(0)
 })

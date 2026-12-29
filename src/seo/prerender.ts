@@ -5,6 +5,7 @@
 // Cada página sai nas duas línguas: em português na raiz (/, /bachata/, /event/<slug>/, /about/) e em inglês
 // sob /en/, com o <head> (título, descrição, canonical, hreflang, Open Graph, JSON-LD) da versão.
 
+import type { OgCard } from './ogCard'
 import { type IsoDate, lisbonDate } from '../lib/dates'
 import type { DanceEvent } from '../domain/event'
 import { matchesGenres } from '../domain/genreFilter'
@@ -62,6 +63,7 @@ export const genreRoutes = (): SitePath[] => GENRE_PAGES.map(({ slug }) => genre
 /** Caminhos do guia e das páginas de local ('venue/giro-dancas/'), para o sitemap. */
 export const contentRoutes = (): SitePath[] => [GUIDE_SITE_PATH, ...VENUE_PAGES.map(({ slug }) => venueSitePath(slug))]
 
+export { ogCard } from './ogCard'
 export { withPageSlugs } from '../domain/series'
 export { UPCOMING_DAYS } from '../api/upcomingEvents'
 export { VENUE_PAGES } from '../domain/venuePages'
@@ -88,8 +90,8 @@ export function renderRedirectPage(url: string): string {
 `
 }
 
-/** Página de um evento: <head> próprio (título, descrição, canonical, Open Graph, JSON-LD) e conteúdo. */
-export function renderEventPage(template: string, event: DanceEvent, siteUrl: string, lang: PageLang = 'pt'): string {
+/** Página de um evento: <head> próprio (título, descrição, canonical, Open Graph, JSON-LD) e conteúdo. Sem `card`, a imagem geral. */
+export function renderEventPage(template: string, event: DanceEvent, siteUrl: string, lang: PageLang = 'pt', card?: OgCard): string {
   const t = MESSAGES[LOCALE_OF[lang]]
   const { when } = eventSummary(event, lang)
   const genres = visibleGenres(event.genres).join(', ') || event.rawTag
@@ -119,7 +121,13 @@ export function renderEventPage(template: string, event: DanceEvent, siteUrl: st
   ${links.length > 0 ? `<p>${escapeHtml(t.seo.upcoming)}: ${links.join(' · ')}</p>` : ''}
 </main>`
 
-  return withBody(withHead(template, eventHead({ siteUrl, lang }, event), { article: true }), body)
+  return withBody(
+    withHead(template, eventHead({ siteUrl, lang }, event), {
+      article: true,
+      image: card && { url: `${siteUrl}${card.path}`, alt: card.alt },
+    }),
+    body,
+  )
 }
 
 /** Agenda: próximos eventos como links (o buscador chega às páginas de cada um) e a lista dos estilos. */
@@ -320,7 +328,11 @@ ${items.join('\n')}
 const withBody = (html: string, body: string) => html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
 
 /** Troca as tags do index.html que dependem da página (os valores da agenda em português vêm como padrão). */
-function withHead(template: string, head: PageHead, { article = false, noindex = false } = {}): string {
+function withHead(
+  template: string,
+  head: PageHead,
+  { article = false, noindex = false, image }: { article?: boolean; noindex?: boolean; image?: { url: string; alt: string } } = {},
+): string {
   const title = escapeHtml(head.title)
   const description = escapeHtml(head.description)
   const other: PageLang = head.lang === 'pt' ? 'en' : 'pt'
@@ -333,7 +345,13 @@ function withHead(template: string, head: PageHead, { article = false, noindex =
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${title}$2`)
     .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${description}$2`)
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${head.canonical}$2`)
-    .replace(/(<meta\s+property="og:image:alt"\s+content=")[^"]*(")/, `$1${escapeHtml(MESSAGES[LOCALE_OF[head.lang]].seo.ogImageAlt)}$2`)
+    .replace(
+      /(<meta\s+property="og:image:alt"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(image?.alt ?? MESSAGES[LOCALE_OF[head.lang]].seo.ogImageAlt)}$2`,
+    )
+    .replace(/(<meta\s+(?:property="og:image"|name="twitter:image")\s+content=")[^"]*(")/g, (tag, before: string, after: string) =>
+      image ? `${before}${image.url}${after}` : tag,
+    )
     .replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/, `$1${OG_LOCALE[head.lang]}$2`)
     .replace(/(<meta\s+property="og:locale:alternate"\s+content=")[^"]*(")/, `$1${OG_LOCALE[other]}$2`)
     .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${title}$2`)

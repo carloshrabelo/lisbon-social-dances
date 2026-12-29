@@ -20,6 +20,17 @@ export type ScriptEvent = {
   venue?: { location: string; name: string }
 }
 
+/** Dados da imagem de compartilhamento de um evento (src/seo/ogCard.ts). */
+export type OgCard = {
+  path: string
+  title: string
+  when?: string
+  status?: string
+  venue?: string
+  chips: { label: string; className: string }[]
+  alt: string
+}
+
 export type DatesModule = {
   todayIso: () => IsoDate
   agendaToday: () => IsoDate

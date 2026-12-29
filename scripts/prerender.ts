@@ -9,6 +9,7 @@
 //   dist/en/…                      — tudo isso em inglês (/en/, /en/<estilo>/, /en/event/<slug>/, /en/map/…)
 //   dist/404.html                  — fallback de SPA (cópia do index.html original)
 //   dist/sitemap.xml               — rotas fixas, estilos e eventos futuros, nas duas línguas (com hreflang)
+//   dist/og-cards.json             — dados das imagens de compartilhamento (og-images.ts as desenha e apaga o arquivo)
 //   dist/evento/<slug>/, mapa/…    — redirecionam das rotas antigas (em português) para as novas
 //   dist/events-cache.json         — cache dos eventos (o app o usa quando a Google Calendar API falha)
 // Com o mock (VITE_USE_MOCK), os eventos vêm dele; com a API, do cache (scripts/lib/eventsCache.ts:
@@ -18,7 +19,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { join } from 'node:path'
 import { root, startApp } from './lib/app.ts'
 import { CACHE_PATH, loadCachedEvents, loadLastEditions, loadPastEvents, readCache } from './lib/eventsCache.ts'
-import type { DatesModule, IsoDate, ScriptEvent } from './lib/types.ts'
+import type { DatesModule, IsoDate, OgCard, ScriptEvent } from './lib/types.ts'
 
 type PageLang = 'pt' | 'en'
 type GenrePage = { slug: string; filter: string }
@@ -36,7 +37,8 @@ type PrerenderModule = {
   legacyEventPagePath: (event: ScriptEvent) => string
   renderRedirectPage: (url: string) => string
   loadEvents: (from: IsoDate, to: IsoDate) => Promise<ScriptEvent[]>
-  renderEventPage: (template: string, event: ScriptEvent, siteUrl: string, lang: PageLang) => string
+  ogCard: (event: ScriptEvent, lang: PageLang) => OgCard
+  renderEventPage: (template: string, event: ScriptEvent, siteUrl: string, lang: PageLang, card?: OgCard) => string
   renderHomePage: (template: string, events: ScriptEvent[], siteUrl: string, lang: PageLang) => string
   renderGenrePage: (
     template: string,
@@ -85,6 +87,7 @@ try {
     genreRoutes,
     legacyEventPagePath,
     loadEvents,
+    ogCard,
     renderEventPage,
     renderGenrePage,
     renderGuidePage,
@@ -154,19 +157,26 @@ try {
     return script ? html.replace('</head>', `${script}\n</head>`) : html
   }
 
+  // Imagens de compartilhamento, desenhadas depois (scripts/og-images.ts). Uma por arquivo: o link fixo de uma série
+  // mostra a próxima edição, a primeira da lista.
+  const cards = new Map<string, OgCard>()
   for (const event of events) {
     // O mesmo início do feed que o eventsLoader escolhe para o link direto: a agenda de hoje, ou o dia
     // do evento quando ele cai fora da primeira janela.
     const day = slugDate(event.slug) ?? agendaStart
     const start = day >= agendaStart && day < addDays(agendaStart, WINDOW_DAYS) ? agendaStart : day
     for (const lang of PAGE_LANGS) {
-      const html = withWindow(preload(renderEventPage(template, event, siteUrl, lang), DANCE), start)
+      const own = ogCard(event, lang)
+      const card = cards.get(own.path) ?? own
+      cards.set(card.path, card)
+      const html = withWindow(preload(renderEventPage(template, event, siteUrl, lang, card), DANCE), start)
       writePage(eventPagePath(event, lang), html)
       if (event.pageSlug) writePage(eventPagePath({ ...event, slug: event.pageSlug }, lang), html)
     }
     writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}${eventPagePath(event)}`))
   }
-  // Já passaram: sem a janela de eventos embutida (o cache não tem esses dias).
+  writeFileSync(join(outDir, 'og-cards.json'), JSON.stringify([...cards.values()]))
+  // Já passaram: com a imagem geral e sem a janela de eventos embutida (o cache não tem esses dias).
   for (const event of past) {
     for (const lang of PAGE_LANGS) writePage(eventPagePath(event, lang), preload(renderEventPage(template, event, siteUrl, lang), DANCE))
     writePage(legacyEventPagePath(event), renderRedirectPage(`${siteUrl}${eventPagePath(event)}`))

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender.ts && node scripts/snapshot.ts",
+    "build": "tsc -b && vite build && node scripts/prerender.ts && node scripts/og-images.ts && node scripts/snapshot.ts",
     "lint": "oxlint --type-aware",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

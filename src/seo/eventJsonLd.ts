@@ -4,18 +4,26 @@ import { visibleGenres } from '../domain/genres'
 import { extractPromoters } from '../domain/promoters'
 import { normalizePrice } from '../domain/price/translatePrice'
 import { priceParts } from '../domain/price/priceParts'
+import { venuePageFor } from '../domain/venuePages'
 import { APP_FULL_NAME } from '../app'
 import { LOCALE_OF, type PageLang } from '../i18n/localePath'
+import { ogImagePath } from './ogImage'
 
 // Dados estruturados (Schema.org, JSON-LD) das páginas: o site e quem o mantém (agenda), a trilha de navegação
 // (páginas de estilo e de evento), a lista dos próximos eventos e cada evento (DanceEvent). Tudo vem dos dados
-// do calendário: o que não está lá (imagem do evento, cidade de um local sem endereço) fica de fora ou cai no
-// padrão do site (a imagem do Open Graph).
+// do calendário: o que não está lá fica de fora. Exceções: a imagem (desenhada no build, ou a do site) e o endereço de um
+// local que temos em src/domain/venuePages.ts.
 
 type JsonLd = Record<string, unknown>
 
-/** Imagem padrão (a do Open Graph, 1200×630): os eventos do calendário não têm imagem própria. */
-const defaultImage = (siteUrl: string) => `${siteUrl}og-image.jpg`
+/**
+ * Imagens do evento (1200×630): a de compartilhamento dele e a geral do site. Só a geral nos que já passaram, que não têm
+ * a própria; e ela vai junto nos outros porque um evento criado depois do último build ainda não tem a dele.
+ */
+function imagesOf(event: DanceEvent, siteUrl: string, lang: PageLang): string[] {
+  const own = event.end.getTime() > Date.now() ? [`${siteUrl}${ogImagePath(event, lang)}`] : []
+  return [...own, `${siteUrl}og-image.jpg`]
+}
 
 /** Vários nós num só <script> (@graph): o site, a organização, a trilha e a lista ou o evento. */
 export function jsonLdGraph(nodes: readonly JsonLd[]): JsonLd {
@@ -60,7 +68,7 @@ export function breadcrumbJsonLd(items: readonly { name: string; url: string }[]
 export const hasJsonLd = (event: DanceEvent) => event.venue !== undefined
 
 /** Schema.org DanceEvent (https://schema.org/DanceEvent) de um evento, com os campos que o Google lê. */
-export function eventJsonLd(event: DanceEvent, url: string, siteUrl: string): JsonLd {
+export function eventJsonLd(event: DanceEvent, url: string, siteUrl: string, lang: PageLang = 'pt'): JsonLd {
   const status = event.status === 'cancelled' ? 'EventCancelled' : event.status === 'postponed' ? 'EventPostponed' : 'EventScheduled'
   const genres = visibleGenres(event.genres).join(', ')
   const description = event.description ? htmlToText(event.description).slice(0, 500) : ''
@@ -75,11 +83,11 @@ export function eventJsonLd(event: DanceEvent, url: string, siteUrl: string): Js
     eventStatus: `https://schema.org/${status}`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     url,
-    image: [defaultImage(siteUrl)],
+    image: imagesOf(event, siteUrl, lang),
     // Sem descrição no calendário: estilos e local (o que a página mostra).
     description: description || [genres || event.rawTag, event.venue?.name].filter(Boolean).join(' · ') || event.title,
     ...(genres ? { keywords: genres } : {}),
-    ...(event.venue ? { location: placeOf(event.venue) } : {}),
+    ...(event.venue ? { location: placeOf(withKnownAddress(event.venue)) } : {}),
     ...(organizer.length > 0 ? { organizer: organizer.length === 1 ? organizer[0] : organizer } : {}),
     ...(performer.length > 0 ? { performer } : {}),
     ...(offer ? { offers: offer.offer, ...(offer.free ? { isAccessibleForFree: true } : {}) } : {}),
@@ -87,16 +95,27 @@ export function eventJsonLd(event: DanceEvent, url: string, siteUrl: string): Js
 }
 
 /** Lista de eventos (agenda, páginas de estilo e de local), só os que têm local (ver hasJsonLd). */
-export function eventListJsonLd(events: readonly DanceEvent[], urlFor: (event: DanceEvent) => string, siteUrl: string): JsonLd {
+export function eventListJsonLd(
+  events: readonly DanceEvent[],
+  urlFor: (event: DanceEvent) => string,
+  siteUrl: string,
+  lang: PageLang = 'pt',
+): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     itemListElement: events.filter(hasJsonLd).map((event, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      item: eventJsonLd(event, urlFor(event), siteUrl),
+      item: eventJsonLd(event, urlFor(event), siteUrl, lang),
     })),
   }
+}
+
+/** O local com o endereço completo da página dele, quando o calendário traz só o nome ou a rua sem código postal. */
+function withKnownAddress(venue: Venue): Venue {
+  const address = /\d{4}-\d{3}/.test(venue.address) ? undefined : venuePageFor(venue)?.address
+  return address ? { ...venue, address } : venue
 }
 
 /**

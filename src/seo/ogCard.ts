@@ -6,6 +6,7 @@ import { formatDayHeading, formatTimeRange } from '../features/events/format'
 import { LOCALE_OF, type PageLang } from '../i18n/localePath'
 import { MESSAGES } from '../i18n/messages'
 import { lisbonDate } from '../lib/dates'
+import { ogImagePath } from './ogImage'
 
 /** O que vai na imagem de compartilhamento (Open Graph) de um evento; quem desenha é scripts/og-images.ts. */
 export type OgCard = {
@@ -29,8 +30,7 @@ export type OgCard = {
 export function ogCard(event: DanceEvent, lang: PageLang): OgCard {
   const locale = LOCALE_OF[lang]
   const t = MESSAGES[locale]
-  const slug = canonicalSlugOf(event)
-  const fixed = slug === event.series
+  const fixed = canonicalSlugOf(event) === event.series
   const time = formatTimeRange(event, locale)
   // Vários dias: o intervalo já traz as datas ("14/01 – 17/01").
   const when = fixed ? undefined : time.includes('/') ? time : `${formatDayHeading(lisbonDate(event.start), locale)} · ${time}`
@@ -51,7 +51,7 @@ export function ogCard(event: DanceEvent, lang: PageLang): OgCard {
     .map((genre) => ({ label: genre as string, className: genreColorClasses(genre) }))
   if (chips.length === 0 && event.rawTag) chips.push({ label: event.rawTag, className: OTHER_COLOR_CLASSES })
   return {
-    path: fixed ? `og/${slug}.jpg` : `og/${lang}/${slug}.jpg`,
+    path: ogImagePath(event, lang),
     title: event.title,
     when,
     status,

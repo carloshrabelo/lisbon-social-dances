@@ -41,7 +41,7 @@ export const eventPageUrl = ({ siteUrl, lang }: Context, event: DanceEvent) => p
 
 /** ItemList dos eventos com local; nada se não há nenhum (uma lista vazia seria um erro para o Google). */
 const eventList = (context: Context, events: readonly DanceEvent[]) =>
-  events.some(hasJsonLd) ? [eventListJsonLd(events, (event) => eventPageUrl(context, event), context.siteUrl)] : []
+  events.some(hasJsonLd) ? [eventListJsonLd(events, (event) => eventPageUrl(context, event), context.siteUrl, context.lang)] : []
 
 /** Agenda (/ e /en/): o site, a organização e a lista dos próximos eventos. */
 export function homeHead(context: Context, upcoming: readonly DanceEvent[]): PageHead {
@@ -156,7 +156,7 @@ export function eventHead(context: Context, event: DanceEvent): PageHead {
     alternates: alternatesOf(siteUrl, path),
     lang,
     jsonLd: jsonLdGraph([
-      ...(hasJsonLd(event) ? [eventJsonLd(event, url, siteUrl)] : []),
+      ...(hasJsonLd(event) ? [eventJsonLd(event, url, siteUrl, lang)] : []),
       breadcrumbJsonLd([
         { name: APP_NAME, url: pageUrl(siteUrl, '', lang) },
         ...(page ? [{ name: genrePageTexts(lang, page.slug).heading, url: pageUrl(siteUrl, genreSitePath(page.slug), lang) }] : []),

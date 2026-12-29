@@ -32,6 +32,7 @@ describe('eventJsonLd', () => {
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       url: 'https://x/event/a/',
+      // Já passou: só a imagem geral.
       image: ['https://x/og-image.jpg'],
       description: 'Mais info:\n@mirage & amigos',
       keywords: 'Kizomba',
@@ -65,6 +66,27 @@ describe('eventJsonLd', () => {
         '@type': 'PostalAddress',
         streetAddress: 'R. da Voz do Operário 13',
         postalCode: '1100-621',
+        addressLocality: 'Lisboa',
+        addressCountry: 'PT',
+      },
+    })
+  })
+
+  it('evento por vir: a imagem dele, no idioma da página, e a geral; numa série, a do link fixo', () => {
+    const next = { ...event, start: new Date('2099-01-04T20:00:00Z'), end: new Date('2099-01-04T23:00:00Z') }
+    expect(eventJsonLd(next, 'u', site, 'en').image).toEqual(['https://x/og/en/a.jpg', 'https://x/og-image.jpg'])
+    expect(eventJsonLd({ ...next, series: 'mirage' }, 'u', site, 'en').image).toEqual(['https://x/og/mirage.jpg', 'https://x/og-image.jpg'])
+  })
+
+  it('calendário só com o nome de um local conhecido: o endereço da página do local', () => {
+    const venue = { location: 'Jazzy Dance Studios (Jazzy Santos)', name: 'Jazzy Dance Studios (Jazzy Santos)', address: '' }
+    expect(eventJsonLd({ ...event, venue }, 'u', site).location).toEqual({
+      '@type': 'Place',
+      name: 'Jazzy Dance Studios (Jazzy Santos)',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Av. Brasília 254',
+        postalCode: '1200-109',
         addressLocality: 'Lisboa',
         addressCountry: 'PT',
       },

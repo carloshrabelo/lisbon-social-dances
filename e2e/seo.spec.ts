@@ -72,7 +72,7 @@ test('lab: endereço das páginas fora do menu; em Sobre, não', async ({ page }
 
 test('evento semanal: o link fixo abre a próxima edição, e abrir pela agenda leva a ele', async ({ page }) => {
   await page.goto('/event/festa-mirage/')
-  await expect(page.getByRole('heading', { level: 2, name: 'Festa Mirage' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Festa Mirage' })).toBeVisible()
   await expect(page).toHaveURL(/\/event\/festa-mirage\/$/)
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', /\/event\/festa-mirage\/$/)
 
@@ -109,4 +109,20 @@ test('lab: eventos recorrentes com filtro e os detalhes num drawer', async ({ pa
   await expect(list.getByText('Festa Mirage')).toHaveCount(0)
   await page.getByRole('radio', { name: /^Inferido/ }).click()
   await expect(list.getByText('Festa Mirage')).toHaveCount(1)
+})
+
+test('um <h1> por página: a agenda e o evento aberto', async ({ page }) => {
+  await openAgenda(page)
+  await expect(page.locator('h1')).toHaveText(['Agenda de dança social em Lisboa'])
+  await page.goto('/event/festa-mirage/')
+  await expect(page.locator('h1')).toHaveText(['Festa Mirage'])
+})
+
+test('o card é um link para a página do evento: Ctrl/Cmd abre em outra aba, sem sair da agenda', async ({ page, context }) => {
+  await openAgenda(page)
+  const card = tracked(page, 'event.open').first()
+  await expect(card).toHaveAttribute('href', /^\/event\/[^/]+\/$/)
+  const [tab] = await Promise.all([context.waitForEvent('page'), card.click({ modifiers: ['ControlOrMeta'] })])
+  await expect(tab).toHaveURL(/\/event\/[^/]+\/$/)
+  await expect(page).toHaveURL(/:\d+\/$/)
 })

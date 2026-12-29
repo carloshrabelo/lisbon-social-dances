@@ -156,7 +156,9 @@ try {
       withSnapshot(file, snapshot)
       count++
       // As páginas de evento abrem sobre a agenda: o retrato dela.
-      if (path === '') for (const eventFile of eventDirs(lang)) withSnapshot(eventFile, snapshot)
+      // O <h1> delas é o título do evento (no bloco do prerender): o da agenda vira texto comum.
+      const behindEvent = snapshot.replace(/<(\/?)h1\b/g, '<$1div')
+      if (path === '') for (const eventFile of eventDirs(lang)) withSnapshot(eventFile, behindEvent)
     }
   }
   console.log(`snapshot: retrato do app em ${count} páginas (e nas de evento, com o da agenda).`)

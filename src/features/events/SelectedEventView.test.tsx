@@ -25,10 +25,10 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
   it('painel (desktop): o título fica no header fixo, no lugar do rótulo "Detalhes do evento"', async () => {
     setViewport(1440)
     renderWithProviders(<EventDetailsPanel startDate={START} slug={event.slug} onClose={() => {}} onExpand={() => {}} />, { queryClient })
-    const heading = await screen.findByRole('heading', { level: 2, name: event.title })
+    const heading = await screen.findByRole('heading', { level: 1, name: event.title })
     expect(screen.queryByText('Detalhes do evento')).toBeNull()
     // Um título só (o corpo não repete) e com o foco ao abrir.
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     await waitFor(() => expect(document.activeElement).toBe(heading))
     const header = heading.parentElement!
     expect(header.className).toMatch(/\bsticky\b/)
@@ -64,7 +64,7 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
     renderWithProviders(<EventDetailsDrawer startDate={START} slug={event.slug} onClose={() => {}} />, { queryClient })
     const dialog = document.querySelector('dialog')!
     const header = dialog.querySelector('header')!
-    expect(await within(header).findByRole('heading', { level: 2, name: event.title })).toBeTruthy()
+    expect(await within(header).findByRole('heading', { level: 1, name: event.title })).toBeTruthy()
     expect(within(header).getByRole('button', { name: 'Voltar' })).toBeTruthy()
     expect(within(dialog).queryByText('Detalhes do evento')).toBeNull()
     expect(dialog.style.getPropertyValue('--details-sticky-top')).toBe('0px')
@@ -73,7 +73,7 @@ describe('detalhes do evento: título e "Abrir no mapa" fixos', () => {
   it('evento que não existe: "não encontrado" no título', async () => {
     setViewport(1440)
     renderWithProviders(<EventDetailsPanel startDate={START} slug="nao-existe" onClose={() => {}} onExpand={() => {}} />, { queryClient })
-    expect(await screen.findByRole('heading', { level: 2, name: 'Evento não encontrado nas datas carregadas.' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Evento não encontrado nas datas carregadas.' })).toBeTruthy()
   })
 })
 
@@ -86,7 +86,7 @@ describe('skeleton then reveal', () => {
         queryClient,
       },
     )
-    await screen.findByRole('heading', { level: 2, name: event.title })
+    await screen.findByRole('heading', { level: 1, name: event.title })
     expect(container.querySelector('[aria-busy="true"]')).toBeNull()
     expect(container.innerHTML).not.toContain('animate-fade-in')
   })
@@ -100,7 +100,7 @@ describe('skeleton then reveal', () => {
       },
     )
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-    await screen.findByRole('heading', { level: 2, name: event.title })
+    await screen.findByRole('heading', { level: 1, name: event.title })
     expect(container.querySelector('[aria-busy="true"]')).toBeNull()
     expect(container.querySelectorAll('[class*="animate-fade-in"]').length).toBe(2)
   })

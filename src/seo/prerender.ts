@@ -134,7 +134,8 @@ export function renderHomePage(template: string, events: readonly DanceEvent[], 
   const t = MESSAGES[LOCALE_OF[lang]]
   const upcoming = events.slice(0, LIST_SIZE)
   const body = `<main class="mx-auto max-w-3xl space-y-4 p-6">
-  <h1 ${SHOWN} class="text-2xl font-semibold">${APP_FULL_NAME}</h1>
+  <p ${SHOWN}>${APP_FULL_NAME}</p>
+  <h1 ${SHOWN} class="text-2xl font-semibold">${escapeHtml(t.nav.agendaHeading)}</h1>
   <p ${SHOWN}>${escapeHtml(t.seo.homeDescription)}</p>
 ${eventList(upcoming, siteUrl, lang)}
 ${stylesNav(siteUrl, lang)}

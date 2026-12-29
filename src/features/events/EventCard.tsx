@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { Link } from 'react-router'
 import { CalendarPlusIcon, ClockIcon, MapPinIcon, TicketIcon } from '@phosphor-icons/react'
 import { Card } from '../../puniui/components/ui/card'
 import { Chip } from '../../puniui/components/ui/chip'
@@ -18,11 +19,14 @@ import { CardPrice, NoPriceChips } from '../price/PriceChips'
 import { formatTimeRange } from './format'
 import { useI18n } from '../../i18n/useI18n'
 import { slugify } from '../../domain/slug'
+import { pageSlugOf } from '../../domain/series'
+import { useLocalizedPath } from '../../i18n/useLocalizedPath'
 import { eventUrl } from '../../seo/useDocumentHead'
 import { detectPlatform } from '../location/navigationLink'
 import { trackEvent } from '../tracking/trackedEvents'
 import { downloadIcs, googleCalendarUrl } from './calendarLinks'
 import { track } from '../../analytics/track'
+import { eventPath } from './useSelectedEvent'
 
 const ICON_LINK =
   'relative z-10 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
@@ -35,12 +39,14 @@ type Props = {
 }
 
 /**
- * O card inteiro abre os detalhes (o botão é o título, esticado sobre o card).
+ * O card inteiro abre os detalhes (o link é o título, esticado sobre o card). É um link de verdade para a página do
+ * evento: abre em outra aba (Ctrl/Cmd ou botão do meio), pode ser copiado e leva os buscadores até ela.
  * O link do calendário fica por cima e continua clicável.
  * Seleção e hover vêm do eventFocusStore (fonte única, compartilhada com o mapa).
  */
 export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = false }: Props) {
   const { t, locale } = useI18n()
+  const localized = useLocalizedPath()
   // Só este card re-renderiza quando a seleção ou o hover dele mudam.
   const selected = useEventFocus((state) => state.selectedSlug === event.slug)
   const highlighted = useEventFocus((state) => state.hover?.source === 'map' && state.hover.ids.includes(event.id))
@@ -71,11 +77,18 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
           (`clampTitle`), 2 linhas com reticências. */}
       <header>
         <h3 className="text-lg font-semibold">
-          <button
-            type="button"
+          <Link
             {...track('event.open', event.slug)}
+            to={localized(eventPath(pageSlugOf(event)))}
             aria-current={selected || undefined}
-            onClick={() => onOpen(event.slug)}
+            draggable={false}
+            onClick={(click) => {
+              // Outra aba, janela ou download: é com o navegador.
+              if (click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return
+              // Clique comum: abre os detalhes sobre a agenda, com os filtros e a rolagem como estão.
+              click.preventDefault()
+              onOpen(event.slug)
+            }}
             className={`block w-full cursor-pointer text-left outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary ${
               event.status === 'cancelled' ? 'line-through decoration-2' : ''
             }`}
@@ -99,7 +112,7 @@ export const EventCard = memo(function EventCard({ event, onOpen, clampTitle = f
                 {event.title}
               </>
             )}
-          </button>
+          </Link>
         </h3>
         {/* No canto do card (relativo ao article, não ao header, para o título continuar esticado sobre
             o card todo). O ícone (20px) fica alinhado à borda do conteúdo e centrado na 1ª linha; a área

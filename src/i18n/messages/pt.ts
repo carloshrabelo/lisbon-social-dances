@@ -14,6 +14,8 @@ export const pt = {
   nav: {
     main: 'Navegação principal',
     agenda: 'Agenda',
+    /** O <h1> da agenda, no header. */
+    agendaHeading: 'Agenda de dança social em Lisboa',
     createEvent: 'Criar evento',
     map: 'Explorar',
     community: 'Comunidade',

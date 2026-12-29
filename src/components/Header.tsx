@@ -32,7 +32,9 @@ export default function Header() {
 
   const back = handle?.back
   // Página com o próprio <h1> (páginas de estilo): o nome do app vira um bloco comum.
-  const Title = handle?.ownHeading ? 'div' : 'h1'
+  const heading = handle?.heading?.(t)
+  const Title = handle?.ownHeading || heading ? 'div' : 'h1'
+  const PageName = heading ? 'h1' : 'span'
   const tabs = handle?.tabs
 
   const bar = (
@@ -92,7 +94,9 @@ export default function Header() {
                 <span aria-hidden="true" className="hidden text-lg opacity-60 sm:inline">
                   ·
                 </span>
-                <span className="sr-only sm:not-sr-only sm:truncate sm:text-lg sm:font-semibold sm:opacity-80 md:text-xl">{page}</span>
+                <PageName className="sr-only sm:not-sr-only sm:truncate sm:text-lg sm:font-semibold sm:opacity-80 md:text-xl">
+                  {heading ?? page}
+                </PageName>
               </>
             )}
           </Title>

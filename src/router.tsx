@@ -23,8 +23,9 @@ function pageRoutes(lang: 'pt' | 'en'): RouteObject[] {
       loader: eventsLoader,
       lazy: { Component: async () => (await import('./pages/Dance')).default },
       children: [
-        { index: true, handle: { title: (t) => t.nav.agenda } satisfies RouteHandle },
-        { path: 'event/:slug', handle: { title: (t) => t.nav.agenda } satisfies RouteHandle },
+        { index: true, handle: { title: (t) => t.nav.agenda, heading: (t) => t.nav.agendaHeading } satisfies RouteHandle },
+        // O <h1> é o título do evento, nos detalhes.
+        { path: 'event/:slug', handle: { title: (t) => t.nav.agenda, ownHeading: true } satisfies RouteHandle },
         // Páginas de estilo (ver src/domain/genrePages.ts): a agenda com o filtro do estilo marcado.
         // No Header, o nome do estilo como no chip do filtro.
         ...GENRE_PAGES.map(({ slug, filter }) => ({

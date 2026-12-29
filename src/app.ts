@@ -17,7 +17,9 @@ export type RouteHandle = {
    * com um botão de voltar para a área antes.
    */
   back?: { to: string; section: string; label: (t: Messages) => string }
-  /** A página tem o próprio <h1> (páginas de estilo): o nome do app no Header deixa de ser o título da página. */
+  /** O <h1> da página, no lugar do título ao lado do nome do app (a agenda: "Agenda de dança social em Lisboa"). */
+  heading?: (t: Messages) => string
+  /** A página tem o próprio <h1> (páginas de estilo, evento aberto): o nome do app no Header deixa de ser o título da página. */
   ownHeading?: boolean
   /** Abas da página (rotas filhas): uma segunda linha do Header, presa com ele no topo. */
   tabs?: readonly { to: string; label: string }[]

@@ -43,13 +43,13 @@ function DetailsBody({ event, reveal }: { event: MaybeEvent; reveal: boolean }) 
 }
 
 /**
- * Título do evento no header fixo dos detalhes (é o h2 da página: recebe o foco ao abrir). Carregando:
+ * Título do evento no header fixo dos detalhes (é o <h1> da página: recebe o foco ao abrir). Carregando:
  * barra de skeleton; evento inexistente: "não encontrado".
  */
 function HeaderTitle({ event, reveal, id, className }: { event: MaybeEvent; reveal: boolean; id: string; className: string }) {
   const { t } = useI18n()
   return (
-    <h2 id={id} tabIndex={-1} className={`min-w-0 flex-1 font-semibold break-words outline-none ${className}`}>
+    <h1 id={id} tabIndex={-1} className={`min-w-0 flex-1 font-semibold break-words outline-none ${className}`}>
       {event === undefined ? (
         <>
           <span className="sr-only">{t.event.loading}</span>
@@ -60,7 +60,7 @@ function HeaderTitle({ event, reveal, id, className }: { event: MaybeEvent; reve
       ) : (
         <span className={reveal ? 'motion-safe:animate-fade-in' : undefined}>{event.title}</span>
       )}
-    </h2>
+    </h1>
   )
 }
 

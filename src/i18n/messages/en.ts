@@ -8,6 +8,7 @@ export const en: Messages = {
   nav: {
     main: 'Main navigation',
     agenda: 'Events',
+    agendaHeading: 'Social dance events in Lisbon',
     createEvent: 'Create event',
     map: 'Explore',
     community: 'Community',

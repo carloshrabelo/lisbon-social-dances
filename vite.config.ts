@@ -87,8 +87,12 @@ export default defineConfig({
         short_name: 'Lisbon Dance',
         description: 'Agenda de práticas, festas e eventos de dança social em Lisboa',
         lang: 'pt-BR',
-        // Mesmas cores do header e do fundo no tema claro (index.css; THEME_COLOR em src/theme/useTheme.ts).
-        theme_color: '#ffffff',
+        // Sem theme_color, de propósito: desde o Chrome 156, o app instalado no Android pinta com ele a barra de baixo do
+        // sistema, e a cor é uma só para os dois temas (branca no escuro). Sem ele, a barra segue o tema do celular; a
+        // de cima segue o <meta name="theme-color"> (src/theme/useTheme.ts). O undefined tira o verde padrão do plugin,
+        // que avisa no build que sem a cor o app não instala: não é verdade, ela é opcional.
+        theme_color: undefined,
+        // Tela de abertura: a cor do fundo no tema claro (index.css).
         background_color: '#f7f7f7',
         display: 'standalone',
         orientation: 'portrait',

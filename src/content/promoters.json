@@ -655,11 +655,11 @@
     "genres": [
       "Forró"
     ],
-    "lastSeen": "2026-12-16",
+    "lastSeen": "2026-12-30",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 31
+    "eventCount": 32
   },
   "bailerootslisboa": {
     "role": "promoter",
@@ -840,6 +840,23 @@
       "Salsa"
     ],
     "lastSeen": "2025-03-08",
+    "sources": [
+      "pasdedeux"
+    ],
+    "eventCount": 1
+  },
+  "biiasmendes": {
+    "role": "promoter",
+    "socials": {
+      "instagram": "https://www.instagram.com/biiasmendes/"
+    },
+    "venues": [
+      "Armazém Cultural Lisboa"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-31",
     "sources": [
       "pasdedeux"
     ],
@@ -2887,7 +2904,7 @@
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 407
+    "eventCount": 408
   },
   "estelaflambo": {
     "role": "teacher",
@@ -5693,11 +5710,11 @@
       "Urban Kiz",
       "Zouk"
     ],
-    "lastSeen": "2026-12-26",
+    "lastSeen": "2027-01-02",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 58
+    "eventCount": 59
   },
   "name:bárbara contumélias": {
     "name": "Bárbara Contumélias",
@@ -5732,6 +5749,22 @@
       "pasdedeux"
     ],
     "eventCount": 4
+  },
+  "name:bia mendes": {
+    "name": "Bia Mendes",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Armazém Cultural Lisboa"
+    ],
+    "genres": [
+      "Forró"
+    ],
+    "lastSeen": "2026-12-31",
+    "sources": [
+      "pasdedeux"
+    ],
+    "eventCount": 1
   },
   "name:biju": {
     "name": "Biju",
@@ -9518,13 +9551,15 @@
       "Salsa",
       "Zouk",
       "Semba",
-      "Urban Kiz"
+      "Urban Kiz",
+      "Afro",
+      "Latinas"
     ],
-    "lastSeen": "2026-08-01",
+    "lastSeen": "2027-01-02",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 11
+    "eventCount": 12
   },
   "name:ola fluda": {
     "name": "Ola Fluda",
@@ -9905,11 +9940,11 @@
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-11-28",
+    "lastSeen": "2026-12-31",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 24
+    "eventCount": 25
   },
   "name:pedro dourado raoni roots": {
     "name": "Pedro Dourado Raoni Roots",
@@ -10193,17 +10228,18 @@
       "Musa de Marvila",
       "Grupo Dramático e Escolar \"Os Combatentes\"",
       "Fábrica de Braço de Prata",
-      "Quiosque Mustarda São Bento"
+      "Quiosque Mustarda São Bento",
+      "Armazém Cultural Lisboa"
     ],
     "genres": [
       "Forró",
       "Samba"
     ],
-    "lastSeen": "2026-12-06",
+    "lastSeen": "2026-12-31",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 23
+    "eventCount": 24
   },
   "name:raba fagosa": {
     "name": "Raba Fagosa",
@@ -11196,6 +11232,26 @@
       "Forró"
     ],
     "lastSeen": "2025-03-15",
+    "sources": [
+      "pasdedeux"
+    ],
+    "eventCount": 1
+  },
+  "name:tetiana kuzmenko": {
+    "name": "TETIANA KUZMENKO",
+    "role": "dj",
+    "socials": {},
+    "venues": [
+      "Barrio Latino"
+    ],
+    "genres": [
+      "Afro",
+      "Bachata",
+      "Kizomba",
+      "Latinas",
+      "Salsa"
+    ],
+    "lastSeen": "2027-01-02",
     "sources": [
       "pasdedeux"
     ],

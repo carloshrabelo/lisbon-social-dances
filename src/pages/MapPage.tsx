@@ -180,20 +180,19 @@ function DayMap({ startDate }: { startDate: IsoDate }) {
           }
         />
         <OfflineBanner startDate={startDate} className="mt-2" />
-        {filtersOpen && (
-          <BottomSheet
-            id={filtersId}
-            label={t.filters.title}
-            onClose={() => setFiltersOpen(false)}
-            footer={(close) => (
-              <Button {...track('filters.done')} className="w-full" onClick={close}>
-                {t.filters.done(events.length)}
-              </Button>
-            )}
-          >
-            <GenreFilter plain />
-          </BottomSheet>
-        )}
+        <BottomSheet
+          open={filtersOpen}
+          id={filtersId}
+          label={t.filters.title}
+          onClose={() => setFiltersOpen(false)}
+          footer={
+            <Button {...track('filters.done')} className="w-full" onClick={() => setFiltersOpen(false)}>
+              {t.filters.done(events.length)}
+            </Button>
+          }
+        >
+          <GenreFilter plain />
+        </BottomSheet>
       </div>
 
       <section aria-label={t.map.label} className="relative isolate min-h-0 flex-1 bg-neutral">

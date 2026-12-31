@@ -7,7 +7,7 @@ const hover = 'has-[[data-card-action]:hover]:border-muted-foreground/40'
 const press = 'has-[[data-card-action]:active]:translate-y-0.5 has-[[data-card-action]:active]:border-b-2'
 
 export const cardVariants = cva(
-  'relative rounded-2xl p-4 text-card-foreground transition-[border-color,translate] motion-reduce:transition-none',
+  'relative rounded-2xl text-card-foreground transition-[border-color,translate] motion-reduce:transition-none',
   {
     variants: {
       variant: {
@@ -24,22 +24,24 @@ export const cardVariants = cva(
         true: 'ring-2 ring-primary',
         false: '',
       },
+      /** No inner space: a plain surface, e.g. around a table or a map. `CardMedia` needs the space. */
+      disablePadding: { true: '', false: 'p-4' },
     },
-    defaultVariants: { variant: 'card', selected: false },
+    defaultVariants: { variant: 'card', selected: false, disablePadding: false },
   },
 )
 
 export type CardProps = HTMLAttributes<HTMLElement> &
   VariantProps<typeof cardVariants> & {
-    as?: 'article' | 'section' | 'div' | 'form' | 'li'
+    as?: 'article' | 'section' | 'aside' | 'div' | 'form' | 'li'
   }
 
 /**
  * Default surface: 2px border, thicker at the bottom, very rounded corners, no shadow. With a CardActionArea inside,
  * the whole card is clickable.
  */
-export function Card({ as: Tag = 'div', variant, selected, className, ...props }: CardProps) {
-  return <Tag className={cn(cardVariants({ variant, selected }), className)} {...props} />
+export function Card({ as: Tag = 'div', variant, selected, disablePadding, className, ...props }: CardProps) {
+  return <Tag className={cn(cardVariants({ variant, selected, disablePadding }), className)} {...props} />
 }
 
 export type CardHeaderProps = {

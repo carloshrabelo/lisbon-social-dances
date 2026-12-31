@@ -86,3 +86,24 @@ export function MenuItem({
     </li>
   )
 }
+
+/**
+ * What screen readers hear about the list, e.g. that nothing matches. Keep it on the page, outside the list, and only
+ * change its text: a live region added together with its text is often not read.
+ */
+export function MenuListStatus({ children }: { children: ReactNode }) {
+  return (
+    <div role="status" className="sr-only">
+      {children}
+    </div>
+  )
+}
+
+/** The visible line of an empty list. Hidden from screen readers, which hear it from MenuListStatus. */
+export function MenuListEmpty({ children }: { children: ReactNode }) {
+  return (
+    <li aria-hidden="true" className="px-2 py-1.5 text-sm text-muted-foreground">
+      {children}
+    </li>
+  )
+}

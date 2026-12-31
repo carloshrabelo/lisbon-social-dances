@@ -1,4 +1,4 @@
-import { type ReactNode, useLayoutEffect, useRef } from 'react'
+import { type KeyboardEvent, type ReactNode, useLayoutEffect, useRef } from 'react'
 import { cn } from '../../lib/utils'
 
 export type SegmentedOption<T extends string> = {
@@ -22,7 +22,11 @@ export type SegmentedProps<T extends string> = {
   className?: string
 }
 
-/** Exclusive options (radiogroup) as buttons side by side in the card frame. A single highlight slides to the selected one. */
+/**
+ * Exclusive options (radiogroup) as buttons side by side in the card frame. A single highlight slides to the selected
+ * one. One Tab stop, like native radios: the arrow keys select the next or previous option (wrapping), Home and End the
+ * first and last.
+ */
 export function Segmented<T extends string>({ label, options, value, onChange, soft = false, className }: SegmentedProps<T>) {
   const groupRef = useRef<HTMLDivElement>(null)
   const pillRef = useRef<HTMLSpanElement>(null)
@@ -56,6 +60,18 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
     return () => observer.disconnect()
   }, [selectedIndex])
 
+  const onKeyDown = (event: KeyboardEvent, index: number) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+    const last = options.length - 1
+    const next = index === last ? 0 : index + 1
+    const previous = index === 0 ? last : index - 1
+    const target = { ArrowRight: next, ArrowDown: next, ArrowLeft: previous, ArrowUp: previous, Home: 0, End: last }[event.key]
+    if (target === undefined) return
+    event.preventDefault()
+    groupRef.current?.querySelectorAll<HTMLElement>('[role="radio"]')[target]?.focus()
+    if (options[target].value !== value) onChange(options[target].value)
+  }
+
   return (
     <div
       ref={groupRef}
@@ -74,7 +90,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
           strong(options[selectedIndex]) ? 'bg-primary' : 'bg-primary/15',
         )}
       />
-      {options.map((option) => {
+      {options.map((option, index) => {
         const selected = value === option.value
         return (
           <button
@@ -83,6 +99,8 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
             role="radio"
             lang={option.lang}
             aria-checked={selected}
+            tabIndex={selected || (selectedIndex < 0 && index === 0) ? 0 : -1}
+            onKeyDown={(event) => onKeyDown(event, index)}
             onClick={() => onChange(option.value)}
             className={cn(
               'relative inline-flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-2.5 text-sm sm:min-w-20 sm:px-3 font-bold whitespace-nowrap transition duration-300 focus-visible:outline-2 focus-visible:outline-ring',

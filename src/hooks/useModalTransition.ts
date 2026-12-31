@@ -1,19 +1,19 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
 
-/** Duration of the enter and exit animations (matches the components' `duration-300`). */
+/** Duração das animações de entrada e saída (a mesma do `duration-300` dos drawers). */
 const MODAL_TRANSITION_MS = 300
 
 /**
- * Opens a <dialog> as a modal with enter and exit animations.
- * - Enter: the dialog mounts "closed" (off screen) and becomes `visible` on the next frame.
- * - Exit: `requestClose` sets `visible = false`, waits for the transition and only then calls `onClose`, which
- *   should unmount the component.
- * It also locks page scrolling while the modal is open. With reduced motion, closing is immediate.
+ * Abre um <dialog> como modal, com animação de entrada e saída, para os drawers próprios do app (os da PuniUI abrem
+ * com `open` e já animam sozinhos).
+ * - Entrada: monta "fechado" (fora da tela) e fica `visible` no quadro seguinte.
+ * - Saída: `requestClose` põe `visible = false`, espera a transição e só então chama `onClose`, que desmonta.
+ * Também trava a rolagem da página enquanto está aberto. Com movimento reduzido, fecha na hora.
  */
 export function useModalTransition(dialogRef: RefObject<HTMLDialogElement | null>, onClose: () => void) {
   const [visible, setVisible] = useState(false)
   const closing = useRef(false)
-  // Always the latest onClose, without re-running the open effect.
+  // Sempre o onClose mais recente, sem repetir o efeito que abre.
   const onCloseRef = useRef(onClose)
   useEffect(() => {
     onCloseRef.current = onClose
@@ -26,12 +26,12 @@ export function useModalTransition(dialogRef: RefObject<HTMLDialogElement | null
     const root = document.documentElement
     const previous = root.style.overflow
     root.style.overflow = 'hidden'
-    // Two frames: the first paints the initial state, the second starts the transition.
+    // Dois quadros: o primeiro pinta o estado inicial, o segundo começa a transição.
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => setVisible(true))
     })
-    // The browser can close the <dialog> by itself without a `cancel` event: Chrome on Android closes it on the back
-    // gesture when there was no tap since it opened. Tell the owner, or it would think the modal is still open.
+    // O navegador pode fechar o <dialog> sem o evento `cancel`: o Chrome no Android faz isso no gesto de voltar quando
+    // não houve toque desde que abriu. Avisa quem o abriu, que senão acharia que continua aberto.
     const onBrowserClose = () => {
       if (closing.current) return
       closing.current = true

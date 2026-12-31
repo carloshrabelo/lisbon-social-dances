@@ -7,6 +7,8 @@ usa os arquivos do repositório da PuniUI **sem alterações**, na mesma estrutu
 - O commit de origem está em `VERSION`.
 - Não edite estes arquivos: uma mudança vai para a PuniUI e volta com a sincronização. Ajustes do app (tokens próprios,
   paleta Açúcar, trecho claro dentro do escuro) ficam em `src/index.css`.
+- Para saber que componentes existem e como usá-los: [llms.txt](https://carloshrabelo.dev/puniui/llms.txt), o índice da
+  documentação para ferramentas de IA (uma linha por página, com os componentes e o link).
 - Formatação, lint e knip ignoram esta pasta (são feitos na PuniUI).
 
 ## Sincronizar

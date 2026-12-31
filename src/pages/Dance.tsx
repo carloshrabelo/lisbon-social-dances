@@ -113,6 +113,11 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
   // Tour das novidades, com a lista já carregada.
   const tour = useFilterTour(!embedded && !selectedSlug && !filtersOpen && feedCount > 0)
   const touring = tour.step !== null
+  const closeSheet = () => {
+    setFiltersOpen(false)
+    // Fechada no meio do tour (Esc, fundo, botão ou o gesto de voltar do navegador).
+    if (touring) tour.end(false)
+  }
   const shortcuts = embedded ? null : <DayShortcuts today={today} activeDay={activeDay} onSelect={selectDay} />
 
   return (
@@ -158,20 +163,17 @@ function DanceFeed({ startDate, today }: EventsLoaderData) {
           {isXl && filtersOpen && <GenreFilterPopover id={filtersId} onClose={touring ? keepFilters : closeFilters} />}
 
           {/* Até 1279px: os filtros abrem num drawer que sobe de baixo. */}
-          {!isXl && filtersOpen && (
+          {!isXl && (
             <BottomSheet
+              open={filtersOpen}
               id={filtersId}
               label={t.filters.title}
-              onClose={() => {
-                setFiltersOpen(false)
-                // Fechado pelo navegador (gesto de voltar) no meio do tour.
-                if (touring) tour.end(false)
-              }}
-              footer={(close) => (
-                <Button {...track('filters.done')} className="w-full" onClick={close}>
+              onClose={closeSheet}
+              footer={
+                <Button {...track('filters.done')} className="w-full" onClick={closeSheet}>
                   {t.filters.done(feedCount)}
                 </Button>
-              )}
+              }
             >
               <GenreFilter plain />
             </BottomSheet>

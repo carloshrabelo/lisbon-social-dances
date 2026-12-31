@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { type ComponentProps, createContext, type ReactNode, useContext } from 'react'
 import { cn } from '../../lib/utils'
 import { Spinner } from './spinner'
+import { useLabelTooltip } from './tooltip'
 
 export const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 
@@ -27,7 +28,7 @@ const variant = {
   primary:
     'border-2 border-[color:var(--btn-shadow,var(--primary-shadow))] bg-[color:var(--btn,var(--primary))] text-[color:var(--btn-fg,var(--primary-foreground))] shadow-[0_4px_0_var(--btn-shadow,var(--primary-shadow))] hover:brightness-105 active:translate-y-1 active:shadow-none',
   secondary:
-    'border-2 border-border bg-secondary text-[color:var(--btn-ink,var(--secondary-foreground))] shadow-[0_4px_0_var(--border)] hover:bg-accent active:translate-y-1 active:shadow-none',
+    'border-2 border-[color:var(--secondary-shadow,var(--border))] bg-secondary text-[color:var(--btn-ink,var(--secondary-foreground))] shadow-[0_4px_0_var(--secondary-shadow,var(--border))] hover:bg-[color:var(--secondary-hover,var(--accent))] active:translate-y-1 active:shadow-none',
   ghost: 'text-[color:var(--btn-ink,var(--muted-foreground))] hover:bg-accent hover:text-[color:var(--btn-ink,var(--accent-foreground))]',
   // Toolbar button with the card frame (2px border, 4px base). Pressed or expanded, it takes the colour.
   tool: [
@@ -59,20 +60,27 @@ export const buttonVariants = cva(
   },
 )
 
-export const iconButtonVariants = cva(
-  `relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-2xl transition disabled:cursor-default disabled:opacity-60 ${focusRing}`,
-  {
-    variants: {
-      variant,
-      color: colorVars,
-      size: { small: 'size-9', medium: 'size-11', large: 'size-13' },
-      // Negative margin so the icon lines up with the content edge, as in MUI.
-      edge: { start: '-ml-3', end: '-mr-3' },
-      disableElevation: { true: flat },
-    },
-    defaultVariants: { variant: 'ghost', size: 'medium' },
+// What an icon button changes in the button: a square without padding.
+const iconShape = cva('shrink-0 gap-0 p-0', {
+  variants: {
+    size: { small: 'size-9', medium: 'size-11', large: 'size-13' },
+    // Negative margin so the icon lines up with the content edge, as in MUI.
+    edge: { start: '-ml-3', end: '-mr-3' },
   },
-)
+  defaultVariants: { size: 'medium' },
+})
+
+type IconShapeProps = VariantProps<typeof iconShape>
+
+/** Classes of the icon button: the button's, in a square. Also for other elements that should look like one. */
+export const iconButtonVariants = ({
+  variant = 'ghost',
+  color,
+  size,
+  edge,
+  disableElevation,
+}: Omit<VariantProps<typeof buttonVariants>, 'fullWidth'> & IconShapeProps = {}) =>
+  cn(buttonVariants({ variant, color, size, disableElevation }), iconShape({ size, edge }))
 
 type ButtonOwnProps = VariantProps<typeof buttonVariants> & {
   /** Element before the text. */
@@ -160,49 +168,35 @@ export function Button(props: ButtonProps) {
   )
 }
 
-export type IconButtonProps = Omit<ComponentProps<'button'>, 'children' | 'color'> &
-  VariantProps<typeof iconButtonVariants> & {
-    /** Accessible name and native tooltip: the button only shows the icon. */
-    label: string
-    icon: ReactNode
-    /** Shows the loading indicator in place of the icon and disables the button. */
-    loading?: boolean
-    loadingIndicator?: ReactNode
-  }
+// Omit on each member, so the button and link props stay apart.
+type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
 
-/** Icon-only button: 36, 44 (default, the minimum comfortable touch target) or 52px square. */
-export function IconButton({
-  label,
-  icon,
-  variant: ownVariant,
-  color: ownColor,
-  size: ownSize,
-  edge,
-  disableElevation: ownDisableElevation,
-  loading = false,
-  loadingIndicator,
-  disabled: ownDisabled,
-  type = 'button',
-  className,
-  ...props
-}: IconButtonProps) {
+export type IconButtonProps = OmitEach<ButtonProps, 'children' | 'startIcon' | 'endIcon' | 'loadingPosition' | 'fullWidth'> & {
+  /** Accessible name, also shown in a tooltip: the button only shows the icon. */
+  label: string
+  icon: ReactNode
+  /** Pulls the button to the start or end edge, so the icon lines up with the content. */
+  edge?: IconShapeProps['edge']
+}
+
+/**
+ * A Button that only shows an icon: 36, 44 (default, the minimum comfortable touch target) or 52px square, ghost by
+ * default. The `label` is required, because there is no text to name it; it shows in a tooltip on hover and keyboard
+ * focus.
+ */
+export function IconButton({ label, icon, edge, variant, size, className, ...own }: IconButtonProps) {
   const group = useContext(ButtonGroupContext)
-  const variant = ownVariant ?? group.variant
-  const color = ownColor ?? group.color
-  const size = ownSize ?? group.size
-  const disableElevation = ownDisableElevation ?? group.disableElevation
-  const disabled = ownDisabled ?? group.disabled
+  const { props, tooltip } = useLabelTooltip(label, own, (own.disabled ?? group.disabled ?? false) || own.loading)
   return (
-    <button
-      type={type}
+    <Button
       aria-label={label}
-      title={label}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={cn(iconButtonVariants({ variant, color, size, edge, disableElevation }), className)}
+      variant={variant ?? group.variant ?? 'ghost'}
+      size={size}
+      className={cn(iconShape({ size: size ?? group.size, edge }), className)}
       {...props}
     >
-      {loading ? (loadingIndicator ?? <Spinner size={size === 'small' ? 'small' : 'medium'} />) : icon}
-    </button>
+      {icon}
+      {tooltip}
+    </Button>
   )
 }

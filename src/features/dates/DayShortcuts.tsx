@@ -125,7 +125,7 @@ export function DayShortcuts({ today, activeDay, onSelect }: Props) {
           {showDate ? formatShortDay(activeDay, locale) : t.dates.otherDate}
         </button>
       </div>
-      {pickerOpen && <DatePickerPopup value={activeDay} onSelect={onSelect} onClose={closePicker} containerRef={containerRef} />}
+      <DatePickerPopup open={pickerOpen} value={activeDay} onSelect={onSelect} onClose={closePicker} containerRef={containerRef} />
     </div>
   )
 }

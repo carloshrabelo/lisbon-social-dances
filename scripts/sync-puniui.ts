@@ -18,7 +18,7 @@ export const ENTRIES = [
   'components/ui/checkbox.tsx',
   'components/ui/chip.tsx',
   'components/ui/date/calendar.tsx',
-  'components/ui/date/date-field.tsx',
+  'components/ui/date/date-picker.tsx',
   'components/ui/date/date-range-picker.tsx',
   'components/ui/empty.tsx',
   'components/ui/highlight.tsx',

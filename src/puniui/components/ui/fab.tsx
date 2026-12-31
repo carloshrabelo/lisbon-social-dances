@@ -3,6 +3,7 @@ import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 import { buttonVariants, colorVars } from './button'
 import { usePresence } from '../../hooks/use-presence'
+import { useLabelTooltip } from './tooltip'
 
 export type FabProps = Omit<ComponentProps<'button'>, 'color' | 'children'> & {
   /** Accessible name and tooltip of a round button; the visible text of an extended one. The badge is added to the name. */
@@ -36,14 +37,14 @@ export function Fab({
   badgeLabel,
   type = 'button',
   className,
-  ...props
+  ...own
 }: FabProps) {
   const round = variant === 'circular'
+  const { props, tooltip } = useLabelTooltip(round ? label : undefined, own)
   const plain = color === 'default'
   return (
     <button
       type={type}
-      title={round ? label : undefined}
       className={cn(
         buttonVariants({ variant: plain ? 'secondary' : 'primary', color: plain ? undefined : color }),
         'rounded-full',
@@ -69,6 +70,7 @@ export function Fab({
           </span>
         </>
       )}
+      {tooltip}
     </button>
   )
 }

@@ -11,13 +11,14 @@ export function AppBar({ sticky = true, className, children, ...props }: AppBarP
   return (
     <header
       className={cn(
-        'z-10 border-b-2 border-border bg-card pt-[env(safe-area-inset-top)] text-card-foreground',
+        // 56px for the content, plus the border and the notch.
+        'z-10 flex h-[calc(3.5rem+2px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b-2 border-border bg-card px-4 pt-[env(safe-area-inset-top)] text-card-foreground md:px-6 xl:px-8',
         sticky && 'sticky top-0',
         className,
       )}
       {...props}
     >
-      <div className="flex h-14 items-center gap-2 px-4 md:px-6 xl:px-8">{children}</div>
+      {children}
     </header>
   )
 }

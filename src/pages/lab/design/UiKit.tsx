@@ -663,23 +663,22 @@ export default function UiKit() {
           path="puniui/components/ui/bottom-sheet.tsx"
           description="A folha que sobe de baixo no celular (filtros, calendário, detalhes no mapa)."
         >
-          <Story name="Abrir" code={'<BottomSheet label="Filtros" onClose={close}>…</BottomSheet>'}>
+          <Story name="Abrir" code={'<BottomSheet open={open} label="Filtros" onClose={close}>…</BottomSheet>'}>
             <Button variant="secondary" onClick={() => setSheet(true)}>
               Abrir a folha
             </Button>
-            {sheet && (
-              <BottomSheet
-                label="Folha de exemplo"
-                onClose={() => setSheet(false)}
-                footer={(close) => (
-                  <Button className="w-full" onClick={close}>
-                    Pronto
-                  </Button>
-                )}
-              >
-                <p className="p-4 text-sm">Conteúdo da folha.</p>
-              </BottomSheet>
-            )}
+            <BottomSheet
+              open={sheet}
+              label="Folha de exemplo"
+              onClose={() => setSheet(false)}
+              footer={
+                <Button className="w-full" onClick={() => setSheet(false)}>
+                  Pronto
+                </Button>
+              }
+            >
+              <p className="p-4 text-sm">Conteúdo da folha.</p>
+            </BottomSheet>
           </Story>
         </Doc>
 

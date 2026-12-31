@@ -171,7 +171,7 @@ export function WeekStrip({ startDate, activeDay, onSelect, actions }: Props) {
         onClick={() => setPickerOpen((open) => !open)}
         className="size-14"
       />
-      {pickerOpen && <DatePickerPopup value={activeDay} onSelect={onSelect} onClose={closePicker} containerRef={containerRef} />}
+      <DatePickerPopup open={pickerOpen} value={activeDay} onSelect={onSelect} onClose={closePicker} containerRef={containerRef} />
 
       {/* Moldura dos cards e botões (borda de 2px, base de 4px). Altura total 56px, igual aos botões ao
           lado: 2 + 4 de borda, 4 + 4 de padding e 42px de dia. A moldura fica por fora e a rolagem por

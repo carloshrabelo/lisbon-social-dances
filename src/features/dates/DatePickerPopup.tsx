@@ -6,6 +6,7 @@ import { agendaToday, type IsoDate } from '../../lib/dates'
 import { CalendarPicker } from './CalendarPicker'
 
 type Props = {
+  open: boolean
   value: IsoDate
   onSelect: (day: IsoDate) => void
   onClose: () => void
@@ -19,12 +20,12 @@ type Props = {
  * Calendário para escolher um dia: popover logo abaixo do botão a partir de `xl` (Esc ou clique fora
  * fecham) e, abaixo disso, folha que sobe de baixo. Usado pela faixa de dias e por "Outra data".
  */
-export function DatePickerPopup({ value, onSelect, onClose, containerRef, popoverClassName = '' }: Props) {
+export function DatePickerPopup({ open, value, onSelect, onClose, containerRef, popoverClassName = '' }: Props) {
   const { t } = useI18n()
   const isXl = useMediaQuery(XL_QUERY)
 
   useEffect(() => {
-    if (!isXl) return
+    if (!open || !isXl) return
     const onPointer = (event: PointerEvent) => {
       if (!containerRef.current?.contains(event.target as Node)) onClose()
     }
@@ -37,7 +38,7 @@ export function DatePickerPopup({ value, onSelect, onClose, containerRef, popove
       document.removeEventListener('pointerdown', onPointer)
       document.removeEventListener('keydown', onKey)
     }
-  }, [isXl, containerRef, onClose])
+  }, [open, isXl, containerRef, onClose])
 
   const pick = (day: IsoDate) => {
     onClose()
@@ -46,6 +47,7 @@ export function DatePickerPopup({ value, onSelect, onClose, containerRef, popove
   const picker = <CalendarPicker value={value} today={agendaToday()} onSelect={pick} />
 
   if (isXl) {
+    if (!open) return null
     return (
       <div
         role="dialog"
@@ -57,7 +59,7 @@ export function DatePickerPopup({ value, onSelect, onClose, containerRef, popove
     )
   }
   return (
-    <BottomSheet label={t.dates.pickDate} onClose={onClose}>
+    <BottomSheet open={open} label={t.dates.pickDate} onClose={onClose}>
       <div className="flex justify-center pt-2">{picker}</div>
     </BottomSheet>
   )

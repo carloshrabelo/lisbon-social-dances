@@ -43,6 +43,11 @@ export type CalendarProps = {
   /** Days that can't be picked (they stay visible and focusable, dimmed and struck through). */
   isDisabled?: (day: IsoDate) => boolean
   /**
+   * Marks a day with a dot, e.g. one with events: returns what the dot means ("2 events"), which screen readers hear
+   * after the date, or nothing for a plain day.
+   */
+  getDayMark?: (day: IsoDate) => string | undefined
+  /**
    * With a complete range: the end a click changes, keeping the other one; a day past the kept end starts a new range
    * from it. Hovering previews the result. Without it, a click starts a new range.
    */
@@ -90,6 +95,7 @@ export function Calendar({
   locale = 'en',
   firstWeekday,
   isDisabled = () => false,
+  getDayMark,
   selectWeek = false,
   editing,
   autoFocus = false,
@@ -447,6 +453,7 @@ export function Calendar({
                         // With several months, days of the next and previous months are left blank.
                         if (outside && monthsCount > 1) return <span key={day} role="gridcell" aria-hidden="true" />
                         const disabled = isDisabled(day)
+                        const mark = getDayMark?.(day)
                         const isEnd = day === bandFrom || day === bandTo
                         const inBand = bandFrom !== undefined && bandTo !== undefined && day > bandFrom && day < bandTo
                         const isSelected = selectedWeek
@@ -468,7 +475,7 @@ export function Calendar({
                             aria-selected={isSelected || (inBand && !previewing) || undefined}
                             aria-disabled={disabled || undefined}
                             aria-current={day === today ? 'date' : undefined}
-                            aria-label={formatFullDate(day, locale)}
+                            aria-label={mark ? `${formatFullDate(day, locale)}, ${mark}` : formatFullDate(day, locale)}
                             onClick={() => {
                               setFocused(day)
                               pick(day)
@@ -494,6 +501,15 @@ export function Calendar({
                             )}
                           >
                             {formatDayOfMonth(day, locale)}
+                            {mark && (
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'absolute bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full forced-colors:bg-[CanvasText]',
+                                  filled || disabled ? 'bg-current' : 'bg-primary-ink',
+                                )}
+                              />
+                            )}
                           </button>
                         )
                       })}

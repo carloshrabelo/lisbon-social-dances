@@ -10,7 +10,8 @@ import { loadShotEvents, type Shot, shotDays, shotFileName, shotImage, shotText 
 import { useI18n } from '../../../i18n/useI18n'
 import { agendaToday, type IsoDate } from '../../../lib/dates'
 import { useTheme } from '../../../theme/useTheme'
-import { DateField } from '../../../puniui/components/ui/date/date-field'
+import { DatePicker } from '../../../puniui/components/ui/date/date-picker'
+import { formatShortDate } from '../../../puniui/lib/dates'
 import { TrackedSegmented } from '../../../components/TrackedSegmented'
 import { track } from '../../../analytics/track'
 import { TrackArea } from '../../../components/TrackArea'
@@ -74,10 +75,13 @@ export default function WeekShotPreview() {
       <Card className="space-y-4">
         <div className="flex flex-wrap items-end gap-4">
           <TrackArea id="design.option" value="day">
-            <DateField
+            <DatePicker
+              trigger="button"
+              dateFormat={formatShortDate}
+              firstWeekday={1}
               label="Dia"
               value={start}
-              onChange={setStart}
+              onChange={(day) => day && setStart(day)}
               locale="pt-BR"
               previousMonthLabel="Mês anterior"
               nextMonthLabel="Próximo mês"

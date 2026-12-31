@@ -2,6 +2,7 @@ import { type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 import { focusRing } from './button'
 import { XIcon } from './icons'
+import { LabelledButton } from './tooltip'
 
 const base = 'inline-flex shrink-0 items-center px-3 text-xs whitespace-nowrap'
 
@@ -77,10 +78,8 @@ export function Chip({
     >
       <ChipContent icon={icon}>{children}</ChipContent>
       {onClose && (
-        <button
-          type="button"
-          aria-label={name}
-          title={name}
+        <LabelledButton
+          label={name}
           tabIndex={closeFocusable ? undefined : -1}
           // Inside a field, a click on the ✕ leaves the focus in the input.
           onMouseDown={(event) => !closeFocusable && event.preventDefault()}
@@ -91,7 +90,7 @@ export function Chip({
           className="touch-target ml-1 inline-flex size-5 cursor-pointer items-center justify-center rounded-full opacity-70 transition hover:bg-black/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
         >
           <XIcon className="size-3" />
-        </button>
+        </LabelledButton>
       )}
     </span>
   )

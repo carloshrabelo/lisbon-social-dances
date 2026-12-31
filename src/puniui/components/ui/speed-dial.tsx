@@ -6,6 +6,8 @@ import { cn } from '../../lib/utils'
 import { Fab, type FabProps } from './fab'
 import { XIcon } from './icons'
 import { Spinner } from './spinner'
+import { Swap } from './swap'
+import { InsideTooltip } from './tooltip'
 
 export type SpeedDialAction = {
   label: string
@@ -89,18 +91,6 @@ export function SpeedDial({
     else buttons[at - 1]?.focus()
   }
 
-  // The three icons on top of each other, swapping with a turn and a fade.
-  const state = loading ? 'loading' : open ? 'open' : 'closed'
-  const layer = (name: typeof state) =>
-    cn(
-      'absolute inset-0 flex items-center justify-center transition duration-300 ease-out motion-reduce:transition-none',
-      state === name
-        ? 'scale-100 rotate-0 opacity-100'
-        : name === 'open'
-          ? 'scale-50 -rotate-90 opacity-0'
-          : 'scale-50 rotate-90 opacity-0',
-    )
-
   return (
     <div ref={rootRef} onKeyDown={onKeyDown} className={cn('relative inline-flex', className)}>
       {hint !== undefined && (
@@ -125,13 +115,12 @@ export function SpeedDial({
         onClick={() => set(!open)}
         className={cn('transition duration-200 disabled:cursor-wait disabled:opacity-100', open && 'scale-95')}
         icon={
-          <span className="relative size-7">
-            <span className={layer('closed')}>{icon}</span>
-            <span className={layer('open')}>{openIcon}</span>
-            <span className={layer('loading')}>
-              <Spinner size="medium" />
-            </span>
-          </span>
+          <Swap
+            className="size-7"
+            active={loading}
+            on={<Spinner size="medium" />}
+            off={<Swap className="size-7" active={open} on={openIcon} off={icon} />}
+          />
         }
       />
       {/* After the button in the DOM, so Tab goes from it to the nearest action; shown above it, from the bottom up.
@@ -162,16 +151,19 @@ export function SpeedDial({
             >
               {action.label}
             </span>
-            <Fab
-              data-action
-              label={action.label}
-              color="default"
-              size="small"
-              icon={action.icon}
-              disabled={action.disabled}
-              onClick={() => run(action)}
-              className="text-primary-ink"
-            />
+            {/* The label is already on screen, so no tooltip. */}
+            <InsideTooltip value={true}>
+              <Fab
+                data-action
+                label={action.label}
+                color="default"
+                size="small"
+                icon={action.icon}
+                disabled={action.disabled}
+                onClick={() => run(action)}
+                className="text-primary-ink"
+              />
+            </InsideTooltip>
           </li>
         ))}
       </ul>

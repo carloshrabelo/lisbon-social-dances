@@ -1,16 +1,23 @@
 import {
   type ChangeEvent,
+  type CSSProperties,
   type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
   type RefObject,
   type TextareaHTMLAttributes,
+  useCallback,
+  useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 import { applyMaskedEdit, formatMasked, isNumericMask, type Mask, unmask } from '../../lib/mask'
 import { cn } from '../../lib/utils'
+import { CharacterCount } from './character-count'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
+import { LabelledButton } from './tooltip'
 
 type Shared = FieldOwnProps & {
   size?: 'small' | 'medium'
@@ -27,6 +34,10 @@ type Shared = FieldOwnProps & {
    * `placeholder` then only shows while the field has focus.
    */
   floatingLabel?: boolean
+  /** Shows how many characters the field has, out of `maxLength` when it is set: "12/200". */
+  showCount?: boolean
+  /** The count in words, for screen readers. For translation. */
+  getCountText?: (count: number, max?: number) => string
 }
 
 type SingleLine = Shared &
@@ -54,9 +65,15 @@ type SingleLine = Shared &
   }
 type MultiLine = Shared &
   Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'children' | 'className'> & {
-    /** A `<textarea>` that the user can resize vertically. */
+    /** A `<textarea>`: one the user can resize, or one that grows with its text with `minRows` or `maxRows`. */
     multiline: true
+    /** Starting height in lines, for a textarea the user can resize. */
     rows?: number
+    /** Grows with the text, from this many lines (2 when only `maxRows` is set). */
+    minRows?: number
+    /** Grows with the text up to this many lines, then scrolls. No limit when only `minRows` is set. */
+    maxRows?: number
+    ref?: Ref<HTMLTextAreaElement>
   }
 
 export type TextFieldProps = SingleLine | MultiLine
@@ -133,12 +150,13 @@ const inlineButton =
   'inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-60 -mr-1.5'
 
 /**
- * Text input with a label, adornments and helper text. With `multiline`, a textarea. A password field gets a button
+ * Text input with a label, adornments and helper text. With `multiline`, a textarea, which can grow with its text. A password field gets a button
  * that shows the password, and `onSearch` makes a search field.
  */
 export function TextField(props: TextFieldProps) {
   const [revealed, setRevealed] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const autoId = useId()
   const {
     label,
     hideLabel,
@@ -152,9 +170,12 @@ export function TextField(props: TextFieldProps) {
     className,
     inputClassName,
     floatingLabel = false,
-    id,
+    showCount = false,
+    getCountText = (count, max) => (max === undefined ? `${count} characters` : `${count} of ${max} characters`),
+    id = autoId,
     ...rest
   } = props
+  const countId = `${id}-count`
   const floating = floatingLabel && label !== undefined && !hideLabel
   return (
     <Field
@@ -166,13 +187,25 @@ export function TextField(props: TextFieldProps) {
       required={required}
       fullWidth={fullWidth}
       className={className}
+      helperEnd={
+        showCount && (
+          <CharacterCount
+            id={countId}
+            inputId={id}
+            value={rest.value}
+            defaultValue={rest.defaultValue}
+            max={rest.maxLength}
+            getText={getCountText}
+          />
+        )
+      }
     >
       {({ id: inputId, describedBy }) => {
         const common = {
           id: inputId,
           required,
           'aria-invalid': error || undefined,
-          'aria-describedby': cn(describedBy, rest['aria-describedby']) || undefined,
+          'aria-describedby': cn(describedBy, showCount && countId, rest['aria-describedby']) || undefined,
           ...(floating && { placeholder: rest.placeholder || ' ' }),
         }
         const labelClass = floatingLabelClass(size, !!rest.multiline, error)
@@ -189,20 +222,10 @@ export function TextField(props: TextFieldProps) {
             {rest.multiline ? (
               floating ? (
                 <FloatingWrap label={label} htmlFor={inputId} required={required} className={labelClass}>
-                  <textarea
-                    rows={3}
-                    {...withoutMultiline(rest as Native<MultiLine>)}
-                    {...common}
-                    className={cn(bareInput, floatingInput, 'min-h-16 w-full resize-y pt-6')}
-                  />
+                  <MultiLineInput {...withoutMultiline(rest as Native<MultiLine>)} {...common} floating />
                 </FloatingWrap>
               ) : (
-                <textarea
-                  rows={3}
-                  {...withoutMultiline(rest as Native<MultiLine>)}
-                  {...common}
-                  className={cn(bareInput, 'min-h-16 resize-y')}
-                />
+                <MultiLineInput {...withoutMultiline(rest as Native<MultiLine>)} {...common} />
               )
             ) : (
               <SingleLineInput
@@ -222,6 +245,69 @@ export function TextField(props: TextFieldProps) {
         )
       }}
     </Field>
+  )
+}
+
+/** Whether the browser sizes a textarea to its content by itself (`field-sizing: content`). */
+const fieldSizing = typeof CSS !== 'undefined' && CSS.supports('field-sizing', 'content')
+
+/**
+ * The textarea. With `minRows` or `maxRows` it grows with its text: with CSS `field-sizing: content` where the browser
+ * has it, and by measuring the text elsewhere.
+ */
+function MultiLineInput({
+  minRows,
+  maxRows,
+  rows = 3,
+  floating = false,
+  ref,
+  style,
+  onInput,
+  ...props
+}: Omit<Native<MultiLine>, 'multiline'> & { floating?: boolean }) {
+  const grows = minRows !== undefined || maxRows !== undefined
+  const min = minRows ?? Math.min(2, maxRows ?? 2)
+  const inner = useRef<HTMLTextAreaElement | null>(null)
+  const setRef = (element: HTMLTextAreaElement | null) => {
+    inner.current = element
+    if (typeof ref === 'function') ref(element)
+    else if (ref) ref.current = element
+  }
+
+  // Without `field-sizing`: the height that fits the text, within the limits.
+  const resize = useCallback(() => {
+    const element = inner.current
+    if (!grows || fieldSizing || !element) return
+    const computed = getComputedStyle(element)
+    const line = parseFloat(computed.lineHeight) || parseFloat(computed.fontSize) * 1.5
+    const padding = parseFloat(computed.paddingTop) + parseFloat(computed.paddingBottom)
+    const tallest = maxRows ? maxRows * line + padding : Number.POSITIVE_INFINITY
+    element.style.height = 'auto'
+    const content = element.scrollHeight
+    element.style.height = `${Math.min(tallest, Math.max(min * line + padding, content))}px`
+    element.style.overflowY = content > tallest ? 'auto' : 'hidden'
+  }, [grows, min, maxRows])
+  useLayoutEffect(resize, [resize, props.value])
+
+  // `lh` is the textarea's own line height; the rest is its vertical padding, taller under a floating label.
+  const padding = floating ? '2rem' : '1rem'
+  const limits = {
+    fieldSizing: 'content',
+    minHeight: `calc(${min}lh + ${padding})`,
+    maxHeight: maxRows ? `calc(${maxRows}lh + ${padding})` : undefined,
+  } as CSSProperties
+  return (
+    <textarea
+      {...props}
+      ref={setRef}
+      rows={grows ? min : rows}
+      onInput={(event) => {
+        resize()
+        onInput?.(event)
+      }}
+      style={{ ...(grows && fieldSizing ? limits : undefined), ...style }}
+      className={cn(bareInput, floating && floatingInput, grows ? 'resize-none' : 'min-h-16 resize-y', floating && 'w-full pt-6')}
+    />
   )
 }
 
@@ -324,30 +410,21 @@ function SingleLineInput({
       )}
       {password && (
         // Not a toggle of the form: the button only changes how the field shows its text.
-        <button
-          type="button"
-          aria-label={showPasswordLabel}
+        <LabelledButton
+          label={showPasswordLabel}
           aria-pressed={revealed}
           aria-controls={common.id as string}
-          title={showPasswordLabel}
           disabled={inputProps.disabled}
           onClick={onReveal}
           className={inlineButton}
         >
           <EyeIcon crossed={revealed} />
-        </button>
+        </LabelledButton>
       )}
       {onSearch && (
-        <button
-          type="button"
-          aria-label={searchLabel}
-          title={searchLabel}
-          disabled={inputProps.disabled}
-          onClick={search}
-          className={inlineButton}
-        >
+        <LabelledButton label={searchLabel} disabled={inputProps.disabled} onClick={search} className={inlineButton}>
           <SearchIcon />
-        </button>
+        </LabelledButton>
       )}
     </>
   )

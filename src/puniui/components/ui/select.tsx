@@ -5,7 +5,7 @@ import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { Highlight } from './highlight'
 import { Chip } from './chip'
 import { CaretDownIcon, MagnifyingGlassIcon } from './icons'
-import { MenuItem, MenuList } from './menu-list'
+import { MenuItem, MenuList, MenuListEmpty, MenuListStatus } from './menu-list'
 
 export type SelectOption<T extends string> = { value: T; label: string; disabled?: boolean; icon?: ReactNode }
 
@@ -281,7 +281,7 @@ function MenuSelect<T extends string>(props: SelectProps<T> & Ids) {
       </MenuItem>
     )
   })
-  const empty = <li className="px-2 py-1.5 text-sm text-muted-foreground">{noOptionsText}</li>
+  const empty = <MenuListEmpty>{noOptionsText}</MenuListEmpty>
 
   return (
     <div ref={rootRef} className="relative">
@@ -398,6 +398,7 @@ function MenuSelect<T extends string>(props: SelectProps<T> & Ids) {
             {items}
           </MenuList>
         ))}
+      {search && <MenuListStatus>{open && items.length === 0 ? noOptionsText : ''}</MenuListStatus>}
     </div>
   )
 }

@@ -43,16 +43,34 @@ export type FieldOwnProps = {
 export type FieldProps = FieldOwnProps & {
   id?: string
   className?: string
+  /** At the end of the line under the control, across from the helper text, e.g. a character count. */
+  helperEnd?: ReactNode
   /** Renders the control, with the ids that connect it to the label and helper text. */
   children: (ids: { id: string; labelId: string; describedBy: string | undefined }) => ReactNode
 }
 
 /** Label, control and helper text, connected for screen readers. The base of every text-like input. */
-export function Field({ label, hideLabel, helperText, error, required, fullWidth, id: givenId, className, children }: FieldProps) {
+export function Field({
+  label,
+  hideLabel,
+  helperText,
+  error,
+  required,
+  fullWidth,
+  helperEnd,
+  id: givenId,
+  className,
+  children,
+}: FieldProps) {
   const autoId = useId()
   const id = givenId ?? autoId
   const labelId = `${id}-label`
   const helperId = `${id}-helper`
+  const helper = helperText && (
+    <p id={helperId} className={cn('m-0 text-xs', error ? 'font-bold text-destructive-ink' : 'text-muted-foreground')}>
+      {helperText}
+    </p>
+  )
   return (
     <div className={cn('flex flex-col gap-1.5', fullWidth ? 'w-full' : 'w-full max-w-xs', className)}>
       {label !== undefined && (
@@ -66,10 +84,13 @@ export function Field({ label, hideLabel, helperText, error, required, fullWidth
         </label>
       )}
       {children({ id, labelId, describedBy: helperText ? helperId : undefined })}
-      {helperText && (
-        <p id={helperId} className={cn('m-0 text-xs', error ? 'font-bold text-destructive-ink' : 'text-muted-foreground')}>
-          {helperText}
-        </p>
+      {helperEnd ? (
+        <div className="flex items-start justify-between gap-3">
+          {helper || <span />}
+          {helperEnd}
+        </div>
+      ) : (
+        helper
       )}
     </div>
   )

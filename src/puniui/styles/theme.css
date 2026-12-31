@@ -57,9 +57,9 @@
   --info-foreground: #ffffff; /* 5.8:1 */
   --info-shadow: #0f4a78;
   --info-ink: #1769aa; /* 5.4:1 */
-  /* Counters on buttons: the logo pink with navy text, 5:1. */
-  --badge: #e04fd6;
-  --badge-foreground: #141450;
+  /* Counters on buttons: the theme's primary, so they follow it. Set --badge to give counters a colour of their own. */
+  --badge: var(--primary);
+  --badge-foreground: var(--primary-foreground);
 }
 
 .dark {
@@ -104,8 +104,8 @@
   --info-foreground: #ffffff;
   --info-shadow: #0f4a78;
   --info-ink: #7cc8f8; /* 7.5:1 */
-  --badge: #e04fd6;
-  --badge-foreground: #141450;
+  --badge: var(--primary);
+  --badge-foreground: var(--primary-foreground);
 }
 
 /*
@@ -223,10 +223,21 @@
   --color-info-ink: var(--info-ink);
 }
 
-/* BorderBeam's light: a conic gradient that turns around the element's centre. */
-@keyframes puni-border-beam {
+/* Aura's light: the angle its conic gradient starts from. Registered, so the browser can animate it. */
+@property --aura-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes puni-aura-turn {
   to {
-    transform: translate(-50%, -50%) rotate(1turn);
+    --aura-angle: 1turn;
+  }
+}
+@keyframes puni-aura-glow {
+  50% {
+    opacity: var(--aura-peak-opacity);
+    filter: blur(var(--aura-peak-blur));
   }
 }
 

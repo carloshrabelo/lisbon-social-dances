@@ -15,6 +15,7 @@ import {
   nextTabbable,
   placements,
   PopupLayer,
+  usePopupFocus,
   TABBABLE,
   toArray,
 } from './date-picker'
@@ -29,6 +30,7 @@ export type DateRangePickerProps = Pick<
   | 'disablePast'
   | 'disableFuture'
   | 'isDateDisabled'
+  | 'getDayMark'
   | 'firstWeekday'
   | 'locale'
   | 'presets'
@@ -99,6 +101,7 @@ export function DateRangePicker({
   disablePast = false,
   disableFuture = false,
   isDateDisabled,
+  getDayMark,
   firstWeekday,
   locale = 'en',
   presets,
@@ -235,15 +238,16 @@ export function DateRangePicker({
     setOpen(true)
   }
 
+  const { finalFocus, moveFocus } = usePopupFocus(wide)
   const close = useCallback(
     (returnFocus = true) => {
       setOpen(false)
       setDraft(null)
-      if (returnFocus) requestAnimationFrame(() => buttonRefs[active].current?.focus())
+      if (returnFocus) moveFocus(buttonRefs[active].current)
     },
     // The refs are stable.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [active],
+    [active, moveFocus],
   )
 
   useClickAway(popupRef, () => close(false), { enabled: open && wide, ignore: [groupRef.current] })
@@ -264,7 +268,7 @@ export function DateRangePicker({
       event.preventDefault()
       const last = buttonRefs.end.current
       close(false)
-      requestAnimationFrame(() => (last ? (nextTabbable(last) ?? last) : null)?.focus())
+      moveFocus(last && (nextTabbable(last, popupRef.current) ?? last))
     }
   }
 
@@ -380,56 +384,57 @@ export function DateRangePicker({
       )}
       {startName && <input type="hidden" name={startName} value={dates[0] ?? ''} disabled={disabled} />}
       {endName && <input type="hidden" name={endName} value={dates[1] ?? ''} disabled={disabled} />}
-      {open && (
-        <PopupLayer
-          wide={wide}
-          anchor={groupRef.current}
-          placement={placements[placement]}
-          label={active === 'start' ? startCalendarLabel : endCalendarLabel}
-          onClose={() => close()}
-        >
-          <div ref={popupRef} id={popupId} onKeyDown={onPopupKeyDown} className="flex flex-col gap-3 sm:flex-row">
-            {presets && presets.length > 0 && (
-              <div
-                role="group"
-                aria-label={presetsLabel}
-                className="flex gap-2 overflow-x-auto pb-1 sm:flex-col sm:overflow-visible sm:border-r-2 sm:border-border sm:pr-3 sm:pb-0"
-              >
-                {presets.map((preset) => (
-                  <Button
-                    key={preset.label}
-                    variant="ghost"
-                    size="small"
-                    onClick={() => applyPreset(preset)}
-                    className="shrink-0 justify-start normal-case"
-                  >
-                    {preset.label}
-                  </Button>
-                ))}
-              </div>
-            )}
-            <Calendar
-              selectionMode="range"
-              selected={selected}
-              onSelect={onCalendarSelect}
-              monthsCount={shownMonths}
-              today={today}
-              locale={locale}
-              firstWeekday={firstWeekday}
-              isDisabled={isDisabled}
-              editing={dates.length === 2 && !draft ? active : undefined}
-              autoFocus
-              rangeEndMessage={rangeEndMessage}
-              previousMonthLabel={previousMonthLabel}
-              nextMonthLabel={nextMonthLabel}
-              previousYearLabel={previousYearLabel}
-              nextYearLabel={nextYearLabel}
-              previousYearsLabel={previousYearsLabel}
-              nextYearsLabel={nextYearsLabel}
-            />
-          </div>
-        </PopupLayer>
-      )}
+      <PopupLayer
+        open={open}
+        finalFocus={finalFocus}
+        wide={wide}
+        anchor={groupRef.current}
+        placement={placements[placement]}
+        label={active === 'start' ? startCalendarLabel : endCalendarLabel}
+        onClose={() => close()}
+      >
+        <div ref={popupRef} id={popupId} onKeyDown={onPopupKeyDown} className="flex flex-col gap-3 sm:flex-row">
+          {presets && presets.length > 0 && (
+            <div
+              role="group"
+              aria-label={presetsLabel}
+              className="flex gap-2 overflow-x-auto pb-1 sm:flex-col sm:overflow-visible sm:border-r-2 sm:border-border sm:pr-3 sm:pb-0"
+            >
+              {presets.map((preset) => (
+                <Button
+                  key={preset.label}
+                  variant="ghost"
+                  size="small"
+                  onClick={() => applyPreset(preset)}
+                  className="shrink-0 justify-start normal-case"
+                >
+                  {preset.label}
+                </Button>
+              ))}
+            </div>
+          )}
+          <Calendar
+            selectionMode="range"
+            selected={selected}
+            onSelect={onCalendarSelect}
+            monthsCount={shownMonths}
+            today={today}
+            locale={locale}
+            firstWeekday={firstWeekday}
+            isDisabled={isDisabled}
+            getDayMark={getDayMark}
+            editing={dates.length === 2 && !draft ? active : undefined}
+            autoFocus
+            rangeEndMessage={rangeEndMessage}
+            previousMonthLabel={previousMonthLabel}
+            nextMonthLabel={nextMonthLabel}
+            previousYearLabel={previousYearLabel}
+            nextYearLabel={nextYearLabel}
+            previousYearsLabel={previousYearsLabel}
+            nextYearsLabel={nextYearsLabel}
+          />
+        </div>
+      </PopupLayer>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { IconButton } from '../../../puniui/components/ui/button'
-import { useModalTransition } from '../../../puniui/hooks/use-modal-transition'
+import { useModalTransition } from '../../../hooks/useModalTransition'
 import { track } from '../../../analytics/track'
 
 /**

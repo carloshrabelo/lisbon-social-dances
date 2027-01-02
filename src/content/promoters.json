@@ -1481,7 +1481,8 @@
   "dalemamboeuropa": {
     "role": "promoter",
     "socials": {
-      "instagram": "https://www.instagram.com/dalemamboeuropa/"
+      "instagram": "https://www.instagram.com/dalemamboeuropa/",
+      "website": "https://dalemambo.eu"
     },
     "venues": [
       "Oliva | Restaurante Português e Galego",
@@ -1492,19 +1493,21 @@
       "Bar Havana",
       "Cais das Pombas",
       "IDB Rooftop by Mīrārī",
-      "Miradouro da Graça"
+      "Miradouro da Graça",
+      "Restaurante Sammy Sosa Riverside"
     ],
     "genres": [
       "Salsa",
       "Bachata",
       "Salsa Cubana",
-      "Merengue"
+      "Merengue",
+      "Latinas"
     ],
-    "lastSeen": "2026-11-21",
+    "lastSeen": "2027-03-14",
     "sources": [
       "pasdedeux"
     ],
-    "eventCount": 17
+    "eventCount": 20
   },
   "dalesalsa.pt": {
     "role": "promoter",
